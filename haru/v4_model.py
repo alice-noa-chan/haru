@@ -1,7 +1,7 @@
 """Causal v4 decoder for full-window training and likelihood scoring."""
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import torch
 from torch import nn
@@ -20,6 +20,14 @@ class Config:
     mode: str = "dense"
     steps: int = 1
     rank: int = 64
+    full_rope: bool = False
+    head_gate: bool = True
+    smear: bool = False
+    taper: int = 0
+    value_residual: bool = False
+    fixed_memory: bool = False
+    shared_review: bool = False
+    depth_mix: bool = False
 
     def __post_init__(self):
         if (
@@ -33,10 +41,16 @@ class Config:
             raise ValueError("Unknown decoder path")
         if self.mode in {"dense", "control"} and self.steps != 1:
             raise ValueError("Only loop and hunsu support multiple steps")
+        if (self.fixed_memory or self.shared_review or self.depth_mix) and self.mode != "hunsu":
+            raise ValueError("Review options require Hunsu")
+        if self.taper < 0 or self.ffn <= self.taper * (self.layers - 1):
+            raise ValueError("The narrowest FFN must be positive")
+        if self.depth_mix and self.layers < 7:
+            raise ValueError("Depth mixing needs three distinct anchor depths")
 
 
 def apply_rope(x, cos, sin):
-    active, rest = x.chunk(2, -1)
+    active, rest = x.split([2 * cos.size(-1), x.size(-1) - 2 * cos.size(-1)], -1)
     a, b = active.chunk(2, -1)
     return torch.cat((a * cos - b * sin, b * cos + a * sin, rest), -1)
 
@@ -56,7 +70,7 @@ class Block(nn.Module):
         self.gate_up = nn.Linear(c.width, 2 * c.ffn, bias=False)
         self.down = nn.Linear(c.ffn, c.width, bias=False)
 
-    def forward(self, x, rope):
+    def forward(self, x, rope, *, memory=None, return_memory=False, first_value=None):
         c = self.c
         batch, length, _ = x.shape
         q, k, v, g = self.qkv_gate(self.pre(x)).split([c.width, self.kv, self.kv, c.heads], -1)
@@ -67,15 +81,23 @@ class Block(nn.Module):
         q = apply_rope(self.q_norm(heads(q)).to(q.dtype), *rope)
         k = apply_rope(self.k_norm(heads(k)).to(k.dtype), *rope)
         v = heads(v)
+        if first_value is not None:
+            v = (v + first_value) * 0.5
+        if memory is not None:
+            k, v = memory
+        projected = (k, v)
         # Flash and math SDPA support native GQA. Older CUDA devices use expanded heads.
         if q.is_cuda and torch.cuda.get_device_capability(q.device)[0] < 8:
             repeats = c.heads // c.kv_heads
             k, v = k.repeat_interleave(repeats, 1), v.repeat_interleave(repeats, 1)
         y = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=q.size(1) != k.size(1))
-        y = y.transpose(1, 2) * g.sigmoid().unsqueeze(-1)
+        y = y.transpose(1, 2)
+        if c.head_gate:
+            y = y * g.sigmoid().unsqueeze(-1)
         x = x + self.out(y.flatten(2))
         gate, up = self.gate_up(self.post(x)).chunk(2, -1)
-        return x + self.down(F.silu(gate) * up)
+        x = x + self.down(F.silu(gate) * up)
+        return (x, projected) if return_memory else x
 
 
 class Decoder(nn.Module):
@@ -83,7 +105,13 @@ class Decoder(nn.Module):
         super().__init__()
         self.cfg = c
         self.embedding = nn.Embedding(c.vocab, c.width)
-        self.blocks = nn.ModuleList(Block(c) for _ in range(c.layers))
+        self.blocks = nn.ModuleList(
+            Block(replace(c, ffn=c.ffn + c.taper * (c.layers - 1 - 2 * i), taper=0)) for i in range(c.layers)
+        )
+        if c.smear:
+            self.mix_previous = nn.Parameter(torch.zeros(c.width))
+        if c.depth_mix:
+            self.mix_depth = nn.Parameter(torch.zeros(3))
         self.norm = nn.RMSNorm(c.width, eps=1e-6)
         if c.mode == "hunsu":
             self.edit = nn.Linear(3 * c.width, 1)
@@ -91,7 +119,7 @@ class Decoder(nn.Module):
                 nn.Linear(c.width, c.rank, bias=False), nn.SiLU(), nn.Linear(c.rank, c.width, bias=False)
             )
             nn.init.constant_(self.edit.bias, -2.0)
-        rotary = c.width // c.heads // 2
+        rotary = c.width // c.heads // (1 if c.full_rope else 2)
         angles = torch.outer(torch.arange(c.context).float(), 10000 ** (-torch.arange(0, rotary, 2).float() / rotary))
         self.register_buffer("cos", angles.cos(), persistent=False)
         self.register_buffer("sin", angles.sin(), persistent=False)
@@ -115,19 +143,40 @@ class Decoder(nn.Module):
         if not 0 < length <= self.cfg.context:
             raise ValueError("Invalid input length")
         x = self.embedding(ids)
+        if self.cfg.smear:
+            x = x + self.mix_previous.tanh() * F.pad(x[:, :-1], (0, 0, 1, 0))
         dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
         rope = (self.cos[:length].to(dtype), self.sin[:length].to(dtype))
-        for i in range(self.cfg.layers - 4):
-            x = self.blocks[i](x, rope)
+        first_value = None
+        anchors = []
+        stem = self.cfg.layers - 4
+        for i in range(stem):
+            if i == 0 and self.cfg.value_residual:
+                x, (_, first_value) = self.blocks[i](x, rope, return_memory=True)
+            else:
+                x = self.blocks[i](x, rope, first_value=first_value)
+            if self.cfg.depth_mix and i + 1 in (stem // 3, 2 * stem // 3, stem):
+                anchors.append(x)
         anchor = x
         player = self.blocks[-4](anchor, rope)
         critic = self.blocks[-3]
         x = player
         if not bypass and self.cfg.mode != "control":
             if self.cfg.mode == "hunsu":
-                review = critic(anchor, rope)
+                if self.cfg.shared_review:
+                    critic = self.blocks[-4]
+                source = anchor
+                if self.cfg.depth_mix:
+                    source = sum(
+                        weight * state for weight, state in zip(self.mix_depth.softmax(0), anchors, strict=True)
+                    )
+                if self.cfg.shared_review:
+                    source = source + 0.5 * player.detach()
+                review, kv = critic(source, rope, return_memory=True)
                 for _ in range(1, self.cfg.steps):
-                    review = critic(review + 0.5 * (player.detach() + anchor), rope)
+                    review = critic(
+                        review + 0.5 * (player.detach() + source), rope, memory=kv if self.cfg.fixed_memory else None
+                    )
                 diff = review - player
                 edit = self.edit(torch.cat((player, review, diff), -1))
                 x = player + edit.sigmoid() * self.delta(diff)

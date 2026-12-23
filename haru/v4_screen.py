@@ -25,6 +25,21 @@ CANDIDATES = {
 }
 
 
+INITIAL_ARMS = list(CANDIDATES)
+CANDIDATES.update(
+    {
+        "rope": Config(full_rope=True),
+        "ungated": Config(head_gate=False),
+        "smear": Config(smear=True),
+        "taper": Config(taper=16),
+        "value": Config(value_residual=True),
+        "fixed": Config(mode="hunsu", steps=2, fixed_memory=True),
+        "shared": Config(mode="hunsu", steps=2, shared_review=True),
+        "depth": Config(mode="hunsu", steps=2, depth_mix=True),
+    }
+)
+
+
 def summarize(reports):
     if not reports:
         raise ValueError("No reports")
@@ -58,7 +73,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--arms", nargs="+", choices=list(CANDIDATES), default=list(CANDIDATES))
+    p.add_argument("--arms", nargs="+", choices=list(CANDIDATES), default=INITIAL_ARMS)
     p.add_argument("--seeds", type=int, nargs="+", default=[1337, 1338])
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--updates", type=int, default=256)

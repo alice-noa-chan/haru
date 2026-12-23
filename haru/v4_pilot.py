@@ -104,7 +104,18 @@ def run(args, config=None):
     # The extra edit projection must not change the initial weights of the common blocks.
     if cfg.mode == "hunsu":
         torch.manual_seed(args.seed)
-        base = Decoder(Config(**{**asdict(cfg), "mode": "dense", "steps": 1}))
+        base = Decoder(
+            Config(
+                **{
+                    **asdict(cfg),
+                    "mode": "dense",
+                    "steps": 1,
+                    "fixed_memory": False,
+                    "shared_review": False,
+                    "depth_mix": False,
+                }
+            )
+        )
         model.load_state_dict(base.state_dict(), strict=False)
         del base
     model.to(device)
