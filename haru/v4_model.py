@@ -29,8 +29,10 @@ class Config:
             raise ValueError("Use positive dimensions and at least four layers")
         if self.heads % self.kv_heads or self.width % (4 * self.heads):
             raise ValueError("GQA needs whole groups and half-head RoPE needs pairs")
-        if self.mode not in {"dense", "loop", "hunsu"} or (self.mode == "dense" and self.steps != 1):
-            raise ValueError("Select dense with one step, loop or hunsu")
+        if self.mode not in {"dense", "control", "loop", "hunsu"}:
+            raise ValueError("Unknown decoder path")
+        if self.mode in {"dense", "control"} and self.steps != 1:
+            raise ValueError("Only loop and hunsu support multiple steps")
 
 
 def apply_rope(x, cos, sin):
@@ -102,7 +104,13 @@ class Decoder(nn.Module):
         if sum(p.numel() for p in self.parameters()) >= 20_000_000:
             raise ValueError("The v4 pilot requires fewer than 20M parameters")
 
-    def forward(self, ids, *, bypass=False):
+    def readout(self, x, rope):
+        x = self.blocks[-1](self.blocks[-2](x, rope), rope)
+        return F.linear(self.norm(x), self.embedding.weight)
+
+    def forward(self, ids, *, bypass=False, compare=False):
+        if compare and (bypass or self.cfg.mode != "hunsu"):
+            raise ValueError("Only an active Hunsu path can return a comparison")
         length = ids.size(1)
         if not 0 < length <= self.cfg.context:
             raise ValueError("Invalid input length")
@@ -115,16 +123,19 @@ class Decoder(nn.Module):
         player = self.blocks[-4](anchor, rope)
         critic = self.blocks[-3]
         x = player
-        if not bypass:
+        if not bypass and self.cfg.mode != "control":
             if self.cfg.mode == "hunsu":
                 review = critic(anchor, rope)
                 for _ in range(1, self.cfg.steps):
                     review = critic(review + 0.5 * (player.detach() + anchor), rope)
                 diff = review - player
-                gate = self.edit(torch.cat((player, review, diff), -1)).sigmoid()
-                x = player + gate * self.delta(diff)
+                edit = self.edit(torch.cat((player, review, diff), -1))
+                x = player + edit.sigmoid() * self.delta(diff)
+                if compare:
+                    with torch.no_grad():
+                        draft = self.readout(player, rope)
+                    return self.readout(x, rope), draft, edit.squeeze(-1)
             else:
                 for _ in range(self.cfg.steps):
                     x = critic(x, rope)
-        x = self.blocks[-1](self.blocks[-2](x, rope), rope)
-        return F.linear(self.norm(x), self.embedding.weight)
+        return self.readout(x, rope)
