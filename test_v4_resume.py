@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from haru.v4_compare import assess
 from haru.v4_model import Config
 from haru.v4_pilot import parser, run
 
@@ -32,6 +33,8 @@ class ResumeTest(unittest.TestCase):
                     "2",
                     "--updates",
                     "4",
+                    "--eval-rows",
+                    "4",
                     "--review-every",
                     "2",
                     "--muon-lr",
@@ -57,3 +60,10 @@ class ResumeTest(unittest.TestCase):
                 return torch.load(root / folder / "model.pt", weights_only=True)["model"]
 
             torch.testing.assert_close(weights("first"), weights("split"), rtol=0, atol=0)
+            rows = np.fromfile(root / "valid.bin", dtype="<u2").reshape(8, 9)
+            inputs = (args.output, first["sample_sha256"], rows, torch.device("cpu"), 2, 4, 4)
+            self.assertEqual(assess(*inputs)[1]["updates"], 2)
+            scores, details = assess(*inputs, final=True)
+            self.assertEqual(len(scores), 4)
+            self.assertEqual(details["updates"], 4)
+            self.assertEqual(details["order"], first["order_sha256"])

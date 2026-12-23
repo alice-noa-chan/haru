@@ -30,9 +30,14 @@ def signed_differences(losses, baseline):
 
 
 @torch.inference_mode()
-def assess(folder, hashes, valid, device, batch, offset, limit):
-    checkpoint = torch.load(folder / "resume.pt", map_location="cpu", weights_only=True)
+def assess(folder, hashes, valid, device, batch, offset, limit, final=False):
+    filename = "model.pt" if final else "resume.pt"
+    checkpoint = torch.load(folder / filename, map_location="cpu", weights_only=True)
+    if "identity" not in checkpoint:
+        raise ValueError("This checkpoint predates the paired comparison metadata")
     meta = checkpoint["identity"]
+    if final and checkpoint["completed"] != meta["updates"]:
+        raise ValueError("Expected the last update of the pilot")
     if hashes != meta["hashes"] or meta["eval_rows"] > offset:
         raise ValueError("Wrong sample or a validation window used for progress checks")
     model = Decoder(Config(**meta["config"]))
@@ -99,6 +104,7 @@ def main():
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--offset", type=int, default=1024)
     p.add_argument("--limit", type=int, default=2048)
+    p.add_argument("--final", action="store_true", help="Read model.pt at the last update of each pilot")
     p.add_argument("folders", type=Path, nargs="+")
     args = p.parse_args()
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
@@ -110,7 +116,7 @@ def main():
         if name in losses:
             raise ValueError("Use distinct run names")
         losses[name], details[name] = assess(
-            folder, hashes, valid, torch.device(args.device), args.batch, args.offset, args.limit
+            folder, hashes, valid, torch.device(args.device), args.batch, args.offset, args.limit, args.final
         )
         print(name, np.mean(losses[name]), flush=True)
     for key in ("updates", "seed", "order", "batch"):

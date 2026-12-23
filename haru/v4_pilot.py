@@ -269,7 +269,15 @@ def run(args, config=None):
     )
     save_atomic(
         args.output / "model.pt",
-        {"model": model.state_dict(), "config": asdict(cfg), "tokenizer_sha256": hashes.get("tokenizer.json")},
+        dict(
+            model=model.state_dict(),
+            config=asdict(cfg),
+            tokenizer_sha256=hashes.get("tokenizer.json"),
+            identity=identity,
+            completed=args.updates,
+            elapsed=seconds,
+            history=history,
+        ),
     )
     atomic_json(args.output / "report.json", report)
     return report
