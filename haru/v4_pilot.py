@@ -37,6 +37,26 @@ def read_rows(root, meta, split):
     return np.memmap(path, mode="r", dtype="<u2", shape=shape)
 
 
+def verify_sample(root, meta):
+    hashes = {}
+    for name in ("train.bin", "valid.bin", "tokenizer.json"):
+        path = root / name
+        expected = meta.get("sha256", {}).get(name)
+        if name == "tokenizer.json" and not expected and not path.exists():
+            continue
+        with path.open("rb") as handle:
+            hashes[name] = hashlib.file_digest(handle, "sha256").hexdigest()
+        if expected and hashes[name] != expected:
+            raise ValueError(f"Sample file differs from manifest: {name}")
+    return hashes
+
+
+def save_atomic(path, payload):
+    temporary = path.with_suffix(".tmp")
+    torch.save(payload, temporary)
+    temporary.replace(path)
+
+
 def review_loss(scores, draft, edit, targets):
     """Train the gate to recognize a missed next token and protect correct drafts."""
     correct = draft.argmax(-1) == targets
@@ -56,6 +76,7 @@ def review_loss(scores, draft, edit, targets):
 def run(args, config=None):
     device = torch.device(args.device)
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
+    hashes = verify_sample(args.data, meta)
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
         raise ValueError("Review supervision requires Hunsu and a positive interval")
@@ -73,7 +94,11 @@ def run(args, config=None):
         "efficient": SDPBackend.EFFICIENT_ATTENTION,
         "math": SDPBackend.MATH,
     }[backend]
-    args.output.mkdir(parents=True, exist_ok=False)
+    if args.checkpoint_every < 0 or args.stop_after < 0 or args.warmup < 1:
+        raise ValueError("Invalid checkpoint or warmup interval")
+    if (args.output / "report.json").exists():
+        raise FileExistsError("This run is already complete")
+    args.output.mkdir(parents=True, exist_ok=args.resume)
     torch.manual_seed(args.seed)
     model = Decoder(cfg)
     # The extra edit projection must not change the initial weights of the common blocks.
@@ -94,6 +119,36 @@ def run(args, config=None):
     optimizers.append((torch.optim.AdamW(adam, lr=args.lr, betas=(0.9, 0.95), fused=cuda), args.lr))
     scaler = torch.amp.GradScaler("cuda", enabled=cuda and dtype == torch.float16, init_scale=1024)
     order = np.random.default_rng(args.seed).permutation(len(train))
+    order_hash = hashlib.sha256(order[: args.batch * args.updates].astype("<i8").tobytes()).hexdigest()
+    identity = dict(
+        config=asdict(cfg),
+        hashes=hashes,
+        order=order_hash,
+        batch=args.batch,
+        updates=args.updates,
+        lr=args.lr,
+        muon_lr=args.muon_lr,
+        review_every=args.review_every,
+        warmup=args.warmup,
+        seed=args.seed,
+        backend=backend,
+        eval_rows=args.eval_rows,
+        precision=str(dtype) if cuda else "float32",
+        torch=str(torch.__version__),
+    )
+    resume_file = args.output / "resume.pt"
+    completed, elapsed, history = 0, 0.0, []
+    if args.resume:
+        state = torch.load(resume_file, map_location="cpu", weights_only=True)
+        if state["identity"] != identity:
+            raise ValueError("Run settings or data changed since the checkpoint")
+        model.load_state_dict(state["model"])
+        for (optimizer, _), saved in zip(optimizers, state["optimizers"], strict=True):
+            optimizer.load_state_dict(saved)
+        scaler.load_state_dict(state["scaler"])
+        completed, elapsed, history = state["completed"], state["elapsed"], state["history"]
+        initial = state["initial"]
+        del state
 
     def loss(rows, bypass=False, supervise=False):
         batch = torch.as_tensor(np.asarray(rows, dtype=np.int64), device=device)
@@ -118,14 +173,14 @@ def run(args, config=None):
         return time.perf_counter()
 
     with sdpa_kernel(kernel):
-        initial = evaluate()
+        if not args.resume:
+            initial = evaluate()
         start = clock()
-        skipped = 0
-        for step in range(args.updates):
+        for step in range(completed, args.updates):
             pos = step * args.batch
             for optimizer, lr in optimizers:
                 for group in optimizer.param_groups:
-                    group["lr"] = lr * min(1.0, (step + 1) / min(20, args.updates))
+                    group["lr"] = lr * min(1.0, (step + 1) / min(args.warmup, args.updates))
                 optimizer.zero_grad(set_to_none=True)
             supervise = args.review_every and (step + 1) % args.review_every == 0
             value = loss(train[order[pos : pos + args.batch]], supervise=supervise)
@@ -137,14 +192,41 @@ def run(args, config=None):
             for optimizer, _ in optimizers:
                 scaler.step(optimizer)
             scaler.update()
-            skipped += int(scaler.get_scale() < old_scale)
+            if scaler.get_scale() < old_scale:
+                raise RuntimeError("A gradient overflow skipped an update. Restart with a lower scale.")
             if step == 0 or (step + 1) % 50 == 0:
                 print(cfg.mode, step + 1, float(value.detach()), flush=True)
-        seconds = clock() - start
+            stop = step + 1 == args.stop_after
+            if step + 1 < args.updates and (
+                stop or (args.checkpoint_every and (step + 1) % args.checkpoint_every == 0)
+            ):
+                elapsed += clock() - start
+                nll = evaluate()
+                if not math.isfinite(nll):
+                    raise RuntimeError("Non-finite validation loss")
+                history.append({"updates": step + 1, "seconds": elapsed, "nll": nll})
+                save_atomic(
+                    resume_file,
+                    dict(
+                        identity=identity,
+                        model=model.state_dict(),
+                        optimizers=[opt.state_dict() for opt, _ in optimizers],
+                        scaler=scaler.state_dict(),
+                        completed=step + 1,
+                        initial=initial,
+                        elapsed=elapsed,
+                        history=history,
+                    ),
+                )
+                atomic_json(args.output / "progress.json", history)
+                if stop:
+                    return {"status": "interrupted", "updates": step + 1}
+                start = clock()
+        seconds = elapsed + clock() - start
         final = evaluate()
         bypass = evaluate(True)
-    if skipped or not all(math.isfinite(x) for x in (initial, final, bypass)):
-        raise RuntimeError(f"Unstable run with {skipped} skipped steps. No checkpoint saved.")
+    if not all(math.isfinite(x) for x in (initial, final, bypass)):
+        raise RuntimeError("Non-finite validation loss. No final checkpoint saved.")
     tokens = args.batch * args.updates * meta["length"]
     report = dict(
         config=asdict(cfg),
@@ -157,7 +239,10 @@ def run(args, config=None):
         seed=args.seed,
         review_every=args.review_every,
         muon_lr=args.muon_lr,
-        order_sha256=hashlib.sha256(order[: args.batch * args.updates].astype("<i8").tobytes()).hexdigest(),
+        order_sha256=order_hash,
+        sample_sha256=hashes,
+        warmup=args.warmup,
+        history=history,
         lr=args.lr,
         updates=args.updates,
         batch=args.batch,
@@ -169,7 +254,10 @@ def run(args, config=None):
         final_nll=final,
         bypass_nll=bypass,
     )
-    torch.save({"model": model.state_dict(), "config": asdict(cfg)}, args.output / "model.pt")
+    save_atomic(
+        args.output / "model.pt",
+        {"model": model.state_dict(), "config": asdict(cfg), "tokenizer_sha256": hashes.get("tokenizer.json")},
+    )
     atomic_json(args.output / "report.json", report)
     return report
 
@@ -189,6 +277,10 @@ def parser():
     p.add_argument("--eval-rows", type=int, default=128)
     p.add_argument("--lr", type=float, default=0.0008)
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--warmup", type=int, default=20)
+    p.add_argument("--checkpoint-every", type=int, default=0)
+    p.add_argument("--stop-after", type=int, default=0)
+    p.add_argument("--resume", action="store_true")
     return p
 
 

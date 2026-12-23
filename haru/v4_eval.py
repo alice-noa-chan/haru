@@ -1,6 +1,7 @@
 """Score local Haru pilot checkpoints with the zero-shot LM Evaluation Harness."""
 
 import argparse
+import hashlib
 from pathlib import Path
 
 import torch
@@ -70,6 +71,10 @@ def main():
     p.add_argument("--tasks", nargs="+", choices=TASKS, default=list(TASKS))
     args = p.parse_args()
     state = torch.load(args.model, map_location="cpu", weights_only=True)
+    if state.get("tokenizer_sha256"):
+        with args.tokenizer.open("rb") as handle:
+            if hashlib.file_digest(handle, "sha256").hexdigest() != state["tokenizer_sha256"]:
+                raise ValueError("The supplied tokenizer does not match the training checkpoint")
     model = Decoder(Config(**state["config"]))
     model.load_state_dict(state["model"])
     lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)))
