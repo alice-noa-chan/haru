@@ -132,11 +132,13 @@ class Decoder(nn.Module):
         if sum(p.numel() for p in self.parameters()) >= 20_000_000:
             raise ValueError("The v4 pilot requires fewer than 20M parameters")
 
-    def readout(self, x, rope):
+    def readout(self, x, rope, positions=None):
         x = self.blocks[-1](self.blocks[-2](x, rope), rope)
+        if positions is not None:
+            x = x[positions]
         return F.linear(self.norm(x), self.embedding.weight)
 
-    def forward(self, ids, *, bypass=False, compare=False):
+    def forward(self, ids, *, bypass=False, compare=False, positions=None):
         if compare and (bypass or self.cfg.mode != "hunsu"):
             raise ValueError("Only an active Hunsu path can return a comparison")
         length = ids.size(1)
@@ -182,9 +184,10 @@ class Decoder(nn.Module):
                 x = player + edit.sigmoid() * self.delta(diff)
                 if compare:
                     with torch.no_grad():
-                        draft = self.readout(player, rope)
-                    return self.readout(x, rope), draft, edit.squeeze(-1)
+                        draft = self.readout(player, rope, positions)
+                    gate = edit.squeeze(-1)
+                    return self.readout(x, rope, positions), draft, gate if positions is None else gate[positions]
             else:
                 for _ in range(self.cfg.steps):
                     x = critic(x, rope)
-        return self.readout(x, rope)
+        return self.readout(x, rope, positions)

@@ -35,23 +35,33 @@ class PilotLM(TemplateLM):
     @torch.inference_mode()
     def _loglikelihood_tokens(self, requests, **kwargs):
         device = next(self.model.parameters()).device
-        results = []
-        for start in range(0, len(requests), self.batch_size):
-            group = requests[start : start + self.batch_size]
+        results = [None] * len(requests)
+        order = sorted(range(len(requests)), key=lambda i: len(requests[i][1]) + len(requests[i][2]))
+        for start in range(0, len(order), self.batch_size):
+            indices = order[start : start + self.batch_size]
             rows = []
-            for _, prefix, answer in group:
+            spans = []
+            for index in indices:
+                _, prefix, answer = requests[index]
                 if not prefix or not 0 < len(answer) <= self.context:
                     raise ValueError("Need a nonempty prefix and an answer that fits the context")
                 rows.append((prefix + answer)[-self.context - 1 :])
+                end = len(rows[-1]) - 1
+                spans.append(range(end - len(answer), end))
             width = max(map(len, rows))
             ids = torch.tensor([r + [0] * (width - len(r)) for r in rows], device=device)
-            logits = self.model(ids[:, :-1])
-            for i, (_, _, answer) in enumerate(group):
-                end = len(rows[i]) - 1
-                pred = logits[i, end - len(answer) : end]
-                target = ids[i, end - len(answer) + 1 : end + 1]
-                score = pred.log_softmax(-1).gather(1, target[:, None]).sum()
-                results.append((float(score), bool((pred.argmax(-1) == target).all())))
+            # Project only hidden states that predict an answer token.
+            row = torch.tensor([i for i, span in enumerate(spans) for _ in span], device=device)
+            col = torch.tensor([t for span in spans for t in span], device=device)
+            pred = self.model(ids[:, :-1], positions=(row, col))
+            target = ids[row, col + 1]
+            scores = pred.log_softmax(-1).gather(1, target[:, None]).flatten().cpu()
+            matches = (pred.argmax(-1) == target).cpu()
+            pos = 0
+            for index, span in zip(indices, spans, strict=True):
+                stop = pos + len(span)
+                results[index] = (float(scores[pos:stop].sum()), bool(matches[pos:stop].all()))
+                pos = stop
         return results
 
     def generate_until(self, requests, **kwargs):
@@ -68,6 +78,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--device", default="cpu")
     p.add_argument("--limit", type=int)
+    p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--tasks", nargs="+", choices=TASKS, default=list(TASKS))
     args = p.parse_args()
     state = torch.load(args.model, map_location="cpu", weights_only=True)
@@ -77,7 +88,7 @@ def main():
                 raise ValueError("The supplied tokenizer does not match the training checkpoint")
     model = Decoder(Config(**state["config"]))
     model.load_state_dict(state["model"])
-    lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)))
+    lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)), args.batch_size)
     report = simple_evaluate(model=lm, tasks=args.tasks, num_fewshot=0, limit=args.limit, log_samples=False)
     atomic_json(
         args.output,
