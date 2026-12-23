@@ -1,5 +1,8 @@
 # Haru
 
+See [the v4 research log](V4.md) for the English models below 20M parameters,
+the controlled experiments and the remaining checks before pretraining.
+
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
 </p>
