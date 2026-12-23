@@ -13,6 +13,7 @@ def profile(name):
     wide = CANDIDATES["wide"]
     profiles = {
         "wide-adam": wide,
+        "eleven-muon": replace(wide, layers=11, ffn=976),
         "wide-muon": wide,
         "dense-muon": CANDIDATES["dense"],
         "wide-control": replace(wide, mode="control"),

@@ -12,6 +12,7 @@ class TrialTest(unittest.TestCase):
         with torch.device("meta"):
             for name in [
                 "wide-adam",
+                "eleven-muon",
                 "wide-muon",
                 "dense-muon",
                 "wide-control",
