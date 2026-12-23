@@ -45,15 +45,17 @@ class BackupTest(unittest.TestCase):
                     step = 320 if "upload" not in calls else 640
                     state = dict(identity=dict(hashes=hashes, seed=1337), completed=step)
                     torch.save(state, root / "resume.pt")
-                    (root / "progress.json").write_text("[]")
+                    (root / "progress.json").write_text(json.dumps([dict(updates=step)]))
                     for name in ["progress.json", "resume.pt"]:
                         files[name] = sha256(root / name)
-                    (root / "checks.json").write_text(json.dumps(files))
+                    (root / f"checks-{step}.json").write_text(json.dumps(files))
                 elif command[1] == "download":
                     Path(command[-1]).write_bytes((root / Path(command[-2]).name).read_bytes())
 
             with patch("haru.v4_backup.subprocess.run", side_effect=fake):
                 run("a", root, root, "wide-muon", 1337, 320, 320)
+                self.assertEqual(calls, ["exec", "download", "download", "download"])
                 run("b", root, root, "wide-muon", 1337, 640, 320)
+                self.assertEqual(calls[4:7], ["exec", "upload", "exec"])
             self.assertEqual(calls.count("upload"), 1)
             self.assertEqual(torch.load(root / "wide-muon-1337/resume.pt", weights_only=True)["completed"], 640)

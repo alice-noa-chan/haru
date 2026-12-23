@@ -54,12 +54,13 @@ def run(session, data, output, arm, seed, until, interval):
         subprocess.run(["colab", action, "-s", session, *map(str, options)], input=code, text=True, check=True)
 
     # Each invocation gets a new directory. Never overwrite another job on the VM.
-    colab("exec", code=f"from pathlib import Path\nPath({trial!r}).mkdir(parents=True)")
     if completed:
+        colab("exec", code=f"from pathlib import Path\nPath({trial!r}).mkdir(parents=True)")
         colab("upload", resume, trial + "/resume.pt")
     for step in targets:
         final = step == args.updates
         files = ["model.pt", "report.json"] if final else ["resume.pt", "progress.json"]
+        receipt = f"checks-{step}.json"
         command = [
             "-m",
             "haru.v4_trial",
@@ -83,20 +84,25 @@ from haru.v4_pilot import verify_sample
 root = Path('/content/clean')
 if verify_sample(root, json.loads((root/'manifest.json').read_text())) != {hashes!r}:
     raise ValueError('Colab has a different sample')
-subprocess.run([sys.executable] + {command!r}, check=True)
+result = subprocess.run([sys.executable] + {command!r}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+print(result.stdout[-2000:])
+result.check_returncode()
 folder = Path({trial!r})
 digests = {{}}
 for name in {files!r}:
     with (folder/name).open('rb') as handle:
         digests[name] = hashlib.file_digest(handle, 'sha256').hexdigest()
-(folder/'checks.json').write_text(json.dumps(digests))
+(folder/{receipt!r}).write_text(json.dumps(digests))
 """
         colab("exec", "--timeout", "5400", code=code)
         with TemporaryDirectory(dir=folder) as tmp:
             stage = Path(tmp)
-            for name in ["checks.json", *files]:
+            for name in [receipt, *files]:
                 colab("download", trial + "/" + name, stage / name)
-            checks = json.loads((stage / "checks.json").read_text(encoding="utf-8"))
+            checks = json.loads((stage / receipt).read_text(encoding="utf-8"))
+            report = json.loads((stage / files[1]).read_text(encoding="utf-8"))
+            if (report if final else report[-1])["updates"] != step:
+                raise ValueError("Downloaded a different training step")
             for name in reversed(files):
                 install(stage / name, folder / name, checks[name])
         completed = step
