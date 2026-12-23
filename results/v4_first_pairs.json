@@ -1,0 +1,184 @@
+{
+  "seed": 1337,
+  "updates": 256,
+  "training_tokens": 524288,
+  "device": "cpu",
+  "precision": "float32",
+  "tokenizer_sha256": "c953a05859ad660c9f717180f47928201cf94b6a851b15cc0d551b6647ddce05",
+  "runs": {
+    "dense": {
+      "config": {
+        "vocab": 8192,
+        "width": 320,
+        "layers": 16,
+        "heads": 10,
+        "kv_heads": 2,
+        "ffn": 832,
+        "context": 1024,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 1,
+          "regressions": 1,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 50,
+          "strict": 0,
+          "fixes": 5,
+          "regressions": 3,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        }
+      },
+      "model_sha256": "bd4630861aaf5e6746986caf05a3aae71dd0ef43d7f33ff1d9f71f29759fbb4a"
+    },
+    "loop": {
+      "config": {
+        "vocab": 8192,
+        "width": 320,
+        "layers": 16,
+        "heads": 10,
+        "kv_heads": 2,
+        "ffn": 832,
+        "context": 1024,
+        "mode": "loop",
+        "steps": 2,
+        "rank": 64
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 59,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 5,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 63,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 4,
+          "regressions": 4,
+          "ties": 0
+        }
+      },
+      "model_sha256": "6b96cf784f79c0efe3a24d885a3155a948c2091f057f2a05d9512e6a6ee50462"
+    },
+    "hunsu": {
+      "config": {
+        "vocab": 8192,
+        "width": 320,
+        "layers": 16,
+        "heads": 10,
+        "kv_heads": 2,
+        "ffn": 832,
+        "context": 1024,
+        "mode": "hunsu",
+        "steps": 2,
+        "rank": 64
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        }
+      },
+      "model_sha256": "50d45edc90a04d8e868b0adda64ec14dad1cb9cdfa8d5af56a8bd33fd9cbd924"
+    }
+  }
+}
