@@ -158,6 +158,8 @@ def run(args, config=None):
             optimizer.load_state_dict(saved)
         scaler.load_state_dict(state["scaler"])
         completed, elapsed, history = state["completed"], state["elapsed"], state["history"]
+        if args.stop_after and args.stop_after <= completed:
+            raise ValueError("The requested stopping point has already been reached")
         initial = state["initial"]
         del state
 

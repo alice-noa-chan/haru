@@ -47,6 +47,9 @@ class ResumeTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed"):
                 run(args, cfg)
             args.lr /= 2
+            with self.assertRaisesRegex(ValueError, "already been reached"):
+                run(args, cfg)
+            args.stop_after = args.updates
             second = run(args, cfg)
             self.assertEqual(first["final_nll"], second["final_nll"])
 
