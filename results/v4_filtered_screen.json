@@ -1,0 +1,1302 @@
+{
+  "trials/eleven-muon-1337/eleven-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 11,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 976,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 1,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 1,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-fixed-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "hunsu",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": true,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 68,
+        "strict": 4,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-edit-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "hunsu",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 59,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/dense-muon-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 320,
+      "layers": 16,
+      "heads": 10,
+      "kv_heads": 2,
+      "ffn": 832,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-value-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": true,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 6,
+        "regressions": 5,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 3,
+        "regressions": 3,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 63,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 1,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 2,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 9,
+        "regressions": 11,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-muon-1337/eleven-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 5,
+        "regressions": 6,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 4,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 4,
+        "regressions": 4,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 57,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 7,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-muon-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 5,
+        "regressions": 6,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 4,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 4,
+        "regressions": 4,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 57,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 7,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-adam-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 61,
+        "strict": 0,
+        "fixes": 14,
+        "regressions": 17,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 1,
+        "regressions": 1,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 43,
+        "regressions": 51,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 9,
+        "regressions": 9,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-hunsu-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "hunsu",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-control-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "control",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 62,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "trials/wide-loop-1337/stage2-relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "loop",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 7,
+        "regressions": 10,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 62,
+        "strict": 0,
+        "fixes": 2,
+        "regressions": 4,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 62,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 2,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 4,
+        "regressions": 8,
+        "ties": 0
+      }
+    }
+  },
+  "stage2": {
+    "sample": {
+      "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+      "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+      "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "offset": 1024,
+    "limit": 2048,
+    "baseline": "wide-muon-1337",
+    "summary": {
+      "wide-muon-1337": {
+        "nll": 4.660855457186699,
+        "delta": 0.0,
+        "fraction_better": 0.0
+      },
+      "wide-adam-1337": {
+        "nll": 4.747205440420657,
+        "delta": 0.08634998323395848,
+        "fraction_better": 0.044921875
+      },
+      "dense-muon-1337": {
+        "nll": 4.685572938644327,
+        "delta": 0.02471748145762831,
+        "fraction_better": 0.2919921875
+      },
+      "wide-control-1337": {
+        "nll": 4.652161980397068,
+        "delta": -0.00869347678963095,
+        "fraction_better": 0.57861328125
+      },
+      "wide-hunsu-1337": {
+        "nll": 4.654501679819077,
+        "delta": -0.00635377736762166,
+        "fraction_better": 0.552734375
+      },
+      "wide-edit-1337": {
+        "nll": 4.662654173444025,
+        "delta": 0.001798716257326305,
+        "fraction_better": 0.4736328125
+      },
+      "wide-loop-1337": {
+        "nll": 4.661291783908382,
+        "delta": 0.00043632672168314457,
+        "fraction_better": 0.494140625
+      },
+      "wide-value-1337": {
+        "nll": 4.677947313291952,
+        "delta": 0.0170918561052531,
+        "fraction_better": 0.3271484375
+      },
+      "wide-fixed-1337": {
+        "nll": 4.654011407168582,
+        "delta": -0.006844050018116832,
+        "fraction_better": 0.56787109375
+      }
+    },
+    "runs": {
+      "wide-muon-1337": {
+        "updates": 320,
+        "seconds": 119.95119029300008,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 119.95119029300008,
+            "nll": 4.66855189204216
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "wide-adam-1337": {
+        "updates": 320,
+        "seconds": 97.37176065699987,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 97.37176065699987,
+            "nll": 4.751259237527847
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "dense-muon-1337": {
+        "updates": 320,
+        "seconds": 133.51684126500004,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 133.51684126500004,
+            "nll": 4.693573921918869
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 320,
+          "layers": 16,
+          "heads": 10,
+          "kv_heads": 2,
+          "ffn": 832,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19395904
+      },
+      "wide-control-1337": {
+        "updates": 320,
+        "seconds": 110.54181560400002,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 110.54181560400002,
+            "nll": 4.65888836979866
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "control",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "wide-hunsu-1337": {
+        "updates": 320,
+        "seconds": 129.78922537900007,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 129.78922537900007,
+            "nll": 4.659650057554245
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "hunsu",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19334401,
+        "review": {
+          "tokens": 524288,
+          "correct": 115071,
+          "draft_correct": 114953,
+          "fixes": 724,
+          "regressions": 606,
+          "mean_gate": 0.03617307817330584
+        }
+      },
+      "wide-edit-1337": {
+        "updates": 320,
+        "seconds": 132.35175437800012,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 132.35175437800012,
+            "nll": 4.66939651966095
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 4,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "hunsu",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19334401,
+        "review": {
+          "tokens": 524288,
+          "correct": 115030,
+          "draft_correct": 114334,
+          "fixes": 3038,
+          "regressions": 2342,
+          "mean_gate": 0.5176619431003928
+        }
+      },
+      "wide-loop-1337": {
+        "updates": 320,
+        "seconds": 127.0095200249998,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 127.0095200249998,
+            "nll": 4.668456047773361
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "loop",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "wide-value-1337": {
+        "updates": 320,
+        "seconds": 120.12713144899999,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 120.12713144899999,
+            "nll": 4.686328113079071
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": true,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "wide-fixed-1337": {
+        "updates": 320,
+        "seconds": 129.54947862500012,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 129.54947862500012,
+            "nll": 4.663103252649307
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "hunsu",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": true,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19334401,
+        "review": {
+          "tokens": 524288,
+          "correct": 114835,
+          "draft_correct": 114763,
+          "fixes": 440,
+          "regressions": 368,
+          "mean_gate": 0.019233493325373274
+        }
+      }
+    }
+  },
+  "eleven": {
+    "sample": {
+      "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+      "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+      "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "offset": 1024,
+    "limit": 2048,
+    "baseline": "wide-muon-1337",
+    "summary": {
+      "wide-muon-1337": {
+        "nll": 4.660855457186699,
+        "delta": 0.0,
+        "fraction_better": 0.0
+      },
+      "eleven-muon-1337": {
+        "nll": 4.644153600209393,
+        "delta": -0.016701856977306306,
+        "fraction_better": 0.640625
+      }
+    },
+    "runs": {
+      "wide-muon-1337": {
+        "updates": 320,
+        "seconds": 119.95119029300008,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 119.95119029300008,
+            "nll": 4.66855189204216
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096
+      },
+      "eleven-muon-1337": {
+        "updates": 320,
+        "seconds": 115.61746794600003,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 115.61746794600003,
+            "nll": 4.651918441057205
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 11,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 976,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19358528
+      }
+    }
+  },
+  "manifest": {
+    "length": 256,
+    "vocab": 8192,
+    "sources": [
+      "32dfb5378139e08474bf3a30a1f0faf2605dd272463acbae836f722bec9d201e.jsonl",
+      "fineweb.parquet"
+    ],
+    "reference_rows": {
+      "data-validation.parquet": 10042,
+      "data-test.parquet": 10003,
+      "piqa-validation.parquet": 1838,
+      "piqa-test.parquet": 3084,
+      "ARC-Easy-validation.parquet": 570,
+      "ARC-Easy-test.parquet": 2376,
+      "ARC-Challenge-validation.parquet": 299,
+      "ARC-Challenge-test.parquet": 1172
+    },
+    "train": {
+      "windows": 410271,
+      "tokens": 105029376,
+      "documents": 166606
+    },
+    "valid": {
+      "windows": 8332,
+      "tokens": 2132992,
+      "documents": 3378
+    },
+    "filter_counts": {
+      "accepted": 169984,
+      "prompt_overlap": 1265,
+      "invalid_length": 83,
+      "similar": 92,
+      "short": 18,
+      "duplicate": 8
+    },
+    "source_tokens": {
+      "32dfb5378139e08474bf3a30a1f0faf2605dd272463acbae836f722bec9d201e.jsonl/train": 13825024,
+      "32dfb5378139e08474bf3a30a1f0faf2605dd272463acbae836f722bec9d201e.jsonl/valid": 281344,
+      "fineweb.parquet/train": 91204352,
+      "fineweb.parquet/valid": 1851648
+    },
+    "target": 105000000,
+    "limit_per_source": 250000,
+    "sha256": {
+      "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+      "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+      "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    }
+  }
+}
