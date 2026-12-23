@@ -1,0 +1,130 @@
+"""Causal v4 decoder for full-window training and likelihood scoring."""
+
+import math
+from dataclasses import dataclass
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+@dataclass(frozen=True)
+class Config:
+    vocab: int = 8192
+    width: int = 320
+    layers: int = 16
+    heads: int = 10
+    kv_heads: int = 2
+    ffn: int = 832
+    context: int = 1024
+    mode: str = "dense"
+    steps: int = 1
+    rank: int = 64
+
+    def __post_init__(self):
+        if (
+            min(self.vocab, self.width, self.heads, self.kv_heads, self.context, self.ffn, self.rank, self.steps) < 1
+            or self.layers < 4
+        ):
+            raise ValueError("Use positive dimensions and at least four layers")
+        if self.heads % self.kv_heads or self.width % (4 * self.heads):
+            raise ValueError("GQA needs whole groups and half-head RoPE needs pairs")
+        if self.mode not in {"dense", "loop", "hunsu"} or (self.mode == "dense" and self.steps != 1):
+            raise ValueError("Select dense with one step, loop or hunsu")
+
+
+def apply_rope(x, cos, sin):
+    active, rest = x.chunk(2, -1)
+    a, b = active.chunk(2, -1)
+    return torch.cat((a * cos - b * sin, b * cos + a * sin, rest), -1)
+
+
+class Block(nn.Module):
+    def __init__(self, c):
+        super().__init__()
+        self.c = c
+        self.dim = c.width // c.heads
+        self.kv = self.dim * c.kv_heads
+        self.pre = nn.RMSNorm(c.width, eps=1e-6)
+        self.qkv_gate = nn.Linear(c.width, c.width + 2 * self.kv + c.heads, bias=False)
+        self.q_norm = nn.RMSNorm(self.dim, eps=1e-6)
+        self.k_norm = nn.RMSNorm(self.dim, eps=1e-6)
+        self.out = nn.Linear(c.width, c.width, bias=False)
+        self.post = nn.RMSNorm(c.width, eps=1e-6)
+        self.gate_up = nn.Linear(c.width, 2 * c.ffn, bias=False)
+        self.down = nn.Linear(c.ffn, c.width, bias=False)
+
+    def forward(self, x, rope):
+        c = self.c
+        batch, length, _ = x.shape
+        q, k, v, g = self.qkv_gate(self.pre(x)).split([c.width, self.kv, self.kv, c.heads], -1)
+
+        def heads(t):
+            return t.view(batch, length, -1, self.dim).transpose(1, 2)
+
+        q = apply_rope(self.q_norm(heads(q)).to(q.dtype), *rope)
+        k = apply_rope(self.k_norm(heads(k)).to(k.dtype), *rope)
+        v = heads(v)
+        # Flash and math SDPA support native GQA. Older CUDA devices use expanded heads.
+        if q.is_cuda and torch.cuda.get_device_capability(q.device)[0] < 8:
+            repeats = c.heads // c.kv_heads
+            k, v = k.repeat_interleave(repeats, 1), v.repeat_interleave(repeats, 1)
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=q.size(1) != k.size(1))
+        y = y.transpose(1, 2) * g.sigmoid().unsqueeze(-1)
+        x = x + self.out(y.flatten(2))
+        gate, up = self.gate_up(self.post(x)).chunk(2, -1)
+        return x + self.down(F.silu(gate) * up)
+
+
+class Decoder(nn.Module):
+    def __init__(self, c):
+        super().__init__()
+        self.cfg = c
+        self.embedding = nn.Embedding(c.vocab, c.width)
+        self.blocks = nn.ModuleList(Block(c) for _ in range(c.layers))
+        self.norm = nn.RMSNorm(c.width, eps=1e-6)
+        if c.mode == "hunsu":
+            self.edit = nn.Linear(3 * c.width, 1)
+            self.delta = nn.Sequential(
+                nn.Linear(c.width, c.rank, bias=False), nn.SiLU(), nn.Linear(c.rank, c.width, bias=False)
+            )
+            nn.init.constant_(self.edit.bias, -2.0)
+        rotary = c.width // c.heads // 2
+        angles = torch.outer(torch.arange(c.context).float(), 10000 ** (-torch.arange(0, rotary, 2).float() / rotary))
+        self.register_buffer("cos", angles.cos(), persistent=False)
+        self.register_buffer("sin", angles.sin(), persistent=False)
+        for m in self.modules():
+            if isinstance(m, (nn.Linear, nn.Embedding)):
+                nn.init.normal_(m.weight, std=0.02)
+        for b in self.blocks:
+            for projection in (b.out, b.down):
+                nn.init.normal_(projection.weight, std=0.02 / math.sqrt(2 * c.layers))
+        if sum(p.numel() for p in self.parameters()) >= 20_000_000:
+            raise ValueError("The v4 pilot requires fewer than 20M parameters")
+
+    def forward(self, ids, *, bypass=False):
+        length = ids.size(1)
+        if not 0 < length <= self.cfg.context:
+            raise ValueError("Invalid input length")
+        x = self.embedding(ids)
+        dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
+        rope = (self.cos[:length].to(dtype), self.sin[:length].to(dtype))
+        for i in range(self.cfg.layers - 4):
+            x = self.blocks[i](x, rope)
+        anchor = x
+        player = self.blocks[-4](anchor, rope)
+        critic = self.blocks[-3]
+        x = player
+        if not bypass:
+            if self.cfg.mode == "hunsu":
+                review = critic(anchor, rope)
+                for _ in range(1, self.cfg.steps):
+                    review = critic(review + 0.5 * (player.detach() + anchor), rope)
+                diff = review - player
+                gate = self.edit(torch.cat((player, review, diff), -1)).sigmoid()
+                x = player + gate * self.delta(diff)
+            else:
+                for _ in range(self.cfg.steps):
+                    x = critic(x, rope)
+        x = self.blocks[-1](self.blocks[-2](x, rope), rope)
+        return F.linear(self.norm(x), self.embedding.weight)
