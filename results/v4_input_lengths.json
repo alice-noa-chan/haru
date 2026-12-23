@@ -1,0 +1,46 @@
+{
+  "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+  "context": 512,
+  "tasks": {
+    "piqa": {
+      "items": 1838,
+      "choices": 3676,
+      "max_answer": 302,
+      "max_input": 318,
+      "truncated": 0,
+      "over_training_length": 8,
+      "boundary_mismatches": 0,
+      "empty": 0
+    },
+    "arc_challenge": {
+      "items": 1172,
+      "choices": 4687,
+      "max_answer": 50,
+      "max_input": 227,
+      "truncated": 0,
+      "over_training_length": 0,
+      "boundary_mismatches": 0,
+      "empty": 0
+    },
+    "arc_easy": {
+      "items": 2376,
+      "choices": 9501,
+      "max_answer": 39,
+      "max_input": 207,
+      "truncated": 0,
+      "over_training_length": 0,
+      "boundary_mismatches": 0,
+      "empty": 0
+    },
+    "hellaswag": {
+      "items": 10042,
+      "choices": 40168,
+      "max_answer": 110,
+      "max_input": 185,
+      "truncated": 0,
+      "over_training_length": 0,
+      "boundary_mismatches": 0,
+      "empty": 0
+    }
+  }
+}
