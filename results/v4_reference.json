@@ -1,0 +1,80 @@
+{
+  "results": {
+    "arc_challenge": {
+      "alias": "arc_challenge",
+      "acc,none": 0.19795221843003413,
+      "acc_stderr,none": 0.011643990971573363,
+      "acc_norm,none": 0.23464163822525597,
+      "acc_norm_stderr,none": 0.01238387356076868
+    },
+    "arc_easy": {
+      "alias": "arc_easy",
+      "acc,none": 0.45707070707070707,
+      "acc_stderr,none": 0.010221897564256042,
+      "acc_norm,none": 0.44823232323232326,
+      "acc_norm_stderr,none": 0.010204645126856947
+    },
+    "hellaswag": {
+      "alias": "hellaswag",
+      "acc,none": 0.27912766381198967,
+      "acc_stderr,none": 0.004476536569056586,
+      "acc_norm,none": 0.2936666002788289,
+      "acc_norm_stderr,none": 0.004545102331041184
+    },
+    "piqa": {
+      "alias": "piqa",
+      "acc,none": 0.6158868335146899,
+      "acc_stderr,none": 0.01134816074147914,
+      "acc_norm,none": 0.6055495103373232,
+      "acc_norm_stderr,none": 0.01140293110155838
+    }
+  },
+  "n-samples": {
+    "piqa": {
+      "original": 1838,
+      "effective": 1838
+    },
+    "hellaswag": {
+      "original": 10042,
+      "effective": 10042
+    },
+    "arc_easy": {
+      "original": 2376,
+      "effective": 2376
+    },
+    "arc_challenge": {
+      "original": 1172,
+      "effective": 1172
+    }
+  },
+  "versions": {
+    "arc_challenge": 1.0,
+    "arc_easy": 1.0,
+    "hellaswag": 1.0,
+    "piqa": 1.0
+  },
+  "model": "EmotionMachine/PyraLM-10M-v2",
+  "revision": "2fc4339f0de30d87970453f59dd638f652695fd9",
+  "leaderboard_revision": "e065a026a352782f5360e4e203d38cb616b6d873",
+  "am4_source": "Leaderboard only",
+  "num_fewshot": 0,
+  "context": 512,
+  "precision": "float32",
+  "lm_eval": "0.4.9",
+  "transformers": "4.57.1",
+  "device": "cpu",
+  "batch_size": 16,
+  "add_bos_token": false,
+  "comparison": {
+    "percentages": {
+      "hellaswag": 29.36666002788289,
+      "arc_easy": 44.823232323232325,
+      "arc_challenge": 23.464163822525595,
+      "piqa": 60.554951033732316
+    },
+    "target": 15.526,
+    "am4_needed_to_tie": 44.09878713151956,
+    "supplied_am4": 31.00195185426155,
+    "index": 12.033510592731197
+  }
+}
