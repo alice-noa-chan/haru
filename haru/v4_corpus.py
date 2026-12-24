@@ -96,6 +96,17 @@ class Filter:
         return "valid" if key[0] < 5 else "train"
 
 
+def accepted_documents(paths, guard, limit):
+    streams = [islice(documents(p), limit) for p in paths]
+    for group in zip_longest(*streams):
+        for source, text in enumerate(group):
+            if text is None:
+                continue
+            split = guard.accept(text)
+            if split:
+                yield source, split, text.strip()
+
+
 def prepare(paths, exclude, out, limit, goal, length, vocab):
     if min(limit, goal, length) < 1 or not 258 <= vocab <= 65536:
         raise ValueError("Invalid sample or vocabulary size")
@@ -104,17 +115,7 @@ def prepare(paths, exclude, out, limit, goal, length, vocab):
     guard = Filter(index)
     stats = Counter()
 
-    def accepted():
-        streams = [islice(documents(p), limit) for p in paths]
-        for group in zip_longest(*streams):
-            for source, text in enumerate(group):
-                if text is None:
-                    continue
-                split = guard.accept(text)
-                if split:
-                    yield source, split, text.strip()
-
-    stream = accepted()
+    stream = accepted_documents(paths, guard, limit)
     sample = list(islice(stream, 6000))
     tok = fit([s for _, split, s in sample if split == "train"], vocab)
     tok.save(str(out / "tokenizer.json"))
