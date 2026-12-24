@@ -102,3 +102,14 @@ Check whether grouping reduces losses on first occurrences while
 retaining a lower overall NLL than dense on both seeds. Also report
 both versions without the guard. Use `grouped=True` on the candidate
 decoder to apply this rule. It adds no parameters.
+
+## Repeat the question comparison
+
+Run the candidate public command above with `--replicate`. This
+writes `replication.json` and leaves the initial report intact.
+The unguarded split head gained one question on each seed in the
+first sample. Keep it fixed as the main comparison for this repeat.
+Use the other 160 questions per task from the earlier peer comparison.
+The first sample excludes those rows. Also score the combined head
+with shared and separate probability budgets, with and without the
+guard. Treat those additional comparisons as exploratory.
