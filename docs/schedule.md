@@ -81,3 +81,17 @@ comparison changes the batch and warmup toward the original pilot recipe.
 It checks whether a gain survives those conditions. It cannot identify
 the individual effect of each change. Score each saved dense backbone
 on the [same development tasks](domain.md#compare-exported-dense-weights).
+
+## Dense optimizer checks
+
+Use the original 128-update dense runs as controls. Keep 16 rows per
+update and the same data and seeds. Raise the embedding and normalization
+learning rate from 0.0008 to 0.0012, the hidden matrix learning rate from
+0.01 to 0.015, or both. These three trials complete a two-by-two comparison.
+Use `--arms dense` with the corresponding `--lr` and `--muon` values.
+
+The first AdamW-only controls took about 12.4 seconds versus about 22
+seconds for Muon. Run `--arms dense --muon 0 --steps 224` on both seeds.
+This uses 1.75 times as many tokens. Compare the measured loop durations,
+including the three internal evaluations. Treat it as an approximate
+time match on this machine. It cannot predict another GPU's throughput.

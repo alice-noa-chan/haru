@@ -40,3 +40,24 @@ the three checkpoints, initial losses, hardware, hashes and run settings.
 Each directory name is a top-level key. The common settings appear once
 per seed. To recover each original report, add its arm name and the
 common settings to its corresponding result.
+
+## Changing one training condition
+
+We trained 18 more models. The [raw results](../results/schedules/secondary.json)
+give all three checkpoints. The table reports final dense loss, then the
+change for each training branch against its own matched control. Seeds
+are ordered 1337 then 1338.
+
+| Change | Dense loss | Cosine change | Constant quarter change |
+| --- | ---: | ---: | ---: |
+| Swap the data orders | 5.895118 / 5.902471 | +0.000737 / -0.000546 | +0.076365 / +0.066964 |
+| Halve the base rates | 5.996797 / 5.981758 | +0.003074 / +0.002703 | +0.053745 / +0.056214 |
+| Use AdamW alone | 6.157812 / 6.122660 | -0.037606 / +0.010258 | +0.061265 / +0.091552 |
+
+Changing the data order left cosine within 0.001 of its own dense
+control. Under AdamW alone, cosine helped only one seed. Changing
+the optimizer and data order together would have hidden this difference.
+At the same number of targets the original dense Muon recipe had lower
+loss than either AdamW-only run. AdamW also took fewer seconds per
+update on this T4. That calls for a separate comparison at similar
+elapsed time.
