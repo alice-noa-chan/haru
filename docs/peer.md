@@ -23,3 +23,17 @@ separate the training schedule from extra inference work. The main
 question is whether two passes plus a learned decision beat the original
 draft on English words absent from the visible prefix. Check all tokens,
 public questions and generation separately before changing defaults.
+
+## Fit the two peers
+
+```sh
+python -m haru.peer_fit --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/peer-lab/1337
+```
+
+Repeat every command with 1338 in both paths. Use the first 1,024
+training windows left after the pilot shuffle. Each batch has four
+windows of 128 targets. The control always runs once. The other peer
+cycles through one, two, four and eight passes. Only the last pass
+in each update receives a prediction loss. Both optimizers use AdamW
+at 0.001 with gradient clipping at 1. Compare checkpoints after 256
+updates. Logged losses describe individual batches.
