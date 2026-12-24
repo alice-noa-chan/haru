@@ -1,0 +1,28 @@
+# Pretraining experiments for Sora
+
+These local trials use the two existing eleven-muon checkpoints. No trial
+starts a full training run. The earlier [pilot results](../V4.md) give the
+reference scores. The evaluation questions stay outside training.
+
+## Domain mix
+
+Run this command for base seeds 1337 and 1338 in separate folders.
+
+```sh
+python -m haru.mix_trial --data runs/haru4-data/clean --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --output runs/mix-1337
+```
+
+Both arms restart the same last two decoder blocks and AdamW state.
+All other weights stay fixed. The uniform arm uses 96 unused shuffled
+windows after skipping the 120 review windows. The enriched arm replaces
+one in four windows with science text and another one in four with
+procedural text. Each group requires three distinct cue words. The groups
+are rough proxies and may contain unrelated prose. No benchmark text
+determines a window's score.
+
+Both arms use 48 updates of two rows at learning rate 0.00008.
+The evaluation uses the same 32 windows per group for both seeds.
+A negative paired delta means lower loss. The standard error describes
+variation across windows. Rows may come from the same document.
+Prefer enrichment only if both proxy groups improve across seeds
+without a consistent increase in random validation loss.
