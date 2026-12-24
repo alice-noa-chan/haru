@@ -117,3 +117,37 @@ count affected validation windows out of 64 per source for seeds
 A shared phrase can be ordinary language. These matches alone do
 not establish memorization. The test misses paraphrases and
 matches that cross a window boundary.
+
+## Recheck after excluding shared phrases
+
+As a sensitivity check after seeing the overlap counts, remove any
+validation window containing a 13-token span from either starting
+pilot's training rows. The [excluded positions](../results/fresh/excluded-13.json)
+are zero-based within each panel in its original sample order.
+This removes 10 pilot, 10 education and 6 June windows. All four
+comparisons now use the same 166 windows and 42,496 targets.
+
+Run the ordinary dense scorer on the remaining windows for each
+matched pair. Keep the original equal weighting across sources
+despite the unequal window counts. Each loss delta is half minus
+its own original-source control. The standard error combines
+the three source errors in quadrature and divides by three.
+
+| Training draw | Seed | Mean loss delta | Paired standard error | Net correct |
+| --- | ---: | ---: | ---: | ---: |
+| First | 1337 | -0.001710 | 0.000622 | +40 |
+| First | 1338 | -0.002039 | 0.000675 | +20 |
+| Second | 1337 | -0.002000 | 0.000624 | +32 |
+| Second | 1338 | -0.003295 | 0.000586 | +13 |
+
+All four comparisons still passed the screen. The accuracy gains
+range from 0.031 to 0.094 percentage points. They are small and
+the same panels were reused. This check cannot establish a gain
+on reasoning benchmarks or a leaderboard rank. See the filtered
+reports for [1337](../results/fresh/filtered-1337.json) and
+[1338](../results/fresh/filtered-1338.json).
+
+Carry the half mix forward as a candidate for a longer pilot with a
+fresh validation panel. Keep the ordinary 11-block dense model.
+The current runs give no reason to change the default training
+schedule or adopt the mix for full pretraining yet.

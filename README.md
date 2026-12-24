@@ -21,6 +21,9 @@ predictions but hurt final loss at weight 0.1. The
 [overfitting check](docs/generalization.md) compares training windows
 with three validation sources, including the
 [additional English sample](docs/extra_data.md).
+The [follow-up data mix tests](docs/fresh_results.md) compare two
+training draws and repeat the scoring after removing validation
+windows that shared phrases with the original pilot training data.
 The [Sora decision](docs/pilot_decision.md) summarizes 84 short runs
 and [two longer pilots](docs/long_rate.md). Keep the original AdamW
 rate of 0.0008 after testing both seeds on 15,428 public questions.

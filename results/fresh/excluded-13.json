@@ -1,0 +1,4 @@
+{
+  "rows": {"pilot": "6b66a1696f220beeded2c8b8028217cf8ee77ba3736d6575986062583df1ce2a", "education": "678e4f0d4ce250274ea7500b2c0d2102cccf3b0feccdb0f871907dbbd975eeac", "june": "a20894c4f49ce9150c9494c4633439d9aa68eaba97e1b45c8c1e325d34cc2122"},
+  "excluded": {"pilot": [4, 11, 14, 24, 36, 45, 49, 53, 60, 61], "education": [1, 5, 8, 20, 24, 26, 40, 42, 49, 50], "june": [1, 6, 30, 35, 49, 60]}
+}
