@@ -37,3 +37,8 @@ the previous study. Store per-window loss to allow paired comparisons.
 Use `--order-seed` to change the training order independently of the
 weight seed. Use `--muon 0` for AdamW alone. The optional `--save`
 writes only the dense backbone with the trial settings and arm identity.
+
+Use native FP16 with loss scaling and efficient SDPA on T4. On CUDA
+devices with compute capability 8 or above use BF16 and Flash SDPA.
+CPU checks use FP32 and math SDPA. An initial T4 check selected emulated
+BF16. We stopped it before the first arm finished and excluded it.

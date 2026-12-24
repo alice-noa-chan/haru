@@ -1,13 +1,21 @@
 import unittest
+from unittest.mock import patch
 
 import torch
 
 from haru.architecture import Decoder
-from haru.schedule_trial import fit, indices, optimizers
+from haru.schedule_trial import fit, indices, optimizers, precision
 from test_reasoning import small_config
 
 
 class ScheduleTrialTests(unittest.TestCase):
+    def test_native_precision(self):
+        self.assertEqual(precision(torch.device("cpu")), torch.float32)
+        with patch("torch.cuda.get_device_capability", return_value=(7, 5)):
+            self.assertEqual(precision(torch.device("cuda")), torch.float16)
+        with patch("torch.cuda.get_device_capability", return_value=(8, 0)):
+            self.assertEqual(precision(torch.device("cuda")), torch.bfloat16)
+
     def test_order_and_holdout(self):
         a, v = indices(50, 40, 42, 6, 4, 0, 20)
         b, w = indices(50, 40, 42, 12, 4, 20, 20)

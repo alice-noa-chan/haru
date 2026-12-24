@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch.nn import functional as F
+from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from haru.architecture.vocabulary import JointReview
 from haru.profiles import load_profile, verify_profile_data
@@ -68,10 +69,17 @@ def measure(base, valid, batch):
     return dict(nll=values.mean().item(), correct=int(torch.cat(counts).sum()), rows=values.tolist())
 
 
+def precision(device):
+    if device.type == "cpu":
+        return torch.float32
+    # A T4 can emulate bfloat16, but only float16 runs natively on its tensor cores.
+    return torch.bfloat16 if torch.cuda.get_device_capability(device)[0] >= 8 else torch.float16
+
+
 def fit(base, policy, train, valid, settings):
     device = base.embedding.weight.device
     cuda = device.type == "cuda"
-    dtype = torch.bfloat16 if cuda and torch.cuda.is_bf16_supported() else torch.float16
+    dtype = precision(device)
     scaler = torch.amp.GradScaler("cuda", enabled=cuda and dtype == torch.float16, init_scale=1024)
     joint = policy != "dense"
     torch.manual_seed(settings["seed"] + 10000)
@@ -142,13 +150,19 @@ def run(args):
         torch=str(torch.__version__),
         device=torch.cuda.get_device_name() if device.type == "cuda" else "cpu",
         backend=backend_for(device, "auto"),
-        precision=("bf16" if torch.cuda.is_bf16_supported() else "fp16") if device.type == "cuda" else "fp32",
+        precision=str(precision(device)),
     )
     args.output.mkdir(parents=True, exist_ok=False)
     for arm in args.arms:
         torch.manual_seed(args.seed)
         base = profile.build().to(device)
-        record = fit(base, arm, train, valid, cfg)
+        kernel = {
+            "math": SDPBackend.MATH,
+            "efficient": SDPBackend.EFFICIENT_ATTENTION,
+            "flash": SDPBackend.FLASH_ATTENTION,
+        }[cfg["backend"]]
+        with sdpa_kernel(kernel):
+            record = fit(base, arm, train, valid, cfg)
         if args.save:
             path = args.output / (arm + ".pt")
             save_atomic(path, dict(settings=cfg, arm=arm, model=base.state_dict()))
