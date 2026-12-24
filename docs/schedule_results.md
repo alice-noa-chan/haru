@@ -126,3 +126,49 @@ named Sora pilot completed eight updates on 131,072 targets. A second
 run stopped at four updates and resumed in a fresh process. All 90 model
 tensors matched exactly. Both runs ended with validation NLL 7.756500.
 This checks the existing pilot's resume path with FP16 and both optimizers.
+
+## Higher rate on longer runs
+
+We raised only the AdamW rate to 0.0012 in the 320-update, 32-row runs.
+The [matched checkpoints and scores](../results/schedules/ratecheck.json)
+include all 256 window losses. Each pair used the same first batch,
+initial loss, validation indices and training order.
+
+| Seed | Dense at 0.0008 | Dense at 0.0012 | NLL change | Paired SE | Windows improved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1337 | 4.979183 | 4.923214 | -0.055969 | 0.003102 | 219 / 256 |
+| 1338 | 4.980731 | 4.913602 | -0.067129 | 0.002892 | 239 / 256 |
+
+The same direction held at steps 80 and 160. By step 320 the new rate
+also gained 59 and 193 correct tokens. The loss reduction was smaller
+than at the first checkpoint, so the size of the early advantage should
+not be extrapolated to a long run.
+
+| Seed | 640 questions at 0.0008 / 0.0012 | 512 questions at 0.0008 / 0.0012 | Fixes / regressions |
+| --- | ---: | ---: | ---: |
+| 1337 | 195 / 202 | 160 / 167 | 45 / 31 |
+| 1338 | 200 / 209 | 158 / 163 | 44 / 30 |
+
+Each seed gained 14 correct answers across the two samples. Exact
+two-sided paired binomial tests give p = 0.135 and 0.130. These small
+changes are uncertain. Both models at 0.0012 solved only one of the
+80 strict pairs. We selected the rate for its lower English loss.
+
+### Independent rows and token frequencies
+
+We downloaded all six dense exports, checked their SHA-256 digests and
+loaded each model on CPU. We used FP32 to score 128 additional windows.
+Each cell gives the change relative to 0.0008 with no training branch.
+See [the per-window counts and losses](../results/schedules/frequency.json).
+
+| Frequency rank | Targets | Cosine 1337 / 1338 | Higher AdamW rate 1337 / 1338 |
+| --- | ---: | ---: | ---: |
+| 1–512 | 20,607 | +0.001451 / -0.012527 | -0.022296 / -0.037645 |
+| 513–2,048 | 6,193 | -0.015741 / +0.001845 | -0.097058 / -0.105209 |
+| 2,049–8,192 | 5,968 | -0.018395 / -0.016052 | -0.161032 / -0.149284 |
+| All | 32,768 | -0.005413 / -0.010453 | -0.061694 / -0.070747 |
+
+The larger AdamW rate improved all three groups on both seeds. The
+largest reduction per token came from the least frequent group. It
+also gained 108 and 121 correct tokens across these windows. Cosine
+lost 20 correct tokens on the first seed and gained 62 on the second.
