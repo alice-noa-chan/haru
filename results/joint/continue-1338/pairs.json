@@ -1,0 +1,402 @@
+{
+  "settings": {
+    "binding": {
+      "product": {
+        "profile": "sora",
+        "name": "Sora-20M-v1",
+        "architecture": "haru",
+        "domain": "general_english",
+        "language": "en"
+      },
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1338,
+    "plan": "continue",
+    "order": "ac47e25fc31a495ea158021753400fb455081cf3c8ea708e33c333b8217e1f43",
+    "steps": 48,
+    "batch": 2,
+    "targets": 24576,
+    "base_lr": 5e-05,
+    "reader_lr": 0.002,
+    "warmup": 8,
+    "torch": "2.12.1+cpu",
+    "threads": 4
+  },
+  "train_sha256": "1306ce80f7ac2ae7ad3ec9b705529a51bd2047f5bff16fa937ea80b9ae9a0a47",
+  "pair_seed": 4821,
+  "results": {
+    "all": {
+      "dense": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 49,
+        "mean_shift": 0.05858653038740158
+      },
+      "middle_off": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 49,
+        "mean_shift": 0.05865122750401497
+      },
+      "middle": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 49,
+        "mean_shift": 0.05892099067568779
+      },
+      "last_off": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 49,
+        "mean_shift": 0.05839315056800842
+      },
+      "last": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 49,
+        "mean_shift": 0.05814775824546814
+      },
+      "pilot": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 53,
+        "mean_shift": 0.053918324410915375
+      }
+    },
+    "color": {
+      "dense": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.05298630893230438
+      },
+      "middle_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.05329743027687073
+      },
+      "middle": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.05334605276584625
+      },
+      "last_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.05345655977725983
+      },
+      "last": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.05344188213348389
+      },
+      "pilot": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": -0.06457030773162842
+      }
+    },
+    "number": {
+      "dense": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.005436666309833527
+      },
+      "middle_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.005442343652248383
+      },
+      "middle": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.005418069660663605
+      },
+      "last_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.005442574620246887
+      },
+      "last": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.005241863429546356
+      },
+      "pilot": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 13,
+        "mean_shift": 0.0046306028962135315
+      }
+    },
+    "owner": {
+      "dense": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 5,
+        "mean_shift": 0.00032423436641693115
+      },
+      "middle_off": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 5,
+        "mean_shift": 0.0001911073923110962
+      },
+      "middle": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 5,
+        "mean_shift": 0.0017108023166656494
+      },
+      "last_off": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 5,
+        "mean_shift": -0.0001239180564880371
+      },
+      "last": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 5,
+        "mean_shift": -0.002539724111557007
+      },
+      "pilot": {
+        "pairs": 16,
+        "correct": 17,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 6,
+        "mean_shift": 0.015168890357017517
+      }
+    },
+    "place": {
+      "dense": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.27063482999801636
+      },
+      "middle_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.27145007252693176
+      },
+      "middle": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.2717205584049225
+      },
+      "last_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.2718125581741333
+      },
+      "last": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 12,
+        "mean_shift": 0.2715400457382202
+      },
+      "pilot": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.25169605016708374
+      }
+    },
+    "state": {
+      "dense": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.06952323019504547
+      },
+      "middle_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.06947003304958344
+      },
+      "middle": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.06910157203674316
+      },
+      "last_off": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.0682910680770874
+      },
+      "last": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.06993848085403442
+      },
+      "pilot": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0,
+        "right_direction": 14,
+        "mean_shift": 0.0626663863658905
+      }
+    }
+  }
+}

@@ -1,5 +1,8 @@
 # Joint training with a vocabulary reviewer
 
+See [the results](joint_results.md) for the measured effects of training
+the backbone and applying the edit.
+
 The [frozen reviewer](intervention_results.md) often assigned more probability
 to the answer at quarter strength. Here the correction can also change how
 the dense blocks learn. Keep all eleven Sora blocks and the tied embedding.
