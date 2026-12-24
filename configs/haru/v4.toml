@@ -1,0 +1,5 @@
+name = "Haru-20M-v4"
+architecture = "haru"
+size = "20m"
+domain = "korean_story"
+language = "ko"

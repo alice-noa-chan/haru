@@ -5,6 +5,8 @@ model. **Haru v4** targets children's stories. **Sora v1** targets general
 English. Both use the same architecture. They have independent tokenizers,
 training runs and release weights. The [Sora research log](V4.md) covers
 the English experiments previously called v4. Neither new model is released.
+See [model profiles and training data](docs/models.md) for the shared
+architecture, independent release names and the larger sizing study.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

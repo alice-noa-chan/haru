@@ -1,0 +1,5 @@
+name = "Sora-20M-v1"
+architecture = "haru"
+size = "20m"
+domain = "general_english"
+language = "en"

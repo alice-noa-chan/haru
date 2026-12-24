@@ -1,0 +1,10 @@
+parameter_limit = 100000000
+
+[decoder]
+width = 768
+layers = 14
+heads = 12
+kv_heads = 4
+ffn = 2016
+vocab = 16384
+context = 2048

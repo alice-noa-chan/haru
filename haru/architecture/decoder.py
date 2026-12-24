@@ -52,7 +52,7 @@ class Config:
 
 
 class Decoder(nn.Module):
-    def __init__(self, c):
+    def __init__(self, c, *, parameter_limit=20_000_000):
         super().__init__()
         self.cfg = c
         self.embedding = nn.Embedding(c.vocab, c.width)
@@ -80,8 +80,8 @@ class Decoder(nn.Module):
         for b in self.blocks:
             for projection in (b.out, b.down):
                 nn.init.normal_(projection.weight, std=0.02 / math.sqrt(2 * c.layers))
-        if sum(p.numel() for p in self.parameters()) >= 20_000_000:
-            raise ValueError("The v4 pilot requires fewer than 20M parameters")
+        if sum(p.numel() for p in self.parameters()) >= parameter_limit:
+            raise ValueError(f"Use fewer than {parameter_limit:,} parameters for this profile")
 
     def readout(self, x, rope, positions=None):
         x = self.blocks[-1](self.blocks[-2](x, rope), rope)

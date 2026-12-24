@@ -1,0 +1,5 @@
+name = "Haru-architecture-100M-study"
+architecture = "haru"
+size = "100m"
+domain = "scaling_study"
+language = "und"
