@@ -18,6 +18,11 @@ class Evidence(NamedTuple):
     visible: torch.Tensor
     draft: torch.Tensor
 
+    def before(self, stop):
+        """Keep candidates whose successor token occurs before the prompt boundary."""
+        successors = torch.arange(1, self.tokens.size(1) + 1, device=self.tokens.device)
+        return self._replace(visible=self.visible & (successors < stop))
+
 
 def similarities(x, *, final_only=False):
     x = F.normalize(x.float(), dim=-1)
@@ -127,9 +132,14 @@ class ContextDecoder(nn.Module):
         if sum(p.numel() for p in self.parameters()) >= parameter_limit:
             raise ValueError("Context review would exceed the parameter budget")
 
-    def forward(self, ids, *, positions=None, effort="none"):
+    def forward(self, ids, *, positions=None, effort="none", generated=0):
+        if generated < 0:
+            raise ValueError("Generated token count must be nonnegative")
         limit = LOOKBACK[effort]
-        if limit == 0:
+        if limit == 0 or generated >= ids.size(1) - 1:
             return self.base(ids, positions=positions)
         seen, shape = observe(self.base, ids, positions, limit=limit)
+        if generated:
+            # Count from the end because the oldest context may have rolled out.
+            seen = seen.before(seen.tokens.size(1) + 1 - generated)
         return self.head(seen).clamp_min(1e-30).log().view(shape)

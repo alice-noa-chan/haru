@@ -12,6 +12,20 @@ from test_reasoning import small_config
 
 class DecoderTests(unittest.TestCase):
     @torch.inference_mode()
+    def test_generation_excludes_generated_candidates_after_slicing(self):
+        base = Decoder(small_config()).eval()
+        model = ContextDecoder(base, ContextReview("both")).eval()
+        ids = torch.randint(0, 32, (2, 47))
+        for effort in ("low", "xhigh"):
+            seen, _ = observe(base, ids, limit=LOOKBACK[effort])
+            for n in (0, 6, 16, 41, 47, 53):
+                expected = model.head(seen.before(47 - n)).reshape(2, 47, -1)[:, -1]
+                actual = model(ids, positions=(slice(None), -1), effort=effort, generated=n)
+                torch.testing.assert_close(actual.softmax(-1), expected)
+        with self.assertRaises(ValueError):
+            model(ids, generated=-1)
+
+    @torch.inference_mode()
     def test_fast_generation_matches_full_scoring(self):
         torch.manual_seed(51)
         base = Decoder(small_config()).eval()

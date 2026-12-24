@@ -21,5 +21,6 @@ class GenerationTests(unittest.TestCase):
                 torch.tensor([[0.0, 0.0, 2.0], [0.0, 2.0, 0.0]]),
             ]
         )
-        actual = continuations(model, torch.tensor([[3], [4]]), "xhigh", 0, 1, 2)
+        actual = continuations(model, torch.tensor([[3], [4]]), "xhigh", 0, 1, 2, prompt_only=True)
+        self.assertEqual([call.kwargs["generated"] for call in model.call_args_list], [0, 1])
         self.assertEqual(actual, [[], [2]])

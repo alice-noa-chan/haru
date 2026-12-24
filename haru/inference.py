@@ -30,8 +30,10 @@ def generate(model, tokenizer, prompt, max_new_tokens, **options):
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
     with generation_precision(device):
-        for _ in range(max_new_tokens):
+        for step in range(max_new_tokens):
             window = torch.tensor([ids[-model.cfg.context :]], device=device)
+            if isinstance(model, ContextDecoder):
+                options["generated"] = step
             logits = model(window, positions=(slice(None), -1), **options)
             logits[0, pad] = -torch.inf
             token = int(logits[0].argmax())

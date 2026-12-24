@@ -20,10 +20,10 @@ def repeats(tokens):
 
 
 @torch.inference_mode()
-def continuations(model, ids, effort, pad, eos, steps):
+def continuations(model, ids, effort, pad, eos, steps, *, prompt_only=False):
     start = ids.size(1)
-    for _ in range(steps):
-        logits = model(ids, positions=(slice(None), -1), effort=effort)
+    for step in range(steps):
+        logits = model(ids, positions=(slice(None), -1), effort=effort, generated=step if prompt_only else 0)
         logits[:, pad] = -torch.inf
         ids = torch.cat((ids, logits.argmax(-1, keepdim=True)), 1)
     rows = ids[:, start:].tolist()
@@ -45,7 +45,7 @@ def summarize(rows, reference):
 
 
 def run(args):
-    path = args.output / "generation.json"
+    path = args.output / ("prompt-generation.json" if args.prompt_only else "generation.json")
     if path.exists():
         raise FileExistsError(path)
     profile = load_profile("sora")
@@ -63,16 +63,17 @@ def run(args):
         raise ValueError("Need 32 uninterrupted English prompts")
     result = {}
     for effort in ("none", "xhigh"):
-        rows = continuations(model, inputs, effort, pad, eos, 32)
+        rows = continuations(model, inputs, effort, pad, eos, 32, prompt_only=args.prompt_only)
         if effort == "none":
             reference = rows
         result[effort] = summarize(rows, reference)
         print(effort, {k: v for k, v in result[effort].items() if k != "per_prompt"}, flush=True)
-    atomic_json(path, dict(binding=binding, head=digest(head), results=result))
+    atomic_json(path, dict(binding=binding, head=digest(head), prompt_only=args.prompt_only, results=result))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--prompt-only", action="store_true")
     for key in ("base", "data", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     run(p.parse_args())

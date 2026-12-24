@@ -97,6 +97,13 @@ sequences after their first appearance. Count overlapping matches.
 Compare the both head at xhigh with the original model. This small
 check can expose repetition, but cannot establish writing quality.
 
+The original experiment let the head suggest words from its own
+continuation. Add `--prompt-only` to repeat the diagnostic with a
+fixed boundary. The CLI generation command now uses this boundary.
+Only words from the original prompt can supply extra probability.
+The dense model and the query still see the entire generated text.
+When the prompt leaves the context window, only dense decoding remains.
+
 ## Isolate the search distance
 
 Run the English measurement command with `--sweep`. Use 128 more rows
