@@ -62,6 +62,9 @@ class Chains:
                 " has a road to",
                 " marks the way to",
                 " does not lead to",
+                " has a direct road leading to",
+                " does not have a road to",
+                " We begin our trip at",
                 *NEGATIVE,
                 *TRANSFER,
                 *FRESH,
@@ -75,7 +78,20 @@ class Chains:
     def pair(self, rng, hops, split, *, wording=None):
         if (
             split
-            not in ("train", "held", "verb", "question", "both", "broken", "fresh", "transfer", "negative", "denied")
+            not in (
+                "train",
+                "held",
+                "verb",
+                "question",
+                "both",
+                "broken",
+                "fresh",
+                "transfer",
+                "negative",
+                "denied",
+                "road",
+                "no_road",
+            )
             or hops not in HOPS
         ):
             raise ValueError("Unknown chain split or length")
@@ -102,6 +118,10 @@ class Chains:
         if split in ("negative", "denied"):
             phrase = " does not lead to" if split == "denied" else rng.choice(NEGATIVE)
             edges = [(src, phrase, dst) for src, _, dst in edges]
+        if split in ("road", "no_road"):
+            question = (" We begin our trip at", ". The last stop is")
+            phrase = " has a direct road leading to" if split == "road" else " does not have a road to"
+            edges = [(src, phrase, dst) for src, _, dst in edges]
         for swap in (False, True):
             ids = list(self.words["Routes:"])
             labels = []
@@ -117,13 +137,13 @@ class Chains:
             ids.append(a[0] if split != "broken" else rng.choice([i for i in self.test if i not in nodes]))
             ids.extend(self.words[question[1]])
             path = [*a[1:-1], b[-1] if swap else a[-1]] if split != "broken" else []
-            if split in ("negative", "denied"):
+            if split in ("negative", "denied", "no_road"):
                 yield Example(ids, [], len(ids) - 1 - start, [])
             else:
                 yield Example(ids, labels, len(ids) - 1 - start, path)
 
     def cases(self, hops, split, count):
-        seed = {"fresh": 1731, "transfer": 7112, "denied": 7113}.get(split, 513)
+        seed = {"fresh": 1731, "transfer": 7112, "denied": 7113, "road": 8410, "no_road": 8410}.get(split, 513)
         rng = random.Random(seed + hops)
         return [x for _ in range(count) for x in self.pair(rng, hops, split)]
 

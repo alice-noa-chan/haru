@@ -63,15 +63,24 @@ def run(args):
         paths["varied"] = args.varied
     if args.robust:
         paths["robust"] = args.robust
+    if args.span:
+        paths["span"] = args.span
     readers = {k: load_reader(base, binding, path).reader for k, path in paths.items()}
     chains = Chains(Tokenizer.from_file(str(args.tokenizer)))
     result = {}
-    for split in ("held", "verb", "question", "both", "broken", "fresh", "denied", "transfer"):
+    splits = ("held", "verb", "question", "both", "broken", "fresh", "denied", "transfer")
+    if args.span:
+        splits += ("road", "no_road")
+    for split in splits:
         result[split] = {}
         for n in HOPS:
             examples = chains.cases(n, split, args.pairs)
             result[split][n] = evaluate(base, readers, examples)
-        print(split, [v["route-xhigh"].get("strict") for v in result[split].values()], flush=True)
+        print(
+            split,
+            [v["span-xhigh" if args.span else "route-xhigh"].get("strict") for v in result[split].values()],
+            flush=True,
+        )
     atomic_json(
         args.output,
         dict(binding=binding, pairs=args.pairs, readers={k: digest(p) for k, p in paths.items()}, results=result),
@@ -85,4 +94,5 @@ if __name__ == "__main__":
     p.add_argument("--pairs", type=int, default=32)
     p.add_argument("--varied", type=Path)
     p.add_argument("--robust", type=Path)
+    p.add_argument("--span", type=Path)
     run(p.parse_args())

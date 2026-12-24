@@ -18,6 +18,14 @@ class Tokens:
 
 
 class ChainTests(unittest.TestCase):
+    def test_road_negation(self):
+        c = Chains(Tokens())
+        for a, b in zip(c.cases(6, "road", 3), c.cases(6, "no_road", 3), strict=True):
+            self.assertEqual(a.ids[-a.query - 1 :], b.ids[-b.query - 1 :])
+            self.assertEqual(len(a.path), 6)
+            self.assertFalse(b.path)
+            self.assertFalse(b.edges)
+
     def test_substitutions_and_negatives(self):
         c = Chains(Tokens())
         original = c.cases(8, "transfer", 1)[0]

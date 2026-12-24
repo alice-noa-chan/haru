@@ -155,6 +155,12 @@ Reserve a longer unseen relation for a separate comparison. Use the same
 inference command for both types. Checkpoints without a type field keep
 the original offset classifier.
 
+Pass the new reader with `--span span-1337/reader.pt` to the evaluation
+command. Add two more splits with the same new graphs and questions.
+Both relations use six tokens. "Has a direct road leading to" states
+a fact. "Does not have a road to" denies it. Check both correct pairs
+on the first split and false overrides on the second.
+
 To check the effect on task accuracy, recompute every candidate answer
 with and without review in FP32 on CPU. Check the unedited score against
 the saved reference within 0.001 nats. Keep the exact reference scores
