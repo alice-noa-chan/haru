@@ -83,3 +83,48 @@ splits. These repeated checks cannot establish a leaderboard rank.
 
 See `context_public.json` for all 25 paths, including changes from one
 wrong option to another. No learned copy policy improved both bases here.
+
+## Choosing how many times to review
+
+The hybrid model has 19,600,513 parameters. Adding the 12,452-parameter
+depth policy gives 19,612,965. We trained two policies for 240 updates
+each. One predicts which depth wins. The other predicts the gain at each
+depth. Each can pay a penalty per pass set on calibration data.
+
+| Path | Correct on 12,288 targets, 1337 / 1338 | Mean passes requested, 1337 / 1338 |
+| --- | ---: | ---: |
+| None | 4,365 / 4,268 | 0 / 0 |
+| Low | 4,369 / 4,269 | 1 / 1 |
+| Medium | 4,370 / 4,270 | 2 / 2 |
+| High | 4,371 / 4,267 | 4 / 4 |
+| Extra high | 4,370 / 4,264 | 8 / 8 |
+| Predicted winner | 4,365 / 4,269 | 4.12 / 2.44 |
+| Predicted gain | 4,366 / 4,270 | 2.81 / 3.07 |
+| Predicted gain with penalty | 4,366 / 4,268 | 1.96 / 0.00 |
+
+The gain policy reduced NLL by 0.000160 and 0.000181. Every batch still
+ran eight passes because some positions requested all eight. Earlier
+states remained visible to later tokens. With a hard cap of two, the
+gain policy, one fixed pass and two fixed passes all scored 221 and 229
+on the 640 public questions. None fixed or lost a correct answer.
+See `depth.json` and `depth_public.json`.
+
+### Measured cost
+
+We timed 27 prefixes of 96 tokens on three CPU threads. Dense median
+latency was 33.40 and 34.24 ms. Each entry below is the median of ratios
+paired by prefix. The measurements include the last-token projection.
+See `timing.json` for all nine paths. These timings concern CPU prefill
+and do not estimate GPU throughput or cached generation speed.
+
+| Path | 1337 relative to dense | 1338 relative to dense |
+| --- | ---: | ---: |
+| Risk gate | 1.014× | 1.048× |
+| Combined gate | 1.045× | 1.053× |
+| Two fixed passes | 1.323× | 1.262× |
+| Routed, cap two | 1.305× | 1.260× |
+| Eight fixed passes | 2.119× | 2.134× |
+| Routed, cap eight | 2.131× | 2.121× |
+
+The depth selector did not consistently save time at the same cap.
+A low average requested depth can hide expensive full-window execution.

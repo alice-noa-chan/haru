@@ -1,0 +1,35 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "review_sha256": "9ece56f07d970976d59eefe3d565a4dc2f7f90c62905faa33bfa23cefb563c31",
+  "seed": 1338,
+  "threads": 3,
+  "train_targets": 12288,
+  "calibration": {
+    "best": {
+      "selected": {"price": 0.03, "mean_depth": 0.7513020634651184, "nll": 3.4561171960946573},
+      "curve": [{"price": 0.0, "mean_depth": 2.5481770038604736, "nll": 3.4562545900796025}, {"price": 0.01, "mean_depth": 1.7747396230697632, "nll": 3.456152243374144}, {"price": 0.03, "mean_depth": 0.7513020634651184, "nll": 3.4561171960946573}, {"price": 0.1, "mean_depth": 0.010416666977107525, "nll": 3.4561591379716625}, {"price": 0.3, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 1.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 3.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 10.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 100.0, "mean_depth": 0.0, "nll": 3.4561584616131946}]
+    },
+    "gain": {
+      "selected": {"price": 0.3, "mean_depth": 0.0, "nll": 3.4561584616131946},
+      "curve": [{"price": 0.0, "mean_depth": 2.9327800273895264, "nll": 3.4562432247744375}, {"price": 0.01, "mean_depth": 2.103515625, "nll": 3.456286759095557}, {"price": 0.03, "mean_depth": 0.9832356572151184, "nll": 3.456218881475973}, {"price": 0.1, "mean_depth": 0.0607096366584301, "nll": 3.456158578899023}, {"price": 0.3, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 1.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 3.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 10.0, "mean_depth": 0.0, "nll": 3.4561584616131946}, {"price": 100.0, "mean_depth": 0.0, "nll": 3.4561584616131946}]
+    }
+  },
+  "test": {
+    "none": {"nll": 3.4805828846685274, "delta_nll": 0.0, "paired_se": 0.0, "correct": 4268, "fixes": 0, "regressions": 0, "mean_depth": 0.0, "depths": [12288, 0, 0, 0, 0], "executed_passes_per_batch": 0.0},
+    "low": {"nll": 3.4805145852528465, "delta_nll": -6.829941568102052e-05, "paired_se": 1.8574605624800444e-05, "correct": 4269, "fixes": 1, "regressions": 0, "mean_depth": 1.0, "depths": [0, 12288, 0, 0, 0], "executed_passes_per_batch": 1.0},
+    "medium": {"nll": 3.480447752434014, "delta_nll": -0.00013513223451333545, "paired_se": 3.771509867008141e-05, "correct": 4270, "fixes": 2, "regressions": 0, "mean_depth": 2.0, "depths": [0, 0, 12288, 0, 0], "executed_passes_per_batch": 2.0},
+    "high": {"nll": 3.4803243701319606, "delta_nll": -0.0002585145365667785, "paired_se": 7.670436992780062e-05, "correct": 4267, "fixes": 6, "regressions": 7, "mean_depth": 4.0, "depths": [0, 0, 0, 12288, 0], "executed_passes_per_batch": 4.0},
+    "xhigh": {"nll": 3.480128174178199, "delta_nll": -0.00045471049032859884, "paired_se": 0.00015548217721396141, "correct": 4264, "fixes": 10, "regressions": 14, "mean_depth": 8.0, "depths": [0, 0, 0, 0, 12288], "executed_passes_per_batch": 8.0},
+    "best": {"nll": 3.480613083226952, "delta_nll": 3.019855842426958e-05, "paired_se": 8.53992452294158e-05, "correct": 4269, "fixes": 5, "regressions": 4, "mean_depth": 2.443359375, "depths": [8535, 0, 0, 0, 3753], "executed_passes_per_batch": 8.0},
+    "best_priced": {"nll": 3.4806144388139146, "delta_nll": 3.155414538724698e-05, "paired_se": 4.1975302309662686e-05, "correct": 4269, "fixes": 3, "regressions": 2, "mean_depth": 0.7369791865348816, "depths": [11156, 0, 0, 0, 1132], "executed_passes_per_batch": 8.0},
+    "gain": {"nll": 3.480402204645324, "delta_nll": -0.00018068002320366835, "paired_se": 7.912678552329395e-05, "correct": 4270, "fixes": 6, "regressions": 4, "mean_depth": 3.0723469257354736, "depths": [4957, 709, 1380, 1913, 3329], "executed_passes_per_batch": 8.0},
+    "gain_priced": {"nll": 3.4805828846685274, "delta_nll": 0.0, "paired_se": 0.0, "correct": 4268, "fixes": 0, "regressions": 0, "mean_depth": 0.0, "depths": [12288, 0, 0, 0, 0], "executed_passes_per_batch": 0.0},
+    "adaptive": {"nll": 3.4803946917890136, "delta_nll": -0.0001881928795140671, "paired_se": 0.0001124960066457671, "correct": 4265, "fixes": 4, "regressions": 7}
+  },
+  "test_targets": 12288,
+  "median_ms": {"none": 52.05149995163083, "low": 57.05709999892861, "medium": 69.46629995945841, "high": 82.99230004195124, "xhigh": 98.39890000876039, "adaptive": 110.06159998942167, "best": 99.15440005715936, "best_priced": 98.7318999832496, "gain": 101.96060000453144, "gain_priced": 53.503000061027706}
+}

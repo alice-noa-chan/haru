@@ -1,0 +1,26 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "base_seed": 1337,
+  "reader_sha256": "3a21d838fc1c6be373d476f18f6c155a73a17cc0d52eeddafa92a919097f58fd",
+  "decisions": {"miss_233": "eff86d12785ed75993c48805c78f46a50890daf73f886082c3aee860d97c0825", "stats_233": "705aa04aed79360d658b48b35cd659431fe131db3bab98c804ec895e9373ab3f", "prior_233": "196a06385ced6da61cc42dd71125bdfb05c4d4290b5323ffded8d1fcfdcdc718", "benefit_233": "892c5389ba78a7a308a45f6fdd288efb87764d872b7051f1e64c41265749c56a", "natural_233": "58bdd673ed3c8cd999a7bd61f2e726f88f944c2f0c57ce19726e4502b8887d1a", "risk_233": "973c2890f6e17a8fd96fcca86a49802fd071f7a77ccff6408b04f9aa08a4e258", "strength_233": "54f050a90013dea3dab68bb359ce39d1a237f4c1877a3b2adcadd8cf4c90e454", "last_233": "c988b23e6f7e3355bcc2ac72f012124dec2d30f9b5c9f0112f2469a519967545", "context_233": "6567e6ca8cb3fcc5ac2c4a64c7981945f6282ee9f9a161d689c094cd25ed7bb1", "matched_233": "ee9ca01fba42c5370bd77a6138921f5a30ee415f263144f71fe0bed2fd399955", "combined_233": "b2d8370fbc0547d1a683bae59f68ec5faea8730e39c10d3163ba7a9f351f25a3", "miss_997": "edcb211bf94926bc5433253b702e63750e7dc9d7f6022bde16a43671f450f5b9", "stats_997": "41765f37295dc7b4e6045988a709fa9b6aa55135d2ded56275641e99315655dd", "prior_997": "274b3a06046a6363ca37208e2bdd3124dd33a178c902d13dfb9f22b172c77b0e", "benefit_997": "00132bb738060990a2062b0167c9c2fc4bf4e35bbee1fa9c4fd01b6e95660a21", "natural_997": "5f47ff8486292761ad9948425d37881f276f8dda020cf02e38a4f57da7e4ab36", "risk_997": "841b1ac8128913bef596c51e9e8a3d52f4cef40b47972ceddc494055d3e9db3b", "strength_997": "fda3cfdadef4617f7251785d16e0b2afe7ed46af1c1f24901eba6170e0ca89e2", "last_997": "019246282fab98e877b02bc0cb54edd5dd4daf1240c98ecb8e0ca97ca01d5213", "context_997": "c73fc47658f78be859f4b17b8973cb677239549f04385e8b73bea777d041ba6b", "matched_997": "e32dcc267bc1a6f9a7a1dd207e7a24fe2ab11858a9e8e4d344ec3994d8c4760b", "combined_997": "59a3b5b8079ad2addd535a76189b04d3ac5bb3ca8e7dfeb7066705577707d3bf"},
+  "review_sha256": "f8cbca3b555fe7e9cdde22566ac65258933b042d92ff54bb0a488148e1f17ad2",
+  "policy_sha256": "cc3b4ab0efb763ad1f147796b51ab0275b5b6b401ca95b5cac61f98aecd134cc",
+  "threads": 3,
+  "length": 96,
+  "windows": 27,
+  "timings": {
+    "dense": {"median_ms": 33.39830006007105, "paired_ratio": 1.0},
+    "prior": {"median_ms": 33.142599975690246, "paired_ratio": 1.0133828205697721},
+    "risk": {"median_ms": 33.864400000311434, "paired_ratio": 1.0138408922721809},
+    "strength": {"median_ms": 34.670399967581034, "paired_ratio": 1.0357397557009795},
+    "combined": {"median_ms": 35.33370001241565, "paired_ratio": 1.0453404784840048},
+    "medium": {"median_ms": 43.1146000046283, "paired_ratio": 1.3232840924262195},
+    "medium_routed": {"median_ms": 42.75549994781613, "paired_ratio": 1.3052747603881327},
+    "xhigh": {"median_ms": 68.76460008788854, "paired_ratio": 2.118988351584807},
+    "xhigh_routed": {"median_ms": 71.0444999858737, "paired_ratio": 2.1310881678917077}
+  }
+}

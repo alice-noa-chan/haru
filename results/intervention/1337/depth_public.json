@@ -1,0 +1,57 @@
+{
+  "base_seed": 1337,
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "policy_sha256": "cc3b4ab0efb763ad1f147796b51ab0275b5b6b401ca95b5cac61f98aecd134cc",
+  "review_sha256": "f8cbca3b555fe7e9cdde22566ac65258933b042d92ff54bb0a488148e1f17ad2",
+  "selection_seed": 1753,
+  "tasks": {
+    "ARC-Easy": {
+      "items": 160,
+      "answer_tokens": 3449,
+      "results": {
+        "dense": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "fixed_1": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3449},
+        "fixed_2": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3449},
+        "routed": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 2331}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 160,
+      "answer_tokens": 10177,
+      "results": {
+        "dense": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "fixed_1": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 10177},
+        "fixed_2": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 10177},
+        "routed": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 6849}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 160,
+      "answer_tokens": 4505,
+      "results": {
+        "dense": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "fixed_1": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "fixed_2": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "routed": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3077}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 160,
+      "answer_tokens": 22944,
+      "results": {
+        "dense": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "fixed_1": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 22944},
+        "fixed_2": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 22944},
+        "routed": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 15457}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}
