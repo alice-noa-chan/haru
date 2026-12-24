@@ -67,3 +67,16 @@ revisit checkpoint also measure its second prediction and the
 effect of passing that prediction's state into block eight.
 The injected path is a diagnostic. It uses an extra block call
 and differs from the main path seen during training.
+
+## Check public questions
+
+```sh
+python -m haru.aux_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-continue-1337 --output runs/aux-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Use the 640 questions from the joint study. Add `--additional` for
+the other 512 questions. The two samples share no rows. Each option
+uses the sum of token log probabilities divided by character count.
+Use ordinary dense inference for all four models. Record changes
+against continued dense and compare revisit with early directly.
+These are development samples used in earlier studies.
