@@ -85,3 +85,5 @@ changed predictions, fixes and regressions from the same logits.
 The shared token scorer keeps a separate loss for every target.
 Mix comparisons use dense as their reference. The four variants
 use half. Each fit comparison uses all 96 half training rows.
+
+See the [mix results](fresh_results.md) for both seeds and source counts.
