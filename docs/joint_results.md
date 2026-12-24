@@ -103,3 +103,36 @@ It does not track these scratch models later in their training.
 See [1337](../results/joint/scratch-1337/) and
 [1338](../results/joint/scratch-1338/) for the training curves and
 both evaluations.
+
+## Public questions after continuation
+
+We scored the same 640 development questions used in the earlier
+[review experiments](intervention_results.md). Each task contributed
+160 questions. The original pilot reproduced the earlier counts on each
+task. The scratch models were too early in training for this comparison.
+
+| Path | Correct, 1337 | Correct, 1338 |
+| --- | ---: | ---: |
+| Original pilot | 221 | 229 |
+| Continued dense | 222 | 228 |
+| Block five, edit off | 223 | 228 |
+| Block five, edit on | 224 | 228 |
+| Final block, edit off | 224 | 229 |
+| Final block, edit on | 224 | 227 |
+
+Relative to its own draft, the block-five edit fixed two answers and lost
+one on 1337. It fixed one and lost one on 1338. The final edit changed
+nothing on 1337 and lost two correct answers on 1338. The final-block
+backbone with its edit disabled beat continued dense by two answers
+and one answer. We compared several variants on previously used
+questions, so those small differences are exploratory. See the scores
+for [1337](../results/joint/continue-1337/public.json) and
+[1338](../results/joint/continue-1338/public.json).
+
+## Decision
+
+Keep dense inference as the default. The most consistent early gain
+came from training with the block-five branch and removing it at
+inference. That variant needs only the original 19,358,528 parameters
+when deployed. Its early improvement did not appear in the separate
+continuation experiment. No test here measures a leaderboard rank.

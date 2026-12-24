@@ -176,3 +176,6 @@ on 1337. On 1338 it fixed one and lost three. The improvement did not
 repeat across both bases. These small trials support keeping review
 optional. They leave open how a jointly trained reviewer would behave
 with more training data.
+
+The [joint training follow-up](joint_results.md) tests two starting
+points with the whole dense model free to learn.
