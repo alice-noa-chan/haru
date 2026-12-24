@@ -58,3 +58,29 @@ list is available to the head. The model cannot use this mechanism
 to introduce an unseen token. The five effort levels reuse the same
 pass counts as the [original reviewer](models.md#optional-reasoning).
 This is a separate experiment on the dense model.
+
+## Compare recall training objectives
+
+```sh
+python -m haru.recall_trial --data runs/haru4-data/clean --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --output runs/recall-1337
+```
+
+Repeat with seed 1338. Each arm freezes the decoder, caches the hidden
+states and uses the same 96 updates over 96 practice groups. Each batch
+keeps eight complete groups together. All heads cycle through one, two,
+four and eight passes. Compare medium effort first and report all budgets.
+
+| Arm | Training signal |
+| --- | --- |
+| content | Predict the correct token using learned attention |
+| links | Add exact token matches to the attention scores |
+| paired | Use links, a margin loss against the swapped answer and 0.1 times token loss |
+| protected | Add four times the divergence from the dense model on ordinary English |
+
+The protected arm has an additional 256 training prefixes for retention.
+The other arms do not use them. Every arm scores 48 groups per held-out
+wording and the same 512 ordinary English prefixes of length 48. Each
+prefix supplies one next-token target. Compare complete groups, unrestricted
+top-1 answers and ordinary English loss. A gain on familiar wording alone
+does not justify enabling a head. Require gains on changed wording and
+both question orders without degrading ordinary English on both seeds.
