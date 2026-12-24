@@ -17,3 +17,23 @@ leaves the main dense path trainable.
 Look for at least 0.01 lower unedited validation loss on both seeds.
 Use a separate sample and longer training to check promising results.
 A screen can identify candidates but cannot establish a leaderboard rank.
+
+## First screen
+
+Run the command once per seed with a fresh output folder.
+
+```sh
+python -m haru.schedule_trial --device cuda --data clean --output screen-1337 --seed 1337
+```
+
+Use seeds 1337 and 1338. Each arm starts from the same dense weights
+within a seed and trains on the same 524,288 targets in 128 updates.
+Use 16 rows of 256 targets per batch, 16 warmup updates, Muon at 0.01
+for dense hidden matrices and AdamW at 0.0008 for embeddings and norms.
+Use AdamW at 0.002 for the reviewer. Clip the global gradient norm at one.
+Score the unedited model on 64 validation rows after 32, 64 and 128
+updates. These start at index 1920 of the same validation shuffle as
+the previous study. Store per-window loss to allow paired comparisons.
+Use `--order-seed` to change the training order independently of the
+weight seed. Use `--muon 0` for AdamW alone. The optional `--save`
+writes only the dense backbone with the trial settings and arm identity.
