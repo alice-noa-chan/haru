@@ -8,8 +8,9 @@ import torch
 from tokenizers import Tokenizer
 
 from haru.architecture.reasoning import EFFORTS, PATHS
+from haru.architecture.recurrence import ContextDecoder
 from haru.profiles import PILOTS, load_profile
-from haru.reasoning_io import load_base, load_reader, load_review
+from haru.reasoning_io import load_base, load_head, load_reader, load_review
 
 
 def generation_precision(device):
@@ -48,6 +49,16 @@ def add_review_options(parser):
 
 
 def review_options(parser, args):
+    if getattr(args, "context_head", None):
+        if (
+            args.profile != "sora"
+            or args.review
+            or getattr(args, "links", None)
+            or args.adaptive
+            or args.path != "hybrid"
+        ):
+            parser.error("Use --context-head with Sora and only an effort setting")
+        return dict(effort=args.effort)
     if getattr(args, "links", None):
         if args.profile != "sora" or args.review or args.adaptive or args.path != "hybrid":
             parser.error("Use --links with Sora and only an effort setting")
@@ -68,6 +79,7 @@ def main():
     parser.add_argument("--tokenizer", type=Path, required=True)
     add_review_options(parser)
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
+    parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
@@ -80,6 +92,8 @@ def main():
         model = load_review(base, binding, args.review)
     if args.links:
         model = load_reader(base, binding, args.links)
+    if args.context_head:
+        model = ContextDecoder(base, load_head(args.context_head, binding))
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")

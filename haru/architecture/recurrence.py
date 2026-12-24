@@ -9,6 +9,7 @@ from torch.nn import functional as F
 from haru.architecture.vocabulary import states
 
 SOURCES = ("lexical", "middle", "last", "both", "states")
+LOOKBACK = {"none": 0, "low": 16, "medium": 64, "high": 128, "xhigh": None}
 
 
 class Evidence(NamedTuple):
@@ -18,18 +19,21 @@ class Evidence(NamedTuple):
     draft: torch.Tensor
 
 
-def similarities(x):
+def similarities(x, *, final_only=False):
     x = F.normalize(x.float(), dim=-1)
-    return x @ x.transpose(1, 2)
+    query = x[:, -1:] if final_only else x
+    return query @ x.transpose(1, 2)
 
 
-def evidence(ids, rows, cols, logits, middle, last):
+def evidence(ids, rows, cols, logits, middle, last, *, limit=None):
     """At position t, a match at j may suggest token j+1 only when j < t."""
     draft = logits.float().log_softmax(-1)
     tokens = ids[rows, 1:]
     start = torch.arange(ids.size(1) - 1, device=ids.device)
     distance = cols[:, None] - start
     visible = distance > 0
+    if limit is not None:
+        visible = visible & (distance <= limit)
     peak = draft.amax(-1, keepdim=True)
     candidate = draft.gather(1, tokens)
     fields = [
@@ -44,12 +48,24 @@ def evidence(ids, rows, cols, logits, middle, last):
         current = ids[rows, (cols - offset).clamp_min(0)]
         match = match & (start >= offset) & (past == current[:, None])
         fields.append(match.float())
-    fields.extend([middle[rows, cols, :-1], last[rows, cols, :-1]])
+    query = torch.zeros_like(cols) if middle.size(1) == 1 else cols
+    fields.extend([middle[rows, query, :-1], last[rows, query, :-1]])
     return Evidence(torch.stack(fields, -1), tokens, visible, draft)
 
 
-def observe(base, ids, positions=None):
+def observe(base, ids, positions=None, *, limit=None):
     last, middle = states(base, ids)
+    final_only = (
+        isinstance(positions, tuple)
+        and len(positions) == 2
+        and isinstance(positions[0], slice)
+        and isinstance(positions[1], int)
+        and positions[1] == -1
+    )
+    if final_only and limit is not None:
+        # Keep three extra tokens for suffix matches at the oldest allowed position.
+        tail = slice(-limit - 4, None)
+        ids, last, middle = ids[:, tail], last[:, tail], middle[:, tail]
     rows, cols = torch.meshgrid(
         torch.arange(len(ids), device=ids.device), torch.arange(ids.size(1), device=ids.device), indexing="ij"
     )
@@ -61,8 +77,9 @@ def observe(base, ids, positions=None):
         rows.flatten(),
         cols.flatten(),
         logits.reshape(-1, base.cfg.vocab),
-        similarities(middle),
-        similarities(last),
+        similarities(middle, final_only=final_only),
+        similarities(last, final_only=final_only),
+        limit=limit,
     ), logits.shape
 
 
@@ -97,3 +114,22 @@ def target_probability(seen, weights, target):
     draft = seen.draft.gather(1, target[:, None]).squeeze(1).exp()
     copied = (weights[:, 1:] * (seen.tokens == target[:, None])).sum(1)
     return weights[:, 0] * draft + copied
+
+
+class ContextDecoder(nn.Module):
+    """Keep the full dense context and limit how far the reviewer can look back."""
+
+    def __init__(self, base, head, *, parameter_limit=20_000_000):
+        super().__init__()
+        self.base, self.head, self.cfg = base, head, base.cfg
+        if self.cfg.mode != "dense" or self.cfg.value_residual:
+            raise ValueError("Context review needs the plain dense decoder")
+        if sum(p.numel() for p in self.parameters()) >= parameter_limit:
+            raise ValueError("Context review would exceed the parameter budget")
+
+    def forward(self, ids, *, positions=None, effort="none"):
+        limit = LOOKBACK[effort]
+        if limit == 0:
+            return self.base(ids, positions=positions)
+        seen, shape = observe(self.base, ids, positions, limit=limit)
+        return self.head(seen).clamp_min(1e-30).log().view(shape)

@@ -7,20 +7,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from haru.architecture.recurrence import SOURCES, ContextReview, observe
+from haru.architecture.recurrence import SOURCES, observe
 from haru.profiles import load_profile
-from haru.reasoning_io import digest, load_base, load_sample
+from haru.reasoning_io import digest, load_base, load_head, load_sample
 from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows
-
-
-def load_head(path, binding):
-    saved = torch.load(path, map_location="cpu", weights_only=True)
-    if saved["binding"] != binding:
-        raise ValueError("Use the original Sora base and tokenizer")
-    head = ContextReview(saved["source"])
-    head.load_state_dict(saved["head"])
-    return head.eval()
 
 
 def load_heads(root, binding):

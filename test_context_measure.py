@@ -6,7 +6,8 @@ import torch
 
 from haru.architecture import Decoder
 from haru.architecture.recurrence import ContextReview
-from haru.context_measure import load_head, measure
+from haru.context_measure import measure
+from haru.reasoning_io import load_head
 from test_reasoning import small_config
 
 

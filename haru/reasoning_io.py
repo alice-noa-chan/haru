@@ -8,6 +8,7 @@ import torch
 
 from haru.architecture.links import LinkDecoder
 from haru.architecture.reasoning import ReasoningDecoder
+from haru.architecture.recurrence import ContextReview
 from haru.profiles import SORA_PILOT, verify_profile_data
 from haru.v4_pilot import verify_sample
 
@@ -51,6 +52,15 @@ def load_sample(profile, root, identity):
     ):
         raise ValueError("Use the same sample and padding as the dense pilot")
     return meta
+
+
+def load_head(path, binding):
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    if saved["binding"] != binding:
+        raise ValueError("Use the original Sora base and tokenizer")
+    head = ContextReview(saved["source"])
+    head.load_state_dict(saved["head"])
+    return head.eval()
 
 
 def load_reader(base, binding, path):

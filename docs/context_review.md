@@ -68,3 +68,18 @@ fixes and regressions. The extra quarter condition mixes 25% of the
 both head's distribution with 75% of the original draft. All weights
 are frozen before either sample is scored. These local validation
 samples use a different protocol from a full leaderboard evaluation.
+
+## Try it on a Sora prompt
+
+```sh
+python -m haru.inference --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --context-head runs/context-lab/1337/both.pt --effort high --max-new-tokens 12 --prompt "The new telescope is called Aruna. The team will use the new telescope called"
+```
+
+The dense model always sees its full window. Only the reviewer's
+search changes. Use none for the original dense logits, low for 16
+earlier positions, medium for 64, high for 128 and xhigh for all visible
+positions. This controls memory distance. No additional decoder block
+runs. The English and public comparisons use xhigh. The heads trained
+with windows of 128 predictions. Longer searches can overemphasize
+repeated words. Generation computes similarities for the last query
+only. The reviewer cannot be combined with the other review flags.
