@@ -15,9 +15,12 @@ from haru.runtime import atomic_json
 
 
 @torch.inference_mode()
-def score_batch(base, heads, rows):
+def score_batch(base, heads, rows, *, prompt_only=False):
     tokens, r, pos = answer_positions(rows)
     seen, _ = observe(base, tokens[:, :-1], (r, pos))
+    if prompt_only:
+        boundaries = torch.tensor([row[1] for row in rows])
+        seen = seen.before(boundaries[r, None])
     gold = tokens[r, pos + 1]
     dense = seen.draft.gather(1, gold[:, None]).flatten()
 
@@ -35,7 +38,7 @@ def score_batch(base, heads, rows):
 
 
 def run(args):
-    path = args.output / "questions.json"
+    path = args.output / ("prompt-questions.json" if args.prompt_only else "questions.json")
     if path.exists():
         raise FileExistsError(path)
     tokfile = args.data / "tokenizer.json"
@@ -43,13 +46,15 @@ def run(args):
     heads, fit = load_heads(args.output, binding)
     base.eval()
     tok = Tokenizer.from_file(str(tokfile))
-    report = dict(binding=binding, heads=fit["heads"], samples={})
+    report = dict(binding=binding, heads=fit["heads"], prompt_only=args.prompt_only, samples={})
     for label, count in (("initial", 160), ("repeat", 128)):
         tasks = {}
         for key in TASKS:
             data = args.exclude / f"{key}-validation.parquet"
             samples = list(questions(key, data, count, confirm=label == "repeat"))
-            result = evaluate_batches(tok, samples, lambda rows: score_batch(base, heads, rows))
+            result = evaluate_batches(
+                tok, samples, lambda rows: score_batch(base, heads, rows, prompt_only=args.prompt_only)
+            )
             for value in result["results"].values():
                 value["changed_token_scores"] = value.pop("accepted")
             tasks["hellaswag" if key == "data" else key] = dict(**result, sha256=digest(data))
@@ -60,6 +65,7 @@ def run(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--prompt-only", action="store_true")
     for key in ("base", "data", "output", "exclude"):
         p.add_argument("--" + key, type=Path, required=True)
     run(p.parse_args())

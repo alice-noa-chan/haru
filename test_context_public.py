@@ -9,6 +9,23 @@ from test_reasoning import small_config
 
 
 class PublicTests(unittest.TestCase):
+    def test_prompt_boundary_is_per_option(self):
+        torch.manual_seed(12)
+        base = Decoder(small_config()).eval()
+        head = ContextReview("both").eval()
+        with torch.no_grad():
+            head.score[-1].bias.fill_(3)
+        inputs = [([1, 2, 3, 2, 3, 2], 1), ([1, 2, 3, 2, 3, 2], 4)]
+        scores, _ = score_batch(base, {"both": head}, inputs, prompt_only=True)
+        torch.testing.assert_close(scores["both"][0][0], scores["dense"][0][0])
+        self.assertNotEqual(scores["both"][0][1], scores["dense"][0][1])
+        for i, (tokens, start) in enumerate(inputs):
+            total = 0
+            for pos in range(start, len(tokens)):
+                seen, _ = observe(base, torch.tensor([tokens[:pos]]), (slice(None), -1))
+                total += float(head(seen.before(start))[0, tokens[pos]].detach().log())
+            self.assertAlmostEqual(total, scores["both"][0][i].item(), places=5)
+
     def test_uneven_answers_match_prefix_by_prefix(self):
         torch.manual_seed(342)
         base = Decoder(small_config()).eval()

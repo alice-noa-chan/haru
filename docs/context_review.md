@@ -69,6 +69,11 @@ both head's distribution with 75% of the original draft. All weights
 are frozen before either sample is scored. These local validation
 samples use a different protocol from a full leaderboard evaluation.
 
+Run again with `--prompt-only` to test the generation boundary on the
+same questions. Each answer token can still depend on all earlier
+answer tokens through the decoder. Only prompt tokens can supply
+suggestions. Check the same dense control in both runs.
+
 ## Try it on a Sora prompt
 
 ```sh
