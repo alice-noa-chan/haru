@@ -73,7 +73,18 @@ def review_loss(scores, draft, edit, targets):
     return after.mean() + 0.05 * classification + 0.1 * keep
 
 
+def rate_change(args):
+    after = getattr(args, "switch_after", None)
+    later = getattr(args, "later_lr", None)
+    if after is None and later is None:
+        return {}
+    if after is None or later is None or not args.warmup <= after < args.updates or not 0 < later < 1:
+        raise ValueError("Set a switch after warmup and before the end, with a valid later AdamW rate")
+    return dict(switch_after=after, later_lr=later)
+
+
 def run(args, config=None):
+    change = rate_change(args)
     device = torch.device(args.device)
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
     hashes = verify_sample(args.data, meta)
@@ -168,11 +179,16 @@ def run(args, config=None):
     if micro:
         identity["story_microbatch"] = micro
         from haru.story_batches import backward as story_backward
+    identity.update(change)
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
     if args.resume:
         state = torch.load(resume_file, map_location="cpu", weights_only=True)
-        if state["identity"] != identity:
+        # An old constant-rate checkpoint can branch exactly at the first rate boundary.
+        previous = state["identity"]
+        if change and state["completed"] == change["switch_after"] and "switch_after" not in previous:
+            previous = {**previous, **change}
+        if previous != identity:
             raise ValueError("Run settings or data changed since the checkpoint")
         model.load_state_dict(state["model"])
         for (optimizer, _), saved in zip(optimizers, state["optimizers"], strict=True):
@@ -217,6 +233,8 @@ def run(args, config=None):
         for step in range(completed, args.updates):
             pos = step * args.batch
             for optimizer, lr in optimizers:
+                if change and optimizer is optimizers[-1][0] and step >= change["switch_after"]:
+                    lr = change["later_lr"]
                 for group in optimizer.param_groups:
                     group["lr"] = lr * min(1.0, (step + 1) / min(args.warmup, args.updates))
                 optimizer.zero_grad(set_to_none=True)
@@ -299,6 +317,7 @@ def run(args, config=None):
         final_nll=final,
         bypass_nll=bypass,
     )
+    report.update(change)
     if product:
         report["product"] = product.identity()
     if micro:
@@ -337,6 +356,8 @@ def parser():
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--eval-rows", type=int, default=128)
     p.add_argument("--lr", type=float, default=0.0008)
+    p.add_argument("--switch-after", type=int, help="Number of updates before the AdamW rate changes")
+    p.add_argument("--later-lr", type=float, help="AdamW rate after the switch")
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--warmup", type=int, default=20)
     p.add_argument("--checkpoint-every", type=int, default=0)
