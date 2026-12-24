@@ -117,3 +117,12 @@ efforts on these exact 32,768 targets with the same both head. Reuse
 the dense pass and mask older candidates before normalization. The
 dense row is effort none. Keep the definition of availability fixed
 at the full window across all budgets.
+
+## Check the same boundary on English continuations
+
+Run the English measurement command with `--continuation`. Take 256
+more validation rows at shuffled positions 5500 through 5755. Show
+128 tokens, then score the next 128 using the true text up to each
+prediction. Compare dense, unrestricted review and prompt-only review
+using the same both head at xhigh. Availability still refers to the
+full visible prefix. The prompt-only head can use a subset of it.

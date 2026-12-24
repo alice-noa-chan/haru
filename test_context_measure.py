@@ -12,6 +12,20 @@ from test_reasoning import small_config
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_fixed_prompt_scores_only_the_continuation(self):
+        torch.manual_seed(72)
+        base = Decoder(small_config()).eval()
+        rows = torch.tensor([[1, 2, 3, 4, 5, 4], [6, 7, 8, 9, 8, 9]])
+        head = ContextReview("both")
+        result = measure(base, {"full": head, "prompt": head}, rows, prompt=3)
+        expected = []
+        for pos in range(3, 6):
+            seen, _ = observe(base, rows[:, :pos], (slice(None), -1))
+            expected.extend(-head(seen.before(3)).detach()[torch.arange(2), rows[:, pos]].log())
+        self.assertAlmostEqual(result["prompt"]["nll"], torch.stack(expected).double().mean().item(), places=5)
+        with self.assertRaises(ValueError):
+            measure(base, {}, rows, prompt=6)
+
     def test_cached_limits_match_independent_calls(self):
         base = Decoder(small_config()).eval()
         ids = torch.randint(0, 32, (2, 26))

@@ -64,18 +64,23 @@ def recent(seen, limit):
 
 
 @torch.inference_mode()
-def measure(base, heads, windows, *, sweep=False):
+def measure(base, heads, windows, *, sweep=False, prompt=None):
     losses, choices, available = {}, {}, []
+    if prompt is not None and (not 1 <= prompt < windows.size(1) or sweep):
+        raise ValueError("Choose a fixed nonempty prompt followed by at least one token")
+    start = prompt or 1
     for chunk in windows.split(2):
-        seen, _ = observe(base, chunk[:, :-1])
-        gold = chunk[:, 1:].reshape(-1, 1)
+        seen, _ = observe(base, chunk[:, :-1], (slice(None), slice(start - 1, None)))
+        gold = chunk[:, start:].reshape(-1, 1)
         available.append(((seen.tokens == gold) & seen.visible).any(1))
         for name, head in {"dense": None, **heads}.items():
             inputs = recent(seen, LOOKBACK[name]) if sweep and head is not None else seen
+            if prompt is not None and name == "prompt":
+                inputs = seen.before(prompt)
             scores = seen.draft if head is None else head(inputs).clamp_min(1e-30).log()
             losses.setdefault(name, []).append(-scores.gather(1, gold).flatten())
             choices.setdefault(name, []).append(scores.argmax(1))
-    gold = windows[:, 1:]
+    gold = windows[:, start:]
     mask = torch.cat(available).view_as(gold)
     losses = {k: torch.cat(v).view_as(gold).double() for k, v in losses.items()}
     choices = {k: torch.cat(v).view_as(gold) for k, v in choices.items()}
@@ -84,6 +89,8 @@ def measure(base, heads, windows, *, sweep=False):
 
 def run(args):
     output = args.output / ("effort.json" if args.sweep else "english.json")
+    if args.continuation:
+        output = args.output / "continuation.json"
     if output.exists():
         raise FileExistsError(output)
     profile = load_profile("sora")
@@ -94,6 +101,15 @@ def run(args):
     if len(indices) != 512 or valid.shape[1] < 257:
         raise ValueError("Need both complete validation sets")
     report = dict(fit=fit, results={})
+    if args.continuation:
+        rows = np.random.default_rng(671).permutation(len(valid))[5500:5756]
+        if len(rows) != 256:
+            raise ValueError("Need 256 continuation windows")
+        samples = torch.tensor(valid[rows, :256], dtype=torch.long)
+        variants = {"full": heads["both"], "prompt": heads["both"]}
+        report["results"] = measure(base.eval(), variants, samples, prompt=128)
+        atomic_json(output, report)
+        return
     if args.sweep:
         heads = {name: heads["both"] for name in LOOKBACK if name != "none"}
         rows = np.random.default_rng(671).permutation(len(valid))[5120:5248]
@@ -113,7 +129,9 @@ def run(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--sweep", action="store_true")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--sweep", action="store_true")
+    modes.add_argument("--continuation", action="store_true")
     for key in ("base", "data", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     run(p.parse_args())
