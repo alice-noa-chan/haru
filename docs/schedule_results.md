@@ -186,3 +186,29 @@ second it gained one. Across both it fixed 32 answers and lost 29.
 Neither model solved a strict pair. In all three longer trials cosine
 reduced loss at the final measurement. Only one reduction reached 0.01.
 Keep the training branch optional and prioritize the rate change.
+
+## Original batch size and validation sample
+
+Each new run used 320 updates of 64 rows for 5,242,880 targets.
+The [pilot reports and predictions](../results/schedules/pilot_rate.json)
+include the old step-320 losses and the new checkpoint hashes. On each
+seed we reproduced the old initial validation loss exactly. We verified
+the data hashes, tokenizer, optimizer settings apart from the AdamW
+rate, warmup and first 20,480 row IDs. Both evaluations used the first
+1,024 validation rows, or 262,144 targets.
+
+| Seed | Historical NLL at 0.0008 | New NLL at 0.0012 | Change | New targets per second |
+| --- | ---: | ---: | ---: | ---: |
+| 1337 | 4.651918 | 4.586187 | -0.065731 | 38,621 |
+| 1338 | 4.669504 | 4.602933 | -0.066571 | 38,504 |
+
+The higher rate cleared the 0.01 threshold again. These controls come
+from saved histories of the original 100M-token pilots. We have no
+per-window baseline losses or public predictions at that step.
+
+The new models scored 204 and 206 out of 640, then 160 and 156 out
+of 512. Neither solved a strict pair out of 80. Both totals were lower
+than the earlier 32-row higher-rate runs despite the lower English
+loss. Those runs used different batch sizes and warmup settings.
+The lower loss supports a longer test of the higher rate. It gives
+no assurance of better reasoning or a higher leaderboard score.
