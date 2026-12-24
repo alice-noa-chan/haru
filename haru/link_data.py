@@ -1,0 +1,101 @@
+"""Build shuffled English chains with a second, equally long distractor."""
+
+import random
+import re
+from typing import NamedTuple
+
+import torch
+from torch.nn.utils.rnn import pad_sequence
+
+TEST_WORDS = """Paris Rome York London Japan Spain China Africa Germany India Europe France Asia England Canada Italy
+red blue green white black brown yellow gold silver tree lake bird king road river city school book shop stone glass
+water air earth north south east west winter summer sun moon ice wood hill star paper fire sea heart dog cat car ship
+name door light table house man woman""".split()
+RELATIONS = (" leads to", " connects to", " goes to", " is followed by", " points to")
+QUESTIONS = (
+    (" Start at", ". The last stop is"),
+    (" From", ", the final stop is"),
+    (" Begin at", ". The destination is"),
+)
+HOPS = (1, 2, 3, 4, 6, 8)
+
+
+class Example(NamedTuple):
+    ids: list
+    edges: list
+    query: int
+    path: list
+
+
+class Chains:
+    def __init__(self, tok):
+        self.tok = tok
+        self.test = [tok.encode(" " + word).ids[0] for word in TEST_WORDS if len(tok.encode(" " + word).ids) == 1]
+        if len(set(self.test)) < 18:
+            raise ValueError("Need at least 18 distinct test nodes")
+        self.test = sorted(set(self.test))
+        self.train = [
+            i
+            for i in range(tok.get_vocab_size())
+            if re.fullmatch(" [a-z]{4,8}", tok.decode([i]))
+            and i not in self.test
+            and tok.encode(tok.decode([i])).ids == [i]
+        ]
+        self.words = {
+            s: tok.encode(s).ids
+            for s in (
+                "Routes:",
+                ".",
+                " takes you to",
+                " Travel from",
+                ". The final location is",
+                *RELATIONS,
+                *[x for pair in QUESTIONS for x in pair],
+            )
+        }
+
+    def pair(self, rng, hops, split):
+        if split not in ("train", "held", "verb", "question", "both", "broken") or hops not in HOPS:
+            raise ValueError("Unknown chain split or length")
+        nodes = rng.sample(self.train if split == "train" else self.test, 2 * (hops + 1))
+        a, b = nodes[: hops + 1], nodes[hops + 1 :]
+        relations = (" takes you to",) if split in ("verb", "both") else RELATIONS
+        question = (
+            (" Travel from", ". The final location is") if split in ("question", "both") else rng.choice(QUESTIONS)
+        )
+        edges = [(path[i], rng.choice(relations), path[i + 1]) for path in (a, b) for i in range(hops)]
+        rng.shuffle(edges)
+        for swap in (False, True):
+            ids = list(self.words["Routes:"])
+            labels = []
+            for src, phrase, dst in edges:
+                if swap and dst in (a[-1], b[-1]):
+                    dst = b[-1] if dst == a[-1] else a[-1]
+                origin = len(ids)
+                ids.extend([src, *self.words[phrase], dst])
+                labels.append((len(ids) - 1, len(ids) - 1 - origin))
+                ids.extend(self.words["."])
+            ids.extend(self.words[question[0]])
+            start = len(ids)
+            ids.append(a[0] if split != "broken" else rng.choice([i for i in self.test if i not in nodes]))
+            ids.extend(self.words[question[1]])
+            path = [*a[1:-1], b[-1] if swap else a[-1]] if split != "broken" else []
+            yield Example(ids, labels, len(ids) - 1 - start, path)
+
+    def cases(self, hops, split, count):
+        rng = random.Random(513 + hops)
+        return [x for _ in range(count) for x in self.pair(rng, hops, split)]
+
+
+def batch(examples):
+    ids = pad_sequence([torch.tensor(x.ids) for x in examples], batch_first=True)
+    last = torch.tensor([len(x.ids) - 1 for x in examples])
+    edge = torch.zeros_like(ids)
+    query = torch.zeros_like(ids)
+    for i, ex in enumerate(examples):
+        for position, offset in ex.edges:
+            edge[i, position] = offset
+        query[i, last[i]] = ex.query
+    pad = torch.arange(ids.size(1)) > last[:, None]
+    edge[pad] = query[pad] = -100
+    return ids, last, edge, query

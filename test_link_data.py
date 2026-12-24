@@ -1,0 +1,47 @@
+import random
+import unittest
+from collections import Counter
+
+from haru.link_data import HOPS, Chains, batch
+
+
+class Tokens:
+    def __init__(self):
+        self.index = {}
+
+    def encode(self, text):
+        ids = [self.index.setdefault(word, len(self.index) + 1) for word in text.split()]
+        return type("Encoding", (), {"ids": ids})
+
+    def get_vocab_size(self):
+        return 0
+
+
+class ChainTests(unittest.TestCase):
+    def test_questions_and_multisets_match(self):
+        c = Chains(Tokens())
+        for n in HOPS:
+            a, b = c.cases(n, "held", 1)
+            self.assertEqual(Counter(a.ids), Counter(b.ids))
+            self.assertEqual(a.ids[-a.query - 1 :], b.ids[-b.query - 1 :])
+            self.assertNotEqual(a.path[-1], b.path[-1])
+            for x in (a, b):
+                edges = {x.ids[j - k]: x.ids[j] for j, k in x.edges}
+                node = x.ids[-1 - x.query]
+                for answer in x.path:
+                    node = edges[node]
+                    self.assertEqual(node, answer)
+                self.assertNotIn(node, edges)
+                self.assertEqual(len(x.path), n)
+
+    def test_padding_and_missing_source(self):
+        c = Chains(Tokens())
+        xs = c.cases(1, "broken", 1) + c.cases(4, "question", 1)
+        ids, last, edges, query = batch(xs)
+        self.assertEqual(edges[0, -1], -100)
+        self.assertEqual(query[0, last[0]], xs[0].query)
+        self.assertEqual(ids[0, last[0] + 1], 0)
+        self.assertEqual(xs[0].path, [])
+        self.assertNotIn(xs[0].ids[-1 - xs[0].query], {xs[0].ids[j - k] for j, k in xs[0].edges})
+        with self.assertRaises(ValueError):
+            list(c.pair(random.Random(3), 1, "invalid"))
