@@ -60,3 +60,11 @@ by its character count. For the 80 pairs, normalize by answer token count
 as in the original pilot and reject ties. Score in FP32. Each report
 keeps predictions and the hashes of the questions and checkpoint.
 These are development samples reused from earlier work.
+
+Check the scorer on the original weights using the same question file.
+Compare each count with the earlier CPU reports before interpreting
+changes of only one or two items.
+
+```sh
+python -m haru.pilot_transfer --pilot-tokenizer clean/tokenizer.json --questions questions.json --output original eleven-muon-1337/model.pt eleven-muon-1338/model.pt
+```

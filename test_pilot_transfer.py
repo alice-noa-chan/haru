@@ -4,11 +4,20 @@ from unittest.mock import patch
 import torch
 
 from haru.architecture import Decoder
-from haru.pilot_transfer import evaluate, likelihood
+from haru.pilot_transfer import evaluate, likelihood, original_pilot
 from test_reasoning import small_config
 
 
 class PilotTransferTests(unittest.TestCase):
+    @patch("haru.pilot_transfer.load_base")
+    @patch("haru.pilot_transfer.digest", return_value="abc")
+    def test_original_tokenizer(self, _, load):
+        with self.assertRaisesRegex(ValueError, "question tokenizer"):
+            original_pilot("model", "tokenizer", "bad")
+        load.assert_not_called()
+        load.return_value = ("model", {}, {})
+        self.assertEqual(original_pilot("model", "tokenizer", "abc"), "model")
+
     def test_batch_matches_sequential_scoring(self):
         model = Decoder(small_config())
         rows = [([1, 4, 9, 6, 2], 2, 0, 0, 7), ([1, 4, 3], 2, 0, 1, 1)]

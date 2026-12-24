@@ -8,7 +8,7 @@ import torch
 from torch.nn import functional as F
 
 from haru.profiles import load_profile
-from haru.reasoning_io import digest
+from haru.reasoning_io import digest, load_base
 from haru.runtime import atomic_json
 
 
@@ -69,6 +69,13 @@ def load_export(path, tok):
     return model
 
 
+def original_pilot(path, tokenizer, expected):
+    if digest(tokenizer) != expected:
+        raise ValueError("The question tokenizer does not match the original pilot")
+    model, _, _ = load_base(load_profile("sora"), path, tokenizer)
+    return model
+
+
 def run(args):
     data = json.loads(args.questions.read_bytes())
     args.output.mkdir(parents=True, exist_ok=False)
@@ -76,7 +83,11 @@ def run(args):
         out = args.output / (path.parent.name + "-" + path.stem + ".json")
         if out.exists():
             raise FileExistsError(out)
-        model = load_export(path, data["tokenizer"]).to(args.device).eval()
+        if args.pilot_tokenizer:
+            model = original_pilot(path, args.pilot_tokenizer, data["tokenizer"])
+        else:
+            model = load_export(path, data["tokenizer"])
+        model = model.to(args.device).eval()
         results = {k: evaluate(model, t, k == "pairs") for k, t in data["tasks"].items()}
         atomic_json(out, dict(model=digest(path), questions=digest(args.questions), results=results))
         print(
@@ -92,5 +103,6 @@ if __name__ == "__main__":
     p.add_argument("models", type=Path, nargs="+")
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--questions", type=Path, required=True)
+    p.add_argument("--pilot-tokenizer", type=Path, help="Load original dense pilot files with this tokenizer")
     p.add_argument("--output", type=Path, required=True)
     run(p.parse_args())
