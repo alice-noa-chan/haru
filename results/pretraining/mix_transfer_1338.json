@@ -1,0 +1,93 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "seed": 1338,
+  "count": 128,
+  "selection_seed": 182,
+  "artifacts": {
+    "uniform": "96e1c0e72d9fca95b96edd3ffd357fa6089fab27d8562b07c3363ff644bb1ebd",
+    "enriched": "2800ce270480e4360cdbdc1c4a8ec286864029763536f1f429461533411f352e",
+    "protected": "44ff2bce0185463e911bb81f9efdc30569066135ae3b3dd8f81e46101bbe5b38"
+  },
+  "tasks": {
+    "ARC-Easy": {
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74",
+      "scores": {
+        "dense": {
+          "correct": 40,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "uniform": {
+          "correct": 40,
+          "changed": 1,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "enriched": {
+          "correct": 40,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "protected": {
+          "correct": 39,
+          "changed": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "enriched_vs_uniform": {
+          "correct": 40,
+          "changed": 1,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "piqa": {
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3",
+      "scores": {
+        "dense": {
+          "correct": 67,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "uniform": {
+          "correct": 69,
+          "changed": 2,
+          "fixes": 2,
+          "regressions": 0
+        },
+        "enriched": {
+          "correct": 68,
+          "changed": 1,
+          "fixes": 1,
+          "regressions": 0
+        },
+        "protected": {
+          "correct": 67,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "enriched_vs_uniform": {
+          "correct": 68,
+          "changed": 1,
+          "fixes": 0,
+          "regressions": 1
+        }
+      }
+    }
+  }
+}

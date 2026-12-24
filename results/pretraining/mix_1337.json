@@ -1,0 +1,102 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "seed": 1337,
+  "updates": 48,
+  "batch": 2,
+  "tokens": 24576,
+  "validation": {
+    "random": {
+      "rows": 32,
+      "sha256": "48f479d53e5a33baad7d6cf73ad99186f85b26af9f04bc29fc248d4ccb405c97",
+      "nll": 3.624677635729313
+    },
+    "science": {
+      "rows": 32,
+      "sha256": "d6dc1240f427ab1a425fd46072f8f2461e598c7e2efaca5ae08839bbd54b5624",
+      "nll": 3.4168194755911827
+    },
+    "procedure": {
+      "rows": 32,
+      "sha256": "1e0ca78f31ed244e2a98c160756554a449cd925f90a956c8402d43966da63535",
+      "nll": 3.3564478531479836
+    }
+  },
+  "arms": {
+    "uniform": {
+      "order": "b108e208c4e98d894cb738fc648e9372cae9acdd6ba20aac26f8bc626f0cce80",
+      "results": {
+        "random": {
+          "nll": 3.6236001923680305,
+          "delta": -0.0010774433612823486,
+          "better": 19,
+          "paired_se": 0.0005407731262808381
+        },
+        "science": {
+          "nll": 3.4148284196853638,
+          "delta": -0.001991055905818939,
+          "better": 24,
+          "paired_se": 0.0005546007821480517
+        },
+        "procedure": {
+          "nll": 3.3546671345829964,
+          "delta": -0.0017807185649871826,
+          "better": 24,
+          "paired_se": 0.00042745499875802444
+        }
+      }
+    },
+    "enriched": {
+      "order": "f90ea41d923db58faae576d1c3482083a273dd6416be1caa08f9c6cc13149bb5",
+      "results": {
+        "random": {
+          "nll": 3.623500868678093,
+          "delta": -0.0011767670512199402,
+          "better": 22,
+          "paired_se": 0.0005149782085522327
+        },
+        "science": {
+          "nll": 3.4135147407650948,
+          "delta": -0.0033047348260879517,
+          "better": 23,
+          "paired_se": 0.0006667187789696578
+        },
+        "procedure": {
+          "nll": 3.353861078619957,
+          "delta": -0.002586774528026581,
+          "better": 27,
+          "paired_se": 0.0005269435376224223
+        }
+      }
+    }
+  },
+  "enriched_vs_uniform": {
+    "random": {
+      "nll": 3.623500868678093,
+      "delta": -9.932368993759155e-05,
+      "better": 15,
+      "paired_se": 0.0004405219109372387
+    },
+    "science": {
+      "nll": 3.4135147407650948,
+      "delta": -0.0013136789202690125,
+      "better": 20,
+      "paired_se": 0.00046011529281715635
+    },
+    "procedure": {
+      "nll": 3.353861078619957,
+      "delta": -0.0008060559630393982,
+      "better": 21,
+      "paired_se": 0.0005042242873299443
+    }
+  }
+}
