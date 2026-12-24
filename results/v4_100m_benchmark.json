@@ -1,0 +1,75 @@
+{
+  "limit": null,
+  "context": 512,
+  "num_fewshot": 0,
+  "results": {
+    "arc_challenge": {
+      "alias": "arc_challenge",
+      "acc,none": 0.1757679180887372,
+      "acc_stderr,none": 0.011122850863120492,
+      "acc_norm,none": 0.2098976109215017,
+      "acc_norm_stderr,none": 0.011900548748047426
+    },
+    "arc_easy": {
+      "alias": "arc_easy",
+      "acc,none": 0.35058922558922556,
+      "acc_stderr,none": 0.009791003829831568,
+      "acc_norm,none": 0.3362794612794613,
+      "acc_norm_stderr,none": 0.009694178072725206
+    },
+    "hellaswag": {
+      "alias": "hellaswag",
+      "acc,none": 0.26797450707030473,
+      "acc_stderr,none": 0.00441999074191593,
+      "acc_norm,none": 0.2729535949014141,
+      "acc_norm_stderr,none": 0.004445667638734141
+    },
+    "piqa": {
+      "alias": "piqa",
+      "acc,none": 0.5647442872687704,
+      "acc_stderr,none": 0.011567608588759418,
+      "acc_norm,none": 0.5375408052230686,
+      "acc_norm_stderr,none": 0.011632896120570524
+    }
+  },
+  "n_samples": {
+    "piqa": {
+      "original": 1838,
+      "effective": 1838
+    },
+    "arc_challenge": {
+      "original": 1172,
+      "effective": 1172
+    },
+    "arc_easy": {
+      "original": 2376,
+      "effective": 2376
+    },
+    "hellaswag": {
+      "original": 10042,
+      "effective": 10042
+    }
+  },
+  "arm": "eleven-muon",
+  "seed": 1337,
+  "tokens": 100007936,
+  "model_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+  "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+  "comparison": {
+    "percentages": {
+      "hellaswag": 27.295359490141408,
+      "arc_easy": 33.62794612794613,
+      "arc_challenge": 20.989761092150168,
+      "piqa": 53.75408052230686
+    },
+    "target": 15.526,
+    "am4_needed_to_tie": 69.57538815513354,
+    "supplied_am4": null,
+    "index": null
+  },
+  "precision": "float32",
+  "batch_size": 16,
+  "device": "cpu",
+  "lm_eval": "0.4.9",
+  "transformers": "4.57.1"
+}
