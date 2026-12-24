@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 from haru.architecture.intervention import Decision, Proposal, before_review, distribution
+from haru.architecture.vocabulary import VocabReview, states
 from haru.gate_cache import combine, outcomes
 from haru.gate_confirm import ceilings, fit_weak, summarize
 from haru.gate_data import english_indices
@@ -17,26 +17,6 @@ from haru.reasoning_io import digest, load_base, load_sample
 from haru.runtime import atomic_json
 from haru.train_reasoning import unused_rows
 from haru.v4_pilot import read_rows, save_atomic
-
-
-class VocabReview(nn.Module):
-    def __init__(self, width):
-        super().__init__()
-        self.edit = nn.Sequential(nn.Linear(width, 64, bias=False), nn.SiLU(), nn.Linear(64, width, bias=False))
-        nn.init.zeros_(self.edit[-1].weight)
-
-    def forward(self, state, source, embedding):
-        delta = 0.35 * self.edit(source).tanh()
-        return F.linear(state + delta, embedding)
-
-
-def states(base, ids):
-    hidden, rope = base.embed(ids)
-    for i, block in enumerate(base.blocks, 1):
-        hidden = block(hidden, rope)
-        if i == len(base.blocks) // 2:
-            middle = F.rms_norm(hidden, (hidden.size(-1),))
-    return base.norm(hidden), middle
 
 
 @torch.no_grad()
