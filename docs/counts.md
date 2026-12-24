@@ -105,3 +105,26 @@ the harder test.
 Only full-vocabulary training produced any unrestricted pair success on
 unseen verbs, and only on one seed. None of these changes establishes
 general arithmetic reasoning or a public-task improvement.
+
+## Wording and loss weight follow-up
+
+We repeated the absolute arm and reproduced its English losses, all
+five original count tests and every public prediction on both seeds.
+The [1337](../results/counts/varied_1337.json) and
+[1338](../results/counts/varied_1338.json) files include the new
+marble questions. Each entry below gives both seeds in that order.
+For each count test, the model had to predict both answers in the
+pair over its full vocabulary. Each count test has 56 pairs per seed.
+
+| Practice | Familiar verbs | Unseen verbs | Marbles | English NLL change vs uniform | Public correct out of 1,152 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, 0.025 | 5 / 0 | 1 / 0 | 0 / 0 | +0.001055 / +0.001292 | 385 / 390 |
+| Original, 0.1 | 37 / 33 | 4 / 4 | 0 / 0 | +0.004396 / +0.004444 | 390 / 392 |
+| Varied, 0.025 | 1 / 0 | 0 / 1 | 2 / 0 | +0.001361 / +0.001294 | 387 / 388 |
+| Varied, 0.1 | 18 / 12 | 0 / 6 | 0 / 0 | +0.004702 / +0.004681 | 391 / 386 |
+
+Increasing the weight helped on familiar wording. That advantage
+disappeared on the marble questions. No arm solved a single unrestricted
+pair with digits or a change of two. All eight runs increased ordinary
+English loss compared with the uniform control. Leave the extra count
+loss off and keep the unseen actions as a check on future methods.
