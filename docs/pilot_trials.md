@@ -130,6 +130,24 @@ already informed this design. The three object tasks provide a new
 check of transfer. Report every arm and keep the dense default if
 transfer fails on the reversed order or ordinary language degrades.
 
+## Word order and abstention
+
+Run `python -m haru.order_trial --data runs/haru4-data/clean --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --output runs/order-1337` for both base seeds.
+
+Allow six neighbors in each direction within the visible prefix.
+The varied arm keeps the original six practice forms. The mixed arm
+replaces half the groups with examples in which the place appears
+before the name. The crossed diagnostic puts the two directions in a
+single paragraph. This wording and its role and object combinations
+are separate from practice.
+
+Score each trained reader at its original strength and with a confidence
+cutoff. Set the cutoff to the 99th percentile of maximum source weights
+on 512 unused training prefixes. Do not use labels or validation scores
+to set it. Score ordinary English on the next 512 validation prefixes
+after the previous study. A cutoff can reduce false edits while losing
+useful answers. Count both effects before considering deployment.
+
 ## Haru story padding
 
 ```sh

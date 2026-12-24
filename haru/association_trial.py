@@ -38,8 +38,8 @@ class Features(NamedTuple):
         return Features(*(t[index] for t in self))
 
 
-def prepare(table, batch):
-    return Features(*evidence(table, batch.ids, batch.last), batch.ids, batch.draft, batch.targets)
+def prepare(table, batch, *, right=3):
+    return Features(*evidence(table, batch.ids, batch.last, right=right), batch.ids, batch.draft, batch.targets)
 
 
 def read(head, features, repeats):
@@ -50,7 +50,7 @@ def read(head, features, repeats):
 
 def fit(batch, replay, repeats, protect, epochs=16):
     torch.manual_seed(731)
-    head = AssociationHead()
+    head = AssociationHead(right=batch.windows.size(-1) - 7)
     optimizer = torch.optim.AdamW(head.parameters(), lr=0.01)
     order = torch.Generator().manual_seed(48)
     for _ in range(epochs):
