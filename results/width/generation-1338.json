@@ -1,0 +1,17 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "trial": "af0bf4cb79bc7c843c652b398be04b2454ffe354b111bf5ab5134cbecd0e2401",
+  "duel": "0be68d95f4f1b0b7931f2451f4495ff75e231919cd031ecf240962252267ab59",
+  "prompts": "6081812a11facd9e2b6d128c6ba38c043cd4d2cbfc9f2cd35f30ee8c13b2dfc3",
+  "results": {
+    "dense": {"changed": 0, "tokens": 256, "repeated": 0, "total": 208, "more": 0, "less": 0, "per_prompt": [[0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]},
+    "combined_16": {"changed": 13, "tokens": 256, "repeated": 5, "total": 208, "more": 2, "less": 0, "per_prompt": [[0, 13], [3, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [2, 13], [0, 13], [0, 13], [0, 13]]},
+    "combined_32": {"changed": 13, "tokens": 256, "repeated": 5, "total": 208, "more": 2, "less": 0, "per_prompt": [[0, 13], [3, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [2, 13], [0, 13], [0, 13], [0, 13]]},
+    "pair": {"changed": 10, "tokens": 256, "repeated": 7, "total": 208, "more": 2, "less": 0, "per_prompt": [[0, 13], [3, 13], [4, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]},
+    "merged": {"changed": 13, "tokens": 256, "repeated": 3, "total": 208, "more": 1, "less": 0, "per_prompt": [[0, 13], [3, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]}
+  }
+}

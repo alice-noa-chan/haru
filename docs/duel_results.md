@@ -50,3 +50,49 @@ between context alone and context plus earlier layers changed net
 correct counts by +11 / +11. The layer contribution was smaller
 than the changes caused by context, and it did not protect first
 occurrences consistently.
+
+## Public questions
+
+We verified that all dense and wide results matched the earlier
+width study on these questions. The first sample is recorded for
+[1337](../results/width/duel-public-1337.json) and
+[1338](../results/width/duel-public-1338.json). See the other
+sample for [1337](../results/width/duel-replication-1337.json) and
+[1338](../results/width/duel-replication-1338.json).
+
+| Policy | First 512 | Other 640 | Total out of 1,152 |
+| --- | ---: | ---: | ---: |
+| Dense | 167 / 167 | 221 / 229 | 388 / 396 |
+| Wide reviewer | 167 / 162 | 221 / 226 | 388 / 388 |
+| Pair using draft statistics | 168 / 164 | 220 / 227 | 388 / 391 |
+| Pair adding context | 169 / 165 | 220 / 228 | 389 / 393 |
+| Pair adding context and layers | 169 / 165 | 219 / 225 | 388 / 390 |
+| Pair merged with wide review | 167 / 160 | 218 / 225 | 385 / 385 |
+
+The main pair fixed 7 / 4 answers and lost 7 / 10. It improved
+the first sample on one seed. That gain disappeared on the next
+sample. Combining the two reviewers reduced accuracy on both seeds.
+
+## Repetition in greedy continuations
+
+The [generation comparison](duel.md#generate-with-a-fitted-head)
+used the same 16 prompts as the earlier studies. The dense counts
+and prompt hashes matched for both seeds. Every policy generated
+256 tokens with 208 four-token spans. See the per-prompt results
+for [1337](../results/width/generation-1337.json) and
+[1338](../results/width/generation-1338.json).
+
+| Policy | Continuations changed from dense | Repeated spans |
+| --- | ---: | ---: |
+| Dense | 0 / 0 | 6 / 0 |
+| Combined 16 | 11 / 13 | 7 / 5 |
+| Combined 32 | 11 / 13 | 7 / 5 |
+| Pair | 4 / 10 | 4 / 7 |
+| Merged | 8 / 13 | 4 / 3 |
+
+The pair reduced repetition on one seed and increased it on the
+other. At most two prompts per seed changed their repetition count.
+Keep dense as the default. The next priority is to improve what
+the backbone learns during training. These small post-training
+edits have yet to deliver reliable gains on public questions.
+The local samples do not provide a leaderboard rank.
