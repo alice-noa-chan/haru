@@ -50,3 +50,16 @@ the peer. A separate contrast experiment also allows moving 25% away
 from it. The gate estimates the gain in target log probability from
 each action. The draft has gain zero. If no allowed gain is positive,
 keep the draft. The final distribution uses the entire vocabulary.
+
+## Fit the decision
+
+```sh
+python -m haru.peer_decision --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/peer-lab/1337
+```
+
+Use the next 256 unused training windows after the 1,024 peer windows.
+Allocate equal numbers to each positive depth. Compute the realized
+change in log probability for each direction using the true next token.
+Fit expected gains with squared error for six shuffled epochs. The gate
+never receives the correct token as an input. Save the peer hash with
+the decision weights to prevent mixing incompatible checkpoints.
