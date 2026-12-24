@@ -42,3 +42,27 @@ Each named training run checks the data profile and all three file hashes.
 Only the original filtered Sora pilot is recognized by hashes without a
 profile label. New weights store the model identity in the checkpoint.
 The commands above are short pilot examples. No full training run is scheduled.
+
+## Optional reasoning
+
+Both 20M profiles keep all 11 dense blocks. The optional module adds
+241,985 weights for a total of 19,600,513. One set of weights supports
+all five budgets. The budget counts extra passes before the last two blocks.
+
+| Effort | none | low | medium | high | xhigh |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Extra passes | 0 | 1 | 2 | 4 | 8 |
+
+- `none` calls the original decoder directly.
+- `loop` reuses block 9 with a learned vector for each pass.
+- `hunsu` gives an independent 128-wide causal block the same input
+  as block 9. It can revisit its opinion using the original evidence.
+- `hybrid` compares the repeated block and the independent opinion.
+
+A gate compares the proposals at each token. The correction is bounded
+by a quarter of the current state's RMS per coordinate. Only the final
+state goes through the last two blocks during normal inference.
+With adaptive stopping, a gate probability at or below 0.5 freezes
+that position. The batch can exit once every position has stopped.
+The implementation still computes complete windows while any token
+is active. More passes alone do not establish better reasoning.

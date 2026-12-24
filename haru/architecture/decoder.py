@@ -89,9 +89,7 @@ class Decoder(nn.Module):
             x = x[positions]
         return F.linear(self.norm(x), self.embedding.weight)
 
-    def forward(self, ids, *, bypass=False, compare=False, positions=None):
-        if compare and (bypass or self.cfg.mode != "hunsu"):
-            raise ValueError("Only an active Hunsu path can return a comparison")
+    def embed(self, ids):
         length = ids.size(1)
         if not 0 < length <= self.cfg.context:
             raise ValueError("Invalid input length")
@@ -100,6 +98,12 @@ class Decoder(nn.Module):
             x = x + self.mix_previous.tanh() * F.pad(x[:, :-1], (0, 0, 1, 0))
         dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
         rope = (self.cos[:length].to(dtype), self.sin[:length].to(dtype))
+        return x, rope
+
+    def forward(self, ids, *, bypass=False, compare=False, positions=None):
+        if compare and (bypass or self.cfg.mode != "hunsu"):
+            raise ValueError("Only an active Hunsu path can return a comparison")
+        x, rope = self.embed(ids)
         first_value = None
         anchors = []
         stem = self.cfg.layers - 4
