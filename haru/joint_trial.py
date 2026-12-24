@@ -34,17 +34,25 @@ def make_arm(initial, arm, seed):
     return base if arm == "dense" else JointReview(base, arm)
 
 
-def fit(model, rows, order, lr):
+def rate_scale(step, steps, decay_after=None):
+    if decay_after is not None and not 8 <= decay_after < steps:
+        raise ValueError("Start decay after warmup and before the last update")
+    if decay_after is not None and step > decay_after:
+        return 1 - 0.9 * (step - decay_after) / (steps - decay_after)
+    return min(1, step / 8)
+
+
+def fit(model, rows, order, lr, *, weight_decay=0.01, decay_after=None):
     base = model.base if isinstance(model, JointReview) else model
     groups = [dict(params=base.parameters(), peak=lr)]
     if isinstance(model, JointReview):
         groups.append(dict(params=model.reader.parameters(), peak=0.002))
-    optimizer = torch.optim.AdamW(groups, betas=(0.9, 0.95))
+    optimizer = torch.optim.AdamW(groups, betas=(0.9, 0.95), weight_decay=weight_decay)
     losses = []
     model.train()
     for i, indices in enumerate(order):
         for group in optimizer.param_groups:
-            group["lr"] = group["peak"] * min(1, (i + 1) / 8)
+            group["lr"] = group["peak"] * rate_scale(i + 1, len(order), decay_after)
         batch = torch.as_tensor(rows[indices], dtype=torch.long)
         optimizer.zero_grad(set_to_none=True)
         pred = model(batch[:, :-1])

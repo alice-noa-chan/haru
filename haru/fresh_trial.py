@@ -16,6 +16,12 @@ from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows, save_atomic, verify_sample
 
 ARMS = ("half", "fresh")
+VARIANTS = {
+    "stronger_decay": dict(weight_decay=0.1),
+    "dropout": dict(dropout=0.05),
+    "early_ramp": dict(decay_after=8),
+    "late_ramp": dict(decay_after=24),
+}
 
 
 def sources(args):
@@ -80,6 +86,18 @@ def prepare(args):
     return base, meta, record, extra, tables, schedules, context
 
 
+def fit_variant(model, rows, order, lr, *, dropout=0.0, **optimizer):
+    # Apply dropout to the normalized hidden states only while fitting.
+    norm = model.norm
+    if dropout:
+        model.norm = torch.nn.Sequential(norm, torch.nn.Dropout(dropout))
+    try:
+        return fit(model, rows, order, lr, **optimizer)
+    finally:
+        if dropout:
+            model.norm = norm
+
+
 def train(base, context, tables, schedule, folder, name):
     settings = context["settings"]
     if folder.exists():
@@ -88,11 +106,14 @@ def train(base, context, tables, schedule, folder, name):
     model = make_arm(base, "dense", settings["seed"])
     order = np.arange(len(rows)).reshape(settings["steps"], settings["batch"])
     print(settings["seed"], name, flush=True)
-    losses = fit(model, rows, order, settings["base_lr"])
+    options = VARIANTS.get(name, {})
+    losses = fit_variant(model, rows, order, settings["base_lr"], **options)
     if not all(map(math.isfinite, losses)):
         raise ValueError("Non-finite training loss")
     folder.mkdir(parents=True, exist_ok=False)
     info = dict(**context, arm=name, schedule=checksum(schedule))
+    if options:
+        info["options"] = options
     path = folder / "model.pt"
     save_atomic(path, dict(info=info, model=model.state_dict()))
     atomic_json(folder / "train.json", dict(info=info, losses=losses, sha256=digest(path)))
@@ -107,8 +128,9 @@ def parser(description):
 
 if __name__ == "__main__":
     p = parser(__doc__)
-    p.add_argument("--arms", choices=ARMS, nargs="+", default=ARMS)
+    p.add_argument("--arms", choices=(*ARMS, *VARIANTS), nargs="+", default=ARMS)
     args = p.parse_args()
     base, _, _, _, tables, schedules, context = prepare(args)
     for arm in args.arms:
-        train(base, context, tables, schedules[arm], args.output / arm, arm)
+        schedule = schedules["half" if arm in VARIANTS else arm]
+        train(base, context, tables, schedule, args.output / arm, arm)

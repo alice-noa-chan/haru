@@ -53,3 +53,26 @@ skipped rows come from different source distributions for the
 two endpoints. Use the common validation panels for ranking.
 Validation deltas use the dense continuation as their reference.
 Paired errors treat windows as the sampling unit.
+
+## Isolate regularization and learning rate
+
+Keep the half schedule fixed for this comparison, regardless of
+which mix wins. Add the following options to the training command
+for each seed. Each name starts an independent run.
+
+```sh
+--arms stronger_decay dropout early_ramp late_ramp
+```
+
+| Run | One change from half |
+| --- | --- |
+| stronger_decay | Raise AdamW weight decay from 0.01 to 0.1 on the same parameters. |
+| dropout | Drop 5% of the normalized hidden features before the tied projection during training. |
+| early_ramp | Reduce the learning rate linearly after update 8, ending at 10% of peak. |
+| late_ramp | Start the same reduction after update 24. |
+
+The first eight steps still warm up to the peak. All runs export
+ordinary dense weights. The learning rate changes also reduce
+the total step size, so differences can reflect weaker fitting.
+Use the same per-seed thresholds as above with half as the control.
+A smaller training gain alone does not establish better transfer.
