@@ -92,3 +92,37 @@ are from the [previous development comparison](domain.md). The
 [option predictions](../results/schedules/longer_scores.json) are
 bound to the exported model hashes. These models started from random
 weights and are much earlier in training than the 100M-token pilots.
+
+## Changing the two learning rates
+
+The best short run increased the AdamW rate for the tied embedding and
+normalization weights to 0.0012. The hidden matrices kept Muon at 0.01.
+All four combinations trained for 128 updates on the original screen
+rows. See the [additional runs](../results/schedules/rates.json) and
+[original controls](../results/schedules/screen.json).
+
+| AdamW rate | Muon rate | NLL, 1337 / 1338 | Correct, 1337 / 1338 | Seconds, 1337 / 1338 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.0008 | 0.010 | 5.894355 / 5.891299 | 2,168 / 2,143 | 21.88 / 22.09 |
+| 0.0012 | 0.010 | 5.834747 / 5.817915 | 2,176 / 2,204 | 21.85 / 22.29 |
+| 0.0008 | 0.015 | 5.955558 / 5.949798 | 2,136 / 2,083 | 22.36 / 22.39 |
+| 0.0012 | 0.015 | 5.880314 / 5.870895 | 2,131 / 2,138 | 22.30 / 22.18 |
+
+Raising only the AdamW rate reduced loss by 0.059608 and 0.073385.
+The paired standard errors were 0.006304 and 0.007051. Increasing only
+the Muon rate raised loss by 0.061204 and 0.058499.
+
+With AdamW alone at 0.0008, 224 updates consumed 917,504 targets in
+21.25 and 21.37 seconds. Loss was 5.850184 and 5.836866. Top-1 counts
+were 2,083 and 2,097. This was a better loss than the original Muon
+control in similar time but required 75% more data. The higher AdamW
+rate combined with Muon still had the lowest loss at this duration.
+These times include the three evaluations and exclude setup and saving.
+
+## Restart verification
+
+In the [T4 restart test](../results/schedules/restart.json), the original
+named Sora pilot completed eight updates on 131,072 targets. A second
+run stopped at four updates and resumed in a fresh process. All 90 model
+tensors matched exactly. Both runs ended with validation NLL 7.756500.
+This checks the existing pilot's resume path with FP16 and both optimizers.

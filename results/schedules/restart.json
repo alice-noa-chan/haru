@@ -1,0 +1,68 @@
+{
+  "tensors": 90,
+  "changed": [],
+  "max_error": 0.0,
+  "identity": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 11,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 976,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "hashes": {
+      "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+      "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+      "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "order": "e751770af232608dc493df8925c751c7158a412de2a5300bfce68dff2c84efc1",
+    "batch": 64,
+    "updates": 8,
+    "lr": 0.0008,
+    "muon_lr": 0.01,
+    "review_every": 0,
+    "warmup": 40,
+    "seed": 1337,
+    "backend": "efficient",
+    "eval_rows": 64,
+    "precision": "torch.float16",
+    "torch": "2.14.1+cu130",
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "pad_id": -100
+  },
+  "completed": 8,
+  "interrupted_at": 4,
+  "full": {
+    "initial_nll": 9.095361709594727,
+    "final_nll": 7.756499767303467,
+    "parameters": 19358528,
+    "tokens": 131072,
+    "device": "Tesla T4"
+  },
+  "split": {
+    "initial_nll": 9.095361709594727,
+    "final_nll": 7.756499767303467,
+    "parameters": 19358528,
+    "tokens": 131072,
+    "device": "Tesla T4"
+  }
+}
