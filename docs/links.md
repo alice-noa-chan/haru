@@ -20,10 +20,10 @@ links visible at the prediction position can participate.
 | high | 4 |
 | xhigh | 8 |
 
-Keep the original logits unless the most likely completed answer has
-more than half the mass and exceeds the draft's top probability. Otherwise
-mix the completed answers with the draft, assigning all remaining mass
-to the draft. The threshold is fixed. Learning controls the source,
+Mix the completed answers with the draft only if the most likely
+completed answer has more than half the mass and exceeds the draft's
+top probability. Assign all remaining mass to the draft. If either
+check fails, keep the original logits. Learning controls the source,
 the question and the probability of another step. The reader can skip
 requests that cannot reach the threshold. It never changes dense weights.
 
@@ -174,6 +174,15 @@ graphs with "has a long bridge to" and "has no long bridge to". The only
 change between the two versions of each fact is "a" versus "no".
 Count correct pairs on the affirmative set and false interventions
 on the negative set before choosing a reader.
+
+Run these commands from the repository root to train the last variant
+in a new directory and try a two-link question. For a saved run,
+skip training and point `--links` at its `reader.pt` file.
+
+```sh
+python -m haru.link_train --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/links-lab/longer-1337 --seed 910 --route --varied --robust --kind span --longer
+python -m haru.inference --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --links runs/links-lab/longer-1337/reader.pt --effort medium --max-new-tokens 1 --prompt "Routes: red leads to blue. blue leads to gold. Start at red. The last stop is"
+```
 
 ## Replay affected public answers
 

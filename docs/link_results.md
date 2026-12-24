@@ -99,3 +99,28 @@ and the median of latency ratios paired by prompt.
 The dense medians ranged from 48.6 to 50.0 ms. These small differences
 can reflect timing noise. This measures one uncached prediction on this
 CPU. It cannot predict GPU throughput or the cost of long generation.
+
+## Training on longer statements and denials
+
+We kept the same span reader, training count and graph order. We
+expanded the pool of both affirmative and negative examples. See the
+[1337](../results/links/longer-1337.json) and
+[1338](../results/links/longer-1338.json) results. The bridge test used
+unseen graphs and phrases. We checked all 384 prompts with the Sora
+tokenizer. Each denial changes one token per fact from "a" to "no".
+
+| Measure at xhigh | Original span reader | With longer examples |
+| --- | ---: | ---: |
+| Has a long bridge to, correct pairs of 192 | 0 / 0 | 192 / 189 |
+| Has no long bridge to, overrides of 384 | 3 / 6 | 0 / 0 |
+| Has a direct road leading to, correct pairs of 192 | 0 / 18 | 192 / 167 |
+| Does not have a road to, overrides of 384 | 66 / 188 | 0 / 0 |
+| Marks the way to, correct pairs of 192 | 0 / 59 | 173 / 191 |
+
+On the bridge test, the new reader solved 0 / 0 pairs at none,
+32 / 31 at low, 64 / 62 at medium and 128 / 126 at high. At xhigh,
+it solved 64 / 63 of the 64 pairs with six or eight links. The longer
+road wording still caused trouble. Seed 1338 solved just 16 of 32
+eight-link pairs for that wording. All tested facts in each prompt
+share one relation, so these results leave mixed statements and denials
+untested. A zero override count means the dense prediction was preserved.
