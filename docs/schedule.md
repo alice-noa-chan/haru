@@ -146,3 +146,20 @@ from the same historical validation split.
 ```sh
 python -m haru.frequency_probe --data clean --plan plan-1337.json --output probe.json longer-1337/dense.pt longer-1337/cosine.pt ratecheck-1337/dense.pt
 ```
+
+## Check the original pilot batch size
+
+Both longer runs improved by more than 0.05 at 0.0012. Test that rate
+with the original batch size of 64. Use the normal Sora command. Limit
+each run to 320 updates. Keep the pilot's 40 warmup steps, hidden rate
+of 0.01, sample and seed. Use the first 1,024 validation rows. Compare
+with the recorded step-320 loss in each original 100M-token checkpoint.
+Verify the first 20,480 training row IDs by replaying the original
+shuffle. The original pilots have longer schedules, but their rate stays
+constant after warmup. Neither schedule depends on the final update
+count after warmup. This is a historical comparison on a previously
+used sample. We do not have paired per-window losses for the old run.
+
+```sh
+python -m haru.v4_pilot --profile sora --data clean --output pilot-rate-1337 --seed 1337 --device cuda --batch 64 --updates 320 --warmup 40 --eval-rows 1024 --muon-lr 0.01 --lr 0.0012
+```
