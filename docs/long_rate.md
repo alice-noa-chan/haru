@@ -95,3 +95,23 @@ windows. The mean change was -0.008242 with paired standard error
 at 0.022967, but 55 fewer correct top predictions. The total number
 of correct predictions fell by nine. No matching intermediate weights
 were available for the historical seed 1338.
+
+## Public controls from the original 100M-token models
+
+A local check with eight questions per task gave identical metrics in
+direct and cached modes. We then used the full 15,428 questions. All
+four normalized accuracy counts on seed 1337 matched the
+[previous CPU evaluation](../results/v4_100m_benchmark.json) exactly.
+We used LM Evaluation Harness 0.4.9 with no examples in the prompt and
+scored batches of 16 answers on the T4 in FP32.
+
+| Task | Questions | Correct, [1337](../results/long_rate/old-1337.json) | Correct, [1338](../results/long_rate/old-1338.json) |
+| --- | ---: | ---: | ---: |
+| HellaSwag | 10,042 | 2,741 | 2,686 |
+| ARC-Easy | 2,376 | 799 | 789 |
+| ARC-Challenge | 1,172 | 246 | 253 |
+| PIQA | 1,838 | 988 | 988 |
+
+These are public benchmark splits. Some questions have appeared in
+earlier development samples. We compare all final checkpoints without
+selecting a model on individual questions.
