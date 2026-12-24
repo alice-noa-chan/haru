@@ -52,3 +52,18 @@ least 0.01 lower final mean loss against dense on both seeds and
 both validation slices before promoting an objective. Record block
 seven's own next-token loss separately. Better intermediate
 predictions alone do not meet the requirement.
+
+## Evaluate the output and the intermediate layer
+
+```sh
+python -m haru.aux_eval --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-continue-1337 --output runs/aux-lab/1337
+```
+
+Use validation shuffle 671 at offsets 7808 through 7935, divided
+into two slices of 64 windows. All scores use next-token labels
+even for the future arm. Measure the ordinary dense output and
+the block-seven prediction against the matching control. For the
+revisit checkpoint also measure its second prediction and the
+effect of passing that prediction's state into block eight.
+The injected path is a diagnostic. It uses an extra block call
+and differs from the main path seen during training.
