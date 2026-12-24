@@ -67,3 +67,17 @@ Use seed 911 for both versions on base 1338. Compare the local and
 route objectives within each seed. Training uses synthetic facts and
 intermediate labels. This measures supervised transfer to longer paths.
 It does not establish that the original dense model learned to reason.
+
+## Compare both readers without retraining
+
+```sh
+python -m haru.link_eval --base eleven-muon-1337/model.pt --tokenizer clean/tokenizer.json --local local-1337/reader.pt --route route-1337/reader.pt --output chains-1337.json
+```
+
+Score 32 pairs at each length and wording. Count complete pairs and
+individual correct answers. A fix turns a wrong top prediction into
+the right one. A loss does the reverse. For missing sources count any
+change to the dense top prediction as an override. Each reader scores
+all efforts using the same frozen weights and intermediate states.
+The main transfer test uses six and eight links with new names, then
+checks whether the result survives the wording changes.
