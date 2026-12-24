@@ -28,3 +28,27 @@ output. Add 75% of the first and 25% of the second to the anchor.
 Only the extra loss reads this result. The main branch continues
 with the first output. An optional evaluation can also feed the
 refinement into block eight to test the cost of changing inference.
+
+## Continue the two 100M-token pilots
+
+Set `OMP_NUM_THREADS=4` and `MKL_NUM_THREADS=4` to match the
+[existing dense controls](joint_results.md). Then run the following
+command and repeat with 1338 in all three paths.
+
+```sh
+python -m haru.aux_train --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-continue-1337 --output runs/aux-lab/1337
+```
+
+Use 48 updates of two windows, an eight-step warmup and AdamW at
+0.00005. Each run trains on 24,576 main targets and reuses 24,480
+of those targets for its extra loss. Do not count them as new text.
+Check the control file, shuffle, software version, initial loss and
+CPU thread count. Select individual arms with `--arms` if needed.
+
+The main comparison is early supervision against continued dense.
+The second comparison asks whether revisiting the block improves
+over early supervision. Also check the two-step target. Require at
+least 0.01 lower final mean loss against dense on both seeds and
+both validation slices before promoting an objective. Record block
+seven's own next-token loss separately. Better intermediate
+predictions alone do not meet the requirement.

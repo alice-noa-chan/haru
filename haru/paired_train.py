@@ -18,15 +18,15 @@ from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows, save_atomic
 
 
-def verify_control(root, identity, binding, order):
+def verify_control(root, identity, binding, order, *, plan="scratch"):
     report = json.loads((root / "train.json").read_bytes())
     settings = report["settings"]
-    _, steps, lr = PLANS["scratch"]
+    _, steps, lr = PLANS[plan]
     expected = dict(
         binding=binding,
         seed=identity["seed"],
         order=checksum(order),
-        plan="scratch",
+        plan=plan,
         steps=steps,
         batch=2,
         targets=steps * 2 * 256,
@@ -35,7 +35,7 @@ def verify_control(root, identity, binding, order):
         torch=str(torch.__version__),
     )
     if any(settings.get(k) != v for k, v in expected.items()):
-        raise ValueError("Use the original matching scratch run")
+        raise ValueError(f"Use the original matching {plan} run")
     control = report["results"]["dense"]
     if digest(root / "dense.pt") != control["sha256"] or len(control["losses"]) != steps:
         raise ValueError("Dense control changed")
