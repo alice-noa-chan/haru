@@ -48,3 +48,17 @@ ranks fixed. It isolates the effect of letting the extra candidates
 move. Report loss differences and paired standard errors across
 windows. Count how often a rank from 17 through 32 wins and how
 often that winner matches the target.
+
+## Check multiple-choice transfer
+
+```sh
+python -m haru.width_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/width-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Add `--replicate` to score the second sample of 640 questions after
+the first 512. Keep the fitted heads fixed. Sum each option's token
+log probabilities and divide by its character count. The results
+compare every policy with dense. Paired counts compare combined 32
+with combined 16, restricted 32 with combined 32, and split 32 with
+combined 32. Count a token score change only when the target's log
+probability moves. A new score can still leave the answer unchanged.
