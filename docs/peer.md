@@ -63,3 +63,15 @@ change in log probability for each direction using the true next token.
 Fit expected gains with squared error for six shuffled epochs. The gate
 never receives the correct token as an input. Save the peer hash with
 the decision weights to prevent mixing incompatible checkpoints.
+
+## Generate with the peer
+
+```sh
+python -m haru.inference --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --peer runs/peer-lab/1337 --effort medium --max-new-tokens 12 --prompt "The scientists used a telescope to study the"
+```
+
+The folder must contain `repeat.pt` and its matching `decision.pt`.
+Use none for original dense generation. Low, medium, high and xhigh
+run one, two, four and eight peer passes. The CLI uses the keep-or-accept
+gate. Contrast is an evaluation control. The peer cannot run with
+another optional reviewer.

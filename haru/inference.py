@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 from haru.architecture.reasoning import EFFORTS, PATHS
 from haru.architecture.recurrence import ContextDecoder
 from haru.profiles import PILOTS, load_profile
-from haru.reasoning_io import load_base, load_head, load_reader, load_review
+from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_reader, load_review
 
 
 def generation_precision(device):
@@ -51,6 +51,17 @@ def add_review_options(parser):
 
 
 def review_options(parser, args):
+    if getattr(args, "peer", None):
+        if (
+            args.profile != "sora"
+            or args.review
+            or getattr(args, "context_head", None)
+            or getattr(args, "links", None)
+            or args.adaptive
+            or args.path != "hybrid"
+        ):
+            parser.error("Use --peer with Sora and one effort setting")
+        return dict(effort=args.effort)
     if getattr(args, "context_head", None):
         if (
             args.profile != "sora"
@@ -80,6 +91,7 @@ def main():
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
     add_review_options(parser)
+    parser.add_argument("--peer", type=Path, help="Folder containing the recurrent peer and its decision weights")
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
@@ -90,6 +102,8 @@ def main():
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
     model = base
+    if args.peer:
+        model = load_peer_decoder(base, binding, args.peer)
     if args.review:
         model = load_review(base, binding, args.review)
     if args.links:

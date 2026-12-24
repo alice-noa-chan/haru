@@ -3,10 +3,10 @@
 import torch
 from torch.nn import functional as F
 
-from haru.architecture.peer import Peer, project, shared_prefix
+from haru.architecture.peer import project, shared_prefix
 from haru.architecture.peer_gate import PeerDecoder, PeerGate, statistics
 from haru.peer_fit import parser, training_windows
-from haru.reasoning_io import digest
+from haru.reasoning_io import digest, load_peer
 from haru.runtime import atomic_json
 from haru.v4_pilot import save_atomic
 
@@ -48,22 +48,12 @@ def fit(inputs, targets):
     return gate.eval()
 
 
-def read_peer(base, binding, root, mode, *, channels=192):
-    path = root / f"{mode}.pt"
-    state = torch.load(path, map_location="cpu", weights_only=True)
-    if state["binding"] != binding or state["mode"] != mode:
-        raise ValueError("Peer mode or base checkpoint mismatch")
-    peer = Peer(base, channels=channels)
-    peer.load_state_dict(state["peer"])
-    return peer.eval().requires_grad_(False)
-
-
 def run(args):
     path = args.output / "decision.pt"
     if path.exists() or (args.output / "decision.json").exists():
         raise FileExistsError(path)
     base, binding, windows, order = training_windows(args.base, args.data, 1024, 256)
-    peer = read_peer(base, binding, args.output, "repeat")
+    peer = load_peer(base, binding, args.output, "repeat")
     inputs, targets = examples(base, peer, windows)
     gate = fit(inputs, targets)
     model = PeerDecoder(base, peer, gate)

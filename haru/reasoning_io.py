@@ -7,6 +7,8 @@ from dataclasses import asdict
 import torch
 
 from haru.architecture.links import LinkDecoder
+from haru.architecture.peer import Peer
+from haru.architecture.peer_gate import PeerDecoder, PeerGate
 from haru.architecture.reasoning import ReasoningDecoder
 from haru.architecture.recurrence import ContextReview
 from haru.profiles import SORA_PILOT, verify_profile_data
@@ -61,6 +63,28 @@ def load_head(path, binding):
     head = ContextReview(saved["source"])
     head.load_state_dict(saved["head"])
     return head.eval()
+
+
+def load_peer(base, binding, root, mode, *, channels=192):
+    if mode not in ("once", "repeat"):
+        raise ValueError("Unknown peer mode")
+    path = root / f"{mode}.pt"
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if state["binding"] != binding or state["mode"] != mode:
+        raise ValueError("Peer mode or base checkpoint mismatch")
+    peer = Peer(base, channels=channels)
+    peer.load_state_dict(state["peer"])
+    return peer.eval().requires_grad_(False)
+
+
+def load_peer_decoder(base, binding, root, *, channels=192):
+    decision = torch.load(root / "decision.pt", map_location="cpu", weights_only=True)
+    if decision["binding"] != binding or decision["peer_sha256"] != digest(root / "repeat.pt"):
+        raise ValueError("Decision needs the original peer, base and tokenizer")
+    peer = load_peer(base, binding, root, "repeat", channels=channels)
+    gate = PeerGate()
+    gate.load_state_dict(decision["gate"])
+    return PeerDecoder(base, peer, gate).eval()
 
 
 def load_reader(base, binding, path):
