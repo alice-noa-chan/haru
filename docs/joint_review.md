@@ -44,3 +44,17 @@ their own unedited state over the next 128 validation rows of shuffle
 on both seeds before considering a change to the default. Check the same
 640 development questions on the continued models. The scratch runs
 only measure early training dynamics.
+
+## Measure what changed
+
+```sh
+python -m haru.joint_eval --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --run runs/joint-continue-1337 --output runs/joint-continue-1337/english.json
+```
+
+Repeat for every training folder and its matching pilot. Score all 256
+targets per row. Compute the standard error of the mean loss difference
+over 128 paired windows. A name ending in `_off` uses the trained backbone
+with no edit. In `against_dense` compare every path with the independently
+trained dense control. In `against_own_draft` compare each reviewer with
+its own unedited prediction. For continuation also score the unchanged
+pilot so that a worse dense continuation cannot hide a loss of quality.
