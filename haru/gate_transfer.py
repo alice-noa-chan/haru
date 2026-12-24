@@ -116,7 +116,7 @@ def evaluate(base, reader, gates, tok, samples):
     return evaluate_batches(tok, samples, lambda rows: batch_scores(base, reader, gates, rows))
 
 
-def evaluate_batches(tok, samples, score):
+def evaluate_batches(tok, samples, score, *, references=None):
     rows = encode(tok, samples)
     scores, active = {}, {}
     tokens = 0
@@ -139,7 +139,12 @@ def evaluate_batches(tok, samples, score):
         name: dict(**compare(pred, predictions["dense"], gold), accepted=active[name])
         for name, pred in predictions.items()
     }
-    return dict(items=len(samples), answer_tokens=tokens, results=results)
+    report = dict(items=len(samples), answer_tokens=tokens, results=results)
+    if references:
+        report["paired"] = {
+            name: compare(predictions[name], predictions[reference], gold) for name, reference in references.items()
+        }
+    return report
 
 
 def load_models(args):

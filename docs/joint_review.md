@@ -58,3 +58,17 @@ with no edit. In `against_dense` compare every path with the independently
 trained dense control. In `against_own_draft` compare each reviewer with
 its own unedited prediction. For continuation also score the unchanged
 pilot so that a worse dense continuation cannot hide a loss of quality.
+
+## Check public tasks after continuation
+
+```sh
+python -m haru.joint_transfer --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --run runs/joint-continue-1337 --exclude runs/haru4-data/exclude --output runs/joint-continue-1337/public.json
+```
+
+Repeat for 1338. Use the previous 160 development questions per task and
+character-normalized answer scores. The output includes the original pilot
+and both trained backbones with the edit disabled. The results table uses
+the continued dense control. The paired table uses each reviewer's own
+draft and compares the continued dense model with the original pilot.
+The accepted count is the number of answer positions with the edit on.
+Use these data for diagnosis only. The samples have been evaluated before.
