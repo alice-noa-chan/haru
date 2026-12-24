@@ -39,3 +39,36 @@ Only after predicting do we compute losses and correctness at strengths
 0, 0.25, 0.5 and 1. These scale the logit change from the association
 reader. These fractions are independent of the recurrent effort setting.
 The cache is local and contains no model updates.
+
+## Intervention policies
+
+Run `python -m haru.gate_trial --cache runs/gate-1337 --output runs/decisions-1337`.
+Repeat for 1338. Use `--seed 997` in a new folder to repeat the decision
+fit with different initialization and batches. Each fit takes 320 steps.
+A mixed batch has 96 ordinary targets and 32 practice questions.
+
+| Policy | Information and supervision |
+| --- | --- |
+| miss | Predict a wrong dense top token |
+| stats | Linear model on 20 prediction and source statistics |
+| prior | Decide before consulting the reader, using only the dense state and eight statistics |
+| benefit | Compare both predictions and use the dense state |
+| natural | Train the risk policy only on ordinary text |
+| risk | Triple the weight of harmful proposals |
+| strength | Choose one of four strengths with twice the penalty on harm |
+
+For benefit labels add the reduction in negative log likelihood, clipped
+to four nats in either direction, to the change in top-1 correctness.
+A gain over 0.02 is positive. Weight labels by 0.1 plus absolute gain.
+The strength model favors smaller changes on near ties.
+
+Compare raw decisions at 0.5 and calibrated decisions. Choose cutoffs
+on separate examples. Allow at most 2% of calibration English positions
+to change strength, an average loss increase of 0.001 and at most two
+more regressions than fixes. Among eligible cutoffs maximize practice
+fixes minus twice the regressions on calibration questions. Break ties
+by unrestricted top-1 count, English loss and then higher cutoff.
+A policy that accepts nothing is a fallback and counts as no gain.
+The primary learned policy is risk. Compare it to dense, unconditional
+review, the previous confidence cutoff and the other learned policies.
+No benchmark items are used to fit the gates or choose cutoffs.
