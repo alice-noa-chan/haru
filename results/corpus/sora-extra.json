@@ -1,0 +1,22 @@
+{
+  "profile": "sora",
+  "vocab": 8192,
+  "length": 256,
+  "excluded_pilot": "0c4105b738a12ca1d377e85a33094d3f17b1244d52633b226d98284d3309a365",
+  "sources": ["9c380a30235c15584541fdf2644bd41a8dc0844fe978ea510537a455093d8464", "cca6375f21543d9d7760050736ff9b145f1e9ac836e1a47165a467afdac966bb"],
+  "valid": {
+    "windows": 12872,
+    "tokens": 3295232,
+    "source_windows": {"education": 11135, "june": 1737},
+    "seed": 671,
+    "order": "cff460205b593653bc775a2326770160f113d9c15c493db85fbe691edcee7ca0"
+  },
+  "train": {
+    "windows": 350364,
+    "tokens": 89693184,
+    "source_windows": {"education": 315144, "june": 35220},
+    "seed": 672,
+    "order": "ff9e984e930c53be7a8ca18fe11cb7b7e57721a8e1669c3a297e6c09641c43e6"
+  },
+  "sha256": {"train.bin": "d65955af604c73dd168f0dcd9365e431cdfb9298ff9e5f5f70f05a31a745794c", "valid.bin": "82a0c2528e00e7d362eb68c25e79df2cea60fc359cd938779318e6ec33081af9", "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"}
+}

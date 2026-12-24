@@ -23,3 +23,13 @@ windows. Keep the same host split and Sora tokenizer as the June
 sample. The old pilot split was based on document fingerprints.
 Hosts may therefore overlap with the old pilot. No additional Nuri
 stories, instruction examples or evaluation labels enter this corpus.
+
+## Local yield
+
+Of 74,658 selected documents, the filters excluded 1,110 for
+prompt overlap, 356 for duplicate or similar text and 61 for
+length. Another 5,224 contributed no new complete window. The
+[verified counts and hashes](../results/corpus/education-extra.json)
+cover 65,451 training documents and 2,456 validation documents.
+These contributed 80,676,864 training targets and 2,850,560
+validation targets to the [combined sample](extra_data.md).

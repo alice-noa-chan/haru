@@ -26,3 +26,23 @@ the amount of unique data.
 The June dates are collection dates. Neither the source scores nor
 the overlap checks guarantee that every passage is accurate, safe to
 publish or unrelated to every possible evaluation question.
+
+## Verified local build
+
+| Source | Training targets | Validation targets |
+| --- | ---: | ---: |
+| Local FineWeb-Edu | 80,676,864 | 2,850,560 |
+| June 2026 Ultra-FineWeb | 9,016,320 | 444,672 |
+| Combined | 89,693,184 | 3,295,232 |
+
+The [manifest](../results/corpus/sora-extra.json) records 350,364
+training windows and 12,872 validation windows. We verified the
+Sora loader, replayed both shuffles and compared every output row
+with its source. The new windows had no exact repeats within or
+across splits or against either original pilot split. The original
+training file itself had 22 repeated windows beyond the first
+occurrence. We left the original files unchanged.
+
+Keep `runs/sora-extra` local. Validation windows used to select
+models become development data. Reserve separate questions and
+unseen documents for the final check.
