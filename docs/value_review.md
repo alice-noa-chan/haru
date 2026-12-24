@@ -80,3 +80,21 @@ Compare all four efforts with dense and with the unguarded one-pass
 edit. In particular, check whether allowing a second pass at medium
 effort helps on both seeds and both question samples. The accepted
 count measures positions where the policy applied a nonzero edit.
+
+## Compare the same number of randomly placed passes
+
+```sh
+python -m haru.value_routing --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --source runs/candidate-lab/1337 --output runs/value-lab/1337
+```
+
+Hold earlier decisions fixed. For each window count how many eligible
+positions the rule chose for the next stage. Compare that choice with
+a uniform draw of the same size from those positions. Both policies
+can keep a better earlier edit. Compute the exact expected change in
+loss by multiplying the sum of all eligible changes by the fraction
+chosen. Divide by all targets in the window, including positions that
+stopped. The paired standard error uses differences across windows.
+
+This offline diagnostic evaluates even the skipped edits. It measures
+the value of choosing where to spend the same number of passes. It
+cannot measure wall time or GPU speed.
