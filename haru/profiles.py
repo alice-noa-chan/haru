@@ -13,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[1] / "configs"
 PROFILES = {"haru": "haru/v4.toml", "sora": "sora/v1.toml", "scale-100m": "scaling/100m.toml"}
 PILOTS = ("haru", "sora")
 
+# The filtered English pilot predates model names in the data manifest.
+SORA_PILOT = {
+    "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+    "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+    "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+}
+
+
+def verify_profile_data(profile, meta, hashes):
+    key = meta.get("profile")
+    if key is None and hashes == SORA_PILOT:
+        key = "sora"
+    if key != profile.key or meta.get("sha256") != hashes or set(hashes) != set(SORA_PILOT):
+        raise ValueError("Use the verified training data and tokenizer for this model profile")
+
 
 @dataclass(frozen=True)
 class Profile:

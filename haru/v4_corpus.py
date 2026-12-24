@@ -121,7 +121,13 @@ def prepare(paths, exclude, out, limit, goal, length, vocab):
     tok.save(str(out / "tokenizer.json"))
     stream = chain(sample, stream)
     counts = Counter()
-    meta = {"length": length, "vocab": vocab, "sources": [p.name for p in paths], "reference_rows": dict(index.counts)}
+    meta = {
+        "profile": "sora",
+        "length": length,
+        "vocab": vocab,
+        "sources": [p.name for p in paths],
+        "reference_rows": dict(index.counts),
+    }
     with (out / "train.bin").open("wb") as train, (out / "valid.bin").open("wb") as valid:
         while counts["train"] * length < goal:
             batch = list(islice(stream, 512))

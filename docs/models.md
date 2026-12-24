@@ -19,3 +19,24 @@ Run `python -m haru.profiles haru`, `python -m haru.profiles sora` or
 weights. The 100M configuration is a size estimate. It does not approve a
 training run or establish that the design scales. The historical experiments
 still enforce their original limit of fewer than 20 million parameters.
+
+## Prepare independent pilot samples
+
+Run these commands from the repository root. Use fresh output folders.
+The story command reads only story.train.jsonl and story.val.jsonl from
+packed/haru-v3. It keeps validation examples out of tokenizer fitting and
+removes exact matches after whitespace normalization. It leaves the test
+split and the original 12K tokenizer untouched. Both pilot data paths
+write the fixed 256-token format used by the English comparison.
+
+```sh
+python -m haru.prepare_stories --output runs/haru-story-data
+python -m haru.v4_pilot --profile haru --data runs/haru-story-data --output runs/haru-story-pilot --muon-lr 0.01
+python -m haru.v4_pilot --profile sora --data runs/haru4-data/clean --output runs/sora-pilot --muon-lr 0.01
+```
+
+For new English data use the [filtered sample instructions](../V4.md#filter-the-larger-research-sample).
+Each named training run checks the data profile and all three file hashes.
+Only the original filtered Sora pilot is recognized by hashes without a
+profile label. New weights store the model identity in the checkpoint.
+The commands above are short pilot examples. No full training run is scheduled.

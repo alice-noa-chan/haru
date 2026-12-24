@@ -1,4 +1,4 @@
-"""Run one bounded training experiment on a prepared English pilot sample."""
+"""Run one bounded training experiment on a prepared pilot sample."""
 
 import argparse
 import hashlib
@@ -77,6 +77,15 @@ def run(args, config=None):
     device = torch.device(args.device)
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
     hashes = verify_sample(args.data, meta)
+    product = None
+    if args.profile:
+        from haru.profiles import load_profile, verify_profile_data
+
+        if config is not None or args.mode != "dense" or args.steps != 1:
+            raise ValueError("Named pilots use their own dense configuration")
+        product = load_profile(args.profile)
+        verify_profile_data(product, meta, hashes)
+        config = product.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
         raise ValueError("Review supervision requires Hunsu and a positive interval")
@@ -147,6 +156,8 @@ def run(args, config=None):
         precision=str(dtype) if cuda else "float32",
         torch=str(torch.__version__),
     )
+    if product:
+        identity["product"] = product.identity()
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
     if args.resume:
@@ -267,6 +278,8 @@ def run(args, config=None):
         final_nll=final,
         bypass_nll=bypass,
     )
+    if product:
+        report["product"] = product.identity()
     save_atomic(
         args.output / "model.pt",
         dict(
@@ -287,6 +300,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--profile", choices=["haru", "sora"], help="Select the named 11-block dense pilot")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--backend", choices=["auto", "flash", "efficient", "math"], default="auto")
     p.add_argument("--mode", choices=["dense", "control", "loop", "hunsu"], default="dense")
