@@ -56,7 +56,7 @@ def train(args):
     chains = Chains(Tokenizer.from_file(str(tokenizer)))
     wording = random.Random(args.seed + 1000) if args.varied else None
     extra = random.Random(args.seed + 2000)
-    model = LinkDecoder(base)
+    model = LinkDecoder(base, kind=args.kind)
     reader = model.reader
     optimizer = torch.optim.AdamW(reader.parameters(), lr=0.003)
     history = {}
@@ -83,12 +83,13 @@ def train(args):
         route=args.route,
         varied=args.varied,
         robust=args.robust,
+        kind=args.kind,
         order=checksum(order),
         parameters=sum(p.numel() for p in model.parameters()),
         history=history,
     )
     args.output.mkdir(parents=True, exist_ok=False)
-    save_atomic(args.output / "reader.pt", dict(binding=binding, reader=reader.state_dict()))
+    save_atomic(args.output / "reader.pt", dict(binding=binding, reader=reader.state_dict(), kind=args.kind))
     atomic_json(args.output / "training.json", settings)
     print(settings)
 
@@ -100,6 +101,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=910)
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--route", action="store_true")
+    p.add_argument("--kind", choices=("offset", "span"), default="offset")
     p.add_argument("--varied", action="store_true")
     p.add_argument("--robust", action="store_true", help="Add word substitutions and explicit negative links")
     train(p.parse_args())

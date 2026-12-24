@@ -139,6 +139,22 @@ finished mass never decreases. If the count is zero, the reviewer must
 keep all draft logits. A nonzero count is an upper bound. It requires
 full scoring to establish any change in accuracy.
 
+## Shared source detection
+
+In the previous tests "marks the way to" occupied five tokens, one more
+than the longest training phrase. The offset classifier never saw a
+positive edge at the required distance of six. The new `--kind span`
+reader learns a source score from the token before a possible node and
+a separate end score from seven local tokens. It applies the same source
+detector at all 12 distances. Subtract 1.5 per token of distance before
+normalizing source scores to favor nearby markers.
+
+Repeat the robust run with `--kind span` and identical training data.
+The phrase that identified the issue now serves as a development check.
+Reserve a longer unseen relation for a separate comparison. Use the same
+inference command for both types. Checkpoints without a type field keep
+the original offset classifier.
+
 To check the effect on task accuracy, recompute every candidate answer
 with and without review in FP32 on CPU. Check the unedited score against
 the saved reference within 0.001 nats. Keep the exact reference scores

@@ -9,7 +9,7 @@ import torch
 from torch.nn.utils.rnn import pad_sequence
 
 from haru.answer_cache import request_hash
-from haru.architecture.links import LinkReader, follow
+from haru.architecture.links import follow, make_reader
 from haru.profiles import load_profile
 from haru.reasoning_io import digest
 from haru.runtime import atomic_json
@@ -66,7 +66,7 @@ def run(args):
         binding = state["binding"]
         if binding["base_sha256"] != ref["model"] or binding["tokenizer_sha256"] != ref["tokenizer"]:
             raise ValueError("Reader and reference must use the same base and tokenizer")
-        reader = LinkReader(cfg.vocab)
+        reader = make_reader(cfg.vocab, state.get("kind", "offset"))
         reader.load_state_dict(state["reader"])
         result = screen(reader.eval(), data["pairs"], min(512, cfg.context))
         results[digest(path)] = result

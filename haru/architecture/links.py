@@ -25,6 +25,39 @@ class LinkReader(nn.Module):
         return tuple(part.masked_fill(invalid, -torch.inf) for part in scores.chunk(2, -1))
 
 
+class SpanReader(nn.Module):
+    """Share the same source detector across all distances in the window."""
+
+    def __init__(self, vocab, span=12, width=32):
+        super().__init__()
+        self.vocab = vocab
+        self.span = span
+        self.words = nn.Embedding(vocab, width)
+        self.source = nn.Sequential(nn.Linear(width, 48), nn.SiLU(), nn.Linear(48, 2))
+        self.end = nn.Sequential(nn.Conv1d(width, 96, 7), nn.SiLU(), nn.Conv1d(96, 2, 1))
+
+    def forward(self, ids):
+        x = self.words(ids)
+        # The token immediately before a node often identifies its role.
+        marker = self.source(F.pad(x[:, :-1], (0, 0, 1, 0))).float()
+        end = self.end(F.pad(x.transpose(1, 2), (6, 0))).transpose(1, 2).float()
+        distances = torch.arange(1, self.span + 1, device=ids.device)
+        indices = torch.arange(ids.size(1), device=ids.device)[:, None] - distances
+        # Prefer the closest marker of the right type, including unseen distances.
+        raw = marker[:, indices.clamp_min(0)] - 1.5 * distances[:, None]
+        weights = raw.masked_fill((indices < 0).unsqueeze(-1), -1e4).log_softmax(2)
+        nonzero = (end.unsqueeze(2) + weights).masked_fill((indices < 0).unsqueeze(-1), -torch.inf)
+        return torch.cat((torch.zeros_like(end.unsqueeze(2)), nonzero), 2).unbind(-1)
+
+
+def make_reader(vocab, kind):
+    if kind == "span":
+        return SpanReader(vocab)
+    if kind == "offset":
+        return LinkReader(vocab)
+    raise ValueError("Unknown link reader type")
+
+
 def follow(ids, last, links, start, vocab, passes):
     """Move probability along directed links, collecting only finished paths."""
     batch, length = ids.shape
@@ -63,11 +96,11 @@ def combine(draft, finished):
 
 
 class LinkDecoder(nn.Module):
-    def __init__(self, base, *, parameter_limit=20_000_000):
+    def __init__(self, base, *, parameter_limit=20_000_000, kind="offset"):
         super().__init__()
         self.base = base
         self.cfg = base.cfg
-        self.reader = LinkReader(self.cfg.vocab)
+        self.reader = make_reader(self.cfg.vocab, kind)
         if sum(p.numel() for p in self.parameters()) >= parameter_limit:
             raise ValueError("The link reviewer exceeds the parameter limit")
 

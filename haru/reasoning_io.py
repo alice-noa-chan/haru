@@ -57,7 +57,7 @@ def load_reader(base, binding, path):
     state = torch.load(path, weights_only=True, map_location="cpu")
     if state["binding"] != binding:
         raise ValueError("Use the exact pilot and tokenizer for this reader")
-    model = LinkDecoder(base)
+    model = LinkDecoder(base, kind=state.get("kind", "offset"))
     model.reader.load_state_dict(state["reader"])
     return model.eval()
 
