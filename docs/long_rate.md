@@ -39,3 +39,18 @@ correctness per document in ID order and a digest of document, prompt
 and target identities. Compare these only when the identities match.
 The final reports contain no question text. Keep input and score
 caches private. These four tasks do not include ArithMark-4.
+
+## Compare matching checkpoints
+
+Pass two training folders with their original report and final weights,
+followed by the two local harness reports. Use the historical rate first.
+The last argument selects the score to tie in the conditional calculation.
+
+```sh
+python -m haru.rate_comparison eleven-muon-1337 rate-1337 old.json new.json comparison.json --target 15.52616
+```
+
+Each task uses a two-sided exact paired binomial test on questions
+where correctness changed. Read the four tests as exploratory.
+The two seeds share questions. Do not pool them as independent samples.
+The target calculation holds the four public scores fixed.
