@@ -128,3 +128,21 @@ screen. Evaluate the new exports on both public development samples.
 Require at least 0.01 lower loss per seed to keep the higher rate as a
 candidate. This check can justify a longer pilot but cannot establish
 a safe rate for full training.
+
+## Frequency check
+
+Use the exported dense, cosine and higher-rate weights from each
+320-update run. Count each token as a target over the complete filtered
+training split. Rank by decreasing frequency and break ties by token ID.
+Group ranks 1 to 512, 513 to 2048 and 2049 to 8192. These groups describe
+token frequency in the corpus. They do not describe word difficulty.
+
+Use the same 128 validation windows for every model. Skip the first 2,688
+rows of shuffle 671 and exclude both topic probes. Score 32,768 targets
+on CPU in FP32. This follow-up checks whether the differences are confined
+to common tokens. The rows are separate from the schedule study and come
+from the same historical validation split.
+
+```sh
+python -m haru.frequency_probe --data clean --plan plan-1337.json --output probe.json longer-1337/dense.pt longer-1337/cosine.pt ratecheck-1337/dense.pt
+```
