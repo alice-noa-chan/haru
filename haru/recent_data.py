@@ -29,24 +29,30 @@ def host_split(url):
     return host, split
 
 
-def write_windows(rows, tok, guard, output):
+def recent_records(rows):
+    for row in rows:
+        if (
+            row["lang"] != "en"
+            or not row["crawl_date"].startswith("2026-06-")
+            or not 0.9 <= row["quality_score"] <= 1
+            or not 0.9 <= row["language_score"] <= 1
+        ):
+            raise ValueError("Unexpected source date, language or quality score")
+        yield row
+
+
+def write_windows(rows, tok, guard, output, *, window_hashes=None):
     counts = {name: Counter() for name in ("train", "valid")}
     hosts = {name: set() for name in counts}
     first_rows = []
-    window_hashes = set()
+    if window_hashes is None:
+        window_hashes = set()
     skipped = Counter()
     eos, pad = tok.token_to_id("<eos>"), tok.token_to_id("<pad>")
     if eos is None or pad is None:
         raise ValueError("Need the Sora special tokens")
     with (output / "train.bin").open("wb") as train, (output / "valid.bin").open("wb") as valid:
         for row in rows:
-            if (
-                row["lang"] != "en"
-                or not row["crawl_date"].startswith("2026-06-")
-                or not 0.9 <= row["quality_score"] <= 1
-                or not 0.9 <= row["language_score"] <= 1
-            ):
-                raise ValueError("Unexpected source date, language or quality score")
             text = row["text"].strip()
             host, split = host_split(row["url"])
             if not guard.accept(text):
@@ -88,7 +94,7 @@ def prepare(source, tokenizer, exclude, output):
     tok = Tokenizer.from_file(str(tokenizer))
     output.mkdir(parents=True, exist_ok=False)
     with source.open(encoding="utf8") as stream:
-        stats = write_windows((json.loads(line) for line in stream), tok, Filter(index), output)
+        stats = write_windows(recent_records(json.loads(line) for line in stream), tok, Filter(index), output)
     shutil.copyfile(tokenizer, output / "tokenizer.json")
     hashes = {name: digest(output / name) for name in SORA_PILOT}
     manifest = dict(
