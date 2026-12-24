@@ -61,3 +61,34 @@ At the same number of targets the original dense Muon recipe had lower
 loss than either AdamW-only run. AdamW also took fewer seconds per
 update on this T4. That calls for a separate comparison at similar
 elapsed time.
+
+## Five times as many training targets
+
+At 2,621,440 training targets we used a different set of 256 validation
+windows with 65,536 target tokens. The cosine branch was removed before
+all measurements. These are the paired changes from dense at each step.
+
+| Seed | Step 80 | Step 160 | Step 320 | Final paired SE | Net correct tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1337 | +0.026349 | +0.010709 | -0.002468 | 0.002134 | +74 |
+| 1338 | +0.016404 | +0.014294 | -0.013079 | 0.002288 | +143 |
+
+The gain appeared only at the final measurement. The first seed missed
+the practical cutoff. The second cleared it. This is the first longer
+comparison in this study to lower loss on both seeds. See the
+[per-window measurements](../results/schedules/longer.json).
+
+| Seed and model | First 640 | Second 512 | Total out of 1,152 | Strict pairs out of 80 |
+| --- | ---: | ---: | ---: | ---: |
+| 1337 dense | 195 | 160 | 355 | 1 |
+| 1337 cosine | 201 | 163 | 364 | 0 |
+| 1338 dense | 200 | 158 | 358 | 0 |
+| 1338 cosine | 208 | 150 | 358 | 0 |
+
+On seed 1337 the changed answers included 40 fixes and 31 regressions.
+On 1338 there were 32 of each. Pooling the first sample alone would
+hide eight lost answers in the second sample on 1338. The two samples
+are from the [previous development comparison](domain.md). The
+[option predictions](../results/schedules/longer_scores.json) are
+bound to the exported model hashes. These models started from random
+weights and are much earlier in training than the 100M-token pilots.

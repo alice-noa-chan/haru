@@ -106,3 +106,13 @@ Compare every final tensor, the order hash, the training settings and
 validation losses. This short run checks recovery on the current machine.
 The pilot caps its warmup at the number of updates. It cannot establish
 that eight steps are enough to judge training quality.
+
+## Independent training seed
+
+After both longer runs reduced loss but only one met the cutoff, we
+reserved seed 1339. Repeat the 320-update, 32-row comparison with
+`--seed 1339 --offset 2240 --rows 256`. Keep every other flag the same.
+The new windows do not intersect the preceding training-schedule tests
+or the random topic slice. They come from the existing pilot validation
+split. Use the same 0.01 loss threshold. Check both development samples
+again without picking a different checkpoint.
