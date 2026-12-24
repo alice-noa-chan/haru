@@ -1,7 +1,6 @@
 """Score local Haru pilot checkpoints with the zero-shot LM Evaluation Harness."""
 
 import argparse
-import hashlib
 from pathlib import Path
 
 import torch
@@ -9,6 +8,9 @@ from lm_eval import simple_evaluate
 from lm_eval.api.model import TemplateLM
 from tokenizers import Tokenizer
 
+from haru.inference import add_review_options, review_options
+from haru.profiles import load_profile
+from haru.reasoning_io import digest, load_base, load_review
 from haru.runtime import atomic_json
 from haru.v4_model import Config, Decoder
 
@@ -16,11 +18,12 @@ TASKS = ("hellaswag", "arc_easy", "arc_challenge", "piqa")
 
 
 class PilotLM(TemplateLM):
-    def __init__(self, model, tokenizer, batch_size=4):
+    def __init__(self, model, tokenizer, batch_size=4, *, reasoning=None):
         super().__init__()
         if tokenizer.get_vocab_size() != model.cfg.vocab or batch_size < 1:
             raise ValueError("Check tokenizer size and batch size")
         self.model = model.eval()
+        self.reasoning = reasoning or {}
         self.tokenizer = tokenizer
         self.batch_size = batch_size
         self.context = min(512, model.cfg.context)
@@ -53,7 +56,7 @@ class PilotLM(TemplateLM):
             # Project only hidden states that predict an answer token.
             row = torch.tensor([i for i, span in enumerate(spans) for _ in span], device=device)
             col = torch.tensor([t for span in spans for t in span], device=device)
-            pred = self.model(ids[:, :-1], positions=(row, col))
+            pred = self.model(ids[:, :-1], positions=(row, col), **self.reasoning)
             target = ids[row, col + 1]
             scores = pred.log_softmax(-1).gather(1, target[:, None]).flatten().cpu()
             matches = (pred.argmax(-1) == target).cpu()
@@ -80,20 +83,26 @@ def main():
     p.add_argument("--limit", type=int)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--tasks", nargs="+", choices=TASKS, default=list(TASKS))
+    add_review_options(p)
     args = p.parse_args()
-    state = torch.load(args.model, map_location="cpu", weights_only=True)
-    if state.get("tokenizer_sha256"):
-        with args.tokenizer.open("rb") as handle:
-            if hashlib.file_digest(handle, "sha256").hexdigest() != state["tokenizer_sha256"]:
-                raise ValueError("The supplied tokenizer does not match the training checkpoint")
-    model = Decoder(Config(**state["config"]))
-    model.load_state_dict(state["model"])
-    lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)), args.batch_size)
+    options = review_options(p, args)
+    if args.review:
+        base, _, binding = load_base(load_profile("sora"), args.model, args.tokenizer)
+        model = load_review(base, binding, args.review)
+    else:
+        state = torch.load(args.model, map_location="cpu", weights_only=True)
+        if state.get("tokenizer_sha256") and digest(args.tokenizer) != state["tokenizer_sha256"]:
+            raise ValueError("The supplied tokenizer does not match the training checkpoint")
+        model = Decoder(Config(**state["config"]))
+        model.load_state_dict(state["model"])
+    lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)), args.batch_size, reasoning=options)
     report = simple_evaluate(model=lm, tasks=args.tasks, num_fewshot=0, limit=args.limit, log_samples=False)
     atomic_json(
         args.output,
         {
             "checkpoint": str(args.model),
+            "reasoning": options,
+            "review_sha256": digest(args.review) if args.review else None,
             "limit": args.limit,
             "context": lm.context,
             "num_fewshot": 0,

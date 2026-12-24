@@ -30,30 +30,39 @@ def generate(model, tokenizer, prompt, max_new_tokens, **options):
     return tokenizer.decode(ids)
 
 
+def add_review_options(parser):
+    parser.add_argument("--review", type=Path)
+    parser.add_argument("--effort", choices=EFFORTS, default="none")
+    parser.add_argument("--path", choices=PATHS, default="hybrid")
+    parser.add_argument("--adaptive", action="store_true")
+
+
+def review_options(parser, args):
+    if args.effort != "none" and not args.review:
+        parser.error("Positive effort requires trained --review weights")
+    if args.adaptive and args.effort == "none":
+        parser.error("Select a positive effort for adaptive stopping")
+    if args.review:
+        return dict(effort=args.effort, path=args.path, adaptive=args.adaptive)
+    return {}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=PILOTS, required=True)
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
-    parser.add_argument("--review", type=Path)
-    parser.add_argument("--effort", choices=EFFORTS, default="none")
-    parser.add_argument("--path", choices=PATHS, default="hybrid")
-    parser.add_argument("--adaptive", action="store_true")
+    add_review_options(parser)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
-    if args.effort != "none" and not args.review:
-        parser.error("Positive effort requires trained --review weights")
-    if args.adaptive and args.effort == "none":
-        parser.error("Select a positive effort for adaptive stopping")
+    options = review_options(parser, args)
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
     model = base
-    options = {}
     if args.review:
         model = load_review(base, binding, args.review)
-        options = dict(effort=args.effort, path=args.path, adaptive=args.adaptive)
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")

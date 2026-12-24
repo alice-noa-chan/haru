@@ -125,3 +125,17 @@ also tests 16 prompt pairs per category across five English tasks. A strict
 success requires both answers in a pair to be right when a fact changes.
 The Haru profile skips these English questions. These small diagnostics
 do not measure leaderboard rank.
+
+## Check Sora with the evaluation harness
+
+The [English evaluation harness](../V4.md) accepts the same review
+options as generation. For a small integration check, run the command
+below in the evaluation environment. Use a separate output file for
+each variant. Remove the sample limit for a full task evaluation.
+
+```sh
+python -m haru.v4_eval --model runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --review runs/sora-review/review.pt --effort medium --path hybrid --tasks arc_easy --limit 8 --output runs/sora-review/arc-check.json
+```
+
+The harness scores only answer tokens. It records the review file hash,
+path, effort and adaptive setting when a review module is supplied.
