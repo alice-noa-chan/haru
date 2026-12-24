@@ -99,6 +99,18 @@ one token in the batch remains active. Report the mean requested depth
 and the maximum executed depth separately. A fixed route must reproduce
 the original logits at each of the five budgets.
 
+### Live timing
+
+Use `python -m haru.gate_timing` with the same base, tokenizer and reader
+as the public decision check. Pass the matching hybrid weights with
+`--review`, the gain policy with `--policy` and a fresh JSON path with
+`--output`. Time 27 independent 96-token prefixes on CPU. Run each arm
+once to warm up. Rotate the nine paths across prefixes and report the
+median paired latency ratio to dense. This includes the entire forward
+pass and projects the last position. It excludes loading and tokenization.
+The prior-only decision skips the reader on rejected prefixes. Decisions
+that compare both predictions always pay for the proposal.
+
 ### Separate English confirmation
 
 For example run `python -m haru.gate_confirm --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --data runs/haru4-data/clean --reader runs/order-1337/mixed.pt --output runs/confirm-1337` after the context trial. Repeat for both seeds.
