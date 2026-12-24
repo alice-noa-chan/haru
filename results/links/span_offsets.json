@@ -1,0 +1,30 @@
+{
+  "1337": {
+    "span": {
+      "sha256": "7ae6749daed75efc8ee971a58022409e03c03918767c1500776d62e6addf32c0",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "fresh": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "transfer": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 0, "spurious": 21},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 0},
+        "road": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 0, "spurious": 0},
+        "no_road": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 1978}
+      }
+    }
+  },
+  "1338": {
+    "span": {
+      "sha256": "be122fc2f03a00eb968250256c26ee739fad1419838be0931a400a1b56f5ae92",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "fresh": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "transfer": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 2770, "spurious": 11},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 0},
+        "road": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 2900},
+        "no_road": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 3066}
+      }
+    }
+  }
+}

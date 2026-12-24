@@ -1,0 +1,202 @@
+{
+  "varied-1337": {
+    "reader": "97a780862a727572e9a24b10a872725717cc22b8c8ad2f279b583e2cf315b6cb",
+    "threads": 2,
+    "rows": 32,
+    "length": 109,
+    "routes": {
+      "dense": {
+        "median_ms": 49.419900053180754,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 49.458749999757856,
+        "paired_ratio": 1.0014207461257516
+      },
+      "medium": {
+        "median_ms": 50.527150044217706,
+        "paired_ratio": 1.041131734197752
+      },
+      "high": {
+        "median_ms": 50.07409997051582,
+        "paired_ratio": 1.0322450678869068
+      },
+      "xhigh": {
+        "median_ms": 49.81195001164451,
+        "paired_ratio": 1.027674391223845
+      }
+    },
+    "english": {
+      "dense": {
+        "median_ms": 48.61999995773658,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 49.06734998803586,
+        "paired_ratio": 0.9859200902878494
+      },
+      "medium": {
+        "median_ms": 49.20064995530993,
+        "paired_ratio": 1.0064339347918807
+      },
+      "high": {
+        "median_ms": 50.319099973421544,
+        "paired_ratio": 1.0383852164368959
+      },
+      "xhigh": {
+        "median_ms": 50.1970499753952,
+        "paired_ratio": 1.043349421940012
+      }
+    }
+  },
+  "span-1337": {
+    "reader": "7ae6749daed75efc8ee971a58022409e03c03918767c1500776d62e6addf32c0",
+    "threads": 2,
+    "rows": 32,
+    "length": 109,
+    "routes": {
+      "dense": {
+        "median_ms": 49.98480004724115,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 50.33419997198507,
+        "paired_ratio": 1.0286001719001598
+      },
+      "medium": {
+        "median_ms": 51.253699930384755,
+        "paired_ratio": 1.0115974921464037
+      },
+      "high": {
+        "median_ms": 51.84289999306202,
+        "paired_ratio": 1.0471035737152845
+      },
+      "xhigh": {
+        "median_ms": 51.31135002011433,
+        "paired_ratio": 1.008538557478072
+      }
+    },
+    "english": {
+      "dense": {
+        "median_ms": 49.26210001576692,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 49.798900028690696,
+        "paired_ratio": 1.0028559165026727
+      },
+      "medium": {
+        "median_ms": 50.058200024068356,
+        "paired_ratio": 1.018201870166495
+      },
+      "high": {
+        "median_ms": 49.61569997249171,
+        "paired_ratio": 1.0080297493976014
+      },
+      "xhigh": {
+        "median_ms": 49.72100007580593,
+        "paired_ratio": 1.0159255061649035
+      }
+    }
+  },
+  "varied-1338": {
+    "reader": "37a1876f739a8ae08dc924a7b8725384a1eecb54ac01ecabccb19017231bd35f",
+    "threads": 2,
+    "rows": 32,
+    "length": 109,
+    "routes": {
+      "dense": {
+        "median_ms": 48.96894993726164,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 50.261300057172775,
+        "paired_ratio": 1.031804336911363
+      },
+      "medium": {
+        "median_ms": 49.98225002782419,
+        "paired_ratio": 1.0193021340902666
+      },
+      "high": {
+        "median_ms": 50.59959995560348,
+        "paired_ratio": 1.0257641139114386
+      },
+      "xhigh": {
+        "median_ms": 50.69040000671521,
+        "paired_ratio": 1.0249949003202037
+      }
+    },
+    "english": {
+      "dense": {
+        "median_ms": 48.71689999708906,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 49.534249992575496,
+        "paired_ratio": 1.0086775596873871
+      },
+      "medium": {
+        "median_ms": 49.61909999838099,
+        "paired_ratio": 1.0104915615697607
+      },
+      "high": {
+        "median_ms": 48.9444499835372,
+        "paired_ratio": 1.0227182135574933
+      },
+      "xhigh": {
+        "median_ms": 49.5334499864839,
+        "paired_ratio": 1.013391364701382
+      }
+    }
+  },
+  "span-1338": {
+    "reader": "be122fc2f03a00eb968250256c26ee739fad1419838be0931a400a1b56f5ae92",
+    "threads": 2,
+    "rows": 32,
+    "length": 109,
+    "routes": {
+      "dense": {
+        "median_ms": 49.31124998256564,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 50.47774995910004,
+        "paired_ratio": 1.0343798073642323
+      },
+      "medium": {
+        "median_ms": 50.57204997865483,
+        "paired_ratio": 1.0253446261257921
+      },
+      "high": {
+        "median_ms": 51.06105003505945,
+        "paired_ratio": 1.0385459313858272
+      },
+      "xhigh": {
+        "median_ms": 50.34745001466945,
+        "paired_ratio": 1.0264103732129386
+      }
+    },
+    "english": {
+      "dense": {
+        "median_ms": 49.11570000695065,
+        "paired_ratio": 1.0
+      },
+      "low": {
+        "median_ms": 50.156650017015636,
+        "paired_ratio": 1.0065178768237817
+      },
+      "medium": {
+        "median_ms": 50.65130000002682,
+        "paired_ratio": 1.0108761731009153
+      },
+      "high": {
+        "median_ms": 50.00144994119182,
+        "paired_ratio": 1.0053189689023463
+      },
+      "xhigh": {
+        "median_ms": 49.80494995834306,
+        "paired_ratio": 0.9903982397495501
+      }
+    }
+  }
+}

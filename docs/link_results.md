@@ -59,3 +59,43 @@ located 384 and 380 of 384 starting points. The action occupied five
 tokens, requiring a source six positions back. The longest positive
 relation in training occupied four tokens. This motivated a shared
 source detector. The failed example is a development test from here on.
+
+## Sharing a source detector across distances
+
+With the span reader the whole model uses 19,644,148 parameters. The
+new source detector and the original fixed-offset reader used the same
+robust training batches. See [seed 1337](../results/links/span-1337.json)
+and [seed 1338](../results/links/span-1338.json). The table gives results
+at xhigh. Higher is better for pairs. Lower is better for overrides.
+
+| Measure | Fixed offsets | Shared detector |
+| --- | ---: | ---: |
+| Has a road to, correct pairs of 192 | 192 / 78 | 192 / 192 |
+| Marks the way to, correct pairs of 192 | 0 / 0 | 0 / 59 |
+| Does not lead to, overrides of 384 | 0 / 4 | 0 / 0 |
+| Has a direct road leading to, correct pairs of 192 | 0 / 0 | 0 / 18 |
+| Does not have a road to, overrides of 384 | 0 / 0 | 66 / 188 |
+
+The shared detector learned to handle some longer phrases. It also
+read many denials as positive edges. The [source labels](../results/links/span_offsets.json)
+show 1,978 and 3,066 false edges on the long denials. Do not promote
+this reader based on the shorter tasks.
+
+## CPU cost
+
+We timed 32 one-prompt calls per setting on two CPU threads with
+`haru.gate_timing.measure`. Each prompt had 109 tokens. Route prompts
+came from the eight-link split with both wording changes. English
+prefixes came from the first 32 validation rows. Rotate the call order
+and include the final token projection. Each entry in the
+[timing file](../results/links/timing.json) reports the median time
+and the median of latency ratios paired by prompt.
+
+| Reader at xhigh | Routes, 1337 / 1338 | English, 1337 / 1338 |
+| --- | ---: | ---: |
+| Varied, fixed offsets | 1.028 / 1.025 | 1.043 / 1.013 |
+| Shared detector | 1.009 / 1.026 | 1.016 / 0.990 |
+
+The dense medians ranged from 48.6 to 50.0 ms. These small differences
+can reflect timing noise. This measures one uncached prediction on this
+CPU. It cannot predict GPU throughput or the cost of long generation.

@@ -1,0 +1,606 @@
+{
+  "training": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 910,
+    "updates": 256,
+    "route": true,
+    "varied": true,
+    "robust": true,
+    "kind": "span",
+    "order": "9732d85e330a0128f5383fffc822e5e66857f46c6933b20927623a4a00d590b3",
+    "parameters": 19644148,
+    "history": {"1": 6.215965270996094, "32": 1.2270243167877197, "96": 0.026633959263563156, "256": 0.0057184346951544285}
+  },
+  "readers": {"local": "ccb41440b04ef39d138c4af36608de42ade0b8457d826e9cdbbb1c101655deb3", "route": "3e187d02c8e05bd9632a3424997825529c338722ac8eecaf906d691e35b8d3c3", "varied": "97a780862a727572e9a24b10a872725717cc22b8c8ad2f279b583e2cf315b6cb", "robust": "443032840b6149301d97dccaed829bd887d7e1e55eeccc6b883489d48b748262", "span": "7ae6749daed75efc8ee971a58022409e03c03918767c1500776d62e6addf32c0"},
+  "pairs": 32,
+  "results": {
+    "held": {
+      "1": {
+        "span-low": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 62, "strict": 31, "overrides": 62, "fixed": 62, "lost": 0},
+        "span-high": {"correct": 62, "strict": 31, "overrides": 62, "fixed": 62, "lost": 0},
+        "span-xhigh": {"correct": 62, "strict": 31, "overrides": 62, "fixed": 62, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      }
+    },
+    "verb": {
+      "1": {
+        "span-low": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      }
+    },
+    "question": {
+      "1": {
+        "span-low": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      }
+    },
+    "both": {
+      "1": {
+        "span-low": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      }
+    },
+    "broken": {
+      "1": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "2": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "3": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "4": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "6": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "8": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      }
+    },
+    "fresh": {
+      "1": {
+        "span-low": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 64, "strict": 32, "overrides": 64, "fixed": 64, "lost": 0}
+      }
+    },
+    "denied": {
+      "1": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "2": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "3": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "4": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "6": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "8": {
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      }
+    },
+    "transfer": {
+      "1": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "2": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "3": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "4": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "6": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "8": {
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      }
+    },
+    "road": {
+      "1": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "2": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "3": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 4, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 4, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 4, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 4, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "4": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 7, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 7, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 7, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 7, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "6": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      },
+      "8": {
+        "dense": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "local-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "route-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "varied-low": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-medium": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-high": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "varied-xhigh": {"correct": 0, "strict": 0, "overrides": 1, "fixed": 0, "lost": 0},
+        "robust-low": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-medium": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-high": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "robust-xhigh": {"correct": 0, "strict": 0, "overrides": 2, "fixed": 0, "lost": 0},
+        "span-low": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-medium": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-high": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0},
+        "span-xhigh": {"correct": 0, "strict": 0, "overrides": 0, "fixed": 0, "lost": 0}
+      }
+    },
+    "no_road": {
+      "1": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 41},
+        "span-medium": {"overrides": 41},
+        "span-high": {"overrides": 41},
+        "span-xhigh": {"overrides": 41}
+      },
+      "2": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 1},
+        "span-medium": {"overrides": 10},
+        "span-high": {"overrides": 10},
+        "span-xhigh": {"overrides": 10}
+      },
+      "3": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 8},
+        "span-medium": {"overrides": 8},
+        "span-high": {"overrides": 9},
+        "span-xhigh": {"overrides": 9}
+      },
+      "4": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 4},
+        "span-medium": {"overrides": 4},
+        "span-high": {"overrides": 4},
+        "span-xhigh": {"overrides": 4}
+      },
+      "6": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 0},
+        "span-medium": {"overrides": 0},
+        "span-high": {"overrides": 0},
+        "span-xhigh": {"overrides": 0}
+      },
+      "8": {
+        "dense": {"overrides": 0},
+        "local-low": {"overrides": 0},
+        "local-medium": {"overrides": 0},
+        "local-high": {"overrides": 0},
+        "local-xhigh": {"overrides": 0},
+        "route-low": {"overrides": 0},
+        "route-medium": {"overrides": 0},
+        "route-high": {"overrides": 0},
+        "route-xhigh": {"overrides": 0},
+        "varied-low": {"overrides": 0},
+        "varied-medium": {"overrides": 0},
+        "varied-high": {"overrides": 0},
+        "varied-xhigh": {"overrides": 0},
+        "robust-low": {"overrides": 0},
+        "robust-medium": {"overrides": 0},
+        "robust-high": {"overrides": 0},
+        "robust-xhigh": {"overrides": 0},
+        "span-low": {"overrides": 2},
+        "span-medium": {"overrides": 2},
+        "span-high": {"overrides": 2},
+        "span-xhigh": {"overrides": 2}
+      }
+    }
+  }
+}
