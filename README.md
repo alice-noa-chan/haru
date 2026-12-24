@@ -16,8 +16,9 @@ The [review experiments](docs/intervention_results.md) measure when
 to accept a suggestion, how many passes to run and which layer to use.
 The [joint training comparison](docs/joint_results.md) separates what
 the dense model learns from what the reviewer changes at inference.
-The [latest Sora decision](docs/pilot_decision.md) summarizes 84 training
-runs on review timing, learning rates, data selection and count practice.
+The [Sora decision](docs/pilot_decision.md) summarizes 84 short runs
+and [two longer pilots](docs/long_rate.md). Keep the original AdamW
+rate of 0.0008 after testing both seeds on 15,428 public questions.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

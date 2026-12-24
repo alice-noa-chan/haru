@@ -1,11 +1,11 @@
 # Sora v1 pilot decision
 
 Keep the 19,358,528-parameter Haru decoder. Use one pass through all
-11 dense blocks. The strongest change in this round was to raise the
-AdamW learning rate for the tied embedding and normalization weights
-from 0.0008 to 0.0012. Keep Muon at 0.01 for the hidden matrices.
-This costs no extra parameters or inference steps. Existing commands
-still default to 0.0008 so that old experiments can be repeated.
+11 dense blocks. Keep AdamW at 0.0008 for the tied embedding and
+normalization weights. Keep Muon at 0.01 for the hidden matrices.
+Raising AdamW to 0.0012 helped in short runs. The
+[two longer pilots](long_rate.md#decision-after-both-runs) found no
+consistent gain on public questions at 100M training targets.
 
 ## Evidence behind the decision
 
@@ -28,7 +28,7 @@ still default to 0.0008 so that old experiments can be repeated.
   actions and a new object, the best run solved only two of 56 pairs
   without options. Its second seed solved none. Keep this loss off.
 
-## Accounting for the experiments
+## Accounting for the first 84 runs
 
 Count one completed training run per seed and setting. Include repeated
 controls. Exclude evaluation-only passes, the interrupted startup and
@@ -51,14 +51,17 @@ would overstate the amount of training data. The T4 ran FP16 with
 efficient scaled dot-product attention. The automatic backend selects
 Flash Attention on supported newer GPUs.
 
-## How to judge a longer run
+## Follow-up at 100M targets
 
-Use the [64-row pilot command](schedule.md#check-the-original-pilot-batch-size) to reproduce the last
-comparison. A longer comparison should keep the two seeds, the same
-training order and the original rate as a control. Check the learning
-curves at 20.97M and 100M targets before choosing a long-run rate.
-Keep fresh questions separate from the samples used to pick settings.
-No full training run or model release is part of this study.
+Two more runs repeated the first 320 updates of the
+[64-row comparison](schedule.md#check-the-original-pilot-batch-size)
+and continued to 6,104 updates. Each matched the original data order
+and the historical 0.0008 control for its seed. At 100M targets the
+validation loss changed by +0.000451 and -0.009767. The higher rate
+lost 44 answers on seed 1337 and gained 52 on seed 1338 across the
+same 15,428 public questions. See the [protocol and results](long_rate.md)
+for the full curves and matched per-task comparisons.
+No full pretraining run or model release is part of this study.
 
 The [Open SLM Leaderboard](https://huggingface.co/spaces/AxiomicLabs/Open_SLM_Leaderboard)
 snapshot on 2026-12-24 put Peregrine-V1 tenth below 50M parameters at
