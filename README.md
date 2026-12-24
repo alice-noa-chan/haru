@@ -16,6 +16,11 @@ The [review experiments](docs/intervention_results.md) measure when
 to accept a suggestion, how many passes to run and which layer to use.
 The [joint training comparison](docs/joint_results.md) separates what
 the dense model learns from what the reviewer changes at inference.
+The [block-seven tests](docs/auxiliary_results.md) improved early
+predictions but hurt final loss at weight 0.1. The
+[overfitting check](docs/generalization.md) compares training windows
+with three validation sources, including the
+[additional English sample](docs/extra_data.md).
 The [Sora decision](docs/pilot_decision.md) summarizes 84 short runs
 and [two longer pilots](docs/long_rate.md). Keep the original AdamW
 rate of 0.0008 after testing both seeds on 15,428 public questions.

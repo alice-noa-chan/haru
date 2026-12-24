@@ -51,6 +51,12 @@ Only the original filtered Sora pilot is recognized by hashes without a
 profile label. New weights store the model identity in the checkpoint.
 The commands above are short pilot examples. No full training run is scheduled.
 
+The [additional Sora sample](extra_data.md) uses the same tokenizer.
+We verified the loader for `--profile sora --data runs/sora-extra`.
+This sample has its own split and file hashes. Keep the original
+data directory for earlier checkpoints and the two separate
+validation sources for the [overfitting check](generalization.md).
+
 For padded Haru stories, add `--batch 16 --story-microbatch 4` to
 `haru.v4_pilot` to sort each update by length. The four smaller passes
 share one real-token denominator and one optimizer step. Keep the

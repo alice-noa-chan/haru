@@ -1,5 +1,8 @@
 # Train a stronger intermediate prediction
 
+See [the results](auxiliary_results.md) for final and intermediate
+losses, the lighter coefficient and both public question samples.
+
 The [pair study](duel_results.md) found no reliable public question
 gain from changing a frozen model's guesses. Here we change the
 training signal inside Sora. Inference still uses the ordinary
