@@ -54,3 +54,19 @@ Each task uses a two-sided exact paired binomial test on questions
 where correctness changed. Read the four tests as exploratory.
 The two seeds share questions. Do not pool them as independent samples.
 The target calculation holds the four public scores fixed.
+
+## Check additional English text
+
+Use the same 512 windows for all checkpoints. Exclude the first 1,024
+validation rows, the first 2,688 shuffled indices, the topic probes and
+the previous frequency holdout. These windows come from the original
+validation corpus. Score in FP32 on CPU. Reuse the frequency bands
+from the [short tests](schedule.md#frequency-check).
+
+```sh
+python -m haru.rate_holdout --data clean --plan plan-1337.json --model rate-1337/model.pt --output holdout.json
+```
+
+Pass a saved step-1,280 checkpoint in place of the final model for the
+intermediate comparison. Only the original seed 1337 has a retained
+checkpoint at that step. Use both seeds for the final comparison.
