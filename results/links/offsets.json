@@ -1,0 +1,46 @@
+{
+  "1337": {
+    "varied": {
+      "sha256": "97a780862a727572e9a24b10a872725717cc22b8c8ad2f279b583e2cf315b6cb",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3071, "spurious": 0},
+        "fresh": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 2926, "spurious": 3},
+        "transfer": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 0, "spurious": 0},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 67}
+      }
+    },
+    "robust": {
+      "sha256": "443032840b6149301d97dccaed829bd887d7e1e55eeccc6b883489d48b748262",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 18},
+        "fresh": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 97},
+        "transfer": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 0, "spurious": 0},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 0}
+      }
+    }
+  },
+  "1338": {
+    "varied": {
+      "sha256": "37a1876f739a8ae08dc924a7b8725384a1eecb54ac01ecabccb19017231bd35f",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3070, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 66},
+        "fresh": {"prompts": 384, "query_correct": 55, "edges": 3072, "edge_correct": 3007, "spurious": 0},
+        "transfer": {"prompts": 384, "query_correct": 374, "edges": 3072, "edge_correct": 0, "spurious": 62},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 354}
+      }
+    },
+    "robust": {
+      "sha256": "9e1252168c6a7018566597f9c78f14a4decc85699753d0ed027acf8ec1e61ce0",
+      "stats": {
+        "held": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3070, "spurious": 0},
+        "both": {"prompts": 384, "query_correct": 384, "edges": 3072, "edge_correct": 3072, "spurious": 15},
+        "fresh": {"prompts": 384, "query_correct": 176, "edges": 3072, "edge_correct": 3072, "spurious": 0},
+        "transfer": {"prompts": 384, "query_correct": 380, "edges": 3072, "edge_correct": 0, "spurious": 31},
+        "denied": {"prompts": 384, "query_correct": 384, "edges": 0, "edge_correct": 0, "spurious": 55}
+      }
+    }
+  }
+}
