@@ -5,13 +5,24 @@ from pathlib import Path
 import torch
 
 from haru.architecture import Decoder
-from haru.architecture.recurrence import ContextReview
-from haru.context_measure import measure
+from haru.architecture.recurrence import ContextReview, observe
+from haru.context_measure import measure, recent
 from haru.reasoning_io import load_head
 from test_reasoning import small_config
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_cached_limits_match_independent_calls(self):
+        base = Decoder(small_config()).eval()
+        ids = torch.randint(0, 32, (2, 26))
+        full, _ = observe(base, ids)
+        for limit in (1, 16, None):
+            direct, _ = observe(base, ids, limit=limit)
+            cached = recent(full, limit)
+            self.assertTrue(torch.equal(direct.visible, cached.visible))
+            head = ContextReview("both")
+            torch.testing.assert_close(head(direct), head(cached))
+
     def test_breakdown(self):
         torch.manual_seed(54)
         base = Decoder(small_config()).eval()

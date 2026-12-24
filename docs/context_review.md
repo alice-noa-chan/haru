@@ -96,3 +96,12 @@ at the first end marker. Within each continuation count four-token
 sequences after their first appearance. Count overlapping matches.
 Compare the both head at xhigh with the original model. This small
 check can expose repetition, but cannot establish writing quality.
+
+## Isolate the search distance
+
+Run the English measurement command with `--sweep`. Use 128 more rows
+at positions 5120 through 5247 of the validation shuffle. Compare all
+efforts on these exact 32,768 targets with the same both head. Reuse
+the dense pass and mask older candidates before normalization. The
+dense row is effort none. Keep the definition of availability fixed
+at the full window across all budgets.

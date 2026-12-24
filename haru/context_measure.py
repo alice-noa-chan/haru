@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from haru.architecture.recurrence import SOURCES, observe
+from haru.architecture.recurrence import LOOKBACK, SOURCES, observe
 from haru.profiles import load_profile
 from haru.reasoning_io import digest, load_base, load_head, load_sample
 from haru.runtime import atomic_json
@@ -54,15 +54,25 @@ def summarize(loss, choice, baseline, original, gold, available):
     return report
 
 
+def recent(seen, limit):
+    if limit is None:
+        return seen
+    # Visible candidates form a contiguous prefix, ending with the current token.
+    start = seen.visible.sum(1, keepdim=True) - limit
+    positions = torch.arange(seen.tokens.size(1), device=seen.tokens.device)
+    return seen._replace(visible=seen.visible & (positions >= start))
+
+
 @torch.inference_mode()
-def measure(base, heads, windows):
+def measure(base, heads, windows, *, sweep=False):
     losses, choices, available = {}, {}, []
     for chunk in windows.split(2):
         seen, _ = observe(base, chunk[:, :-1])
         gold = chunk[:, 1:].reshape(-1, 1)
         available.append(((seen.tokens == gold) & seen.visible).any(1))
         for name, head in {"dense": None, **heads}.items():
-            scores = seen.draft if head is None else head(seen).clamp_min(1e-30).log()
+            inputs = recent(seen, LOOKBACK[name]) if sweep and head is not None else seen
+            scores = seen.draft if head is None else head(inputs).clamp_min(1e-30).log()
             losses.setdefault(name, []).append(-scores.gather(1, gold).flatten())
             choices.setdefault(name, []).append(scores.argmax(1))
     gold = windows[:, 1:]
@@ -73,7 +83,7 @@ def measure(base, heads, windows):
 
 
 def run(args):
-    output = args.output / "english.json"
+    output = args.output / ("effort.json" if args.sweep else "english.json")
     if output.exists():
         raise FileExistsError(output)
     profile = load_profile("sora")
@@ -84,6 +94,15 @@ def run(args):
     if len(indices) != 512 or valid.shape[1] < 257:
         raise ValueError("Need both complete validation sets")
     report = dict(fit=fit, results={})
+    if args.sweep:
+        heads = {name: heads["both"] for name in LOOKBACK if name != "none"}
+        rows = np.random.default_rng(671).permutation(len(valid))[5120:5248]
+        if len(rows) != 128:
+            raise ValueError("Need 128 additional validation windows")
+        samples = torch.tensor(valid[rows, :257], dtype=torch.long)
+        report["results"] = measure(base.eval(), heads, samples, sweep=True)
+        atomic_json(output, report)
+        return
     for width, rows in zip((128, 256), np.split(indices, 2), strict=True):
         samples = torch.tensor(valid[rows, : width + 1], dtype=torch.long)
         result = measure(base.eval(), heads, samples)
@@ -94,6 +113,7 @@ def run(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sweep", action="store_true")
     for key in ("base", "data", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     run(p.parse_args())
