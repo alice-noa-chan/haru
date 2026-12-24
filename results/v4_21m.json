@@ -1,0 +1,659 @@
+{
+  "comparison": {
+    "sample": {
+      "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+      "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+      "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "offset": 3072,
+    "limit": 1536,
+    "baseline": "eleven-muon-1337",
+    "summary": {
+      "eleven-muon-1337": {
+        "nll": 3.807433099951595,
+        "delta": 0.0,
+        "fraction_better": 0.0
+      },
+      "wide-hunsu-1337": {
+        "nll": 3.8244185998725393,
+        "delta": 0.016985499920944374,
+        "fraction_better": 0.38671875
+      },
+      "wide-edit-1337": {
+        "nll": 3.83114091741542,
+        "delta": 0.023707817463825148,
+        "fraction_better": 0.3359375
+      },
+      "wide-muon-1337": {
+        "nll": 3.823468044089774,
+        "delta": 0.016034944138179224,
+        "fraction_better": 0.39453125
+      },
+      "wide-control-1337": {
+        "nll": 3.824962285347283,
+        "delta": 0.01752918539568782,
+        "fraction_better": 0.3951822916666667
+      }
+    },
+    "runs": {
+      "eleven-muon-1337": {
+        "updates": 1280,
+        "seconds": 489.77879263,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 118.98771707000003,
+            "nll": 4.651918441057205
+          },
+          {
+            "updates": 640,
+            "seconds": 241.6269512450001,
+            "nll": 4.20056414604187
+          },
+          {
+            "updates": 960,
+            "seconds": 365.61042261700004,
+            "nll": 3.953993484377861
+          },
+          {
+            "updates": 1280,
+            "seconds": 489.77879263,
+            "nll": 3.8240485340356827
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 11,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 976,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19358528,
+        "checkpoint_sha256": "cf3aa9256dd5f6b6b68cda99193a9cf9aef9141ac31a41f9c4eb80da450a4b7f"
+      },
+      "wide-hunsu-1337": {
+        "updates": 1280,
+        "seconds": 554.0478606290003,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 138.57284741900003,
+            "nll": 4.659650057554245
+          },
+          {
+            "updates": 640,
+            "seconds": 277.07813020900016,
+            "nll": 4.186014860868454
+          },
+          {
+            "updates": 960,
+            "seconds": 415.68770820400005,
+            "nll": 3.960924059152603
+          },
+          {
+            "updates": 1280,
+            "seconds": 554.0478606290003,
+            "nll": 3.841781258583069
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "hunsu",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19334401,
+        "review": {
+          "tokens": 393216,
+          "correct": 124711,
+          "draft_correct": 124530,
+          "fixes": 403,
+          "regressions": 222,
+          "mean_gate": 0.04843077154752488
+        },
+        "checkpoint_sha256": "403640e6b14e179d6d87ee9df149e6a4569908d843f0e941b0d6f5ce8cefcce4"
+      },
+      "wide-edit-1337": {
+        "updates": 1280,
+        "seconds": 555.5968980389996,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 141.75830611499987,
+            "nll": 4.66939651966095
+          },
+          {
+            "updates": 640,
+            "seconds": 283.1891300579996,
+            "nll": 4.207668453454971
+          },
+          {
+            "updates": 960,
+            "seconds": 416.49972467899954,
+            "nll": 3.9676462709903717
+          },
+          {
+            "updates": 1280,
+            "seconds": 555.5968980389996,
+            "nll": 3.8482611179351807
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 4,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "hunsu",
+          "steps": 2,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19334401,
+        "review": {
+          "tokens": 393216,
+          "correct": 124441,
+          "draft_correct": 123865,
+          "fixes": 1927,
+          "regressions": 1351,
+          "mean_gate": 0.6171272061765194
+        },
+        "checkpoint_sha256": "3bc421a0ab21f09202c22c9d620b4c34305c567d5137c9dfdffb33434419e93a"
+      },
+      "wide-muon-1337": {
+        "updates": 1280,
+        "seconds": 505.71665086099983,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 126.30523527299988,
+            "nll": 4.66855189204216
+          },
+          {
+            "updates": 640,
+            "seconds": 252.85756124199975,
+            "nll": 4.217495307326317
+          },
+          {
+            "updates": 960,
+            "seconds": 379.3059119219997,
+            "nll": 3.9736950993537903
+          },
+          {
+            "updates": 1280,
+            "seconds": 505.71665086099983,
+            "nll": 3.84368534386158
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096,
+        "checkpoint_sha256": "873805a80fde2eb070a76c6156de5b5bbc3b9bdffbc17c04d2291b9f777732c2"
+      },
+      "wide-control-1337": {
+        "updates": 1280,
+        "seconds": 467.00990981400014,
+        "history": [
+          {
+            "updates": 320,
+            "seconds": 116.78918111400003,
+            "nll": 4.65888836979866
+          },
+          {
+            "updates": 640,
+            "seconds": 233.51946869900007,
+            "nll": 4.1875257939100266
+          },
+          {
+            "updates": 960,
+            "seconds": 350.3251397480001,
+            "nll": 3.9609664529561996
+          },
+          {
+            "updates": 1280,
+            "seconds": 467.00990981400014,
+            "nll": 3.8424128144979477
+          }
+        ],
+        "seed": 1337,
+        "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+        "batch": 64,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "warmup": 40,
+        "review_every": 0,
+        "config": {
+          "vocab": 8192,
+          "width": 384,
+          "layers": 12,
+          "heads": 12,
+          "kv_heads": 2,
+          "ffn": 864,
+          "context": 1024,
+          "mode": "control",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "params": 19284096,
+        "checkpoint_sha256": "d654395c43865ee8bea501cdfbf696b21ddd17883f9bda695947e8e13360a18c"
+      }
+    }
+  },
+  "relations": {
+    "eleven-muon-1337": {
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 11,
+        "heads": 12,
+        "kv_heads": 2,
+        "ffn": 976,
+        "context": 1024,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 6,
+          "regressions": 6,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 66,
+          "strict": 2,
+          "fixes": 5,
+          "regressions": 3,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 65,
+          "strict": 1,
+          "fixes": 3,
+          "regressions": 2,
+          "ties": 0
+        }
+      }
+    },
+    "wide-hunsu-1337": {
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 12,
+        "heads": 12,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 1024,
+        "mode": "hunsu",
+        "steps": 2,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 61,
+          "strict": 1,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        }
+      }
+    },
+    "wide-edit-1337": {
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 12,
+        "heads": 12,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 1024,
+        "mode": "hunsu",
+        "steps": 2,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 65,
+          "strict": 1,
+          "fixes": 1,
+          "regressions": 0,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 65,
+          "strict": 1,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 56,
+          "strict": 0,
+          "fixes": 14,
+          "regressions": 16,
+          "ties": 0
+        }
+      }
+    },
+    "wide-muon-1337": {
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 12,
+        "heads": 12,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 1024,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 65,
+          "strict": 2,
+          "fixes": 8,
+          "regressions": 3,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 3,
+          "regressions": 8,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 1,
+          "regressions": 1,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 58,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 6,
+          "ties": 0
+        }
+      }
+    },
+    "wide-control-1337": {
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 12,
+        "heads": 12,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 1024,
+        "mode": "control",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "seed": 4821,
+      "results": {
+        "color": {
+          "pairs": 64,
+          "correct": 68,
+          "strict": 4,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "place": {
+          "pairs": 64,
+          "correct": 63,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "owner": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "state": {
+          "pairs": 64,
+          "correct": 64,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        },
+        "number": {
+          "pairs": 64,
+          "correct": 58,
+          "strict": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 0
+        }
+      }
+    }
+  }
+}
