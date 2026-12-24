@@ -54,3 +54,17 @@ Compute the paired standard error over window means. A target is
 available if it follows at least one visible earlier context. The
 first input token has no predecessor and cannot itself be suggested
 unless it appears again. The two groups account for all targets.
+
+## Score public questions
+
+```sh
+python -m haru.context_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/context-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Use the same two disjoint validation samples as the
+[earlier comparison](intervention_results.md). Divide each answer's
+summed log probability by its character count. Count changed selections,
+fixes and regressions. The extra quarter condition mixes 25% of the
+both head's distribution with 75% of the original draft. All weights
+are frozen before either sample is scored. These local validation
+samples use a different protocol from a full leaderboard evaluation.
