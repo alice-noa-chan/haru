@@ -20,3 +20,20 @@ tokens over dense on two fresh validation slices for both seeds.
 Also report the combined pair after the wide edit. Use the same
 decision for all targets without checking whether the true token
 belongs to the pair at inference.
+
+## Train and evaluate
+
+```sh
+python -m haru.duel_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/width-lab/1337
+```
+
+Use the saved width experiment for the matching seed. Repeat with
+1338 in both paths. Keep training examples where the correct token
+is first or second in the dense ranking. Add a learned adjustment
+to the dense log odds and train with binary cross entropy for four
+epochs. Keep the wide head frozen.
+
+Use rows 7552 through 7807 of validation shuffle 671, divided into
+two samples of 128 windows. Score all 128 targets in each window,
+including targets outside the pair. Report corrections and new
+errors relative to the original dense winner.
