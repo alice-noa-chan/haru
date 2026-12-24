@@ -42,3 +42,19 @@ the verified Sora tokenizer. These controlled tasks measure retrieval
 from the prompt. They cannot establish general reasoning ability.
 Sample each ordered name pair and unordered place pair combination
 without replacement. The same assignment occurs once per wording.
+
+## Recurrent recall head
+
+The experimental head receives the frozen dense decoder's normalized
+states. A query attends to earlier tokens and the current token. The next
+pass revises that query from the previous read while keeping the same
+keys. The linked variant also checks whether any of the last six query
+tokens appeared within six positions before a possible source. The
+unlinked control uses only learned projections.
+
+The head adds at most eight logit units in total to tokens in the
+visible prefix. Repeated source tokens share that budget. No answer
+list is available to the head. The model cannot use this mechanism
+to introduce an unseen token. The five effort levels reuse the same
+pass counts as the [original reviewer](models.md#optional-reasoning).
+This is a separate experiment on the dense model.
