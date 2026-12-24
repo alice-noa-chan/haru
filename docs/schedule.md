@@ -42,3 +42,13 @@ Use native FP16 with loss scaling and efficient SDPA on T4. On CUDA
 devices with compute capability 8 or above use BF16 and Flash SDPA.
 CPU checks use FP32 and math SDPA. An initial T4 check selected emulated
 BF16. We stopped it before the first arm finished and excluded it.
+
+## Paired comparisons
+
+Run `python -m haru.schedule_compare screen-1337 summary-1337.json`
+for each run directory. Keep the summary outside the input directory.
+Check the common sample hashes, order, first loss, settings and checkpoint
+coverage. Subtract the dense loss on each window before computing the
+mean and its standard error. These standard errors describe variation
+across windows for a fixed pair of models. Only independent training
+runs can show sensitivity to initialization.
