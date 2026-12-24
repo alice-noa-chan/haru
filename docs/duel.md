@@ -49,3 +49,16 @@ use the [same question scorer](width_review.md). Check the recorded
 pair weights against the exact width trial before loading. Compare
 the pair alone and the merged policy with the original wide head.
 The earlier width experiment already used these questions.
+
+## Generate with a fitted head
+
+```sh
+python -m haru.width_generate --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/width-lab/1337 --mode pair --prompt "The sky is" --max-new-tokens 16
+```
+
+Use `dense`, `combined_16`, `combined_32`, `pair` or `merged`.
+Dense is the default. The two combined modes use the unconditional
+edit from the width experiment. Replace the mode and prompt options
+with `--compare` to run all five on the same 16 English prefixes used
+in the previous generation studies. Count repeated four-token spans
+within each continuation of up to 16 tokens.
