@@ -1,0 +1,108 @@
+"""Check whether the context head improves English validation loss and top predictions."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from haru.architecture.recurrence import SOURCES, ContextReview, observe
+from haru.profiles import load_profile
+from haru.reasoning_io import digest, load_base, load_sample
+from haru.runtime import atomic_json
+from haru.v4_pilot import read_rows
+
+
+def load_head(path, binding):
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    if saved["binding"] != binding:
+        raise ValueError("Use the original Sora base and tokenizer")
+    head = ContextReview(saved["source"])
+    head.load_state_dict(saved["head"])
+    return head.eval()
+
+
+def load_heads(root, binding):
+    report = json.loads((root / "fit.json").read_bytes())
+    if report["binding"] != binding:
+        raise ValueError("Wrong context training report")
+    heads = {}
+    for name in SOURCES:
+        path = root / f"{name}.pt"
+        if digest(path) != report["heads"][name]:
+            raise ValueError("Review weights differ from the training report")
+        heads[name] = load_head(path, binding)
+        if heads[name].source != name:
+            raise ValueError("Wrong review source")
+    return heads, report
+
+
+def summarize(loss, choice, baseline, original, gold, available):
+    correct = choice == gold
+    before = original == gold
+    delta = loss - baseline
+    window = delta.mean(1)
+    report = dict(
+        nll=loss.mean().item(),
+        delta=delta.mean().item(),
+        paired_se=(window.std() / len(window) ** 0.5).item(),
+        improved_windows=int((window < 0).sum()),
+        correct=int(correct.sum()),
+        changed=int((original != choice).sum()),
+        fixes=int((correct & ~before).sum()),
+        lost=int((~correct & before).sum()),
+    )
+    for key, mask in (("available", available), ("absent", ~available)):
+        report[key] = dict(
+            count=int(mask.sum()),
+            delta=delta[mask].mean().item() if mask.any() else None,
+            fixes=int((mask & correct & ~before).sum()),
+            lost=int((mask & ~correct & before).sum()),
+        )
+    return report
+
+
+@torch.inference_mode()
+def measure(base, heads, windows):
+    losses, choices, available = {}, {}, []
+    for chunk in windows.split(2):
+        seen, _ = observe(base, chunk[:, :-1])
+        gold = chunk[:, 1:].reshape(-1, 1)
+        available.append(((seen.tokens == gold) & seen.visible).any(1))
+        for name, head in {"dense": None, **heads}.items():
+            scores = seen.draft if head is None else head(seen).clamp_min(1e-30).log()
+            losses.setdefault(name, []).append(-scores.gather(1, gold).flatten())
+            choices.setdefault(name, []).append(scores.argmax(1))
+    gold = windows[:, 1:]
+    mask = torch.cat(available).view_as(gold)
+    losses = {k: torch.cat(v).view_as(gold).double() for k, v in losses.items()}
+    choices = {k: torch.cat(v).view_as(gold) for k, v in choices.items()}
+    return {k: summarize(v, choices[k], losses["dense"], choices["dense"], gold, mask) for k, v in losses.items()}
+
+
+def run(args):
+    output = args.output / "english.json"
+    if output.exists():
+        raise FileExistsError(output)
+    profile = load_profile("sora")
+    base, identity, binding = load_base(profile, args.base, args.data / "tokenizer.json")
+    heads, fit = load_heads(args.output, binding)
+    valid = read_rows(args.data, load_sample(profile, args.data, identity), "valid")
+    indices = np.random.default_rng(671).permutation(len(valid))[4096:4608]
+    if len(indices) != 512 or valid.shape[1] < 257:
+        raise ValueError("Need both complete validation sets")
+    report = dict(fit=fit, results={})
+    for width, rows in zip((128, 256), np.split(indices, 2), strict=True):
+        samples = torch.tensor(valid[rows, : width + 1], dtype=torch.long)
+        result = measure(base.eval(), heads, samples)
+        report["results"][width] = result
+        print(width, {k: (round(v["delta"], 5), v["fixes"], v["lost"]) for k, v in result.items()}, flush=True)
+    atomic_json(output, report)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ("base", "data", "output"):
+        p.add_argument("--" + key, type=Path, required=True)
+    run(p.parse_args())

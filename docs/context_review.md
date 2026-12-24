@@ -39,3 +39,18 @@ python -m haru.context_fit --base runs/haru4-data/checkpoints/eleven-muon-1337/m
 
 Repeat with 1338 in both paths. Use new output folders. The stored
 training losses describe individual batches and cannot compare runs.
+
+## Check English validation windows
+
+```sh
+python -m haru.context_measure --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/context-lab/1337
+```
+
+Shuffle validation rows with NumPy seed 671. Use rows 4096 through
+4351 for 128 predictions each and the next 256 rows for 256 predictions
+each. All heads see the same examples on both base seeds. These are
+different samples, so the comparison across lengths also changes text.
+Compute the paired standard error over window means. A target is
+available if it follows at least one visible earlier context. The
+first input token has no predecessor and cannot itself be suggested
+unless it appears again. The two groups account for all targets.

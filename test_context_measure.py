@@ -1,0 +1,35 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import torch
+
+from haru.architecture import Decoder
+from haru.architecture.recurrence import ContextReview
+from haru.context_measure import load_head, measure
+from test_reasoning import small_config
+
+
+class MeasurementTests(unittest.TestCase):
+    def test_breakdown(self):
+        torch.manual_seed(54)
+        base = Decoder(small_config()).eval()
+        head = ContextReview("both")
+        with torch.no_grad():
+            head.score[-1].bias.fill_(8)
+        rows = torch.tensor([[1, 2, 1, 2, 3], [1, 5, 5, 4, 3], [1, 4, 3, 2, 3]])
+        result = measure(base, {"test": head}, rows)
+        arm = result["test"]
+        self.assertEqual(arm["available"]["count"], 3)
+        self.assertEqual(arm["absent"]["count"], 9)
+        self.assertEqual(arm["absent"]["fixes"], 0)
+        self.assertAlmostEqual(arm["delta"], (arm["available"]["delta"] + 3 * arm["absent"]["delta"]) / 4)
+        self.assertEqual(arm["correct"] - result["dense"]["correct"], arm["fixes"] - arm["lost"])
+
+    def test_head_requires_original_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "head.pt"
+            torch.save(dict(binding={"id": 5}, source="both", head=ContextReview("both").state_dict()), path)
+            self.assertEqual(load_head(path, {"id": 5}).source, "both")
+            with self.assertRaises(ValueError):
+                load_head(path, {"id": 6})
