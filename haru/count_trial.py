@@ -19,6 +19,7 @@ from haru.schedule_trial import checksum, fit, measure, precision
 from haru.v4_pilot import backend_for, read_rows, save_atomic
 
 OBJECTIVES = ("old", "opposite", "absolute", "middle")
+FOLLOWUP = {"absolute": ("fit", 0.025), "heavier": ("fit", 0.1), "varied": ("varied", 0.025), "both": ("varied", 0.1)}
 
 
 def batch(data, device):
@@ -50,7 +51,7 @@ def objective(logits, choices, n, d, mode):
     return F.softplus(selected[:, 1] - selected[:, 0]).mean()
 
 
-def practice(data, device, mode):
+def practice(data, device, mode, weight=0.025):
     x, pos, choices, n, d = batch(data, device)
     if len(n) != 1792 or not torch.equal(n[::2], n[1::2]) or not torch.equal(d[::2], -d[1::2]):
         raise ValueError("Use the paired training split")
@@ -66,7 +67,7 @@ def practice(data, device, mode):
             logits = [F.linear(h[where], model.embedding.weight) for h in (final, mid)]
         else:
             logits = [model(x[idx], positions=where)]
-        return 0.025 * sum(objective(v, choices, n[idx], d[idx], mode) for v in logits) / len(logits)
+        return weight * sum(objective(v, choices, n[idx], d[idx], mode) for v in logits) / len(logits)
 
     return penalty
 
@@ -126,21 +127,32 @@ def run(args):
         "flash": SDPBackend.FLASH_ATTENTION,
     }[cfg["backend"]]
     args.output.mkdir(parents=True, exist_ok=False)
-    practice_rows = data["splits"].pop("fit")
-    for label in ("pilot", "uniform", *OBJECTIVES):
+    training = {"fit": data["splits"].pop("fit")}
+    expanded = "varied" in data["splits"]
+    if expanded:
+        training["varied"] = data["splits"].pop("varied")
+        cfg["weights"] = {k: v[1] for k, v in FOLLOWUP.items()}
+        del cfg["weight"]
+    labels = tuple(FOLLOWUP) if expanded else ("pilot", "uniform", *OBJECTIVES)
+    for label in labels:
         model = copy.deepcopy(base).to(device)
         result = dict(settings=cfg, arm=label)
         print(label, flush=True)
         with sdpa_kernel(kernel):
             if label != "pilot":
                 model.requires_grad_(True)
-                extra = None if label == "uniform" else practice(practice_rows, device, label)
+                extra = None
+                if expanded:
+                    key, weight = FOLLOWUP[label]
+                    extra = practice(training[key], device, "absolute", weight)
+                elif label != "uniform":
+                    extra = practice(training["fit"], device, label)
                 result.update(fit(model, "dense", train, val, cfg, auxiliary=extra))
             with torch.autocast(device.type, dtype=precision(device), enabled=device.type == "cuda"):
                 result["english"] = measure(model, val, 16)
         model.eval()
         result["tests"] = {k: score(model, v) for k, v in data["splits"].items()}
-        if label in OBJECTIVES:
+        if label in OBJECTIVES or expanded:
             path = args.output / (label + ".pt")
             save_atomic(path, dict(settings=cfg, arm=label, model=model.state_dict()))
             result["sha256"] = digest(path)

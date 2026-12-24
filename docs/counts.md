@@ -49,3 +49,19 @@ logit difference in the paired arms. All auxiliary training uses more
 compute than uniform. No extra parameters remain at inference. Use the
 same public scorer on all four models and compare with the repeated
 control. Measure ordinary English loss before recommending any change.
+
+## Separate wording from loss weight
+
+The first run showed low unrestricted accuracy on new verbs. Repeat
+the full-vocabulary objective in a two-by-two design. Make a new file
+with `--expanded` in the data command, then pass that file to the trial
+command with a fresh output folder. The original arm keeps weight 0.025.
+Raise it to 0.1, diversify the sentences and verbs, or do both. Keep
+the same people, starting quantities, answers, order and number of
+practice examples. Sentence lengths can change. Continue to use words
+for answers in training. Keep the digits test separate.
+
+The new transfer set asks about marbles with two unseen actions. Use
+the number of pairs with both unrestricted answers correct as its
+primary result. Check the repeated absolute arm against its original
+English loss and five evaluation groups before interpreting changes.

@@ -20,6 +20,9 @@ class CountTrialTests(unittest.TestCase):
     def test_training_updates_base_without_future_inputs(self):
         data = dict(choices=list(range(9)), records=[([12, 9, 14], 4, 1), ([12, 10], 4, -1)] * 896)
         model = Decoder(small_config())
+        low = practice(data, "cpu", "absolute")(model, 0)
+        high = practice(data, "cpu", "absolute", 0.1)(model, 0)
+        torch.testing.assert_close(high, 4 * low)
         for key in OBJECTIVES:
             model.zero_grad(set_to_none=True)
             loss = practice(data, "cpu", key)(model, 127)
