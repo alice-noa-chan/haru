@@ -1,0 +1,41 @@
+# Does the higher AdamW rate last for 100M tokens?
+
+Use both historical seeds, 1337 and 1338. Change only AdamW from
+0.0008 to 0.0012. Keep Muon at 0.01. Use a fresh folder per seed.
+The short pilot did not save optimizer states. Start again and check
+that step 320 reproduces its loss. Save a copy of resume.pt at step
+1,280 before resuming with the same settings and removing the stop flag.
+
+```sh
+python -m haru.v4_pilot --profile sora --data clean --output rate-1337 --seed 1337 --device cuda --batch 64 --updates 6104 --warmup 40 --eval-rows 1024 --muon-lr 0.01 --lr 0.0012 --checkpoint-every 320 --stop-after 1280
+python -m haru.v4_pilot --profile sora --data clean --output rate-1337 --seed 1337 --device cuda --batch 64 --updates 6104 --warmup 40 --eval-rows 1024 --muon-lr 0.01 --lr 0.0012 --checkpoint-every 320 --resume
+```
+
+Compare validation NLL on the same first 1,024 rows at 20,971,520
+and 100,007,936 targets. Keep the earlier 0.01 improvement threshold
+on both seeds. Report every intermediate measurement. Check whether
+normalized accuracy improves on both seeds before drawing conclusions
+about question answering.
+
+## Run the four public tasks on two machines
+
+The local LM Evaluation Harness prepares all zero-shot requests.
+Use the same tokenizer and the same local task data for both calls.
+Only token pairs go into the compressed request file. The GPU machine
+needs PyTorch, Sora source files, the tokenizer and the selected model.
+It scores FP32 continuations with the same function as direct evaluation.
+Move the scores back to the machine with the harness.
+
+```sh
+python -m haru.cached_eval --tokenizer clean/tokenizer.json --output requests.json.gz
+python -m haru.answer_cache --model rate-1337/model.pt --tokenizer clean/tokenizer.json --requests requests.json.gz --output scores.json --device cuda
+python -m haru.cached_eval --model rate-1337/model.pt --tokenizer clean/tokenizer.json --scores scores.json --output metrics.json
+```
+
+Use fresh score and result paths for each model. For a small check add
+`--limit 8` to both harness calls. Replay checks the ordered token pairs,
+model and tokenizer hashes. Each task stores one bit of normalized
+correctness per document in ID order and a digest of document, prompt
+and target identities. Compare these only when the identities match.
+The final reports contain no question text. Keep input and score
+caches private. These four tasks do not include ArithMark-4.
