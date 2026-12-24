@@ -26,3 +26,17 @@ A negative paired delta means lower loss. The standard error describes
 variation across windows. Rows may come from the same document.
 Prefer enrichment only if both proxy groups improve across seeds
 without a consistent increase in random validation loss.
+
+## Counterfactual binding
+
+Each group describes two people visiting two places. Ask about each
+person, exchange the places and ask again. The four correct responses
+follow the order A, B, B, A. Always choosing the first mention can score
+half of the questions and zero complete groups. Report complete groups
+and the two subject positions separately.
+
+Use different names and places for training and evaluation. Test the
+same held-out assignments with familiar wording, new wording, a third
+person and a question before the facts. Each candidate is one token in
+the verified Sora tokenizer. These controlled tasks measure retrieval
+from the prompt. They cannot establish general reasoning ability.
