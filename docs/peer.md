@@ -37,3 +37,16 @@ cycles through one, two, four and eight passes. Only the last pass
 in each update receives a prediction loss. Both optimizers use AdamW
 at 0.001 with gradient clipping at 1. Compare checkpoints after 256
 updates. Logged losses describe individual batches.
+
+## Decide whether to use the second prediction
+
+Compare confidence, top-two gaps, agreement, cross-scores, entropy
+and both directions of KL divergence. Include the number of passes.
+Only the two vocabulary distributions and the pass count enter the
+decision. Each token has its own decision.
+
+The default decision can keep the draft or move its logits 25% toward
+the peer. A separate contrast experiment also allows moving 25% away
+from it. The gate estimates the gain in target log probability from
+each action. The draft has gain zero. If no allowed gain is positive,
+keep the draft. The final distribution uses the entire vocabulary.
