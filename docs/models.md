@@ -106,6 +106,14 @@ model and fits rules that decide whether to run another pass. Its
 loads the new dense weights, peer and stopping rules together. This
 experiment has its own checkpoint format.
 
+The [candidate experiment](candidate_review.md) uses the frozen
+11-block Sora pilot. A small network adjusts the scores of 16 tokens.
+A separate network predicts whether the current top choice is wrong.
+The optional grouped policy keeps the original probability assigned
+to new tokens and repeated tokens separately. All versions use one
+dense pass. See the [measurements](candidate_results.md) for the
+tradeoff between these two groups.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the

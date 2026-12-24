@@ -1,5 +1,8 @@
 # Can a second opinion improve the ranking of likely words?
 
+See the [two-seed results](candidate_results.md) for the English,
+question answering and generation comparisons.
+
 Use the frozen Sora pilots that have seen 100M English tokens. The
 draft still reads the entire visible prefix. A small reviewer can
 redistribute the probability already assigned to the leading 16 tokens.

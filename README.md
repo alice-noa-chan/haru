@@ -29,6 +29,10 @@ The [optional peer](docs/peer.md#generate-with-the-peer) predicts
 over the full vocabulary and can decline a change. The
 [peer results](docs/peer_results.md) show small gains on tokens missing
 from the prefix and mixed results on English overall.
+The [candidate reviewer](docs/candidate_results.md) compares the
+16 leading guesses using recent tokens, distant tokens and three
+earlier layers. It adds 1,250 parameters. Keeping separate probability
+totals for new and repeated tokens reduced errors on first occurrences.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
