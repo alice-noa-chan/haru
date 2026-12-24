@@ -6,11 +6,17 @@ import torch
 
 from haru.architecture import Decoder
 from haru.architecture.auxiliary import ARMS, objective
-from haru.aux_train import train
+from haru.aux_train import LOW_WEIGHT, objective_settings, train
 from test_reasoning import small_config
 
 
 class AuxiliaryTrainingTests(unittest.TestCase):
+    def test_lower_weight_keeps_the_same_target(self):
+        self.assertEqual(objective_settings(LOW_WEIGHT), ("early", 0.001))
+        self.assertEqual(objective_settings("early"), ("early", 0.1))
+        with self.assertRaises(ValueError):
+            objective_settings("unknown")
+
     def test_training_changes_backbone_from_same_start(self):
         torch.manual_seed(91)
         base = Decoder(replace(small_config(), layers=11)).requires_grad_(False)

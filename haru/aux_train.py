@@ -17,6 +17,16 @@ from haru.reasoning_io import digest, load_base, load_sample
 from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows, save_atomic
 
+LOW_WEIGHT = "early_001"
+
+
+def objective_settings(arm):
+    if arm == LOW_WEIGHT:
+        return "early", 0.001
+    if arm not in ARMS:
+        raise ValueError("Unknown auxiliary arm")
+    return arm, WEIGHT
+
 
 def parser(description):
     p = argparse.ArgumentParser(description=description)
@@ -37,6 +47,7 @@ def inputs(args):
 
 
 def train(model, batches, arm, settings, reference):
+    kind, weight = objective_settings(arm)
     if len(batches) != settings["steps"] or torch.get_num_threads() != settings["threads"]:
         raise ValueError("Match the dense step and CPU thread counts")
     model.train().requires_grad_(True)
@@ -45,10 +56,10 @@ def train(model, batches, arm, settings, reference):
     for step, rows in enumerate(batches, 1):
         optimizer.param_groups[0]["lr"] = settings["base_lr"] * min(1, step / settings["warmup"])
         optimizer.zero_grad(set_to_none=True)
-        main, extra = objective(model, rows, arm)
+        main, extra = objective(model, rows, kind)
         if step == 1 and not math.isclose(main.item(), reference, rel_tol=0, abs_tol=1e-6):
             raise ValueError("Initial prediction differs from dense")
-        (main + WEIGHT * extra).backward()
+        (main + weight * extra).backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         history.append([main.item(), extra.item()])
@@ -58,7 +69,9 @@ def train(model, batches, arm, settings, reference):
 
 
 def info(args, settings, arm):
-    return dict(arm=arm, weight=WEIGHT, control=digest(args.control / "train.json"), settings=settings)
+    return dict(
+        arm=arm, weight=objective_settings(arm)[1], control=digest(args.control / "train.json"), settings=settings
+    )
 
 
 def load_arm(args, settings, arm, base):
@@ -109,5 +122,5 @@ def run(args):
 
 if __name__ == "__main__":
     p = parser(__doc__)
-    p.add_argument("--arms", nargs="+", choices=ARMS, default=ARMS)
+    p.add_argument("--arms", nargs="+", choices=(*ARMS, LOW_WEIGHT), default=ARMS)
     run(p.parse_args())

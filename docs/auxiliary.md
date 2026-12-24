@@ -79,4 +79,15 @@ the other 512 questions. The two samples share no rows. Each option
 uses the sum of token log probabilities divided by character count.
 Use ordinary dense inference for all four models. Record changes
 against continued dense and compare revisit with early directly.
+
 These are development samples used in earlier studies.
+
+## Check a smaller weight
+
+The first early run improved the intermediate prediction and hurt
+the final output. Repeat the training command with `--arms early_001`
+to apply a weight of 0.001 to the same auxiliary loss. This is a
+follow-up choice made after seeing the original results. Keep the
+unchanged dense continuation as the reference. Test the new weight
+on a separate English slice and on the June 2026 sample before
+considering any additional public evaluation.
