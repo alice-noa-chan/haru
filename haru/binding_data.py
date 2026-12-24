@@ -1,6 +1,7 @@
 """Controlled English facts with balanced subjects and answer order."""
 
 import random
+from itertools import combinations, permutations
 from typing import NamedTuple
 
 TRAIN_NAMES = "John Peter James David Michael Robert Tim Sam George Bill Louis Mark".split()
@@ -23,9 +24,14 @@ def questions(split, count, seed=379):
     rng = random.Random(seed)
     practice = split == "practice"
     names, places = (TRAIN_NAMES, TRAIN_PLACES) if practice else (TEST_NAMES, TEST_PLACES)
-    for i in range(count):
-        a, b, c = rng.sample(names, 3)
-        x, y, z = rng.sample(places, 3)
+    roles = list(permutations(names, 2))
+    locations = list(combinations(places, 2))
+    # An unordered place pair already covers both directions in the four questions.
+    for i, index in enumerate(rng.sample(range(len(roles) * len(locations)), count)):
+        a, b = roles[index // len(locations)]
+        x, y = locations[index % len(locations)]
+        c = rng.choice([name for name in names if name not in (a, b)])
+        z = rng.choice([place for place in places if place not in (x, y)])
         for u, v in ((x, y), (y, x)):
             for who, right, wrong in ((a, u, v), (b, v, u)):
                 if split in ("practice", "familiar"):

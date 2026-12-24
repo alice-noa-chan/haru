@@ -40,3 +40,5 @@ same held-out assignments with familiar wording, new wording, a third
 person and a question before the facts. Each candidate is one token in
 the verified Sora tokenizer. These controlled tasks measure retrieval
 from the prompt. They cannot establish general reasoning ability.
+Sample each ordered name pair and unordered place pair combination
+without replacement. The same assignment occurs once per wording.

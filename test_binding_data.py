@@ -8,9 +8,9 @@ class BindingDataTests(unittest.TestCase):
         practice = list(questions("practice", 64))
         seen = {row.answer for row in practice}
         for split in SPLITS:
-            rows = list(questions(split, 32))
-            self.assertEqual(len(rows), 128)
-            self.assertEqual(rows, list(questions(split, 32)))
+            rows = list(questions(split, 96))
+            self.assertEqual(len({row.prompt for row in rows}), 384)
+            self.assertEqual(rows, list(questions(split, 96)))
             if split != "practice":
                 self.assertFalse(seen.intersection(row.answer for row in rows))
             for i in range(0, len(rows), 4):
