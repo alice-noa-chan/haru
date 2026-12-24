@@ -131,3 +131,37 @@ went from gaining 28 / 12 correct predictions to losing 6 / 3.
 The unguarded grouped version also lowered mean NLL in both groups
 on both seeds. See [1337](../results/candidates/groups-1337.json)
 and [1338](../results/candidates/groups-1338.json).
+
+## Repeat on the other 640 questions
+
+We fixed the unguarded split head before scoring these questions.
+Each task supplied another 160 rows. We checked the actual row
+indices for all four tasks. None overlapped the first 512. Both
+samples had been used in earlier Sora experiments. The dense counts
+match the [peer replication](peer_results.md). See the new reports
+for [1337](../results/candidates/replication-1337.json) and
+[1338](../results/candidates/replication-1338.json).
+
+| Policy | Correct out of 640 | Fixes | New errors |
+| --- | ---: | ---: | ---: |
+| Dense | 221 / 229 | 0 / 0 | 0 / 0 |
+| Split, always | 221 / 228 | 2 / 1 | 2 / 2 |
+| Split, guarded | 220 / 227 | 1 / 1 | 2 / 3 |
+| Combined, always | 219 / 229 | 0 / 2 | 2 / 2 |
+| Combined, guarded | 218 / 228 | 0 / 1 | 3 / 2 |
+| Grouped, always | 222 / 229 | 3 / 2 | 2 / 2 |
+| Grouped, guarded | 221 / 229 | 1 / 1 | 1 / 1 |
+
+The one-answer gain for the split head did not repeat. The grouped
+head was an exploratory comparison on these questions. One extra
+answer on one seed and a tie on the other cannot establish a gain.
+
+## Decision
+
+Keep the 19,358,528-parameter dense model as the default. The
+candidate reviewer can improve mean token loss, but none of these
+comparisons shows a reliable improvement on public questions.
+This sample cannot give a leaderboard rank. For a follow-up, train a
+decision on the change in loss from a proposed edit using independent
+training examples. Compare it with always accepting that same edit.
+This would directly test whether the proposed change helps.
