@@ -88,10 +88,16 @@ def run(args):
     base, identity, binding = load_base(load_profile("sora"), args.base, args.tokenizer)
     heads, policies, hashes = load_readers(args, binding, identity["seed"], base.cfg.width)
     tok = Tokenizer.from_file(str(args.tokenizer))
-    report = dict(binding=binding, base_seed=identity["seed"], artifacts=hashes, selection_seed=1753, tasks={})
+    report = dict(
+        binding=binding,
+        base_seed=identity["seed"],
+        artifacts=hashes,
+        selection_seed=4141 if args.confirm else 1753,
+        tasks={},
+    )
     for key in TASKS:
         path = args.exclude / (key + "-validation.parquet")
-        samples = list(questions(key, path, 160))
+        samples = list(questions(key, path, 128 if args.confirm else 160, confirm=args.confirm))
         result = evaluate_batches(tok, samples, lambda rows: batch_scores(base, heads, policies, rows))
         report["tasks"]["hellaswag" if key == "data" else key] = dict(**result, sha256=digest(path))
         print(key, {k: v["correct"] for k, v in result["results"].items()}, flush=True)
@@ -101,4 +107,5 @@ def run(args):
 if __name__ == "__main__":
     p = parser()
     p.add_argument("--exclude", type=Path, required=True)
+    p.add_argument("--confirm", action="store_true", help="Exclude the first 160 rows per task and draw 128 more")
     run(p.parse_args())

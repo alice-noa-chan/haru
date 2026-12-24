@@ -23,7 +23,7 @@ groups with four questions each. Report correct individual choices and
 complete groups separately. The candidate list and the true next token
 are available only when constructing supervision or scoring decisions.
 
-The pilot is CPU-only. Use fresh output directories. No command starts
+All runs here used three CPU threads. Use fresh output directories. No command starts
 full training or changes the original model files.
 
 ## Freeze both predictions
@@ -42,8 +42,8 @@ The cache is local and contains no model updates.
 
 ## Intervention policies
 
-Run `python -m haru.gate_trial --cache runs/gate-1337 --output runs/decisions-1337`.
-Repeat for 1338. Use `--seed 997` in a new folder to repeat the decision
+Run `python -m haru.gate_trial --cache runs/gate-1337 --output runs/decisions-1337-233`.
+Repeat for 1338. Use `--seed 997 --output runs/decisions-1337-997` to repeat the decision
 fit with different initialization and batches. Each fit takes 320 steps.
 A mixed batch has 96 ordinary targets and 32 practice questions.
 
@@ -99,6 +99,19 @@ one token in the batch remains active. Report the mean requested depth
 and the maximum executed depth separately. A fixed route must reproduce
 the original logits at each of the five budgets.
 
+Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
+For seed 1338 use its base and the matching review from sora-review-120-b.
+
+Train one policy to predict the lowest-loss depth, and one to predict
+the change in next-token loss at each depth. Scale gains by 100 and
+clip them to five units in either direction. Each policy takes 240
+updates. Compare a free choice with a per-pass penalty selected for
+minimum fixed-path loss under a mean budget of two calibration passes.
+Recompute every routed test prediction with its actual earlier states.
+Use the same English rows as the other decisions. Compare with fixed
+depths and the original adaptive gate. Time seven runs after warmup on
+one 96-token window. Only the last position is projected for timing.
+
 ### Live timing
 
 Use `python -m haru.gate_timing` with the same base, tokenizer and reader
@@ -111,7 +124,7 @@ pass and projects the last position. It excludes loading and tokenization.
 The prior-only decision skips the reader on rejected prefixes. Decisions
 that compare both predictions always pay for the proposal.
 
-### Separate English confirmation
+## Separate English confirmation
 
 For example run `python -m haru.gate_confirm --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --data runs/haru4-data/clean --reader runs/order-1337/mixed.pt --output runs/confirm-1337` after the context trial. Repeat for both seeds.
 
@@ -147,18 +160,15 @@ weak copying as well as both vocabulary readers. In the JSON, actions
 use their gate seeds as suffixes. Reusing the same 640 items is a
 diagnostic comparison and supplies no new independent benchmark sample.
 
-Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
-For seed 1338 use its base and the matching review from sora-review-120-b.
-
-Train one policy to predict the lowest-loss depth, and one to predict
-the change in next-token loss at each depth. Scale gains by 100 and
-clip them to five units in either direction. Each policy takes 240
-updates. Compare a free choice with a per-pass penalty selected for
-minimum fixed-path loss under a mean budget of two calibration passes.
-Recompute every routed test prediction with its actual earlier states.
-Use the same English rows as the other decisions. Compare with fixed
-depths and the original adaptive gate. Time seven runs after warmup on
-one 96-token window. Only the last position is projected for timing.
+The fifth-block quarter edit gained one answer on each base seed in
+the first comparison. Use that fixed variant as the primary replication
+candidate. Add `--confirm` and save to `runs/vocab-1337/replication.json`
+and the corresponding seed 1338 folder. Keep every weight and cutoff
+unchanged. Draw 128 rows per task with seed 4141 after removing the 160
+rows and both earlier 128-row samples where applicable. Keep all other
+arms in the reports for comparison. These indices are separate from
+the intervention screen. The historical full pilot previously scored
+the PIQA and HellaSwag validation splits.
 
 ## Transfer without refitting
 

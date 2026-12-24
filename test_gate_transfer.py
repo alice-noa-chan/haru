@@ -17,6 +17,12 @@ class TransferTests(unittest.TestCase):
         for key, n in (("ARC-Easy", 570), ("piqa", 1838)):
             previous = set(sample_indices(n, 128)) | set(sample_indices(n, 128, True))
             self.assertEqual(len(previous | set(subset(key, n, 160))), 416)
+        for key, n in (("ARC-Easy", 570), ("piqa", 1838), ("ARC-Challenge", 299), ("data", 10042)):
+            confirm = set(subset(key, n, 128, confirm=True))
+            self.assertEqual(len(confirm | set(subset(key, n, 160))), 288)
+            if key in ("ARC-Easy", "piqa"):
+                for earlier in (False, True):
+                    self.assertFalse(confirm.intersection(sample_indices(n, 128, earlier)))
 
     @torch.no_grad()
     def test_actions_do_not_see_future_answers(self):

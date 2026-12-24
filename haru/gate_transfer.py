@@ -20,11 +20,15 @@ from haru.transfer_probe import compare, encode, sample_indices
 TASKS = ("ARC-Easy", "piqa", "ARC-Challenge", "data")
 
 
-def subset(task, size, count):
+def subset(task, size, count, *, confirm=False):
     pool = np.arange(size)
     if task in ("ARC-Easy", "piqa"):
         for followup in (False, True):
             pool = np.setdiff1d(pool, sample_indices(size, 128, followup))
+    if confirm:
+        initial = np.random.default_rng(1753).choice(pool, 160, replace=False)
+        remaining = np.setdiff1d(pool, initial)
+        return np.random.default_rng(4141).choice(remaining, count, replace=False)
     return np.random.default_rng(1753).choice(pool, count, replace=False)
 
 
@@ -32,11 +36,11 @@ def clean(text):
     return re.sub(r"\[.*?\]", "", text.strip().replace(" [title]", ". ")).replace("  ", " ")
 
 
-def questions(task, path, count):
+def questions(task, path, count, *, confirm=False):
     from pyarrow.parquet import read_table
 
     data = read_table(path)
-    indices = subset(task, len(data), count)
+    indices = subset(task, len(data), count, confirm=confirm)
     for row in data.take(indices).to_pylist():
         if task == "data":
             prefix = clean(row["activity_label"] + ": " + row["ctx_a"] + " " + row["ctx_b"].capitalize())
