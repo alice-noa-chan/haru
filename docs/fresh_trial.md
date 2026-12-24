@@ -76,3 +76,12 @@ ordinary dense weights. The learning rate changes also reduce
 the total step size, so differences can reflect weaker fitting.
 Use the same per-seed thresholds as above with half as the control.
 A smaller training gain alone does not establish better transfer.
+
+After both stages finish, run the same evaluation command with
+`haru.fresh_variants` as the module. It requires identical training
+losses through the shared schedule prefix for each rate change.
+It also repeats the mix scores to within 0.0000001 NLL and counts
+changed predictions, fixes and regressions from the same logits.
+The shared token scorer keeps a separate loss for every target.
+Mix comparisons use dense as their reference. The four variants
+use half. Each fit comparison uses all 96 half training rows.

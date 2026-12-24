@@ -66,10 +66,10 @@ def paired(losses, predictions, target, name, reference):
 
 
 @torch.inference_mode()
-def evaluate(models, rows):
+def token_scores(models, rows, batch_size=2):
     tokens = torch.as_tensor(rows, dtype=torch.long)
     losses, top = {}, {}
-    for chunk in tokens.split(2):
+    for chunk in tokens.split(batch_size):
         for key, scores in predictions(models, chunk[:, :-1]):
             targets = chunk[:, 1:]
             nll = F.cross_entropy(scores.flatten(0, 1), targets.flatten(), reduction="none")
@@ -79,12 +79,17 @@ def evaluate(models, rows):
     top = {k: np.concatenate(v) for k, v in top.items()}
     if not all(np.isfinite(v).all() for v in losses.values()):
         raise ValueError("Non-finite token loss")
+    return losses, top, tokens[:, 1:].numpy()
+
+
+def evaluate(models, rows):
+    losses, top, targets = token_scores(models, rows)
 
     def score(name, reference):
-        return paired(losses, top, tokens[:, 1:].numpy(), name, reference)
+        return paired(losses, top, targets, name, reference)
 
     return dict(
-        targets=tokens[:, 1:].numel(),
+        targets=targets.size,
         against_dense={k: score(k, "dense") for k in losses},
         against_own_draft={k: score(k, k + "_off") for k in ("middle", "last")},
     )
