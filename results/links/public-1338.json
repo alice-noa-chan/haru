@@ -1,0 +1,91 @@
+{
+  "route": {
+    "reference": "51fa5cb12b2a4a935f1fc41d1407225ba7e512a6e439b62f6c4ddceeda599454",
+    "reader": "df3d85e70daa0a29077dbbec96871909b73dd34cc43b571ccd9fb0780f5acb29",
+    "screen": {"answer_tokens": 1586098, "requests": 506, "possible": 0}
+  },
+  "varied": {
+    "reference": "51fa5cb12b2a4a935f1fc41d1407225ba7e512a6e439b62f6c4ddceeda599454",
+    "reader": "37a1876f739a8ae08dc924a7b8725384a1eecb54ac01ecabccb19017231bd35f",
+    "screen": {"answer_tokens": 1586098, "requests": 684, "possible": 1},
+    "settings": {
+      "model": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "37a1876f739a8ae08dc924a7b8725384a1eecb54ac01ecabccb19017231bd35f",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 684, "possible": 1},
+      "cpu_answers": 1,
+      "changed": 1,
+      "max_cpu_difference": 4.57763671875e-05,
+      "source_scores": "de099058c240309fa50a2cfae92b37d587093d0db0c9bc068919765b1a97b7bf",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.16467576791808874, "acc_stderr,none": 0.010838369209479231, "acc_norm,none": 0.2158703071672355, "acc_norm_stderr,none": 0.01202297536003069},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.343013468013468, "acc_stderr,none": 0.009740965666489227, "acc_norm,none": 0.33207070707070707, "acc_norm_stderr,none": 0.009663817543072706},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.2651862178848835, "acc_stderr,none": 0.004405301508322396, "acc_norm,none": 0.2674765982871938, "acc_norm_stderr,none": 0.0044173841023986546},
+      "piqa": {"alias": "piqa", "acc,none": 0.5418933623503809, "acc_stderr,none": 0.011624803747232126, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570523}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  },
+  "robust": {
+    "reference": "51fa5cb12b2a4a935f1fc41d1407225ba7e512a6e439b62f6c4ddceeda599454",
+    "reader": "9e1252168c6a7018566597f9c78f14a4decc85699753d0ed027acf8ec1e61ce0",
+    "screen": {"answer_tokens": 1586098, "requests": 894, "possible": 2},
+    "settings": {
+      "model": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "9e1252168c6a7018566597f9c78f14a4decc85699753d0ed027acf8ec1e61ce0",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 894, "possible": 2},
+      "cpu_answers": 2,
+      "changed": 2,
+      "max_cpu_difference": 3.0517578125e-05,
+      "source_scores": "de099058c240309fa50a2cfae92b37d587093d0db0c9bc068919765b1a97b7bf",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.16467576791808874, "acc_stderr,none": 0.010838369209479231, "acc_norm,none": 0.2158703071672355, "acc_norm_stderr,none": 0.01202297536003069},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.343013468013468, "acc_stderr,none": 0.009740965666489227, "acc_norm,none": 0.33207070707070707, "acc_norm_stderr,none": 0.009663817543072706},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.2651862178848835, "acc_stderr,none": 0.004405301508322396, "acc_norm,none": 0.2674765982871938, "acc_norm_stderr,none": 0.0044173841023986546},
+      "piqa": {"alias": "piqa", "acc,none": 0.5418933623503809, "acc_stderr,none": 0.011624803747232126, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570523}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  },
+  "span": {
+    "reference": "51fa5cb12b2a4a935f1fc41d1407225ba7e512a6e439b62f6c4ddceeda599454",
+    "reader": "be122fc2f03a00eb968250256c26ee739fad1419838be0931a400a1b56f5ae92",
+    "screen": {"answer_tokens": 1586098, "requests": 793, "possible": 2},
+    "settings": {
+      "model": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "be122fc2f03a00eb968250256c26ee739fad1419838be0931a400a1b56f5ae92",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 793, "possible": 2},
+      "cpu_answers": 2,
+      "changed": 1,
+      "max_cpu_difference": 6.103515625e-05,
+      "source_scores": "de099058c240309fa50a2cfae92b37d587093d0db0c9bc068919765b1a97b7bf",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.16467576791808874, "acc_stderr,none": 0.010838369209479231, "acc_norm,none": 0.2158703071672355, "acc_norm_stderr,none": 0.01202297536003069},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.343013468013468, "acc_stderr,none": 0.009740965666489227, "acc_norm,none": 0.33207070707070707, "acc_norm_stderr,none": 0.009663817543072706},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.2651862178848835, "acc_stderr,none": 0.004405301508322396, "acc_norm,none": 0.2674765982871938, "acc_norm_stderr,none": 0.0044173841023986546},
+      "piqa": {"alias": "piqa", "acc,none": 0.5418933623503809, "acc_stderr,none": 0.011624803747232126, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570523}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  }
+}

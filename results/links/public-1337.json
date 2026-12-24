@@ -1,0 +1,91 @@
+{
+  "route": {
+    "reference": "c6d64653fe5ff8203d6df6475a9642c2ee51516fe7bc1bf49e24d9cb169ecf5e",
+    "reader": "3e187d02c8e05bd9632a3424997825529c338722ac8eecaf906d691e35b8d3c3",
+    "screen": {"answer_tokens": 1586098, "requests": 485, "possible": 2},
+    "settings": {
+      "model": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "3e187d02c8e05bd9632a3424997825529c338722ac8eecaf906d691e35b8d3c3",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 485, "possible": 2},
+      "cpu_answers": 2,
+      "changed": 1,
+      "max_cpu_difference": 0.0001068115234375,
+      "source_scores": "799d03a783add21fcf41e4aa58601446f9ebbf946567468857363c2365c1adcb",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.1757679180887372, "acc_stderr,none": 0.011122850863120492, "acc_norm,none": 0.2098976109215017, "acc_norm_stderr,none": 0.011900548748047426},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.35058922558922556, "acc_stderr,none": 0.009791003829831568, "acc_norm,none": 0.3362794612794613, "acc_norm_stderr,none": 0.009694178072725206},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.26797450707030473, "acc_stderr,none": 0.00441999074191593, "acc_norm,none": 0.2729535949014141, "acc_norm_stderr,none": 0.004445667638734141},
+      "piqa": {"alias": "piqa", "acc,none": 0.5647442872687704, "acc_stderr,none": 0.011567608588759418, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570524}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  },
+  "varied": {
+    "reference": "c6d64653fe5ff8203d6df6475a9642c2ee51516fe7bc1bf49e24d9cb169ecf5e",
+    "reader": "97a780862a727572e9a24b10a872725717cc22b8c8ad2f279b583e2cf315b6cb",
+    "screen": {"answer_tokens": 1586098, "requests": 623, "possible": 4},
+    "settings": {
+      "model": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "97a780862a727572e9a24b10a872725717cc22b8c8ad2f279b583e2cf315b6cb",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 623, "possible": 4},
+      "cpu_answers": 4,
+      "changed": 1,
+      "max_cpu_difference": 9.1552734375e-05,
+      "source_scores": "799d03a783add21fcf41e4aa58601446f9ebbf946567468857363c2365c1adcb",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.1757679180887372, "acc_stderr,none": 0.011122850863120492, "acc_norm,none": 0.2098976109215017, "acc_norm_stderr,none": 0.011900548748047426},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.35058922558922556, "acc_stderr,none": 0.009791003829831568, "acc_norm,none": 0.3362794612794613, "acc_norm_stderr,none": 0.009694178072725206},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.26797450707030473, "acc_stderr,none": 0.00441999074191593, "acc_norm,none": 0.2729535949014141, "acc_norm_stderr,none": 0.004445667638734141},
+      "piqa": {"alias": "piqa", "acc,none": 0.5647442872687704, "acc_stderr,none": 0.011567608588759418, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570524}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  },
+  "robust": {
+    "reference": "c6d64653fe5ff8203d6df6475a9642c2ee51516fe7bc1bf49e24d9cb169ecf5e",
+    "reader": "443032840b6149301d97dccaed829bd887d7e1e55eeccc6b883489d48b748262",
+    "screen": {"answer_tokens": 1586098, "requests": 713, "possible": 4},
+    "settings": {
+      "model": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239",
+      "requests": "57464aa858f6efdf872a33a3dc227e8c4d5b3b920ab01b92bc11b88c8b4e25bb",
+      "batch_size": 16,
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "reader_sha256": "443032840b6149301d97dccaed829bd887d7e1e55eeccc6b883489d48b748262",
+      "effort": "xhigh",
+      "audit": {"answer_tokens": 1586098, "requests": 713, "possible": 4},
+      "cpu_answers": 4,
+      "changed": 2,
+      "max_cpu_difference": 7.62939453125e-05,
+      "source_scores": "799d03a783add21fcf41e4aa58601446f9ebbf946567468857363c2365c1adcb",
+      "rescore_device": "cpu"
+    },
+    "results": {
+      "arc_challenge": {"alias": "arc_challenge", "acc,none": 0.1757679180887372, "acc_stderr,none": 0.011122850863120492, "acc_norm,none": 0.2098976109215017, "acc_norm_stderr,none": 0.011900548748047426},
+      "arc_easy": {"alias": "arc_easy", "acc,none": 0.35058922558922556, "acc_stderr,none": 0.009791003829831568, "acc_norm,none": 0.3362794612794613, "acc_norm_stderr,none": 0.009694178072725206},
+      "hellaswag": {"alias": "hellaswag", "acc,none": 0.26797450707030473, "acc_stderr,none": 0.00441999074191593, "acc_norm,none": 0.2729535949014141, "acc_norm_stderr,none": 0.004445667638734141},
+      "piqa": {"alias": "piqa", "acc,none": 0.5647442872687704, "acc_stderr,none": 0.011567608588759418, "acc_norm,none": 0.5375408052230686, "acc_norm_stderr,none": 0.011632896120570524}
+    },
+    "changed_correctness": {"hellaswag": [], "arc_easy": [], "arc_challenge": [], "piqa": []}
+  },
+  "span": {
+    "reference": "c6d64653fe5ff8203d6df6475a9642c2ee51516fe7bc1bf49e24d9cb169ecf5e",
+    "reader": "7ae6749daed75efc8ee971a58022409e03c03918767c1500776d62e6addf32c0",
+    "screen": {"answer_tokens": 1586098, "requests": 473, "possible": 0}
+  }
+}

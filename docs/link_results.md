@@ -124,3 +124,30 @@ road wording still caused trouble. Seed 1338 solved just 16 of 32
 eight-link pairs for that wording. All tested facts in each prompt
 share one relation, so these results leave mixed statements and denials
 untested. A zero override count means the dense prediction was preserved.
+
+## Public tasks
+
+We compared five readers at xhigh on HellaSwag, PIQA, ARC Easy and
+ARC Challenge. Both seeds used the same 15,428 questions, 58,032
+answer choices and 1,586,098 answer token positions. We checked each
+candidate against the [saved dense scores](long_rate.md) on CPU, then
+replayed the harness whenever any score changed. The CPU check required
+agreement with the original dense score within 0.001 nats.
+
+| Reader | Possible token positions | Changed choice scores | Changes in question correctness |
+| --- | ---: | ---: | ---: |
+| Route | 2 / 0 | 1 / 0 | 0 / 0 |
+| Varied | 4 / 1 | 1 / 1 | 0 / 0 |
+| Robust | 4 / 2 | 2 / 2 | 0 / 0 |
+| Shared detector | 0 / 2 | 0 / 1 | 0 / 0 |
+| Shared detector with longer examples | 1 / 1 | 1 / 1 | 0 / 0 |
+
+All reported accuracy metrics matched the dense baseline. See the
+first four readers for [1337](../results/links/public-1337.json) and
+[1338](../results/links/public-1338.json), and the last reader for
+[1337](../results/links/longer-public-1337.json) and
+[1338](../results/links/longer-public-1338.json).
+
+The reader almost never found a complete route in these tasks.
+Keep it optional. A better route score alone cannot justify adding
+it to the default Sora model. This check gives no leaderboard rank.
