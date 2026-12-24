@@ -1,0 +1,177 @@
+{
+  "sample": {
+    "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+    "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+    "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "sources": {
+    "32dfb5378139e08474bf3a30a1f0faf2605dd272463acbae836f722bec9d201e.jsonl/train": {
+      "128": {
+        "documents": 83837,
+        "possible_targets": 25131945,
+        "used_targets": 20317056,
+        "documents_used": 80351,
+        "final_eos_targets": 630,
+        "bucket_positions": 27796800,
+        "bucket_overlap": 2619739,
+        "bucket_padding": 45116
+      },
+      "256": {
+        "documents": 83837,
+        "possible_targets": 25131945,
+        "used_targets": 13825024,
+        "documents_used": 46104,
+        "final_eos_targets": 264,
+        "bucket_positions": 27796800,
+        "bucket_overlap": 1502889,
+        "bucket_padding": 1161966
+      },
+      "512": {
+        "documents": 83837,
+        "possible_targets": 25131945,
+        "used_targets": 4027392,
+        "documents_used": 7866,
+        "final_eos_targets": 95,
+        "bucket_positions": 27796800,
+        "bucket_overlap": 279099,
+        "bucket_padding": 2385756
+      },
+      "1024": {
+        "documents": 83837,
+        "possible_targets": 25131945,
+        "used_targets": 0,
+        "documents_used": 0,
+        "final_eos_targets": 0,
+        "bucket_positions": 27796800,
+        "bucket_overlap": 0,
+        "bucket_padding": 2664855
+      }
+    },
+    "fineweb.parquet/train": {
+      "128": {
+        "documents": 82769,
+        "possible_targets": 101853862,
+        "used_targets": 96599296,
+        "documents_used": 82005,
+        "final_eos_targets": 701,
+        "bucket_positions": 104452864,
+        "bucket_overlap": 2584743,
+        "bucket_padding": 14259
+      },
+      "256": {
+        "documents": 82769,
+        "possible_targets": 101853862,
+        "used_targets": 91204352,
+        "documents_used": 74625,
+        "final_eos_targets": 362,
+        "bucket_positions": 104452864,
+        "bucket_overlap": 2366307,
+        "bucket_padding": 232695
+      },
+      "512": {
+        "documents": 82769,
+        "possible_targets": 101853862,
+        "used_targets": 80285696,
+        "documents_used": 55485,
+        "final_eos_targets": 154,
+        "bucket_positions": 104452864,
+        "bucket_overlap": 1758859,
+        "bucket_padding": 840143
+      },
+      "1024": {
+        "documents": 82769,
+        "possible_targets": 101853862,
+        "used_targets": 61571072,
+        "documents_used": 29224,
+        "final_eos_targets": 45,
+        "bucket_positions": 104452864,
+        "bucket_overlap": 929772,
+        "bucket_padding": 1669230
+      }
+    },
+    "fineweb.parquet/valid": {
+      "128": {
+        "documents": 1687,
+        "possible_targets": 2071249,
+        "used_targets": 1963648,
+        "documents_used": 1668,
+        "final_eos_targets": 8,
+        "bucket_positions": 2124160,
+        "bucket_overlap": 52571,
+        "bucket_padding": 340
+      },
+      "256": {
+        "documents": 1687,
+        "possible_targets": 2071249,
+        "used_targets": 1851648,
+        "documents_used": 1519,
+        "final_eos_targets": 3,
+        "bucket_positions": 2124160,
+        "bucket_overlap": 48296,
+        "bucket_padding": 4615
+      },
+      "512": {
+        "documents": 1687,
+        "possible_targets": 2071249,
+        "used_targets": 1625600,
+        "documents_used": 1109,
+        "final_eos_targets": 2,
+        "bucket_positions": 2124160,
+        "bucket_overlap": 35224,
+        "bucket_padding": 17687
+      },
+      "1024": {
+        "documents": 1687,
+        "possible_targets": 2071249,
+        "used_targets": 1250304,
+        "documents_used": 577,
+        "final_eos_targets": 1,
+        "bucket_positions": 2124160,
+        "bucket_overlap": 18376,
+        "bucket_padding": 34535
+      }
+    },
+    "32dfb5378139e08474bf3a30a1f0faf2605dd272463acbae836f722bec9d201e.jsonl/valid": {
+      "128": {
+        "documents": 1691,
+        "possible_targets": 510620,
+        "used_targets": 412032,
+        "documents_used": 1621,
+        "final_eos_targets": 9,
+        "bucket_positions": 564864,
+        "bucket_overlap": 53414,
+        "bucket_padding": 830
+      },
+      "256": {
+        "documents": 1691,
+        "possible_targets": 510620,
+        "used_targets": 281344,
+        "documents_used": 952,
+        "final_eos_targets": 4,
+        "bucket_positions": 564864,
+        "bucket_overlap": 31007,
+        "bucket_padding": 23237
+      },
+      "512": {
+        "documents": 1691,
+        "possible_targets": 510620,
+        "used_targets": 74752,
+        "documents_used": 146,
+        "final_eos_targets": 1,
+        "bucket_positions": 564864,
+        "bucket_overlap": 5573,
+        "bucket_padding": 48671
+      },
+      "1024": {
+        "documents": 1691,
+        "possible_targets": 510620,
+        "used_targets": 0,
+        "documents_used": 0,
+        "final_eos_targets": 0,
+        "bucket_positions": 564864,
+        "bucket_overlap": 0,
+        "bucket_padding": 54244
+      }
+    }
+  }
+}
