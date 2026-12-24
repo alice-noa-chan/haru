@@ -27,7 +27,7 @@ def states(base, ids):
 
 
 class JointReview(nn.Module):
-    """Train a bounded quarter edit together with all original dense blocks."""
+    """Train a bounded edit together with all original dense blocks."""
 
     def __init__(self, base, source, *, parameter_limit=20_000_000):
         super().__init__()
@@ -39,12 +39,19 @@ class JointReview(nn.Module):
         if sum(p.numel() for p in self.parameters()) >= parameter_limit:
             raise ValueError("The reviewer exceeds the parameter budget")
 
-    def forward(self, ids, *, positions=None, compare=False):
+    def forward(self, ids, *, positions=None, compare=False, strength=0.25, detach_source=False):
+        if not 0 <= strength <= 1:
+            raise ValueError("Review strength must be between zero and one")
+        if strength == 0:
+            draft = self.base(ids, positions=positions)
+            return (draft, draft) if compare else draft
         final, middle = states(self.base, ids)
         if positions is not None:
             final, middle = final[positions], middle[positions]
         source = middle if self.source == "middle" else final
-        corrected = final + 0.25 * self.reader.correction(source)
+        if detach_source:
+            source = source.detach()
+        corrected = final + strength * self.reader.correction(source)
         embedding = self.base.embedding.weight
         logits = F.linear(corrected, embedding)
         if compare:
