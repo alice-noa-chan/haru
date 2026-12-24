@@ -57,3 +57,24 @@ range changes. See [1337](../results/context/effort-1337.json) and
 Wider searches kept improving mean loss here. Top prediction accuracy
 did not increase at every step. The extra search has no learned
 reasoning loop and cannot establish multi-step reasoning ability.
+
+## Greedy generation
+
+We took 32 fresh prefixes of 48 tokens. Each continuation ran for 32
+tokens. We counted each four-token sequence after its first appearance
+in that continuation. This gives 928 opportunities per seed. See the
+paired counts for [1337](../results/context/generation-1337.json) and
+[1338](../results/context/generation-1338.json).
+
+| Suggestion source | Repeated sequences | Prompts with more repeats than dense | Prompts with fewer |
+| --- | ---: | ---: | ---: |
+| Dense | 185 / 106 | 0 / 0 | 0 / 0 |
+| Prompt and generated text | 319 / 272 | 18 / 20 | 5 / 4 |
+| Prompt only | 221 / 118 | 10 / 11 | 7 / 9 |
+
+Allowing suggestions from the continuation made repetition worse.
+After seeing this result we repeated the same prompts with the source
+limited to the original prompt. This reduced the excess repetition
+on both seeds. The CLI now applies this limit whenever a context head
+is enabled. Dense decoding still repeated less on both seeds.
+These 32 prompts cannot establish the size of the effect in general.
