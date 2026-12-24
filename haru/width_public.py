@@ -34,7 +34,7 @@ def load_heads(root, binding):
 
 
 @torch.inference_mode()
-def score_batch(base, heads, rows):
+def score_batch(base, heads, rows, *, proposals=edits):
     tokens, r, pos = answer_positions(rows)
     logits, ids, values, fields = extract(base, tokens[:, :-1], (r, pos), count=32)
     target = tokens[r, pos + 1, None]
@@ -45,10 +45,24 @@ def score_batch(base, heads, rows):
         return torch.zeros(len(rows)).scatter_add_(0, r, scores)
 
     result = {"dense": (total(dense), 0)}
-    for name, change in edits(heads, values, fields):
+    for name, change in proposals(heads, values, fields):
         gain = (change * match[:, : change.size(1)]).sum(1)
         result[name] = total(dense + gain), int((gain != 0).sum())
     return result, len(r)
+
+
+def score_questions(args, tok, scorer, references):
+    tasks = {}
+    for task in TASKS:
+        source = args.exclude / f"{task}-validation.parquet"
+        sample = list(questions(task, source, 160 if args.replicate else 128, confirm=not args.replicate))
+        stats = evaluate_batches(tok, sample, scorer, references=references)
+        name = "hellaswag" if task == "data" else task
+        for row in stats["results"].values():
+            row["changed_token_scores"] = row.pop("accepted")
+        tasks[name] = dict(**stats, sha256=digest(source))
+        print(name, {k: v["correct"] for k, v in stats["results"].items()}, flush=True)
+    return tasks
 
 
 def run(args):
@@ -60,22 +74,13 @@ def run(args):
     base.eval()
     heads = load_heads(args.output, binding)
     tok = Tokenizer.from_file(str(tokfile))
-    report = dict(binding=binding, trial=digest(args.output / "trial.json"), tasks={})
-    for task in TASKS:
-        source = args.exclude / f"{task}-validation.parquet"
-        sample = list(questions(task, source, 160 if args.replicate else 128, confirm=not args.replicate))
-        stats = evaluate_batches(
-            tok,
-            sample,
-            lambda rows: score_batch(base, heads, rows),
-            references={"combined_32": "combined_16", "restricted_32": "combined_32", "split_32": "combined_32"},
-        )
-        name = "hellaswag" if task == "data" else task
-        for row in stats["results"].values():
-            row["changed_token_scores"] = row.pop("accepted")
-        report["tasks"][name] = dict(**stats, sha256=digest(source))
-        print(name, {k: v["correct"] for k, v in stats["results"].items()}, flush=True)
-    atomic_json(path, report)
+    tasks = score_questions(
+        args,
+        tok,
+        lambda rows: score_batch(base, heads, rows),
+        {"combined_32": "combined_16", "restricted_32": "combined_32", "split_32": "combined_32"},
+    )
+    atomic_json(path, dict(binding=binding, trial=digest(args.output / "trial.json"), tasks=tasks))
 
 
 if __name__ == "__main__":

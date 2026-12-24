@@ -37,3 +37,15 @@ Use rows 7552 through 7807 of validation shuffle 671, divided into
 two samples of 128 windows. Score all 128 targets in each window,
 including targets outside the pair. Report corrections and new
 errors relative to the original dense winner.
+
+## Check transfer to questions
+
+```sh
+python -m haru.duel_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/width-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Run again with `--replicate` for the second sample. Both reviewers
+use the [same question scorer](width_review.md). Check the recorded
+pair weights against the exact width trial before loading. Compare
+the pair alone and the merged policy with the original wide head.
+The earlier width experiment already used these questions.
