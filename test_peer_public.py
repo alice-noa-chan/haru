@@ -5,7 +5,7 @@ import torch
 from haru.architecture import Decoder
 from haru.architecture.peer import Peer
 from haru.architecture.peer_gate import PeerDecoder, PeerGate
-from haru.peer_public import score_batch
+from haru.peer_public import fixed_pair, score_batch
 from test_reasoning import small_config
 
 
@@ -18,6 +18,11 @@ class PublicTests(unittest.TestCase):
         model = PeerDecoder(base, peer, PeerGate()).eval()
         rows = [([2, 5, 3, 1], 2), ([9, 5, 1, 3, 2, 3], 3)]
         results, n = score_batch(model, peer, rows)
+        pair, count = fixed_pair(model, rows)
+        self.assertEqual(n, count)
+        self.assertEqual(set(pair), {"dense", "mix_2"})
+        for key, values in pair.items():
+            torch.testing.assert_close(values, results[key])
         self.assertEqual(n, 5)
         for i, (ids, boundary) in enumerate(rows):
             for name, effort in (("dense", "none"), ("gate_1", "low"), ("gate_2", "medium"), ("signed_2", "medium")):

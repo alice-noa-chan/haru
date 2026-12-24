@@ -108,6 +108,13 @@ Divide each option's summed log probability by its character count.
 The accepted count records how many answer tokens used a nonzero
 peer contribution. This is a local comparison on a reused sample.
 
+The two-pass fixed blend gained three and five correct answers in
+the 512-question screen. Repeat the command with `--replicate` to
+score only dense and that blend on the earlier 640 questions. Keep
+the peer weights, two passes, 25% blend and scoring rule unchanged.
+The two samples are disjoint for this comparison. Earlier experiments
+have used both samples, so neither is a fresh leaderboard evaluation.
+
 ## Check short greedy continuations
 
 ```sh
