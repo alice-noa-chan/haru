@@ -50,3 +50,24 @@ draft. Stop the whole block when all requested positions are done.
 One position in a batch can keep the full block running. A count of
 requested passes per token does not measure actual speed. The decoder
 still runs all earlier blocks. At effort none it skips the peer entirely.
+
+## Fit stopping rules and evaluate the model
+
+```sh
+python -m haru.paired_eval --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-scratch-1337 --output runs/paired-lab/1337 --arm focus
+```
+
+Use the next 16 shuffled training rows after the joint run to estimate
+gains. Fit a separate ridge regression at each checkpoint. Standardize
+its 12 inputs on the calibration rows and use a penalty of 0.01 times
+the number of targets. The last rule only decides whether to accept.
+
+Check 64 windows of 256 prediction targets from the first matched
+scratch validation sample. Record changes against the independently
+trained dense model and against the jointly trained model with advice
+disabled. This separates gains during training from gains at inference.
+For diagnostics evaluate all depths and replay the stopping decisions.
+For generation the decoder can actually exit early.
+The primary check compares adaptive loss with dense loss on both seeds.
+Keep a change only if it improves mean loss by at least 0.01 on each
+seed. These very early checkpoints cannot support a leaderboard claim.
