@@ -132,7 +132,26 @@ the two tasks and two seeds. That answer was a fix. It provides too
 little evidence to adopt the reader. The two seeds use the same questions,
 and PIQA validation already appeared in the earlier full evaluation.
 
-Keep the association reader in research only. Before reconsidering it,
-test examples where the right answer is absent from the prompt, plus
-questions where a repeated word is irrelevant. The current synthetic
-tasks always have a visible answer and reward copying.
+## When copying gives the wrong answer
+
+We reused the mixed reader and its cutoff without further training.
+This time the scores count individual forced choices for
+[1337](../results/pretraining/negative_1337.json) and
+[1338](../results/pretraining/negative_1338.json).
+
+| Task | Dense | Mixed | Mixed with cutoff |
+| --- | ---: | ---: | ---: |
+| Original objects, out of 192 | 95 / 100 | 192 / 186 | 95 / 142 |
+| Repeat an irrelevant role, out of 192 | 94 / 100 | 97 / 96 | 94 / 96 |
+| New coin count absent, out of 140 | 73 / 70 | 19 / 60 | 73 / 70 |
+
+Adding one sentence about the other person erased most of the gain on
+objects. In the coin task the reader rewarded the old count. It broke 54
+and 10 correct choices respectively and fixed none. The cutoff preserved
+the dense decisions on coins. No variant selected the new coin count as
+its top prediction over the full vocabulary on any question. Forced
+choice accuracy here provides no evidence of arithmetic generation.
+
+The small reader can recover a source token when repetition points to
+it. The same signal can be actively harmful when the question requires
+an update. Keep this feature out of default training and inference.

@@ -1,0 +1,95 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "seed": 1337,
+  "reader_sha256": "3a21d838fc1c6be373d476f18f6c155a73a17cc0d52eeddafa92a919097f58fd",
+  "results": {
+    "absent": {
+      "dense": {
+        "count": 140,
+        "correct": 73,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 8.045998573303223,
+        "top1": 0
+      },
+      "mixed": {
+        "count": 140,
+        "correct": 19,
+        "fixes": 0,
+        "regressions": 54,
+        "nll": 8.453254699707031,
+        "top1": 0
+      },
+      "guarded": {
+        "count": 140,
+        "correct": 73,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 8.045998573303223,
+        "top1": 0
+      }
+    },
+    "control": {
+      "dense": {
+        "count": 192,
+        "correct": 95,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 2.948784589767456,
+        "top1": 69
+      },
+      "mixed": {
+        "count": 192,
+        "correct": 192,
+        "fixes": 97,
+        "regressions": 0,
+        "nll": 0.051068276166915894,
+        "top1": 192
+      },
+      "guarded": {
+        "count": 192,
+        "correct": 95,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 2.948784589767456,
+        "top1": 69
+      }
+    },
+    "irrelevant": {
+      "dense": {
+        "count": 192,
+        "correct": 94,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 2.8883161544799805,
+        "top1": 74
+      },
+      "mixed": {
+        "count": 192,
+        "correct": 97,
+        "fixes": 56,
+        "regressions": 53,
+        "nll": 2.6775894165039062,
+        "top1": 95
+      },
+      "guarded": {
+        "count": 192,
+        "correct": 94,
+        "fixes": 0,
+        "regressions": 0,
+        "nll": 2.8883161544799805,
+        "top1": 74
+      }
+    }
+  }
+}
