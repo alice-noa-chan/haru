@@ -71,3 +71,16 @@ For generation the decoder can actually exit early.
 The primary check compares adaptive loss with dense loss on both seeds.
 Keep a change only if it improves mean loss by at least 0.01 on each
 seed. These very early checkpoints cannot support a leaderboard claim.
+
+## Inspect a calibrated scratch checkpoint
+
+```sh
+python -m haru.paired_generate --run runs/paired-lab/1337/focus --tokenizer runs/haru4-data/clean/tokenizer.json --effort xhigh --adaptive --max-new-tokens 8 --prompt "The sky is"
+```
+
+Keep the model, rules and evaluation record together. The loader checks
+their hashes and verifies the tokenizer. Use none to inspect this run's
+own draft. Use low, medium, high and xhigh for one, two, four and eight
+passes. Without the adaptive flag the model uses the fixed 25% blend at
+the requested depth. With the flag the selected depth is an upper bound.
+These scratch models have seen very little text. Expect poor generation.

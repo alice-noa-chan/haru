@@ -88,6 +88,20 @@ def evaluate(model, control, windows):
     )
 
 
+def load_joint(folder, profile, training):
+    if digest(folder / "model.pt") != training["sha256"]:
+        raise ValueError("Joint model changed")
+    state = torch.load(folder / "model.pt", map_location="cpu", weights_only=True)
+    if state["info"] != training["info"]:
+        raise ValueError("Unexpected model settings")
+    base = profile.build()
+    base.load_state_dict(state["base"])
+    peer = Peer(base)
+    peer.load_state_dict(state["peer"])
+    del state
+    return JointPeerDecoder(base, peer).eval()
+
+
 def load_pair(args, profile, reference):
     folder = args.output / args.arm
     training = json.loads((folder / "train.json").read_bytes())
@@ -99,17 +113,7 @@ def load_pair(args, profile, reference):
         or info["order"] != settings["order"]
     ):
         raise ValueError("Unmatched peer training record")
-    if digest(folder / "model.pt") != training["sha256"]:
-        raise ValueError("Joint model changed")
-    state = torch.load(folder / "model.pt", map_location="cpu", weights_only=True)
-    if state["info"] != info:
-        raise ValueError("Unexpected model settings")
-    base = profile.build()
-    base.load_state_dict(state["base"])
-    peer = Peer(base)
-    peer.load_state_dict(state["peer"])
-    del state
-    model = JointPeerDecoder(base, peer).eval()
+    model = load_joint(folder, profile, training)
     saved = torch.load(args.control / "dense.pt", map_location="cpu", weights_only=True)
     if saved["settings"] != settings or saved["arm"] != "dense":
         raise ValueError("Wrong dense baseline")
@@ -139,6 +143,8 @@ def run(args):
     save_atomic(folder / "rules.pt", dict(model=training["sha256"], rules=model.rules.state_dict()))
     report = dict(
         training=training,
+        product=profile.identity(),
+        tokenizer=reference["settings"]["binding"]["tokenizer_sha256"],
         rules=digest(folder / "rules.pt"),
         parameters=sum(p.numel() for p in model.parameters()),
         calibration=checksum(calibration),
