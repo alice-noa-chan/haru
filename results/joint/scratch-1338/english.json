@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "binding": {
+      "product": {
+        "profile": "sora",
+        "name": "Sora-20M-v1",
+        "architecture": "haru",
+        "domain": "general_english",
+        "language": "en"
+      },
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1338,
+    "plan": "scratch",
+    "order": "934ec2f6c375a555cd6d29daccad5197d2984683c8a73fe2de63c693212d2be3",
+    "steps": 96,
+    "batch": 2,
+    "targets": 49152,
+    "base_lr": 0.0008,
+    "reader_lr": 0.002,
+    "warmup": 8,
+    "torch": "2.12.1+cpu",
+    "threads": 4
+  },
+  "train_sha256": "31280326720f534ad424f744172aeb1c10f87781d150f80c7a0b56e256cec943",
+  "validation_order": "fd481c8a5a80a39e94732fbd1b0a35171df56f22925e4c9b6fea471e208f1316",
+  "targets": 32768,
+  "against_dense": {
+    "dense": {
+      "correct": 2176,
+      "changed": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "nll": 7.1381019642558385,
+      "delta_nll": 0.0,
+      "paired_se": 0.0,
+      "better_rows": 0
+    },
+    "middle_off": {
+      "correct": 2487,
+      "changed": 22943,
+      "fixes": 1481,
+      "regressions": 1170,
+      "nll": 7.111881570101104,
+      "delta_nll": -0.026220394154734095,
+      "paired_se": 0.0036519830190980445,
+      "better_rows": 99
+    },
+    "middle": {
+      "correct": 2492,
+      "changed": 23537,
+      "fixes": 1503,
+      "regressions": 1187,
+      "nll": 7.128117379965261,
+      "delta_nll": -0.009984584290577914,
+      "paired_se": 0.008586366244468603,
+      "better_rows": 96
+    },
+    "last_off": {
+      "correct": 2409,
+      "changed": 23843,
+      "fixes": 1430,
+      "regressions": 1197,
+      "nll": 7.151103771202543,
+      "delta_nll": 0.013001806946704164,
+      "paired_se": 0.007320920033555087,
+      "better_rows": 53
+    },
+    "last": {
+      "correct": 2434,
+      "changed": 23560,
+      "fixes": 1466,
+      "regressions": 1208,
+      "nll": 7.119889074510866,
+      "delta_nll": -0.018212889744972927,
+      "paired_se": 0.004871118494724243,
+      "better_rows": 103
+    }
+  },
+  "against_own_draft": {
+    "middle": {
+      "correct": 2492,
+      "changed": 1045,
+      "fixes": 36,
+      "regressions": 31,
+      "nll": 7.128117379965261,
+      "delta_nll": 0.01623580986415618,
+      "paired_se": 0.010291603021657625,
+      "better_rows": 66
+    },
+    "last": {
+      "correct": 2434,
+      "changed": 2225,
+      "fixes": 59,
+      "regressions": 34,
+      "nll": 7.119889074510866,
+      "delta_nll": -0.03121469669167709,
+      "paired_se": 0.01021711966474073,
+      "better_rows": 108
+    }
+  }
+}
