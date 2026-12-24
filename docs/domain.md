@@ -28,3 +28,17 @@ of shuffle 671 and draw 64 windows for each topic from the remainder.
 The random and topic groups do not overlap. Public questions play no
 role in selection. Regard the mixed arm as primary. Report uniform
 and original-pilot baselines as well as all other variants.
+
+## Train and evaluate all five plans
+
+```sh
+python -m haru.domain_trial --data clean --plan plan-1337.json --base eleven-muon-1337/model.pt --output domain-1337 --device cuda
+```
+
+Repeat for 1338. Start every arm from its own seed's original pilot
+weights. Use fresh AdamW with peak learning rate 0.00005, eight warmup
+steps, 128 updates and batch size 16. Update the whole model, including
+the shared embedding. Keep the same learning rate after warmup. Record
+the original pilot without updating it. Compare per-window losses with
+both the original pilot and the continued uniform control. Keep public
+scores separate from training and row selection.
