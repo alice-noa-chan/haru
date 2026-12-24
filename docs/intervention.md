@@ -87,3 +87,14 @@ rows. All four arms use the same matched calibration set. The original
 evaluation sets motivated this follow-up. Three more forms use unseen
 names, places and event wording. They test keeping a location, going
 to the other location and ignoring an unrelated phone call.
+
+## Route the existing hybrid reviewer
+
+The association reader makes one copy proposal. In a separate test,
+a depth policy uses the output of dense block nine to select zero, one,
+two, four or eight hybrid passes. The decoder freezes individual states
+at the predicted depth. The last two blocks process the actual mixture
+of depths once. The code still runs full-window attention as long as
+one token in the batch remains active. Report the mean requested depth
+and the maximum executed depth separately. A fixed route must reproduce
+the original logits at each of the five budgets.

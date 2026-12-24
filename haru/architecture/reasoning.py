@@ -44,15 +44,37 @@ class ReasoningDecoder(nn.Module):
         if inspect and adaptive:
             raise ValueError("Compare draft and candidate at a fixed depth")
 
+        anchor, state, rope = self.draft_state(ids)
+        for state, before, delta, gate in self.refinements(anchor, state, rope, EFFORTS[effort], path, adaptive):
+            pass
+        logits = self.base.readout(state, rope, positions)
+        if not inspect:
+            return logits
+        with torch.no_grad():
+            draft = self.base.readout(before, rope, positions)
+        forced = self.base.readout(before + delta, rope, positions)
+        steps = torch.full_like(ids, EFFORTS[effort])
+        if positions is not None:
+            gate, steps = gate[positions], steps[positions]
+        return ReviewOutput(logits, draft, forced, gate, steps)
+
+    def draft_state(self, ids):
         anchor, rope = self.base.embed(ids)
         for block in self.base.blocks[:-3]:
             anchor = block(anchor, rope)
+        return anchor, self.base.blocks[-3](anchor, rope), rope
+
+    def refinements(self, anchor, state, rope, steps, path="hybrid", adaptive=False, limits=None):
+        """Expose the same tied passes for fixed budgets and learned per-token limits."""
         shared = self.base.blocks[-3]
-        state = shared(anchor, rope)
         evidence = self.hunsu.project(anchor) if path != "loop" else None
         opinion = None
-        active = torch.ones_like(ids, dtype=torch.bool)
-        for index in range(EFFORTS[effort]):
+        active = torch.ones(state.shape[:-1], device=state.device, dtype=torch.bool)
+        for index in range(steps):
+            if limits is not None:
+                active = limits > index
+                if not active.any():
+                    break
             phase = self.phase[index]
             before = state
             proposal = state
@@ -64,7 +86,7 @@ class ReasoningDecoder(nn.Module):
                 if opinion is not None:
                     source = 0.5 * (source + opinion)
                 next_opinion = self.hunsu.review(source, rope)
-                if adaptive and opinion is not None:
+                if (adaptive or limits is not None) and opinion is not None:
                     next_opinion = torch.where(active.unsqueeze(-1), next_opinion, opinion)
                 opinion = next_opinion
             delta, gate = self.hunsu.compare(state, proposal, opinion)
@@ -73,16 +95,6 @@ class ReasoningDecoder(nn.Module):
                 active = active & (gate > 0)
             strength = gate.sigmoid() * active
             state = before + strength.unsqueeze(-1).to(before.dtype) * delta
+            yield state, before, delta, gate
             if adaptive and not active.any():
                 break
-
-        logits = self.base.readout(state, rope, positions)
-        if not inspect:
-            return logits
-        with torch.no_grad():
-            draft = self.base.readout(before, rope, positions)
-        forced = self.base.readout(before + delta, rope, positions)
-        steps = torch.full_like(ids, EFFORTS[effort])
-        if positions is not None:
-            gate, steps = gate[positions], steps[positions]
-        return ReviewOutput(logits, draft, forced, gate, steps)
