@@ -53,3 +53,18 @@ squared probability error (Brier score) with always predicting the
 training error rate. Lower is better. The primary comparison uses
 the combined head with the guard enabled. Report always-on corrections
 and all five controls separately.
+
+## Check transfer to validation questions
+
+```sh
+python -m haru.candidate_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/candidate-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Check each trained head against its original checkpoint, tokenizer,
+source mask and weight hash. Reuse the same 512 questions as the
+[peer study](peer_results.md). Score each answer token from its visible
+prefix. Use summed log probability divided by answer character count.
+Record changes, fixes and regressions against the same frozen dense
+predictions. The gate count tells how many positions allow an edit,
+including cases where the correct token was outside the top 16.
+This is an exploratory local sample and cannot establish a rank.
