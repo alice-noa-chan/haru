@@ -82,3 +82,23 @@ control, the guarded combined head and the same head without the
 guard. Count repeated four-token phrases within each continuation.
 A lower count can also come from ending earlier, so check the
 number of generated tokens and available phrases together.
+
+## Protect first occurrences
+
+```sh
+python -m haru.candidate_groups --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/candidate-lab/1337
+```
+
+The first seed gained correct predictions on repeated tokens and
+lost correct predictions on first occurrences. To test a fix, keep
+the same combined head and use separate probability budgets for
+candidates that have and have not appeared in the visible prefix.
+Each group keeps its original probability mass. The reviewer can
+still change the top choice. It never sees the true target.
+
+Use validation rows 6656 through 6783 in the same shuffle, separate
+from the initial comparison. Compare the guarded versions first.
+Check whether grouping reduces losses on first occurrences while
+retaining a lower overall NLL than dense on both seeds. Also report
+both versions without the guard. Use `grouped=True` on the candidate
+decoder to apply this rule. It adds no parameters.

@@ -97,6 +97,20 @@ def correction(values, delta):
     return F.log_softmax(values + delta, -1) - F.log_softmax(values, -1)
 
 
+def grouped_correction(values, delta, fields):
+    """Keep separate probability budgets for previously seen and unseen tokens."""
+    # The first field of each distance range is log(1 + occurrence count).
+    seen = (fields[..., 5] > 0) | (fields[..., 9] > 0)
+    result = torch.zeros_like(values)
+    for group in (seen, ~seen):
+        # Empty groups have no output positions. Use a finite normalizer for those rows.
+        active = group | ~group.any(-1, keepdim=True)
+        before = values.masked_fill(~active, -torch.inf).logsumexp(-1, keepdim=True)
+        after = (values + delta).masked_fill(~active, -torch.inf).logsumexp(-1, keepdim=True)
+        result = torch.where(group, delta + (before - after), result)
+    return result
+
+
 class CandidateDecoder(nn.Module):
     def __init__(self, base, head, *, parameter_limit=20_000_000):
         super().__init__()
@@ -104,10 +118,10 @@ class CandidateDecoder(nn.Module):
         if sum(p.numel() for p in self.parameters()) >= parameter_limit:
             raise ValueError("Candidate review exceeds the parameter budget")
 
-    def forward(self, ids, *, positions=None, guard=True):
+    def forward(self, ids, *, positions=None, guard=True, grouped=False):
         logits, tokens, values, fields = extract(self.base, ids, positions)
         delta, risk = self.head(fields)
-        change = correction(values, delta)
+        change = grouped_correction(values, delta, fields) if grouped else correction(values, delta)
         if guard:
             change = change.masked_fill(risk[:, None] <= 0, 0)
         return logits.reshape(-1, self.cfg.vocab).scatter_add(1, tokens, change).view_as(logits)
