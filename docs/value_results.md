@@ -78,3 +78,35 @@ random selection changed sign across slices. See the routing checks
 for [1337](../results/value/routing-1337.json) and
 [1338](../results/value/routing-1338.json). The pass counts do not
 measure runtime savings.
+
+## Did review improve question answering?
+
+We used the same four tasks, row selections and character-normalized
+option scores as the [candidate study](candidate_results.md). Source
+hashes, token counts, dense results, the one-pass edit and the error
+guard matched the old records. Each column shows correct answers on
+seed 1337 followed by seed 1338. These validation rows have been used
+in previous studies.
+
+| Policy | First 512 | Other 640 | Total out of 1,152 |
+| --- | ---: | ---: | ---: |
+| Dense | 167 / 167 | 221 / 229 | 388 / 396 |
+| Score multiplier | 168 / 165 | 222 / 227 | 390 / 392 |
+| Always edit once | 167 / 168 | 219 / 229 | 386 / 397 |
+| Error guard | 166 / 166 | 218 / 228 | 384 / 394 |
+| Fixed two | 167 / 167 | 219 / 229 | 386 / 396 |
+| Fixed four | 167 / 167 | 220 / 228 | 387 / 395 |
+| Fixed eight | 164 / 168 | 217 / 227 | 381 / 395 |
+| Low | 166 / 168 | 218 / 229 | 384 / 397 |
+| Medium | 167 / 167 | 218 / 229 | 385 / 396 |
+| High | 167 / 167 | 219 / 227 | 386 / 394 |
+| Xhigh | 167 / 167 | 219 / 227 | 386 / 394 |
+
+On the first 512 questions medium fixed three answers and lost three
+on each seed. On the other 640 it fixed none and lost three on 1337.
+It fixed two and lost two on 1338. Its improvement in average token
+loss did not carry over to answer accuracy. See the first sample for
+[1337](../results/value/public-1337.json) and
+[1338](../results/value/public-1338.json), and the other sample for
+[1337](../results/value/replication-1337.json) and
+[1338](../results/value/replication-1338.json).

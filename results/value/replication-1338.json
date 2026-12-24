@@ -1,0 +1,110 @@
+{
+  "info": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1338,
+    "source": "c9ee9ca81f7788774425519799e9d82c1b1f15df56e74e044e688841f03fbdfc"
+  },
+  "trial": "07f0ac4f01431f4502b8630c76d0d371a547d317fde8c211527dc0ead2cd062d",
+  "tasks": {
+    "ARC-Easy": {
+      "items": 160,
+      "answer_tokens": 3449,
+      "results": {
+        "dense": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "scale": {"correct": 55, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 3449},
+        "always": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3449},
+        "error": {"correct": 53, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2744},
+        "fixed_2": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3449},
+        "fixed_4": {"correct": 53, "changed": 3, "fixes": 1, "regressions": 2, "accepted": 3449},
+        "fixed_8": {"correct": 53, "changed": 5, "fixes": 2, "regressions": 3, "accepted": 3449},
+        "low": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3228},
+        "medium": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3228},
+        "high": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3228},
+        "xhigh": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3228}
+      },
+      "paired": {
+        "low": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0},
+        "medium": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0},
+        "high": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0},
+        "xhigh": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 160,
+      "answer_tokens": 10177,
+      "results": {
+        "dense": {"correct": 92, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "scale": {"correct": 90, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 10177},
+        "always": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 10177},
+        "error": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 7922},
+        "fixed_2": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 10177},
+        "fixed_4": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 10177},
+        "fixed_8": {"correct": 90, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 10177},
+        "low": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 8802},
+        "medium": {"correct": 91, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 8802},
+        "high": {"correct": 90, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 8802},
+        "xhigh": {"correct": 90, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 8802}
+      },
+      "paired": {
+        "low": {"correct": 91, "changed": 0, "fixes": 0, "regressions": 0},
+        "medium": {"correct": 91, "changed": 0, "fixes": 0, "regressions": 0},
+        "high": {"correct": 90, "changed": 1, "fixes": 0, "regressions": 1},
+        "xhigh": {"correct": 90, "changed": 1, "fixes": 0, "regressions": 1}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 160,
+      "answer_tokens": 4505,
+      "results": {
+        "dense": {"correct": 30, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "scale": {"correct": 30, "changed": 3, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "always": {"correct": 30, "changed": 3, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "error": {"correct": 30, "changed": 3, "fixes": 0, "regressions": 0, "accepted": 3613},
+        "fixed_2": {"correct": 30, "changed": 4, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "fixed_4": {"correct": 30, "changed": 4, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "fixed_8": {"correct": 30, "changed": 5, "fixes": 0, "regressions": 0, "accepted": 4505},
+        "low": {"correct": 30, "changed": 3, "fixes": 0, "regressions": 0, "accepted": 4076},
+        "medium": {"correct": 30, "changed": 4, "fixes": 0, "regressions": 0, "accepted": 4076},
+        "high": {"correct": 30, "changed": 4, "fixes": 0, "regressions": 0, "accepted": 4076},
+        "xhigh": {"correct": 30, "changed": 4, "fixes": 0, "regressions": 0, "accepted": 4076}
+      },
+      "paired": {
+        "low": {"correct": 30, "changed": 0, "fixes": 0, "regressions": 0},
+        "medium": {"correct": 30, "changed": 1, "fixes": 0, "regressions": 0},
+        "high": {"correct": 30, "changed": 1, "fixes": 0, "regressions": 0},
+        "xhigh": {"correct": 30, "changed": 1, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 160,
+      "answer_tokens": 22944,
+      "results": {
+        "dense": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "scale": {"correct": 52, "changed": 4, "fixes": 1, "regressions": 2, "accepted": 22944},
+        "always": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 22944},
+        "error": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 18037},
+        "fixed_2": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 22944},
+        "fixed_4": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 22944},
+        "fixed_8": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 22944},
+        "low": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 19953},
+        "medium": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 19953},
+        "high": {"correct": 53, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 19953},
+        "xhigh": {"correct": 53, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 19953}
+      },
+      "paired": {
+        "low": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0},
+        "medium": {"correct": 54, "changed": 0, "fixes": 0, "regressions": 0},
+        "high": {"correct": 53, "changed": 1, "fixes": 0, "regressions": 1},
+        "xhigh": {"correct": 53, "changed": 1, "fixes": 0, "regressions": 1}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}
