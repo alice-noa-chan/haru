@@ -33,3 +33,22 @@ python -m haru.switch_check --data clean --start rate-1337/step1280.pt --output 
 
 Compare only within this experiment. It cannot replace the longer T4
 experiment or be spliced into the historical FP16 loss curves.
+
+## Immediate CPU results
+
+Colab did not allocate a GPU for this follow-up. Both local runs used
+the saved optimizer states from step 1,280. Each arm processed another
+131,072 targets. Each evaluation used 32,768 targets. Numbers below
+are switched minus constant 0.0012. See the
+[window losses and checksums](../results/links/switch.json).
+
+| Updates after switch | NLL change 1337 | NLL change 1338 | Net correct 1337 / 1338 |
+| ---: | ---: | ---: | ---: |
+| 1 | -0.000191 | +0.000120 | +11 / +11 |
+| 4 | -0.001558 | -0.000895 | +3 / -6 |
+| 8 | -0.003995 | -0.003334 | +29 / -12 |
+
+After eight updates 108 and 104 of 128 windows improved. Both seeds
+show a small early loss benefit, but their changes in correct token
+counts disagree. The 640-update comparison remains unmeasured.
+Keep the reference schedule unchanged.
