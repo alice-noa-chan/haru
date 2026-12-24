@@ -1,0 +1,60 @@
+{
+  "fit": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "base_seed": 1338,
+    "initialization": 647,
+    "parameters": 19358817,
+    "targets": 131072,
+    "order": "d89ee426c341cefaa5081238af526584050dbadf0c3c7210fd54c517adebf897",
+    "heads": {"lexical": "c69a5182cbe2884b5245b943bac979b4e1f12d16c6c57275133c07949375b4a5", "middle": "81820af05f165791ac639fbdfb80faed627cc34b036c0a83c52bb62441fb9505", "last": "522a0ba4a5f8a4f47903c7fc79059f120b06fabcbf31ca64f65840819d8beb05", "both": "a3c46a4bcc8b406b6e1970906db2ea68d3a18482520faef4e8a978f4bc82138d", "states": "c18614f01d83b3416489e7306ceea621f9c995644f1253d01e4fb1807bc4c197"},
+    "history": {
+      "lexical": {"1": 3.223975658416748, "64": 4.001150131225586, "128": 3.2528882026672363, "256": 3.535280227661133},
+      "middle": {"1": 3.22666597366333, "64": 4.001222133636475, "128": 3.2534542083740234, "256": 3.5348730087280273},
+      "last": {"1": 3.2237048149108887, "64": 4.001172065734863, "128": 3.2576279640197754, "256": 3.534919261932373},
+      "both": {"1": 3.226367235183716, "64": 4.001339435577393, "128": 3.2574710845947266, "256": 3.5349037647247314},
+      "states": {"1": 3.226405143737793, "64": 4.001441478729248, "128": 3.2611281871795654, "256": 3.5326578617095947}
+    }
+  },
+  "results": {
+    "dense": {
+      "nll": 3.376896859867691,
+      "delta": 0.0,
+      "paired_se": 0.0,
+      "improved_windows": 0,
+      "correct": 12027,
+      "changed": 0,
+      "fixes": 0,
+      "lost": 0,
+      "available": {"count": 16282, "delta": 0.0, "fixes": 0, "lost": 0},
+      "absent": {"count": 16486, "delta": 0.0, "fixes": 0, "lost": 0}
+    },
+    "full": {
+      "nll": 3.3398865750929834,
+      "delta": -0.03701028477470736,
+      "paired_se": 0.0044537587388300435,
+      "improved_windows": 183,
+      "correct": 12126,
+      "changed": 2900,
+      "fixes": 385,
+      "lost": 286,
+      "available": {"count": 16282, "delta": -0.1802680875942962, "fixes": 385, "lost": 159},
+      "absent": {"count": 16486, "delta": 0.10447482656270288, "fixes": 0, "lost": 127}
+    },
+    "prompt": {
+      "nll": 3.3504661964345086,
+      "delta": -0.02643066343318201,
+      "paired_se": 0.003814049653834873,
+      "improved_windows": 175,
+      "correct": 12098,
+      "changed": 2316,
+      "fixes": 290,
+      "lost": 219,
+      "available": {"count": 16282, "delta": -0.1254184723989719, "fixes": 290, "lost": 132},
+      "absent": {"count": 16486, "delta": 0.0713322569587257, "fixes": 0, "lost": 87}
+    }
+  }
+}

@@ -78,3 +78,22 @@ limited to the original prompt. This reduced the excess repetition
 on both seeds. The CLI now applies this limit whenever a context head
 is enabled. Dense decoding still repeated less on both seeds.
 These 32 prompts cannot establish the size of the effect in general.
+
+## Predicting the rest of a passage
+
+On another 256 validation rows, use 128 prompt tokens and score the
+next 128 real tokens. At each step both methods see the correct text
+so far. The source of suggestions is the only difference. The dense
+model got 12,035 / 12,027 of 32,768 tokens right. See
+[1337](../results/context/continuation-1337.json) and
+[1338](../results/context/continuation-1338.json).
+
+| Source at xhigh | NLL change | Fixes | Regressions | Net correct |
+| --- | ---: | ---: | ---: | ---: |
+| Entire visible prefix | -0.03205 / -0.03701 | 417 / 385 | 389 / 286 | +28 / +99 |
+| Original prompt | -0.02317 / -0.02643 | 343 / 290 | 297 / 219 | +46 / +71 |
+
+Prompt-only review retained a loss benefit on both seeds. It reduced
+both fixes and regressions. These figures measure next-token prediction
+when given the real preceding text. The greedy repetition test above
+uses the model's own continuation.
