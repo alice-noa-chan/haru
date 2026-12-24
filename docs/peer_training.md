@@ -20,3 +20,19 @@ The uniform control uses the same peer loss without reweighting.
 Only training losses see the true next token. Repeating the peer
 uses the same block and does not add parameters. Keep the original
 dense pilot and all published checkpoints unchanged.
+
+## Reuse a matched dense control
+
+```sh
+python -m haru.paired_train --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-scratch-1337 --output runs/paired-lab/1337 --arm focus
+```
+
+Repeat with seed 1338 in all paths. Select uniform for the loss
+control. The 100M-token pilot identifies the tokenizer, training data
+and original shuffle. Discard its weights before initialization.
+Verify the saved [dense scratch control](joint_results.md), training
+order, optimizer settings and starting loss. The CPU thread count
+can differ. Each run uses 96 updates of two 256-target rows with the
+same eight-update warmup and AdamW rate of 0.0008. Rotate through
+one, two, four and eight passes. Report the draft and peer losses
+separately. The peer costs extra compute at equal token counts.
