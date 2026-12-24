@@ -32,6 +32,16 @@ def compare(base, heads, prompts, pad, eos, steps=16):
     return results
 
 
+def prompt_rows(valid, pad, eos):
+    order = np.random.default_rng(671).permutation(len(valid))[4608:]
+    candidates = valid[order, :48]
+    selected = order[~np.isin(candidates, [pad, eos]).any(1)][:16]
+    prompts = torch.tensor(valid[selected, :48], dtype=torch.long)
+    if prompts.shape != (16, 48):
+        raise ValueError("Need 16 complete English prompts")
+    return prompts, checksum(selected)
+
+
 def run(args):
     output = args.output / "generation.json"
     if output.exists():
@@ -44,16 +54,9 @@ def run(args):
     tok = Tokenizer.from_file(str(tokfile))
     pad, eos = tok.token_to_id("<pad>"), tok.token_to_id("<eos>")
     valid = read_rows(args.data, load_sample(profile, args.data, identity), "valid")
-    order = np.random.default_rng(671).permutation(len(valid))[4608:]
-    candidates = valid[order, :48]
-    selected = order[~np.isin(candidates, [pad, eos]).any(1)][:16]
-    prompts = torch.tensor(valid[selected, :48], dtype=torch.long)
-    if prompts.shape != (16, 48):
-        raise ValueError("Need 16 complete English prompts")
+    prompts, prompt_hash = prompt_rows(valid, pad, eos)
     results = compare(base, heads, prompts, pad, eos)
-    report = dict(
-        binding=binding, training=digest(args.output / "english.json"), prompts=checksum(selected), results=results
-    )
+    report = dict(binding=binding, training=digest(args.output / "english.json"), prompts=prompt_hash, results=results)
     atomic_json(output, report)
     print({k: (v["changed"], v["repeated"], v["total"]) for k, v in results.items()})
 

@@ -98,3 +98,15 @@ stopped. The paired standard error uses differences across windows.
 This offline diagnostic evaluates even the skipped edits. It measures
 the value of choosing where to spend the same number of passes. It
 cannot measure wall time or GPU speed.
+
+## Generate with a fitted rule
+
+```sh
+python -m haru.value_generate --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --source runs/candidate-lab/1337 --output runs/value-lab/1337 --prompt "The sky is" --effort medium --max-new-tokens 16
+```
+
+Replace the prompt and generation options with `--compare` to run
+all five efforts on the same 16 prefixes as the candidate study.
+Count duplicate four-token spans in the next 16 tokens, excluding
+the prompt and anything after the end marker. These short greedy
+samples can flag repetition. They do not measure answer quality.
