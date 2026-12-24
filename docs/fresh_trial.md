@@ -34,3 +34,22 @@ loss reduction of at least 0.001 on each seed with no source worse
 by more than 0.002 on either seed before recommending a change.
 Report training fit separately. Keep public questions out of this
 selection rule.
+
+## Evaluate the mixes
+
+Run the same command with `haru.fresh_eval` as the module. It reads
+the saved control and both new models. Check the original pilot
+and each extra source separately. Use 64 validation windows per
+source, with one per host for the new sources. Exclude the first
+1,024 pilot monitor rows, the first 8,000 rows of the earlier
+seed-671 validation shuffle and the [checkpoint study](generalization.md)
+samples. Also skip the earlier 64 June hosts from the light auxiliary
+loss study. These development rows cannot serve as a final test.
+
+For each model, compare both its 96 fitted rows and the 96 rows
+it skipped with their original losses under the starting checkpoint.
+The pool consists of the two complete endpoint schedules. The
+skipped rows come from different source distributions for the
+two endpoints. Use the common validation panels for ranking.
+Validation deltas use the dense continuation as their reference.
+Paired errors treat windows as the sampling unit.
