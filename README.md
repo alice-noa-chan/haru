@@ -22,6 +22,9 @@ rate of 0.0008 after testing both seeds on 15,428 public questions.
 The [optional link reader](docs/links.md#generate-one-answer) can
 follow up to eight stated links. In the [two-seed tests](docs/link_results.md)
 it solved controlled route questions and left public accuracy unchanged.
+The [English context reviewer](docs/context_review.md#try-it-on-a-sora-prompt)
+adds 289 parameters. It [improved English next-token prediction](docs/context_results.md)
+on both seeds but increased repeated phrases during greedy generation.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

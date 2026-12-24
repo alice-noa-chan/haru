@@ -88,6 +88,12 @@ with the dense draft. It runs independently of the block 9 reviewer.
 See the [paired questions and public results](link_results.md) for
 the limits of this approach.
 
+Use [context review](context_review.md#try-it-on-a-sora-prompt) to
+suggest a word from an earlier part of an English prompt. With
+`--context-head`, effort controls how far back to search. Sora still
+runs the dense decoder once. The [validation results](context_results.md)
+include both next-token prediction and repetition in generated text.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the
