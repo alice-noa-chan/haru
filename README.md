@@ -19,6 +19,9 @@ the dense model learns from what the reviewer changes at inference.
 The [Sora decision](docs/pilot_decision.md) summarizes 84 short runs
 and [two longer pilots](docs/long_rate.md). Keep the original AdamW
 rate of 0.0008 after testing both seeds on 15,428 public questions.
+The [optional link reader](docs/links.md#generate-one-answer) can
+follow up to eight stated links. In the [two-seed tests](docs/link_results.md)
+it solved controlled route questions and left public accuracy unchanged.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

@@ -81,6 +81,13 @@ that position. The batch can exit once every position has stopped.
 The implementation still computes complete windows while any token
 is active. More passes alone do not establish better reasoning.
 
+For a separate Sora experiment, use a [link reader](links.md#generate-one-answer)
+with `--links`. The same five budgets limit how many links it can follow
+in the prompt. It reads token IDs and compares the completed answer
+with the dense draft. It runs independently of the block 9 reviewer.
+See the [paired questions and public results](link_results.md) for
+the limits of this approach.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the
