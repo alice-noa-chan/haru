@@ -1,7 +1,10 @@
 # Haru
 
-See [the v4 research log](V4.md) for the English models below 20M parameters,
-the controlled experiments and the remaining checks before pretraining.
+Haru is the shared decoder architecture and the name of our Korean story
+model. **Haru v4** targets children's stories. **Sora v1** targets general
+English. Both use the same architecture. They have independent tokenizers,
+training runs and release weights. The [Sora research log](V4.md) covers
+the English experiments previously called v4. Neither new model is released.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
@@ -9,8 +12,7 @@ the controlled experiments and the remaining checks before pretraining.
 
 <p align="center"><strong>Haru</strong> — the character representing Haru in the model family.</p>
 
-Haru is a family of compact experimental Korean story continuation language
-models. **Haru v3 is the current release**, with separate 13.69M student non-IT
+**Haru v3 is the current story release**, with separate 13.69M student non-IT
 and IT models, plus 30.99M self-trained teachers. The v3 dense decoder uses full
 causal attention and an incremental KV cache. The earlier v1/v2 CFRD models
 are legacy releases preserved for research and reproducibility.
