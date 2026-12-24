@@ -121,9 +121,31 @@ On the bridge test, the new reader solved 0 / 0 pairs at none,
 32 / 31 at low, 64 / 62 at medium and 128 / 126 at high. At xhigh,
 it solved 64 / 63 of the 64 pairs with six or eight links. The longer
 road wording still caused trouble. Seed 1338 solved just 16 of 32
-eight-link pairs for that wording. All tested facts in each prompt
-share one relation, so these results leave mixed statements and denials
-untested. A zero override count means the dense prediction was preserved.
+eight-link pairs for that wording. A zero override count means the dense
+prediction was preserved.
+
+## Choosing between a real bridge and a denied bridge
+
+This follow-up put both kinds of statements in one prompt. At each
+step the same source named two destinations. We swapped "a" and "no"
+only at the last fork. Every other token stayed in place. We checked
+the token differences and the answers for all 192 pairs before scoring
+the same frozen readers. See [1337](../results/links/choice-1337.json)
+and [1338](../results/links/choice-1338.json).
+
+| Effort | Correct pairs out of 192 with longer training phrases |
+| --- | ---: |
+| None | 0 / 0 |
+| Low | 32 / 32 |
+| Medium | 64 / 63 |
+| High | 128 / 126 |
+| Xhigh | 192 / 189 |
+
+The five earlier readers each scored zero complete pairs at xhigh.
+The last reader followed the stated destination even when each source
+also had a denied alternative. Its pass limit determines the longest
+route it can finish. These examples still use one fixed phrase and
+single-token names. They do not measure general reading comprehension.
 
 ## Public tasks
 
