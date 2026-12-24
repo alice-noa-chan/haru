@@ -31,3 +31,25 @@ wrong. The optional guard allows an edit only when this probability
 exceeds one half. Compare this choice with always applying the same
 learned correction. Correctly predicting a mistake does not guarantee
 that the proposed alternative is better.
+
+## Fit six matched reviewers
+
+```sh
+python -m haru.candidate_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/candidate-lab/1337
+```
+
+Repeat with 1338 in both paths. After skipping the original training
+shuffle, use unused windows 6400 through 6655 for training. Use rows
+6400 through 6527 from the separate validation split shuffled with
+seed 671. Each window supplies 128 targets. Cache only candidate
+features and the labels needed to measure the change from dense.
+All six reviewers start with identical parameters and see the same
+four shuffled epochs. Train one network on next-token log probability
+and the other on binary prediction error. They have no shared weights.
+
+Labels outside the top 16 have no effect on the correction loss.
+They still count as errors for the risk model. Compare its mean
+squared probability error (Brier score) with always predicting the
+training error rate. Lower is better. The primary comparison uses
+the combined head with the guard enabled. Report always-on corrections
+and all five controls separately.
