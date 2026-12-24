@@ -36,3 +36,17 @@ can differ. Each run uses 96 updates of two 256-target rows with the
 same eight-update warmup and AdamW rate of 0.0008. Rotate through
 one, two, four and eight passes. Report the draft and peer losses
 separately. The peer costs extra compute at equal token counts.
+
+## Stop when the next pass is unlikely to help
+
+Each checkpoint has a small linear rule. It estimates the gain from
+a 25% blend now and at the next allowed depth, both against the draft.
+Use only statistics of the current peer and draft predictions. Continue
+only when the next estimated gain exceeds both zero and the current
+gain. At the limit, or when another pass looks unhelpful, accept the
+current blend if its estimated gain is positive. Otherwise keep the
+draft. Stop the whole block when all requested positions are done.
+
+One position in a batch can keep the full block running. A count of
+requested passes per token does not measure actual speed. The decoder
+still runs all earlier blocks. At effort none it skips the peer entirely.
