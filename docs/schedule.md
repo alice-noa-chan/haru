@@ -52,3 +52,32 @@ coverage. Subtract the dense loss on each window before computing the
 mean and its standard error. These standard errors describe variation
 across windows for a fixed pair of models. Only independent training
 runs can show sensitivity to initialization.
+
+## Sensitivity checks
+
+Keep the same architecture and window count. Test the primary cosine
+schedule and the constant quarter edit against dense. Run both seeds
+with each of the following changes separately. Keep the other settings
+at the first screen values. Keep this validation sample fixed to isolate
+training changes.
+
+| Check | Extra flags |
+| --- | --- |
+| Swap the two orders | `--order-seed 1338` on seed 1337 and the reverse on seed 1338 |
+| Half base rates | `--lr 0.0004 --muon 0.005` |
+| AdamW alone | `--muon 0` |
+
+Use `--arms dense cosine constant` in each run. The reviewer rate stays
+at 0.002. The order swap changes both the examples seen and their order
+because we sample a small prefix of a full permutation.
+
+## Longer comparison
+
+Keep cosine as the primary choice even if another schedule wins a short
+run. Use `--steps 320 --batch 32 --warmup 40 --offset 1984 --rows 256
+--arms dense cosine --save` with both seeds. This gives 2,621,440 targets
+per arm. The 256 validation windows follow the 64 screen windows. This
+comparison changes the batch and warmup toward the original pilot recipe.
+It checks whether a gain survives those conditions. It cannot identify
+the individual effect of each change. Score each saved dense backbone
+on the [same development tasks](domain.md#compare-exported-dense-weights).
