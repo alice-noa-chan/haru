@@ -26,8 +26,8 @@ def assignments(split, count, seed=871):
             for who, right, wrong in ((a, u, v), (b, v, u)):
                 if training:
                     prompt = (
-                        f"Today {a} went to the {u}. Then {b} went to the {v}. Where did {who} go? Answer:",
                         f"Now {a} is at the {u} and {b} is at the {v}. The location of {who} is the",
+                        f"Today {a} went to the {u}. Then {b} went to the {v}. Where did {who} go? Answer:",
                         f"Find {who}. We saw {a} near the {u}. We saw {b} near the {v}. Answer:",
                         f"Both left early. Mr {a} chose the {u}. Mr {b} chose the {v}. What did {who} choose? The",
                         f"At noon {a} reached the {u} while {b} reached the {v}. Report the destination of {who}:",

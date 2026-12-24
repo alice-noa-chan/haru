@@ -117,3 +117,15 @@ tasks are now development data. Reserve three new transfer tasks using
 roles and objects, including reversed order and an intervening sentence.
 All answer tokens are selected from the visible prefix by the reader.
 It receives no list of candidates.
+
+Run `python -m haru.association_trial --data runs/haru4-data/clean --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --output runs/association-1337` and repeat with seed 1338.
+
+Use 192 updates per arm. Two forms and six forms share the same
+assignments, targets and batch order. Compare six forms with each of
+two controls that turn off repetition counts or the English retention
+loss. Keep the same 512 English targets used for the first recall study.
+The fixed feature table uses the first 4,096 training rows. Count its
+storage separately from learned parameters. The place diagnostics have
+already informed this design. The three object tasks provide a new
+check of transfer. Report every arm and keep the dense default if
+transfer fails on the reversed order or ordinary language degrades.
