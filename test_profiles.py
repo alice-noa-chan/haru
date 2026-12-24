@@ -23,6 +23,9 @@ class Profiles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Decoder(larger.config)
             count = sum(p.numel() for p in larger.build().parameters())
-            self.assertTrue(90000000 < count < 100000000)
+            self.assertEqual(count, 98_752_000)
+            reviewed = larger.build(reasoning=True)
+            self.assertEqual(sum(p.numel() for p in reviewed.parameters()), 99_711_105)
+            self.assertEqual(reviewed.hunsu.review.c.width, 256)
         with self.assertRaises(ValueError):
             load_profile("../other")

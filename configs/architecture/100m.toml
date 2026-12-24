@@ -5,6 +5,6 @@ width = 768
 layers = 14
 heads = 12
 kv_heads = 4
-ffn = 2016
+ffn = 1984
 vocab = 16384
 context = 2048

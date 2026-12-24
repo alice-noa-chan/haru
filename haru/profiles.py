@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 
 from haru.architecture import Config, Decoder
+from haru.architecture.reasoning import ReasoningDecoder
 
 ROOT = Path(__file__).resolve().parents[1] / "configs"
 PROFILES = {"haru": "haru/v4.toml", "sora": "sora/v1.toml", "scale-100m": "scaling/100m.toml"}
@@ -44,8 +45,11 @@ class Profile:
             profile=self.key, name=self.name, architecture=self.architecture, domain=self.domain, language=self.language
         )
 
-    def build(self):
-        return Decoder(self.config, parameter_limit=self.parameter_limit)
+    def build(self, *, reasoning=False):
+        base = Decoder(self.config, parameter_limit=self.parameter_limit)
+        if reasoning:
+            return ReasoningDecoder(base, parameter_limit=self.parameter_limit)
+        return base
 
 
 def load_profile(key):
@@ -64,9 +68,11 @@ def load_profile(key):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=PROFILES)
-    profile = load_profile(parser.parse_args().profile)
+    parser.add_argument("--reasoning", action="store_true", help="Include the shared loop and reviewer")
+    args = parser.parse_args()
+    profile = load_profile(args.profile)
     with torch.device("meta"):
-        count = sum(p.numel() for p in profile.build().parameters())
+        count = sum(p.numel() for p in profile.build(reasoning=args.reasoning).parameters())
     print(profile.name, profile.domain, f"{count:,} parameters")
 
 

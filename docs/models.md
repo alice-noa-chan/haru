@@ -20,6 +20,14 @@ weights. The 100M configuration is a size estimate. It does not approve a
 training run or establish that the design scales. The historical experiments
 still enforce their original limit of fewer than 20 million parameters.
 
+Add `--reasoning` to include the optional reviewer in the estimate.
+The larger study uses 14 blocks of width 768, a feed-forward width of
+1,984 and a vocabulary of 16,384. The dense version has 98,752,000
+parameters. A 256-wide reviewer brings the total to 99,711,105.
+The larger profile is available for sizing only. It has no dataset,
+trained tokenizer or weights. Its vocabulary and widths require a new
+training run. Small checkpoint tensors cannot be loaded directly.
+
 ## Prepare independent pilot samples
 
 Run these commands from the repository root. Use fresh output folders.
