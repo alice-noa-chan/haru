@@ -1,0 +1,62 @@
+{
+  "correct": 5535,
+  "nll": 3.5715747095627526,
+  "targets": 16384,
+  "results": {
+    "shared": {
+      "nll": 3.5692637084141734,
+      "delta": -0.0023110011485791837,
+      "paired_se": 0.0007056326240127195,
+      "improved_windows": 88,
+      "correct": 5554,
+      "changed": 474,
+      "fixes": 73,
+      "lost": 54,
+      "available": {"count": 5003, "delta": -0.006945226477691671, "fixes": 44, "lost": 31},
+      "absent": {"count": 11381, "delta": -0.00027383136371407745, "fixes": 29, "lost": 23}
+    },
+    "shared_guard": {
+      "nll": 3.5699087294878487,
+      "delta": -0.0016659800749039277,
+      "paired_se": 0.0004392413633869889,
+      "improved_windows": 83,
+      "correct": 5552,
+      "changed": 467,
+      "fixes": 70,
+      "lost": 53,
+      "available": {"count": 5003, "delta": -0.009061780484371272, "fixes": 42, "lost": 30},
+      "absent": {"count": 11381, "delta": 0.0015851568593342876, "fixes": 28, "lost": 23}
+    },
+    "grouped": {
+      "nll": 3.569873362568102,
+      "delta": -0.001701346994650521,
+      "paired_se": 0.0005368329197875029,
+      "improved_windows": 82,
+      "correct": 5547,
+      "changed": 367,
+      "fixes": 56,
+      "lost": 44,
+      "available": {"count": 5003, "delta": -0.002997218663040076, "fixes": 27, "lost": 31},
+      "absent": {"count": 11381, "delta": -0.0011316917836011455, "fixes": 29, "lost": 13}
+    },
+    "grouped_guard": {
+      "nll": 3.5704354228295747,
+      "delta": -0.0011392867331778689,
+      "paired_se": 0.0003469631402153597,
+      "improved_windows": 81,
+      "correct": 5547,
+      "changed": 365,
+      "fixes": 55,
+      "lost": 43,
+      "available": {"count": 5003, "delta": -0.00247350712490158, "fixes": 27, "lost": 30},
+      "absent": {"count": 11381, "delta": -0.0005527737185224143, "fixes": 28, "lost": 13}
+    }
+  },
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "training": "c9ee9ca81f7788774425519799e9d82c1b1f15df56e74e044e688841f03fbdfc",
+  "validation": "0332975613d06f1fa7c4848516d0a1ed8a12adc3c54997f0018e1af23150196c"
+}

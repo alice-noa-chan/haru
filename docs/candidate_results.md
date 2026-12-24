@@ -106,3 +106,28 @@ The direction reversed between seeds. This small check does not
 establish a generation quality gain. See the counts for
 [1337](../results/candidates/generation-1337.json) and
 [1338](../results/candidates/generation-1338.json).
+
+## Protecting first occurrences on another 16,384 targets
+
+We kept the combined head fixed. The new sample contained 5,003
+targets seen in the visible prefix and 11,381 first occurrences.
+The dense models got 5,584 / 5,535 tokens right. The shared policy
+can move probability between the two groups. The grouped policy
+can redistribute probability only within each group. All changes
+below are against dense on this second sample.
+
+| Policy | Overall NLL change | First occurrence NLL change | Net correct on first occurrences | Net correct overall |
+| --- | ---: | ---: | ---: | ---: |
+| Shared, guarded | -0.002119 / -0.001666 | +0.007086 / +0.001585 | -11 / +5 | +17 / +17 |
+| Grouped, guarded | -0.001067 / -0.001139 | -0.000110 / -0.000553 | +7 / +15 | +1 / +12 |
+| Shared, always | -0.003492 / -0.002311 | +0.005929 / -0.000274 | -12 / +6 | +18 / +19 |
+| Grouped, always | -0.002140 / -0.001701 | -0.001187 / -0.001132 | +7 / +16 | +1 / +12 |
+
+Grouping met the narrow goal. With the guard enabled, first
+occurrence losses fell on both seeds and overall NLL stayed below
+dense. New errors on first occurrences fell from 26 / 23 to 4 / 13.
+The tradeoff was substantial. On repeated tokens the guarded policy
+went from gaining 28 / 12 correct predictions to losing 6 / 3.
+The unguarded grouped version also lowered mean NLL in both groups
+on both seeds. See [1337](../results/candidates/groups-1337.json)
+and [1338](../results/candidates/groups-1338.json).
