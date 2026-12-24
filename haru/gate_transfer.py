@@ -104,12 +104,16 @@ def batch_scores(base, reader, gates, rows):
 
 
 def evaluate(base, reader, gates, tok, samples):
+    return evaluate_batches(tok, samples, lambda rows: batch_scores(base, reader, gates, rows))
+
+
+def evaluate_batches(tok, samples, score):
     rows = encode(tok, samples)
     scores, active = {}, {}
     tokens = 0
     for start in range(0, len(rows), 16):
         part = rows[start : start + 16]
-        values, size = batch_scores(base, reader, gates, part)
+        values, size = score(part)
         tokens += size
         for name, (totals, used) in values.items():
             if name not in scores:

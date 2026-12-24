@@ -125,3 +125,14 @@ These are internal comparisons. Use the same sample and character-normalized
 answer likelihood for all arms. Verify that scoring a padded batch matches
 predicting each token from its own prefix. Decisions are made before the
 answer token reaches the scorer.
+
+The English runs showed that one expensive token can keep all other
+tokens in a batch active. Compare fixed one-pass and two-pass hybrid
+review with the gain predictor capped at two. The cap is applied before
+choosing the best eligible depth. Use the same 160 validation items per
+task. The recorded accepted count measures requested passes above zero
+at answer positions. Earlier positions can still influence those answers.
+
+```sh
+python -m haru.depth_transfer --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --review runs/sora-review-120/review.pt --policy runs/depth-1337/gain.pt --exclude runs/haru4-data/exclude --output runs/depth-1337/public.json
+```
