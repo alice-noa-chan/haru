@@ -1,0 +1,50 @@
+{
+  "binding": {
+    "product": {
+      "profile": "haru",
+      "name": "Haru-20M-v4",
+      "architecture": "haru",
+      "domain": "korean_story",
+      "language": "ko"
+    },
+    "base_sha256": "a99b1087aeae3b1439670bbc85206abc65ed45696c20bf8f5f041bbc0db6837e",
+    "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+  },
+  "threads": 2,
+  "rows": 8317,
+  "targets": 859901,
+  "positions": {
+    "fixed": 1064576,
+    "select": 1064576,
+    "sorted": 942688
+  },
+  "sample_rows": 16,
+  "micro": 4,
+  "seconds": {
+    "fixed": [
+      2.551127600017935,
+      2.6361900999909267,
+      2.616260299924761
+    ],
+    "select": [
+      2.5376606000354514,
+      2.6606800999725237,
+      2.577075499924831
+    ],
+    "sorted": [
+      2.330740400007926,
+      2.3240106999874115,
+      2.2879692999413237
+    ]
+  },
+  "loss": {
+    "fixed": 9.02149486541748,
+    "select": 9.02149486541748,
+    "sorted": 9.02149486541748
+  },
+  "relative_gradient_error": {
+    "fixed": 0.0,
+    "select": 1.8271638424494085e-08,
+    "sorted": 3.1804063382878667e-07
+  }
+}

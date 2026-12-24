@@ -10,6 +10,8 @@ architecture, independent release names and the larger sizing study.
 The [optional reasoning module](docs/models.md#optional-reasoning) supports
 five effort levels. The [two-seed check](V4.md#optional-review-on-a-frozen-dense-model)
 found no gain on paired questions. The default remains dense.
+See the [pretraining experiments](docs/pilot_results.md) for data mix,
+retrieval, word order, negative controls and optional story batching.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

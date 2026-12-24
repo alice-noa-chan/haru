@@ -155,3 +155,35 @@ choice accuracy here provides no evidence of arithmetic generation.
 The small reader can recover a source token when repetition points to
 it. The same signal can be actively harmful when the question requires
 an update. Keep this feature out of default training and inference.
+
+## Haru story batching
+
+The [two-thread CPU check](../results/pretraining/story_microbatch.json)
+used a one-update Haru checkpoint. The training sample contains 859,901
+real predictions. Only the position counts cover the full sample.
+Timings use one 16-row update split into four microbatches, with three
+rounds after warmup. The table gives median forward and backward time.
+
+| Method | Decoder positions | Seconds | Relative gradient error |
+| --- | ---: | ---: | ---: |
+| Fixed width | 1,064,576 | 2.616 | 0 |
+| Project real targets | 1,064,576 | 2.577 | 1.83 × 10⁻⁸ |
+| Sort and trim inside each update | 942,688 | 2.324 | 3.18 × 10⁻⁷ |
+
+Sorting and trimming removed 121,888 padded positions, or 11.45% of
+the original total. The median time decreased by 11.17% on this CPU
+sample. All methods gave the same loss to six decimal places. The
+pilot also completed a separate optimizer step with 1,698 real targets.
+A test on a small model verified exact resume across two updates.
+Use `--batch 16 --story-microbatch 4` to try the option. Keep it optional
+until GPU timing is available. This check says nothing about story quality.
+
+## Decision before full training
+
+Retain the 19,358,528-parameter dense model, the existing tokenizer
+for each language and the independent model profiles. Leave the new
+readers and domain heuristics out of the default recipe. The most useful
+training signal in these experiments was variation in wording, paired
+with checks for distractors, word order and questions that require a new
+answer. The current experiments do not establish a top-ten model.
+No large training run or release was started.
