@@ -160,6 +160,18 @@ the mixed reader with and without the cutoff on exactly the same questions.
 Both use one association read per answer token. Compare each to the dense
 checkpoint on this second sample only.
 
+## Negative controls for copying
+
+Run `python -m haru.negative_probe --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --reader runs/order-1337/mixed.pt --output runs/order-1337/negative.json` with each base seed.
+
+Use the same saved mixed reader and cutoff without further training.
+In 140 coin questions the original count appears and the new count is
+absent. A copy-only bias cannot improve the new count relative to the
+original. In 192 object questions insert a sentence about the other
+person. Compare the same answers before and after that sentence.
+Report both forced choice and the unrestricted top prediction.
+These are deliberately short synthetic stress tests.
+
 ## Haru story padding
 
 ```sh
