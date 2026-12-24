@@ -103,3 +103,17 @@ gate stop early. Without extra flags the CLI uses the dense path and
 generates up to 32 new tokens greedily. Each step recomputes the current
 context and projects only the last position into the vocabulary.
 There is no incremental KV cache in this pilot.
+
+## Compare budgets
+
+```sh
+python -m haru.eval_reasoning --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review/review.pt --output runs/sora-review/validation.json
+```
+
+Each variant scores the same 16 validation rows by default. Negative
+delta_nll means lower average negative log likelihood than the dense run.
+Fixes and regressions count changes in top-1 correctness. The Sora profile
+also tests 16 prompt pairs per category across five English tasks. A strict
+success requires both answers in a pair to be right when a fact changes.
+The Haru profile skips these English questions. These small diagnostics
+do not measure leaderboard rank.

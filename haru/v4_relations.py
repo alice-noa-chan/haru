@@ -63,11 +63,13 @@ def encode_pair(tok, prompts, choices):
 
 
 @torch.inference_mode()
-def score(model, rows, bypass):
+def score(model, rows, bypass=None, **options):
     width = max(len(ids) for ids, _ in rows)
     device = next(model.parameters()).device
     tokens = torch.tensor([ids + [0] * (width - len(ids)) for ids, _ in rows], device=device)
-    logits = model(tokens[:, :-1], bypass=bypass)
+    if bypass is not None:
+        options["bypass"] = bypass
+    logits = model(tokens[:, :-1], **options)
     positions = torch.arange(1, width, device=device)
     low = torch.tensor([start for _, start in rows], device=device)
     high = torch.tensor([len(ids) for ids, _ in rows], device=device)
