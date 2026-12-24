@@ -139,3 +139,44 @@ The additional English sample moved from 3.412726 to 3.411790 with
 paired standard error 0.002465 for the change. In the least frequent
 group, the higher rate increased loss by 0.008777 at the end of training.
 Its early advantage in that group did not last.
+
+## Final results for seed 1338
+
+At 100,007,936 targets, main validation NLL fell from 3.434455 to
+3.424688. The improvement of 0.009767 missed the 0.01 threshold.
+The [full comparison](../results/long_rate/comparison-1338.json)
+shows that this seed favored the higher rate at all 20 measurements.
+
+| Task | Correct at 0.0008 | Correct at 0.0012 | Fixed | Lost | Paired p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HellaSwag | 2,686 | 2,706 | 446 | 426 | 0.520 |
+| ARC-Easy | 789 | 810 | 173 | 152 | 0.267 |
+| ARC-Challenge | 253 | 257 | 54 | 50 | 0.769 |
+| PIQA | 988 | 995 | 121 | 114 | 0.696 |
+
+The [new model](../results/long_rate/new-1338.json) fixed 794 answers
+and lost 742. The conditional ArithMark-4 requirement fell from 70.19%
+to 68.34% at a reference index of 15.52616. Neither number is a measured
+ArithMark-4 score. The additional English sample improved from 3.421044
+to 3.411451 with a paired standard error of 0.003028 for the change.
+The new model predicted 105 more tokens correctly.
+
+## Decision after both runs
+
+Keep AdamW at 0.0008 and Muon at 0.01 for the reference model.
+A higher fixed AdamW rate helped most at the start. Neither seed
+maintained a 0.01 reduction in final validation loss. The public
+result changed direction across seeds for every task. The two public
+samples here use the same questions, so adding the gains across seeds
+would obscure that disagreement.
+
+| Training targets | NLL change, seed 1337 | NLL change, seed 1338 |
+| ---: | ---: | ---: |
+| 5,242,880 | -0.065731 | -0.066571 |
+| 20,971,520 | -0.006279 | -0.016106 |
+| 52,428,800 | -0.002626 | -0.008890 |
+| 100,007,936 | +0.000451 | -0.009767 |
+
+An early high rate followed by a return to 0.0008 is a separate
+hypothesis. These runs used constant rates after warmup. They cannot
+tell us whether a rate change during training would help.
