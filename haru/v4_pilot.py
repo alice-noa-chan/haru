@@ -122,6 +122,10 @@ def run(args, config=None):
     }[backend]
     if args.checkpoint_every < 0 or args.stop_after < 0 or args.warmup < 1:
         raise ValueError("Invalid checkpoint or warmup interval")
+    monitor = getattr(args, "monitor_train_rows", 0)
+    first_check = min(n for n in (args.updates, args.checkpoint_every, args.stop_after) if n)
+    if monitor < 0 or monitor > first_check * args.batch:
+        raise ValueError("All monitored training rows must be seen by the first check")
     if (args.output / "report.json").exists():
         raise FileExistsError("This run is already complete")
     args.output.mkdir(parents=True, exist_ok=args.resume)
@@ -176,12 +180,15 @@ def run(args, config=None):
     if product:
         identity["product"] = product.identity()
         identity["pad_id"] = pad
+    if monitor:
+        identity["monitor_train_rows"] = monitor
     if micro:
         identity["story_microbatch"] = micro
         from haru.story_batches import backward as story_backward
     identity.update(change)
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
+    best_snapshot = None
     if args.resume:
         state = torch.load(resume_file, map_location="cpu", weights_only=True)
         # An old constant-rate checkpoint can branch exactly at the first rate boundary.
@@ -198,6 +205,11 @@ def run(args, config=None):
         if args.stop_after and args.stop_after <= completed:
             raise ValueError("The requested stopping point has already been reached")
         initial = state["initial"]
+        if monitor:
+            best_snapshot = state["best"]
+            best = min(history, key=lambda row: row["nll"])
+            if best_snapshot["completed"] != best["updates"] or best_snapshot["validation_nll"] != best["nll"]:
+                raise ValueError("The best checkpoint does not match the resumed training history")
         del state
 
     def loss(rows, bypass=False, supervise=False):
@@ -209,8 +221,9 @@ def run(args, config=None):
             return F.cross_entropy(scores.flatten(0, 1), batch[:, 1:].reshape(-1), ignore_index=pad)
 
     @torch.no_grad()
-    def evaluate(bypass=False):
-        sample = valid[: args.eval_rows]
+    def evaluate(bypass=False, sample=None):
+        if sample is None:
+            sample = valid[: args.eval_rows]
         total = 0.0
         weight = 0
         eval_batch = micro or args.batch
@@ -220,6 +233,22 @@ def run(args, config=None):
             total += float(loss(rows, bypass)) * count
             weight += count
         return total / weight
+
+    def measure_training(step, seconds, nll):
+        nonlocal best_snapshot
+        train_nll = evaluate(sample=train[order[:monitor]])
+        if not math.isfinite(train_nll):
+            raise RuntimeError("Non-finite training sample loss")
+        if best_snapshot is None or nll < best_snapshot["validation_nll"]:
+            # Keep a separate CPU copy so later optimizer steps cannot change the winning weights.
+            best_snapshot = dict(
+                model={k: v.to("cpu", copy=True) for k, v in model.state_dict().items()},
+                completed=step,
+                elapsed=seconds,
+                history=list(history),
+                validation_nll=nll,
+            )
+        return dict(train_nll=train_nll, gap=nll - train_nll)
 
     def clock():
         if cuda:
@@ -264,7 +293,8 @@ def run(args, config=None):
                 nll = evaluate()
                 if not math.isfinite(nll):
                     raise RuntimeError("Non-finite validation loss")
-                history.append({"updates": step + 1, "seconds": elapsed, "nll": nll})
+                metrics = measure_training(step + 1, elapsed, nll) if monitor else {}
+                history.append(dict(updates=step + 1, seconds=elapsed, nll=nll, **metrics))
                 save_atomic(
                     resume_file,
                     dict(
@@ -276,6 +306,7 @@ def run(args, config=None):
                         initial=initial,
                         elapsed=elapsed,
                         history=history,
+                        **({"best": best_snapshot} if monitor else {}),
                     ),
                 )
                 atomic_json(args.output / "progress.json", history)
@@ -285,6 +316,8 @@ def run(args, config=None):
         seconds = elapsed + clock() - start
         final = evaluate()
         bypass = evaluate(True)
+        if monitor and all(math.isfinite(x) for x in (initial, final, bypass)):
+            final_metrics = measure_training(args.updates, seconds, final)
     if not all(math.isfinite(x) for x in (initial, final, bypass)):
         raise RuntimeError("Non-finite validation loss. No final checkpoint saved.")
     tokens = args.batch * args.updates * meta["length"]
@@ -318,6 +351,18 @@ def run(args, config=None):
         bypass_nll=bypass,
     )
     report.update(change)
+    if monitor:
+        last = dict(updates=args.updates, nll=final, **final_metrics)
+        report["monitor"] = dict(
+            train_rows=monitor,
+            final=last,
+            best_update=best_snapshot["completed"],
+            best_nll=best_snapshot["validation_nll"],
+        )
+        save_atomic(
+            args.output / "best.pt",
+            dict(**best_snapshot, config=asdict(cfg), tokenizer_sha256=hashes.get("tokenizer.json"), identity=identity),
+        )
     if product:
         report["product"] = product.identity()
     if micro:
@@ -361,6 +406,12 @@ def parser():
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--warmup", type=int, default=20)
     p.add_argument("--checkpoint-every", type=int, default=0)
+    p.add_argument(
+        "--monitor-train-rows",
+        type=int,
+        default=0,
+        help="Track a fixed training sample at validation checks and save the best validation weights",
+    )
     p.add_argument("--stop-after", type=int, default=0)
     p.add_argument("--resume", action="store_true")
     return p
