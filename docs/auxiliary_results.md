@@ -57,3 +57,29 @@ at each step. The files cover early
 ([1337](../results/auxiliary/early-1337.json), [1338](../results/auxiliary/early-1338.json)),
 revisit ([1337](../results/auxiliary/revisit-1337.json), [1338](../results/auxiliary/revisit-1338.json))
 and future ([1337](../results/auxiliary/future-1337.json), [1338](../results/auxiliary/future-1338.json)).
+
+## Lower-weight follow-up
+
+After seeing the final loss increase, we lowered the coefficient
+from 0.1 to 0.001 for early prediction. The two new runs used the
+same 48 updates. The [training histories for 1337](../results/auxiliary/early_001-1337.json)
+and [1338](../results/auxiliary/early_001-1338.json) record the lower
+weight. We evaluated every checkpoint on another 64 original validation
+windows and on the first window from each of 64 separate hosts in
+the [June 2026 sample](recent_data.md). Each sample has 16,384 targets.
+No model trained on the June text.
+
+| Policy | Pilot NLL change | June NLL change | Pilot net correct | June net correct |
+| --- | ---: | ---: | ---: | ---: |
+| Early, 0.1 | +0.038359 / +0.030732 | +0.027241 / +0.025953 | -47 / -90 | -91 / -72 |
+| Revisit, 0.1 | +0.038280 / +0.030811 | +0.027122 / +0.025985 | -50 / -91 | -94 / -77 |
+| Future, 0.1 | +0.033532 / +0.027850 | +0.023479 / +0.022875 | -41 / -90 | -73 / -61 |
+| Early, 0.001 | +0.000060 / +0.000021 | -0.000101 / -0.000090 | +1 / -2 | -3 / 0 |
+
+The smaller coefficient removed most of the loss penalty. Its
+paired standard errors were 0.000052 / 0.000045 on the original
+source and 0.000050 / 0.000039 on June text. The small June loss
+gain produced no extra correct tokens on either seed. The primary
+0.01 threshold was missed again. We kept the public comparison
+limited to the original arms. See [1337](../results/auxiliary/transfer-1337.json)
+and [1338](../results/auxiliary/transfer-1338.json).
