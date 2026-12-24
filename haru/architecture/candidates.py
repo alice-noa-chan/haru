@@ -37,7 +37,9 @@ def read_layers(base, ids, positions=None):
     return x, logits, traces
 
 
-def extract(base, ids, positions=None):
+def extract(base, ids, positions=None, *, count=COUNT):
+    if count not in (16, 32) or count > base.cfg.vocab:
+        raise ValueError("Choose 16 or 32 candidates within the vocabulary")
     hidden, logits, traces = read_layers(base, ids, positions)
     rows, cols = torch.meshgrid(
         torch.arange(len(ids), device=ids.device), torch.arange(ids.size(1), device=ids.device), indexing="ij"
@@ -46,10 +48,10 @@ def extract(base, ids, positions=None):
         rows, cols = rows[positions], cols[positions]
     rows, cols = rows.flatten(), cols.flatten()
     draft = logits.reshape(-1, base.cfg.vocab).log_softmax(-1)
-    values, tokens = draft.topk(COUNT)
+    values, tokens = draft.topk(count)
     peak = values[:, :1].expand_as(values)
     entropy = -(draft.exp() * draft).sum(-1, keepdim=True).expand_as(values)
-    rank = torch.arange(COUNT, device=ids.device).float().expand_as(values) / (COUNT - 1)
+    rank = torch.arange(count, device=ids.device).float().expand_as(values) / (count - 1)
     fields = [rank, values / 8, peak / 4, (values - peak) / 4, entropy / 8]
     states = F.normalize(hidden.float(), dim=-1)
     # Align each candidate occurrence with the context just before it.
@@ -112,14 +114,15 @@ def grouped_correction(values, delta, fields):
 
 
 class CandidateDecoder(nn.Module):
-    def __init__(self, base, head, *, parameter_limit=20_000_000):
+    def __init__(self, base, head, *, count=COUNT, parameter_limit=20_000_000):
         super().__init__()
         self.base, self.head, self.cfg = base, head, base.cfg
+        self.count = count
         if sum(p.numel() for p in self.parameters()) >= parameter_limit:
             raise ValueError("Candidate review exceeds the parameter budget")
 
     def forward(self, ids, *, positions=None, guard=True, grouped=False):
-        logits, tokens, values, fields = extract(self.base, ids, positions)
+        logits, tokens, values, fields = extract(self.base, ids, positions, count=self.count)
         delta, risk = self.head(fields)
         change = grouped_correction(values, delta, fields) if grouped else correction(values, delta)
         if guard:

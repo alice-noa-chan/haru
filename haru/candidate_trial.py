@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from haru.architecture.candidates import SOURCES, CandidateHead, correction, extract
+from haru.architecture.candidates import COUNT, SOURCES, CandidateHead, correction, extract
 from haru.context_measure import summarize
 from haru.mix_trial import checksum
 from haru.profiles import load_profile
@@ -30,11 +30,11 @@ class Examples(NamedTuple):
 
 
 @torch.no_grad()
-def collect(base, windows):
+def collect(base, windows, *, count=COUNT):
     parts = []
     for batch in windows.split(2):
         ids = batch[:, :-1]
-        logits, tokens, values, fields = extract(base, ids)
+        logits, tokens, values, fields = extract(base, ids, count=count)
         gold = batch[:, 1:].reshape(-1)
         old_loss = F.cross_entropy(logits.flatten(0, 1), gold, reduction="none")
         matches = tokens == gold[:, None]
