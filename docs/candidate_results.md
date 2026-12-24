@@ -63,3 +63,46 @@ always applying the combined edit, the guard prevented three new
 errors on each seed. It also blocked five / four successful fixes.
 The error label tells the reviewer when the draft is likely wrong.
 It does not tell the reviewer whether a specific change will help.
+
+## Transfer to 512 public validation questions
+
+We checked the source file hashes, answer token counts and dense
+scores against the earlier [context experiment](context_results.md).
+Each task contributed 128 questions. We divided each option's summed
+log probability by its character count. See [1337](../results/candidates/public-1337.json)
+and [1338](../results/candidates/public-1338.json).
+
+| Task | Dense correct | Guarded combined correct | Unguarded split correct |
+| --- | ---: | ---: | ---: |
+| ARC-Easy | 35 / 39 | 34 / 39 | 35 / 39 |
+| PIQA | 65 / 66 | 63 / 66 | 64 / 66 |
+| ARC-Challenge | 32 / 25 | 32 / 26 | 32 / 26 |
+| HellaSwag | 35 / 37 | 37 / 35 | 37 / 37 |
+| All 512 | 167 / 167 | 166 / 166 | 168 / 168 |
+
+The guarded combined head corrected two answers and lost three
+on each seed. It changed 7 / 5 answers in total, including changes
+from one wrong answer to another. Without the guard the same head
+scored 167 / 168. The unguarded split head corrected 2 / 4 and lost
+1 / 3. A single extra answer after comparing six reviewers and
+two policies is weak evidence. We picked this setting for a repeat.
+
+## Free generation
+
+Each model produced 256 tokens across 16 fixed prompts. We verified
+that the dense counts on each prompt matched the earlier peer run.
+There were 208 four-token spans per run. We counted each occurrence
+after the first within its own generated continuation.
+
+| Model | Continuations changed | Repeated spans |
+| --- | ---: | ---: |
+| Dense | 0 / 0 | 6 / 0 |
+| Guarded draft control | 0 / 0 | 6 / 0 |
+| Guarded combined | 3 / 10 | 4 / 3 |
+| Unguarded combined | 4 / 10 | 4 / 3 |
+
+One prompt per seed accounts for the entire change in repetition.
+The direction reversed between seeds. This small check does not
+establish a generation quality gain. See the counts for
+[1337](../results/candidates/generation-1337.json) and
+[1338](../results/candidates/generation-1338.json).

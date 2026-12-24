@@ -1,0 +1,90 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "training": "c9ee9ca81f7788774425519799e9d82c1b1f15df56e74e044e688841f03fbdfc",
+  "tasks": {
+    "ARC-Easy": {
+      "items": 128,
+      "answer_tokens": 2620,
+      "results": {
+        "dense": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "draft": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "draft_guard": {"correct": 40, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 2049},
+        "near": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "near_guard": {"correct": 40, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 2067},
+        "far": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "far_guard": {"correct": 40, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 2059},
+        "split": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "split_guard": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2072},
+        "layers": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "layers_guard": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2070},
+        "combined": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2620},
+        "combined_guard": {"correct": 39, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2072}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 128,
+      "answer_tokens": 7617,
+      "results": {
+        "dense": {"correct": 66, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "draft": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "draft_guard": {"correct": 65, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 5903},
+        "near": {"correct": 65, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 7617},
+        "near_guard": {"correct": 65, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 6009},
+        "far": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "far_guard": {"correct": 65, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 5971},
+        "split": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "split_guard": {"correct": 65, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 6020},
+        "layers": {"correct": 67, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 7617},
+        "layers_guard": {"correct": 67, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 5967},
+        "combined": {"correct": 67, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 7617},
+        "combined_guard": {"correct": 66, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 6023}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 128,
+      "answer_tokens": 3468,
+      "results": {
+        "dense": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "draft": {"correct": 25, "changed": 1, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "draft_guard": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 2790},
+        "near": {"correct": 26, "changed": 2, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "near_guard": {"correct": 27, "changed": 3, "fixes": 2, "regressions": 0, "accepted": 2821},
+        "far": {"correct": 26, "changed": 2, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "far_guard": {"correct": 25, "changed": 1, "fixes": 0, "regressions": 0, "accepted": 2818},
+        "split": {"correct": 26, "changed": 2, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "split_guard": {"correct": 27, "changed": 3, "fixes": 2, "regressions": 0, "accepted": 2827},
+        "layers": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "layers_guard": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 2817},
+        "combined": {"correct": 26, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "combined_guard": {"correct": 26, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 2836}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 128,
+      "answer_tokens": 18307,
+      "results": {
+        "dense": {"correct": 37, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "draft": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "draft_guard": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 14177},
+        "near": {"correct": 35, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 18307},
+        "near_guard": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 14400},
+        "far": {"correct": 36, "changed": 3, "fixes": 1, "regressions": 2, "accepted": 18307},
+        "far_guard": {"correct": 35, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 14374},
+        "split": {"correct": 37, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 18307},
+        "split_guard": {"correct": 35, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 14478},
+        "layers": {"correct": 37, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 18307},
+        "layers_guard": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 14334},
+        "combined": {"correct": 36, "changed": 3, "fixes": 1, "regressions": 2, "accepted": 18307},
+        "combined_guard": {"correct": 35, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 14463}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}

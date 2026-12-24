@@ -1,0 +1,15 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "training": "c9ee9ca81f7788774425519799e9d82c1b1f15df56e74e044e688841f03fbdfc",
+  "prompts": "6081812a11facd9e2b6d128c6ba38c043cd4d2cbfc9f2cd35f30ee8c13b2dfc3",
+  "results": {
+    "dense": {"changed": 0, "tokens": 256, "repeated": 0, "total": 208, "more": 0, "less": 0, "per_prompt": [[0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]},
+    "draft_guard": {"changed": 0, "tokens": 256, "repeated": 0, "total": 208, "more": 0, "less": 0, "per_prompt": [[0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]},
+    "combined_guard": {"changed": 10, "tokens": 256, "repeated": 3, "total": 208, "more": 1, "less": 0, "per_prompt": [[0, 13], [3, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]},
+    "combined": {"changed": 10, "tokens": 256, "repeated": 3, "total": 208, "more": 1, "less": 0, "per_prompt": [[0, 13], [3, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]]}
+  }
+}
