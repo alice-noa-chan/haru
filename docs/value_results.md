@@ -110,3 +110,38 @@ loss did not carry over to answer accuracy. See the first sample for
 [1338](../results/value/public-1338.json), and the other sample for
 [1337](../results/value/replication-1337.json) and
 [1338](../results/value/replication-1338.json).
+
+## Greedy continuation check
+
+We verified that the prompt row hashes and the dense results for
+every prompt matched the previous candidate comparison. Each policy
+generated 256 tokens over 16 prompts, giving 208 four-token spans.
+The counts below exclude the prompt itself.
+
+| Effort | Continuations changed from dense | Repeated spans |
+| --- | ---: | ---: |
+| None | 0 / 0 | 6 / 0 |
+| Low | 3 / 7 | 4 / 0 |
+| Medium | 6 / 9 | 4 / 3 |
+| High | 7 / 11 | 7 / 3 |
+| Xhigh | 7 / 11 | 7 / 3 |
+
+A single prompt accounts for each nonzero change in repetition.
+The direction of the medium result differed by seed. See the
+per-prompt counts for [1337](../results/value/generation-1337.json)
+and [1338](../results/value/generation-1338.json).
+
+## Decision
+
+Keep dense as the default. Keep medium as an optional research
+setting for the next comparison. It used fewer than two head passes
+on average and had a small loss advantage over randomly assigned
+extra passes. The four- and eight-pass limits did not consistently
+improve that advantage. These results do not establish improved
+reasoning or a leaderboard rank.
+
+The main limitation is the candidate set. The reviewer cannot add
+a missing answer to the 16 guesses. A useful next test is to measure
+how often a better answer is available from an earlier block but
+absent from the final shortlist. Check this before training a larger
+reviewer or increasing the number of passes.
