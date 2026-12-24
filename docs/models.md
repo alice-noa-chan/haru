@@ -94,6 +94,12 @@ suggest a word from an earlier part of an English prompt. With
 runs the dense decoder once. The [validation results](context_results.md)
 include both next-token prediction and repetition in generated text.
 
+With [a separate final block](peer.md#generate-with-the-peer), Sora
+can suggest a word that never appeared in the prefix. Use `--peer`
+with its training folder. The effort setting controls passes through
+the narrower block. The decision can keep the original draft at each
+position. See [the two-seed results](peer_results.md) before enabling it.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the

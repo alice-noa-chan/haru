@@ -25,6 +25,10 @@ it solved controlled route questions and left public accuracy unchanged.
 The [English context reviewer](docs/context_review.md#try-it-on-a-sora-prompt)
 adds 289 parameters. It [improved English next-token prediction](docs/context_results.md)
 on both seeds but increased repeated phrases during greedy generation.
+The [optional peer](docs/peer.md#generate-with-the-peer) predicts
+over the full vocabulary and can decline a change. The
+[peer results](docs/peer_results.md) show small gains on tokens missing
+from the prefix and mixed results on English overall.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
