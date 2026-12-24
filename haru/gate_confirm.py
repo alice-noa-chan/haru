@@ -16,13 +16,13 @@ from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows, save_atomic
 
 
-def fit_weak(data, cal, seed):
-    """Optimize the binary choice between no change and one quarter of a proposal."""
+def fit_weak(data, cal, seed, *, action=1):
+    """Optimize a binary choice between the draft and a specified edit strength."""
     torch.manual_seed(seed)
     gate = Decision(data.features.size(1) - STATS, "full")
     gate.normalize_from(data.features)
     opt = torch.optim.AdamW(gate.parameters(), lr=0.001)
-    gain = data.nll[:, 0] - data.nll[:, 1]
+    gain = data.nll[:, 0] - data.nll[:, action]
     for _ in range(320):
         rows = torch.randint(len(gain), (128,))
         logits = gate(data.features[rows]).flatten()
@@ -35,7 +35,7 @@ def fit_weak(data, cal, seed):
         confidence = scores(gate(cal.features))[0]
         options = []
         for value in (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1.0):
-            m = metrics(cal, (confidence > value).long())
+            m = metrics(cal, action * (confidence > value).long())
             options.append((m["delta_nll"], -m["correct"], -value))
         cutoff = -min(options)[2]
     return gate.eval(), cutoff

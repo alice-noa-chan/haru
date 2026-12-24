@@ -125,6 +125,20 @@ the number of dense errors recoverable by any of the three strengths
 from the results a live policy achieves. That upper bound uses the
 answer and cannot be used for prediction.
 
+## Can the reviewer propose a missing token?
+
+Run `python -m haru.vocab_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --reader runs/order-1337/mixed.pt --output runs/vocab-1337` after confirmation. Repeat for seed 1338.
+
+Two equal-size rank-64 projections read either the normalized fifth block
+or the final state. They add bounded hidden corrections before the tied
+vocabulary projection. Each starts at zero correction, trains on a separate
+256 unused windows and takes 128 updates. The dense weights never change.
+Use the original English gate fit and calibration rows to learn when to
+apply one quarter or all of a proposal. Keep gate seed 233 fixed for this
+comparison. Score the next 256 validation windows after confirmation.
+Count improvements and regressions when the gold token is absent from
+the visible prefix. Such a token can never be promoted by a copy-only edit.
+
 Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
 For seed 1338 use its base and the matching review from sora-review-120-b.
 
