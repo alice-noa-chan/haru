@@ -4,6 +4,8 @@ Keep the 11-block dense Sora checkpoint as the reference. Leave extra
 reasoning off by default. The following CPU studies are small comparisons
 on existing pilot weights. They do not estimate a leaderboard rank.
 See [the protocols and commands](pilot_trials.md) to repeat the trials.
+The [later GPU study](pilot_decision.md) revisits sampling, arithmetic
+and training-only review while updating the entire decoder.
 
 ## English data mix
 

@@ -208,7 +208,8 @@ per-window baseline losses or public predictions at that step.
 
 The new models scored 204 and 206 out of 640, then 160 and 156 out
 of 512. Neither solved a strict pair out of 80. Both totals were lower
-than the earlier 32-row higher-rate runs despite the lower English
-loss. Those runs used different batch sizes and warmup settings.
-The lower loss supports a longer test of the higher rate. It gives
+than the earlier 32-row higher-rate runs. Both used 40 warmup updates.
+Doubling the batch size doubled the training targets and the number
+of targets seen during warmup. The validation samples also differed.
+The matched loss comparison supports a longer test of the higher rate. It gives
 no assurance of better reasoning or a higher leaderboard score.
