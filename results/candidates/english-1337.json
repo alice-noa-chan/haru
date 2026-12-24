@@ -1,0 +1,211 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "seed": 1337,
+  "train": "ea2aef1ec34e60492d6e6c53f3e605093d1ae278c46be266bd8f36e0168ea724",
+  "validation": "bd4c7437bde3ec1717537930d9fe3da7add67429544f44432342ba773717d896",
+  "train_targets": 32768,
+  "targets": 16384,
+  "correct": 5805,
+  "outside": 4756,
+  "nll": 3.4600811406905287,
+  "error_rate": 0.653228759765625,
+  "constant_brier": 0.22883091866970062,
+  "heads": {
+    "draft": {
+      "sha256": "dfa3003e2d9d47ee9a10997e43ed5941d7e1316e5a813a0b9d0cf59b99955a00",
+      "parameters": 19359778,
+      "error_brier": 0.16048705577850342,
+      "accepted": 12104,
+      "flagged_errors": 9437,
+      "flagged_correct": 2667,
+      "always": {
+        "nll": 3.458521990670909,
+        "delta": -0.0015591500196194819,
+        "paired_se": 0.0004216745030488508,
+        "improved_windows": 82,
+        "correct": 5805,
+        "changed": 0,
+        "fixes": 0,
+        "lost": 0,
+        "available": {"count": 5076, "delta": 0.00792391088213481, "fixes": 0, "lost": 0},
+        "absent": {"count": 11308, "delta": -0.005815960873643606, "fixes": 0, "lost": 0}
+      },
+      "guard": {
+        "nll": 3.4598958860012154,
+        "delta": -0.0001852546893132967,
+        "paired_se": 0.00023929952789870535,
+        "improved_windows": 68,
+        "correct": 5805,
+        "changed": 0,
+        "fixes": 0,
+        "lost": 0,
+        "available": {"count": 5076, "delta": 0.005105804217505211, "fixes": 0, "lost": 0},
+        "absent": {"count": 11308, "delta": -0.002560335606452556, "fixes": 0, "lost": 0}
+      }
+    },
+    "near": {
+      "sha256": "2cad43d9244cfe86d871903afee557ab765de9c7451a2d92fbf8345427b0b0fa",
+      "parameters": 19359778,
+      "error_brier": 0.16064497828483582,
+      "accepted": 12136,
+      "flagged_errors": 9449,
+      "flagged_correct": 2687,
+      "always": {
+        "nll": 3.45862561170521,
+        "delta": -0.0014555289853188658,
+        "paired_se": 0.00040186081239892215,
+        "improved_windows": 84,
+        "correct": 5807,
+        "changed": 58,
+        "fixes": 10,
+        "lost": 8,
+        "available": {"count": 5076, "delta": 0.006337795264718149, "fixes": 6, "lost": 6},
+        "absent": {"count": 11308, "delta": -0.004953841144249524, "fixes": 4, "lost": 2}
+      },
+      "guard": {
+        "nll": 3.459847419144064,
+        "delta": -0.00023372154646494891,
+        "paired_se": 0.00024056800879787712,
+        "improved_windows": 70,
+        "correct": 5807,
+        "changed": 58,
+        "fixes": 10,
+        "lost": 8,
+        "available": {"count": 5076, "delta": 0.004236603483052776, "fixes": 6, "lost": 6},
+        "absent": {"count": 11308, "delta": -0.0022403867259690145, "fixes": 4, "lost": 2}
+      }
+    },
+    "far": {
+      "sha256": "991cdbb38cb92b81a542da3a1d90979a6ba0160b263cc18239d4ebf6e2fe0544",
+      "parameters": 19359778,
+      "error_brier": 0.1605777144432068,
+      "accepted": 12161,
+      "flagged_errors": 9460,
+      "flagged_correct": 2701,
+      "always": {
+        "nll": 3.4572332205855574,
+        "delta": -0.0028479201049711467,
+        "paired_se": 0.000637429158030191,
+        "improved_windows": 88,
+        "correct": 5815,
+        "changed": 451,
+        "fixes": 69,
+        "lost": 59,
+        "available": {"count": 5076, "delta": -0.030111045094788323, "fixes": 69, "lost": 21},
+        "absent": {"count": 11308, "delta": 0.009390108056358176, "fixes": 0, "lost": 38}
+      },
+      "guard": {
+        "nll": 3.458601985527532,
+        "delta": -0.0014791551629969035,
+        "paired_se": 0.0005322308444641119,
+        "improved_windows": 69,
+        "correct": 5812,
+        "changed": 446,
+        "fixes": 65,
+        "lost": 58,
+        "available": {"count": 5076, "delta": -0.027554315552291576, "fixes": 65, "lost": 21},
+        "absent": {"count": 11308, "delta": 0.010225612624061796, "fixes": 0, "lost": 37}
+      }
+    },
+    "split": {
+      "sha256": "b4d0900176fa2ca7e06bcc3e6b9d9ec4280b39ec0f78dfe430c478a102382c15",
+      "parameters": 19359778,
+      "error_brier": 0.1606597602367401,
+      "accepted": 12189,
+      "flagged_errors": 9477,
+      "flagged_correct": 2712,
+      "always": {
+        "nll": 3.4571768439031074,
+        "delta": -0.0029042967874215453,
+        "paired_se": 0.000614160286008484,
+        "improved_windows": 85,
+        "correct": 5814,
+        "changed": 515,
+        "fixes": 76,
+        "lost": 67,
+        "available": {"count": 5076, "delta": -0.027435327777636995, "fixes": 72, "lost": 28},
+        "absent": {"count": 11308, "delta": 0.008107333324564096, "fixes": 4, "lost": 39}
+      },
+      "guard": {
+        "nll": 3.4585183372843695,
+        "delta": -0.0015628034061592189,
+        "paired_se": 0.0005228361877332539,
+        "improved_windows": 68,
+        "correct": 5813,
+        "changed": 510,
+        "fixes": 73,
+        "lost": 65,
+        "available": {"count": 5076, "delta": -0.025676010826777246, "fixes": 69, "lost": 27},
+        "absent": {"count": 11308, "delta": 0.009261271661673919, "fixes": 4, "lost": 38}
+      }
+    },
+    "layers": {
+      "sha256": "fa8ab58d79d8b9773056a18402392bc100aa181d28075439a47a3d9e58ffdf1d",
+      "parameters": 19359778,
+      "error_brier": 0.16054002940654755,
+      "accepted": 12126,
+      "flagged_errors": 9437,
+      "flagged_correct": 2689,
+      "always": {
+        "nll": 3.458692867032104,
+        "delta": -0.0013882736584249766,
+        "paired_se": 0.0004167690234795569,
+        "improved_windows": 80,
+        "correct": 5808,
+        "changed": 203,
+        "fixes": 25,
+        "lost": 22,
+        "available": {"count": 5076, "delta": 0.00567986473670116, "fixes": 14, "lost": 5},
+        "absent": {"count": 11308, "delta": -0.004561060224896525, "fixes": 11, "lost": 17}
+      },
+      "guard": {
+        "nll": 3.460014197213861,
+        "delta": -6.694347666780232e-05,
+        "paired_se": 0.0002653923746259315,
+        "improved_windows": 63,
+        "correct": 5808,
+        "changed": 199,
+        "fixes": 23,
+        "lost": 20,
+        "available": {"count": 5076, "delta": 0.003841123579640948, "fixes": 13, "lost": 4},
+        "absent": {"count": 11308, "delta": -0.001821219067207528, "fixes": 10, "lost": 16}
+      }
+    },
+    "combined": {
+      "sha256": "3d1597311b80697f5dadab1618bc9f00f1e0d5cdfd71f5e7df2118513c16fa30",
+      "parameters": 19359778,
+      "error_brier": 0.16075481474399567,
+      "accepted": 12278,
+      "flagged_errors": 9508,
+      "flagged_correct": 2770,
+      "always": {
+        "nll": 3.4572522584725327,
+        "delta": -0.0028288822179958206,
+        "paired_se": 0.0005568777927793107,
+        "improved_windows": 86,
+        "correct": 5811,
+        "changed": 576,
+        "fixes": 85,
+        "lost": 79,
+        "available": {"count": 5076, "delta": -0.023797705242961514, "fixes": 70, "lost": 29},
+        "absent": {"count": 11308, "delta": 0.006583723519068723, "fixes": 15, "lost": 50}
+      },
+      "guard": {
+        "nll": 3.458438175145313,
+        "delta": -0.0016429655452157022,
+        "paired_se": 0.0004680159889488714,
+        "improved_windows": 70,
+        "correct": 5809,
+        "changed": 568,
+        "fixes": 80,
+        "lost": 76,
+        "available": {"count": 5076, "delta": -0.021683670330860185, "fixes": 66, "lost": 29},
+        "absent": {"count": 11308, "delta": 0.007353021144909111, "fixes": 14, "lost": 47}
+      }
+    }
+  }
+}
