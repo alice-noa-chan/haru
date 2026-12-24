@@ -1,5 +1,8 @@
 # Train the dense model and its peer together
 
+See the [two-seed measurements](peer_training_results.md) for the
+training comparison, the effect of advice and the stopping counts.
+
 The earlier [frozen peer](peer_results.md) had a weaker prediction
 than the dense model. This test starts both branches from the same
 randomly initialized Sora decoder. The first ten blocks and the
