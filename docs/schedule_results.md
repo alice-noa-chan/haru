@@ -172,3 +172,17 @@ The larger AdamW rate improved all three groups on both seeds. The
 largest reduction per token came from the least frequent group. It
 also gained 108 and 121 correct tokens across these windows. Cosine
 lost 20 correct tokens on the first seed and gained 62 on the second.
+
+## Independent seed for the cosine branch
+
+The [third seed](../results/schedules/held.json) used the next 256
+validation windows. The change in unedited NLL was +0.037476 after 80
+updates, +0.013874 after 160 and -0.003441 after 320. The final paired
+standard error was 0.002451. Dense and cosine finished at 4.982584 and
+4.979143, with 12,249 and 12,265 correct tokens respectively.
+
+On the first development sample cosine gained two answers, and on the
+second it gained one. Across both it fixed 32 answers and lost 29.
+Neither model solved a strict pair. In all three longer trials cosine
+reduced loss at the final measurement. Only one reduction reached 0.01.
+Keep the training branch optional and prioritize the rate change.
