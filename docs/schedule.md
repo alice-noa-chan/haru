@@ -95,3 +95,14 @@ seconds for Muon. Run `--arms dense --muon 0 --steps 224` on both seeds.
 This uses 1.75 times as many tokens. Compare the measured loop durations,
 including the three internal evaluations. Treat it as an approximate
 time match on this machine. It cannot predict another GPU's throughput.
+
+## Restart check
+
+Use `python -m haru.pilot_restart --data clean --output restart --device cuda`.
+Run the actual named Sora pilot for eight updates of 64 windows each.
+Repeat with a stop after update four. Start the resume in a fresh process
+and verify both optimizer states and the FP16 loss scaler were saved.
+Compare every final tensor, the order hash, the training settings and
+validation losses. This short run checks recovery on the current machine.
+The pilot caps its warmup at the number of updates. It cannot establish
+that eight steps are enough to judge training quality.
