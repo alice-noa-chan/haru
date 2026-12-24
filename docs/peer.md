@@ -107,3 +107,16 @@ one and two passes with the frozen control and the original pilot.
 Divide each option's summed log probability by its character count.
 The accepted count records how many answer tokens used a nonzero
 peer contribution. This is a local comparison on a reused sample.
+
+## Check short greedy continuations
+
+```sh
+python -m haru.peer_generation --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/peer-lab/1337
+```
+
+Use the first 16 prompts from the earlier context review test.
+Generate up to 16 new tokens per prompt with dense and medium.
+Count repeated four-token sequences within each continuation and
+how often the continuation changes. This small diagnostic cannot
+estimate the quality of long writing. It uses shorter continuations
+than the earlier context review experiment.
