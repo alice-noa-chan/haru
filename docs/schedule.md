@@ -116,3 +116,15 @@ The new windows do not intersect the preceding training-schedule tests
 or the random topic slice. They come from the existing pilot validation
 split. Use the same 0.01 loss threshold. Check both development samples
 again without picking a different checkpoint.
+
+## Confirm a higher embedding rate
+
+On the first short run, raising the AdamW rate alone reduced loss by
+more than 0.05. If both seeds improve by at least 0.01 at step 128, repeat
+the higher rate on the 320-update comparison using `--arms dense --lr 0.0012`.
+Keep Muon at 0.01. Reuse the matched dense controls with the same order,
+seed, batch, warmup and validation rows. These rows differ from the short
+screen. Evaluate the new exports on both public development samples.
+Require at least 0.01 lower loss per seed to keep the higher rate as a
+candidate. This check can justify a longer pilot but cannot establish
+a safe rate for full training.
