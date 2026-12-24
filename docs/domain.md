@@ -68,3 +68,39 @@ changes of only one or two items.
 ```sh
 python -m haru.pilot_transfer --pilot-tokenizer clean/tokenizer.json --questions questions.json --output original eleven-muon-1337/model.pt eleven-muon-1338/model.pt
 ```
+
+## Results
+
+Both seeds used the same validation data. The two original CPU pilots
+reproduced every earlier development task count. See the full measurements
+for [1337](../results/domain/1337.json) and [1338](../results/domain/1338.json).
+The table shows changes in mean NLL against uniform continuation. Lower
+is better. The two numbers in each cell refer to seeds 1337 and 1338.
+
+| Training plan | Random text | Science proxy | Procedure proxy |
+| --- | ---: | ---: | ---: |
+| Original pilot | +0.02555 / +0.02784 | +0.02660 / +0.02472 | +0.02609 / +0.02936 |
+| Science | +0.00021 / +0.00077 | -0.00638 / -0.00620 | -0.00038 / +0.00049 |
+| Procedure | +0.00004 / +0.00055 | -0.00030 / -0.00104 | -0.00186 / -0.00187 |
+| Mixed | -0.00010 / +0.00074 | -0.00253 / -0.00403 | -0.00144 / -0.00001 |
+| Mixed at the end | +0.00160 / +0.00130 | -0.00311 / -0.00395 | -0.00109 / +0.00033 |
+
+Each topic improved most on its own proxy. Moving the mixed rows to the
+end increased loss on random text on both seeds. Uniform continuation
+accounted for most of the improvement from the original pilots.
+
+| Training plan | First 640 | Second 512 | Both samples | Strict pairs out of 80 |
+| --- | ---: | ---: | ---: | ---: |
+| Original pilot | 221 / 229 | 167 / 167 | 388 / 396 | 1 / 1 |
+| Uniform | 221 / 221 | 166 / 168 | 387 / 389 | 1 / 0 |
+| Science | 220 / 222 | 167 / 166 | 387 / 388 | 1 / 0 |
+| Procedure | 219 / 225 | 168 / 170 | 387 / 395 | 1 / 0 |
+| Mixed | 222 / 224 | 168 / 168 | 390 / 392 | 1 / 1 |
+| Mixed at the end | 221 / 227 | 167 / 164 | 388 / 391 | 1 / 0 |
+
+The mixed model fixed five answers and lost two compared with uniform
+on seed 1337. On 1338 it fixed four and lost one. Exact two-sided paired
+binomial tests give p = 0.453 and 0.375. The three-answer gain on each
+seed is too small to justify a change. Compared with the original pilots
+the same models gained two and lost four. Keep uniform sampling as the
+control and retain the topic probes for future corpus checks.
