@@ -24,3 +24,29 @@ A hit says the list contains the true token. It says nothing about
 whether a trained selector would rank that token first. The matched
 comparison controls list size. Extra vocabulary projections still
 cost compute.
+
+## Results
+
+Each cell gives seed 1337 followed by seed 1338. The dense top 16
+already contained 11,478 / 11,413 out of 16,384 targets. The remaining
+4,906 / 4,971 targets are the opportunity for a larger list. See
+[1337](../results/value/coverage-1337.json) and
+[1338](../results/value/coverage-1338.json).
+
+| Earlier blocks | Mean union size | Extra hits from union | Extra hits from equal-size dense list |
+| --- | ---: | ---: | ---: |
+| 4 | 27.52 / 27.54 | 195 / 208 | 881 / 886 |
+| 7 | 26.32 / 26.38 | 213 / 254 | 822 / 824 |
+| 10 | 21.84 / 22.39 | 303 / 343 | 518 / 548 |
+| All three | 32.00 / 32.00 | 408 / 430 | 1,135 / 1,146 |
+
+With all three blocks the union found 137 / 157 targets that the
+matched dense list missed. The dense list found 864 / 873 that the
+union missed. For tokens absent from the visible prefix, the union
+added 325 / 354 hits and the dense expansion added 978 / 992.
+
+Start the next ranking comparison with the final block's top 32.
+The matched dense list had a variable size at each position, so
+the figures above are not scores for a fixed list of 32. Keep the
+existing top 16 as the control. These measurements address which
+tokens to include. Earlier layers may still help score them.

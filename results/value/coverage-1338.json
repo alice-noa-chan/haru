@@ -1,0 +1,19 @@
+{
+  "targets": 16384,
+  "inside": 11413,
+  "absent": 11239,
+  "absent_inside": 6766,
+  "results": {
+    "4": {"candidates": 451183, "added": 208, "dense_added": 886, "union_only": 116, "dense_only": 794, "absent_added": 148, "absent_dense_added": 773},
+    "7": {"candidates": 432183, "added": 254, "dense_added": 824, "union_only": 135, "dense_only": 705, "absent_added": 190, "absent_dense_added": 716},
+    "10": {"candidates": 366842, "added": 343, "dense_added": 548, "union_only": 182, "dense_only": 387, "absent_added": 289, "absent_dense_added": 477},
+    "all": {"candidates": 524232, "added": 430, "dense_added": 1146, "union_only": 157, "dense_only": 873, "absent_added": 354, "absent_dense_added": 992}
+  },
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "validation": "0f8bd91c77135b22c58a65baeb5eef747ddc36c87959860bd47416d32a3c157b",
+  "seed": 1338
+}

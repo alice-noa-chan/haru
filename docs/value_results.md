@@ -140,8 +140,7 @@ extra passes. The four- and eight-pass limits did not consistently
 improve that advantage. These results do not establish improved
 reasoning or a leaderboard rank.
 
-The main limitation is the candidate set. The reviewer cannot add
-a missing answer to the 16 guesses. A useful next test is to measure
-how often a better answer is available from an earlier block but
-absent from the final shortlist. Check this before training a larger
-reviewer or increasing the number of passes.
+The reviewer cannot add a missing answer to the 16 guesses. The
+[candidate coverage check](candidate_coverage.md) tested a larger
+set of guesses. Expanding the final list recovered more missing
+targets than merging earlier lists at the same candidate count.
