@@ -30,6 +30,25 @@ TRANSFER = (" We leave from", ". The last location is")
 NEGATIVE = (" is not linked to", " never goes to", " does not point to", " is far from")
 
 
+LONG_POSITIVE = (
+    " has a direct path to",
+    " has a short link to",
+    " has a clear route to",
+    " has a path leading to",
+    " has a connection that leads to",
+    " is on the way to",
+)
+LONG_NEGATIVE = (
+    " has no direct path to",
+    " has no short link to",
+    " has no clear route to",
+    " does not have a path to",
+    " is not on the way to",
+    " does not go directly to",
+)
+BRIDGE = (" has a long bridge to", " has no long bridge to")
+
+
 class Example(NamedTuple):
     ids: list
     edges: list
@@ -66,6 +85,9 @@ class Chains:
                 " does not have a road to",
                 " We begin our trip at",
                 *NEGATIVE,
+                *LONG_POSITIVE,
+                *LONG_NEGATIVE,
+                *BRIDGE,
                 *TRANSFER,
                 *FRESH,
                 *MORE_RELATIONS,
@@ -75,7 +97,7 @@ class Chains:
             )
         }
 
-    def pair(self, rng, hops, split, *, wording=None):
+    def pair(self, rng, hops, split, *, wording=None, longer=False):
         if (
             split
             not in (
@@ -91,6 +113,8 @@ class Chains:
                 "denied",
                 "road",
                 "no_road",
+                "bridge",
+                "no_bridge",
             )
             or hops not in HOPS
         ):
@@ -108,7 +132,8 @@ class Chains:
         if wording is not None:
             # Keep the graph and the order of every edge identical to the first trial.
             question = wording.choice((*QUESTIONS, *MORE_QUESTIONS))
-            edges = [(src, wording.choice((*RELATIONS, *MORE_RELATIONS)), dst) for src, _, dst in edges]
+            phrases = RELATIONS + MORE_RELATIONS + (LONG_POSITIVE if longer else ())
+            edges = [(src, wording.choice(phrases), dst) for src, _, dst in edges]
         if split == "fresh":
             question = FRESH
             edges = [(src, " has a road to", dst) for src, _, dst in edges]
@@ -116,7 +141,11 @@ class Chains:
             question = TRANSFER
             edges = [(src, " marks the way to", dst) for src, _, dst in edges]
         if split in ("negative", "denied"):
-            phrase = " does not lead to" if split == "denied" else rng.choice(NEGATIVE)
+            phrases = NEGATIVE + (LONG_NEGATIVE if longer else ())
+            phrase = " does not lead to" if split == "denied" else rng.choice(phrases)
+            edges = [(src, phrase, dst) for src, _, dst in edges]
+        if split in ("bridge", "no_bridge"):
+            phrase = BRIDGE[int(split == "no_bridge")]
             edges = [(src, phrase, dst) for src, _, dst in edges]
         if split in ("road", "no_road"):
             question = (" We begin our trip at", ". The last stop is")
@@ -137,13 +166,21 @@ class Chains:
             ids.append(a[0] if split != "broken" else rng.choice([i for i in self.test if i not in nodes]))
             ids.extend(self.words[question[1]])
             path = [*a[1:-1], b[-1] if swap else a[-1]] if split != "broken" else []
-            if split in ("negative", "denied", "no_road"):
+            if split in ("negative", "denied", "no_road", "no_bridge"):
                 yield Example(ids, [], len(ids) - 1 - start, [])
             else:
                 yield Example(ids, labels, len(ids) - 1 - start, path)
 
     def cases(self, hops, split, count):
-        seed = {"fresh": 1731, "transfer": 7112, "denied": 7113, "road": 8410, "no_road": 8410}.get(split, 513)
+        seed = {
+            "fresh": 1731,
+            "transfer": 7112,
+            "denied": 7113,
+            "road": 8410,
+            "no_road": 8410,
+            "bridge": 9211,
+            "no_bridge": 9211,
+        }.get(split, 513)
         rng = random.Random(seed + hops)
         return [x for _ in range(count) for x in self.pair(rng, hops, split)]
 

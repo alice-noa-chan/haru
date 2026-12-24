@@ -18,6 +18,16 @@ class Tokens:
 
 
 class ChainTests(unittest.TestCase):
+    def test_minimal_pair(self):
+        c = Chains(Tokens())
+        positive = c.cases(4, "bridge", 1)
+        negative = c.cases(4, "no_bridge", 1)
+        for a, b in zip(positive, negative, strict=True):
+            self.assertEqual(sum(x != y for x, y in zip(a.ids, b.ids, strict=True)), 8)
+            self.assertEqual(len(a.edges), 8)
+            self.assertEqual(b.edges, [])
+            self.assertFalse(b.path)
+
     def test_road_negation(self):
         c = Chains(Tokens())
         for a, b in zip(c.cases(6, "road", 3), c.cases(6, "no_road", 3), strict=True):

@@ -65,12 +65,16 @@ def run(args):
         paths["robust"] = args.robust
     if args.span:
         paths["span"] = args.span
+    if args.longer:
+        paths["longer"] = args.longer
     readers = {k: load_reader(base, binding, path).reader for k, path in paths.items()}
     chains = Chains(Tokenizer.from_file(str(args.tokenizer)))
     result = {}
     splits = ("held", "verb", "question", "both", "broken", "fresh", "denied", "transfer")
     if args.span:
         splits += ("road", "no_road")
+    if args.longer:
+        splits += ("bridge", "no_bridge")
     for split in splits:
         result[split] = {}
         for n in HOPS:
@@ -78,7 +82,7 @@ def run(args):
             result[split][n] = evaluate(base, readers, examples)
         print(
             split,
-            [v["span-xhigh" if args.span else "route-xhigh"].get("strict") for v in result[split].values()],
+            [v[next(reversed(paths)) + "-xhigh"].get("strict") for v in result[split].values()],
             flush=True,
         )
     atomic_json(
@@ -95,4 +99,5 @@ if __name__ == "__main__":
     p.add_argument("--varied", type=Path)
     p.add_argument("--robust", type=Path)
     p.add_argument("--span", type=Path)
+    p.add_argument("--longer", type=Path)
     run(p.parse_args())

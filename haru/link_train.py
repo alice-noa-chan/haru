@@ -43,6 +43,8 @@ def loss(reader, examples, route):
 
 
 def train(args):
+    if args.longer and not (args.varied and args.robust):
+        raise ValueError("Long phrases require varied wording and explicit negatives")
     if args.updates < 1 or args.output.exists():
         raise ValueError("Use a positive update count and a new folder")
     torch.manual_seed(args.seed)
@@ -63,11 +65,11 @@ def train(args):
     for step, indices in enumerate(order.reshape(-1, 8), 1):
         examples = []
         for _ in range(12):
-            examples.extend(chains.pair(rng, rng.randint(1, 4), "train", wording=wording))
+            examples.extend(chains.pair(rng, rng.randint(1, 4), "train", wording=wording, longer=args.longer))
         if args.robust:
             examples = [perturb(x, chains.train, extra) for x in examples]
             for _ in range(2):
-                examples.extend(chains.pair(extra, extra.randint(1, 4), "negative"))
+                examples.extend(chains.pair(extra, extra.randint(1, 4), "negative", longer=args.longer))
         examples.extend(Example(row[:64].tolist(), [], 0, []) for row in rows[indices])
         optimizer.zero_grad(set_to_none=True)
         value = loss(reader, examples, args.route)
@@ -84,6 +86,7 @@ def train(args):
         varied=args.varied,
         robust=args.robust,
         kind=args.kind,
+        longer=args.longer,
         order=checksum(order),
         parameters=sum(p.numel() for p in model.parameters()),
         history=history,
@@ -103,5 +106,6 @@ if __name__ == "__main__":
     p.add_argument("--route", action="store_true")
     p.add_argument("--kind", choices=("offset", "span"), default="offset")
     p.add_argument("--varied", action="store_true")
+    p.add_argument("--longer", action="store_true", help="Mix in longer positive and negative relations")
     p.add_argument("--robust", action="store_true", help="Add word substitutions and explicit negative links")
     train(p.parse_args())

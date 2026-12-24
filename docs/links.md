@@ -161,6 +161,22 @@ Both relations use six tokens. "Has a direct road leading to" states
 a fact. "Does not have a road to" denies it. Check both correct pairs
 on the first split and false overrides on the second.
 
+## Match the length of positive and negative examples
+
+The first span reader sometimes treated a long denial as a positive
+link. Train one more span reader with `--route --varied --robust --kind span
+--longer`. This expands the training pool with six affirmative and six
+negative relation phrases. The number of training examples stays fixed.
+Keep the previous tests as development checks.
+
+Pass `--longer longer-1337/reader.pt` in addition to `--span` to test new
+graphs with "has a long bridge to" and "has no long bridge to". The only
+change between the two versions of each fact is "a" versus "no".
+Count correct pairs on the affirmative set and false interventions
+on the negative set before choosing a reader.
+
+## Replay affected public answers
+
 To check the effect on task accuracy, recompute every candidate answer
 with and without review in FP32 on CPU. Check the unedited score against
 the saved reference within 0.001 nats. Keep the exact reference scores
