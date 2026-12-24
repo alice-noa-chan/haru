@@ -1,0 +1,462 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "base_seed": 1337,
+  "parameters": 19363137,
+  "table_values": 40960,
+  "updates": 192,
+  "practice_groups": 96,
+  "evaluation_groups": 48,
+  "english_targets": 512,
+  "baseline": {
+    "practice": {
+      "correct": 194,
+      "first": 103,
+      "second": 91,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "familiar": {
+      "correct": 95,
+      "first": 49,
+      "second": 46,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "paraphrase": {
+      "correct": 101,
+      "first": 50,
+      "second": 51,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "distractor": {
+      "correct": 97,
+      "first": 50,
+      "second": 47,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "question_first": {
+      "correct": 99,
+      "first": 52,
+      "second": 47,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "varied": {
+      "correct": 195,
+      "first": 107,
+      "second": 88,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 32
+    },
+    "objects": {
+      "correct": 98,
+      "first": 57,
+      "second": 41,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 55
+    },
+    "reversed": {
+      "correct": 95,
+      "first": 44,
+      "second": 51,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 9
+    },
+    "interruption": {
+      "correct": 96,
+      "first": 53,
+      "second": 43,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "english": {
+      "nll": 3.496126174926758,
+      "kl": 5.197207109119972e-09,
+      "changed": 0
+    }
+  },
+  "arms": {
+    "no_counts": {
+      "practice": {
+        "correct": 189,
+        "first": 94,
+        "second": 95,
+        "complete": 0,
+        "fixes": 24,
+        "regressions": 29,
+        "top1": 96
+      },
+      "familiar": {
+        "correct": 98,
+        "first": 45,
+        "second": 53,
+        "complete": 0,
+        "fixes": 10,
+        "regressions": 7,
+        "top1": 50
+      },
+      "paraphrase": {
+        "correct": 94,
+        "first": 85,
+        "second": 9,
+        "complete": 0,
+        "fixes": 35,
+        "regressions": 42,
+        "top1": 68
+      },
+      "distractor": {
+        "correct": 97,
+        "first": 75,
+        "second": 22,
+        "complete": 0,
+        "fixes": 25,
+        "regressions": 25,
+        "top1": 23
+      },
+      "question_first": {
+        "correct": 95,
+        "first": 68,
+        "second": 27,
+        "complete": 0,
+        "fixes": 18,
+        "regressions": 22,
+        "top1": 0
+      },
+      "varied": {
+        "correct": 190,
+        "first": 101,
+        "second": 89,
+        "complete": 0,
+        "fixes": 34,
+        "regressions": 39,
+        "top1": 95
+      },
+      "objects": {
+        "correct": 99,
+        "first": 32,
+        "second": 67,
+        "complete": 0,
+        "fixes": 26,
+        "regressions": 25,
+        "top1": 97
+      },
+      "reversed": {
+        "correct": 95,
+        "first": 44,
+        "second": 51,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 1
+      },
+      "interruption": {
+        "correct": 99,
+        "first": 36,
+        "second": 63,
+        "complete": 0,
+        "fixes": 20,
+        "regressions": 17,
+        "top1": 3
+      },
+      "english": {
+        "nll": 3.5100533962249756,
+        "kl": 0.01581205613911152,
+        "changed": 18
+      }
+    },
+    "two_forms": {
+      "practice": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 190,
+        "regressions": 0,
+        "top1": 345
+      },
+      "familiar": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 97,
+        "regressions": 0,
+        "top1": 150
+      },
+      "paraphrase": {
+        "correct": 101,
+        "first": 50,
+        "second": 51,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 0
+      },
+      "distractor": {
+        "correct": 97,
+        "first": 50,
+        "second": 47,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 0
+      },
+      "question_first": {
+        "correct": 96,
+        "first": 96,
+        "second": 0,
+        "complete": 0,
+        "fixes": 44,
+        "regressions": 47,
+        "top1": 27
+      },
+      "varied": {
+        "correct": 282,
+        "first": 133,
+        "second": 149,
+        "complete": 36,
+        "fixes": 90,
+        "regressions": 3,
+        "top1": 153
+      },
+      "objects": {
+        "correct": 135,
+        "first": 94,
+        "second": 41,
+        "complete": 3,
+        "fixes": 37,
+        "regressions": 0,
+        "top1": 110
+      },
+      "reversed": {
+        "correct": 95,
+        "first": 44,
+        "second": 51,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 9
+      },
+      "interruption": {
+        "correct": 120,
+        "first": 37,
+        "second": 83,
+        "complete": 0,
+        "fixes": 40,
+        "regressions": 16,
+        "top1": 14
+      },
+      "english": {
+        "nll": 3.5085530281066895,
+        "kl": 0.01273058820515871,
+        "changed": 7
+      }
+    },
+    "six_forms": {
+      "practice": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 190,
+        "regressions": 0,
+        "top1": 337
+      },
+      "familiar": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 97,
+        "regressions": 0,
+        "top1": 144
+      },
+      "paraphrase": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 91,
+        "regressions": 0,
+        "top1": 192
+      },
+      "distractor": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 95,
+        "regressions": 0,
+        "top1": 192
+      },
+      "question_first": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 93,
+        "regressions": 0,
+        "top1": 41
+      },
+      "varied": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 189,
+        "regressions": 0,
+        "top1": 277
+      },
+      "objects": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 94,
+        "regressions": 0,
+        "top1": 192
+      },
+      "reversed": {
+        "correct": 94,
+        "first": 44,
+        "second": 50,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 1,
+        "top1": 9
+      },
+      "interruption": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 96,
+        "regressions": 0,
+        "top1": 188
+      },
+      "english": {
+        "nll": 3.5432775020599365,
+        "kl": 0.059523798525333405,
+        "changed": 34
+      }
+    },
+    "no_retention": {
+      "practice": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 190,
+        "regressions": 0,
+        "top1": 345
+      },
+      "familiar": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 97,
+        "regressions": 0,
+        "top1": 149
+      },
+      "paraphrase": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 91,
+        "regressions": 0,
+        "top1": 192
+      },
+      "distractor": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 95,
+        "regressions": 0,
+        "top1": 192
+      },
+      "question_first": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 93,
+        "regressions": 0,
+        "top1": 49
+      },
+      "varied": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 189,
+        "regressions": 0,
+        "top1": 279
+      },
+      "objects": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 94,
+        "regressions": 0,
+        "top1": 192
+      },
+      "reversed": {
+        "correct": 95,
+        "first": 44,
+        "second": 51,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 0
+      },
+      "interruption": {
+        "correct": 180,
+        "first": 84,
+        "second": 96,
+        "complete": 36,
+        "fixes": 84,
+        "regressions": 0,
+        "top1": 171
+      },
+      "english": {
+        "nll": 3.926612377166748,
+        "kl": 0.4731895923614502,
+        "changed": 142
+      }
+    }
+  }
+}

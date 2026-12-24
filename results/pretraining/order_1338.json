@@ -1,0 +1,330 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "base_seed": 1338,
+  "practice_groups": 96,
+  "evaluation_groups": 48,
+  "updates": 192,
+  "english_targets": 512,
+  "calibration_prefixes": 512,
+  "baseline": {
+    "varied": {
+      "correct": 192,
+      "first": 97,
+      "second": 95,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 32
+    },
+    "mixed": {
+      "correct": 196,
+      "first": 91,
+      "second": 105,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 52
+    },
+    "objects": {
+      "correct": 94,
+      "first": 50,
+      "second": 44,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 46
+    },
+    "reversed": {
+      "correct": 96,
+      "first": 52,
+      "second": 44,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "crossed": {
+      "correct": 98,
+      "first": 22,
+      "second": 76,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 2
+    },
+    "interruption": {
+      "correct": 98,
+      "first": 53,
+      "second": 45,
+      "complete": 0,
+      "fixes": 0,
+      "regressions": 0,
+      "top1": 0
+    },
+    "english": {
+      "nll": 3.5121700763702393,
+      "kl": 1.5718174539713914e-09,
+      "changed": 0
+    }
+  },
+  "arms": {
+    "varied": {
+      "varied": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 192,
+        "regressions": 0,
+        "top1": 255
+      },
+      "mixed": {
+        "correct": 262,
+        "first": 103,
+        "second": 159,
+        "complete": 48,
+        "fixes": 103,
+        "regressions": 37,
+        "top1": 168
+      },
+      "objects": {
+        "correct": 192,
+        "first": 96,
+        "second": 96,
+        "complete": 48,
+        "fixes": 98,
+        "regressions": 0,
+        "top1": 192
+      },
+      "reversed": {
+        "correct": 95,
+        "first": 51,
+        "second": 44,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 1,
+        "top1": 0
+      },
+      "crossed": {
+        "correct": 123,
+        "first": 45,
+        "second": 78,
+        "complete": 6,
+        "fixes": 25,
+        "regressions": 0,
+        "top1": 5
+      },
+      "interruption": {
+        "correct": 96,
+        "first": 0,
+        "second": 96,
+        "complete": 0,
+        "fixes": 51,
+        "regressions": 53,
+        "top1": 96
+      },
+      "english": {
+        "nll": 3.5952889919281006,
+        "kl": 0.08194118738174438,
+        "changed": 40
+      },
+      "threshold": 0.0
+    },
+    "varied_guarded": {
+      "varied": {
+        "correct": 366,
+        "first": 176,
+        "second": 190,
+        "complete": 80,
+        "fixes": 174,
+        "regressions": 0,
+        "top1": 208
+      },
+      "mixed": {
+        "correct": 272,
+        "first": 119,
+        "second": 153,
+        "complete": 38,
+        "fixes": 86,
+        "regressions": 10,
+        "top1": 130
+      },
+      "objects": {
+        "correct": 100,
+        "first": 50,
+        "second": 50,
+        "complete": 0,
+        "fixes": 6,
+        "regressions": 0,
+        "top1": 53
+      },
+      "reversed": {
+        "correct": 96,
+        "first": 52,
+        "second": 44,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 0
+      },
+      "crossed": {
+        "correct": 98,
+        "first": 22,
+        "second": 76,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 2
+      },
+      "interruption": {
+        "correct": 149,
+        "first": 53,
+        "second": 96,
+        "complete": 5,
+        "fixes": 51,
+        "regressions": 0,
+        "top1": 96
+      },
+      "english": {
+        "nll": 3.518105983734131,
+        "kl": 0.00591036444529891,
+        "changed": 1
+      },
+      "threshold": 0.9643791913986206
+    },
+    "mixed": {
+      "varied": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 192,
+        "regressions": 0,
+        "top1": 253
+      },
+      "mixed": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 188,
+        "regressions": 0,
+        "top1": 285
+      },
+      "objects": {
+        "correct": 179,
+        "first": 83,
+        "second": 96,
+        "complete": 35,
+        "fixes": 85,
+        "regressions": 0,
+        "top1": 161
+      },
+      "reversed": {
+        "correct": 190,
+        "first": 96,
+        "second": 94,
+        "complete": 46,
+        "fixes": 94,
+        "regressions": 0,
+        "top1": 189
+      },
+      "crossed": {
+        "correct": 130,
+        "first": 50,
+        "second": 80,
+        "complete": 8,
+        "fixes": 32,
+        "regressions": 0,
+        "top1": 5
+      },
+      "interruption": {
+        "correct": 133,
+        "first": 37,
+        "second": 96,
+        "complete": 0,
+        "fixes": 51,
+        "regressions": 16,
+        "top1": 96
+      },
+      "english": {
+        "nll": 3.5465893745422363,
+        "kl": 0.035217322409152985,
+        "changed": 29
+      },
+      "threshold": 0.0
+    },
+    "mixed_guarded": {
+      "varied": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 192,
+        "regressions": 0,
+        "top1": 253
+      },
+      "mixed": {
+        "correct": 384,
+        "first": 192,
+        "second": 192,
+        "complete": 96,
+        "fixes": 188,
+        "regressions": 0,
+        "top1": 285
+      },
+      "objects": {
+        "correct": 138,
+        "first": 50,
+        "second": 88,
+        "complete": 2,
+        "fixes": 44,
+        "regressions": 0,
+        "top1": 106
+      },
+      "reversed": {
+        "correct": 140,
+        "first": 96,
+        "second": 44,
+        "complete": 1,
+        "fixes": 44,
+        "regressions": 0,
+        "top1": 96
+      },
+      "crossed": {
+        "correct": 98,
+        "first": 22,
+        "second": 76,
+        "complete": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "top1": 2
+      },
+      "interruption": {
+        "correct": 149,
+        "first": 53,
+        "second": 96,
+        "complete": 5,
+        "fixes": 51,
+        "regressions": 0,
+        "top1": 96
+      },
+      "english": {
+        "nll": 3.5197818279266357,
+        "kl": 0.007554137613624334,
+        "changed": 2
+      },
+      "threshold": 0.8390211462974548
+    }
+  }
+}

@@ -65,3 +65,74 @@ answers, fixes and regressions.
 
 The science loss change did not improve ARC-Easy accuracy. Retain uniform
 sampling as a control and leave the recurrent recall head experimental.
+
+## Associating repeated words with nearby facts
+
+The second head adds 4,609 parameters and a fixed 40,960-value token
+table to the dense decoder. The practice examples mention people and
+places. The test examples also include roles and objects. Counts are
+complete groups out of 48 for seeds
+[1337](../results/pretraining/association_1337.json) and
+[1338](../results/pretraining/association_1338.json).
+
+| Training condition | Familiar | Paraphrase | Objects | Object first | Interruption | English NLL change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Six forms without repeat counts | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | +0.01393 / +0.01061 |
+| Two forms | 48 / 48 | 0 / 0 | 3 / 0 | 0 / 0 | 0 / 0 | +0.01243 / +0.01334 |
+| Six forms | 48 / 48 | 48 / 48 | 48 / 43 | 0 / 0 | 48 / 42 | +0.04715 / +0.01482 |
+| Six forms without retention loss | 48 / 48 | 48 / 48 | 48 / 48 | 0 / 0 | 36 / 34 | +0.43049 / +0.41947 |
+
+The six-form reader also solved all 48 place groups on both seeds with
+a distractor or a question before the facts. On paraphrases it picked
+the correct token from the full vocabulary on all 192 prompts per seed.
+On objects it picked 192 and 180 respectively. The reader can recognize
+a repeated word and favor a nearby source token. It failed when the
+object preceded the subject. The large ordinary English loss increase
+without retention shows the cost of encouraging copying everywhere.
+
+## Changing word order
+
+The next experiment widened the right context of each source from three
+to six already-visible neighbors. The mixed arm changed half the practice
+groups to put places before names. The crossed wording includes one fact
+in each direction in the same paragraph. The English targets are a fresh
+set of 512 prefixes. The reports for
+[1337](../results/pretraining/order_1337.json) and
+[1338](../results/pretraining/order_1338.json) also include the exact cutoffs.
+
+| Arm | Objects | Object first | Crossed | English top-1 changes | English NLL change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original order | 48 / 48 | 0 / 0 | 3 / 6 | 29 / 40 | +0.03943 / +0.08312 |
+| Original with cutoff | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | +0.00055 / +0.00594 |
+| Mixed | 48 / 35 | 14 / 46 | 2 / 8 | 48 / 29 | +0.06608 / +0.03442 |
+| Mixed with cutoff | 0 / 2 | 0 / 1 | 0 / 0 | 1 / 2 | +0.00370 / +0.00761 |
+
+The cutoff prevented many unwanted changes and also rejected most
+useful corrections. It was set from the training prefixes alone. The
+mixed reader learned some reversed examples but still failed to track
+both directions reliably within one paragraph.
+
+## Second public-task sample
+
+We removed the first set of validation row indices and drew another
+128 questions per task. These results for
+[1337](../results/pretraining/order_transfer_1337.json) and
+[1338](../results/pretraining/order_transfer_1338.json) should only be
+compared within this table.
+
+| Variant | ARC-Easy 1337 / 1338 | PIQA 1337 / 1338 |
+| --- | ---: | ---: |
+| Dense | 34 / 33 | 72 / 69 |
+| Mixed | 34 / 32 | 70 / 71 |
+| Mixed with cutoff | 34 / 33 | 72 / 70 |
+
+The unrestricted reader fixed four PIQA answers per seed and broke six
+and two respectively. The guarded reader changed just one answer across
+the two tasks and two seeds. That answer was a fix. It provides too
+little evidence to adopt the reader. The two seeds use the same questions,
+and PIQA validation already appeared in the earlier full evaluation.
+
+Keep the association reader in research only. Before reconsidering it,
+test examples where the right answer is absent from the prompt, plus
+questions where a repeated word is irrelevant. The current synthetic
+tasks always have a visible answer and reward copying.

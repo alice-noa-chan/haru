@@ -1,0 +1,67 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "seed": 1337,
+  "reader_sha256": "3a21d838fc1c6be373d476f18f6c155a73a17cc0d52eeddafa92a919097f58fd",
+  "threshold": 0.9561157822608948,
+  "count": 128,
+  "excluded_seed": 182,
+  "selection_seed": 398,
+  "tasks": {
+    "ARC-Easy": {
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74",
+      "scores": {
+        "dense": {
+          "correct": 34,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "mixed": {
+          "correct": 34,
+          "changed": 5,
+          "fixes": 1,
+          "regressions": 1
+        },
+        "guarded": {
+          "correct": 34,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "piqa": {
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3",
+      "scores": {
+        "dense": {
+          "correct": 72,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        },
+        "mixed": {
+          "correct": 70,
+          "changed": 10,
+          "fixes": 4,
+          "regressions": 6
+        },
+        "guarded": {
+          "correct": 72,
+          "changed": 0,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    }
+  }
+}
