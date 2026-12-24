@@ -25,3 +25,27 @@ The primary measure is getting both directions right with unseen verbs
 when choosing between the two possible outcomes. Also check selection
 among all nine numbers, unrestricted top-1 prediction, ordinary text and
 public tasks. This synthetic exercise does not measure ArithMark-4.
+
+## Compare four objectives
+
+```sh
+python -m haru.count_trial --data clean --base eleven-muon-1337/model.pt --plan plan-1337.json --counts counts.json --output count-1337 --device cuda
+```
+
+Repeat for 1338. Use the uniform plan from the [topic study](domain.md).
+Repeat its unchanged control and compare every checkpoint with the pilot.
+All four additional runs keep that English stream. Add seven shuffled
+pairs per update with weight 0.025. Only the loss sees the candidate IDs.
+
+| Arm | Loss applied to a practice prompt |
+| --- | --- |
+| Old | Favor the answer over the original count |
+| Opposite | Favor the answer over the count in the opposite direction |
+| Absolute | Predict the answer over the full vocabulary |
+| Middle | Average the opposite loss from block five and the final block |
+
+The primary contrast is opposite versus old. Use a logistic loss on the
+logit difference in the paired arms. All auxiliary training uses more
+compute than uniform. No extra parameters remain at inference. Use the
+same public scorer on all four models and compare with the repeated
+control. Measure ordinary English loss before recommending any change.

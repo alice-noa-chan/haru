@@ -76,7 +76,7 @@ def precision(device):
     return torch.bfloat16 if torch.cuda.get_device_capability(device)[0] >= 8 else torch.float16
 
 
-def fit(base, policy, train, valid, settings):
+def fit(base, policy, train, valid, settings, *, auxiliary=None):
     device = base.embedding.weight.device
     cuda = device.type == "cuda"
     dtype = precision(device)
@@ -99,6 +99,8 @@ def fit(base, policy, train, valid, settings):
             inputs = x[:, :-1]
             logits = model(inputs, strength=dose, detach_source=policy == "detached") if joint else base(inputs)
             loss = F.cross_entropy(logits.flatten(0, 1), x[:, 1:].flatten())
+            if auxiliary is not None:
+                loss = loss + auxiliary(base, i)
         scaler.scale(loss).backward()
         for opt in opts:
             scaler.unscale_(opt)
