@@ -98,3 +98,16 @@ of depths once. The code still runs full-window attention as long as
 one token in the batch remains active. Report the mean requested depth
 and the maximum executed depth separately. A fixed route must reproduce
 the original logits at each of the five budgets.
+
+Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
+For seed 1338 use its base and the matching review from sora-review-120-b.
+
+Train one policy to predict the lowest-loss depth, and one to predict
+the change in next-token loss at each depth. Scale gains by 100 and
+clip them to five units in either direction. Each policy takes 240
+updates. Compare a free choice with a per-pass penalty selected for
+minimum fixed-path loss under a mean budget of two calibration passes.
+Recompute every routed test prediction with its actual earlier states.
+Use the same English rows as the other decisions. Compare with fixed
+depths and the original adaptive gate. Time seven runs after warmup on
+one 96-token window. Only the last position is projected for timing.
