@@ -25,3 +25,17 @@ are available only when constructing supervision or scoring decisions.
 
 The pilot is CPU-only. Use fresh output directories. No command starts
 full training or changes the original model files.
+
+## Freeze both predictions
+
+```sh
+python -m haru.gate_cache --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --reader runs/order-1337/mixed.pt --output runs/gate-1337
+```
+
+Repeat with seed 1338. The cache records the final dense state and
+statistics of the competing predictions. A causal mask hides every
+position past the query, including any answer tokens in the same batch.
+Only after predicting do we compute losses and correctness at strengths
+0, 0.25, 0.5 and 1. These scale the logit change from the association
+reader. These fractions are independent of the recurrent effort setting.
+The cache is local and contains no model updates.
