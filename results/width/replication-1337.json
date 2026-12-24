@@ -1,0 +1,106 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "trial": "8ec0584efdc5d8c1ad5cfd86c3c23bf2e416121ca816ba3061ddc8188d64f066",
+  "tasks": {
+    "ARC-Easy": {
+      "items": 160,
+      "answer_tokens": 3449,
+      "results": {
+        "dense": {"correct": 53, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 0},
+        "draft_16": {"correct": 53, "changed": 3, "fixes": 1, "regressions": 1, "changed_token_scores": 2067},
+        "layers_16": {"correct": 54, "changed": 1, "fixes": 1, "regressions": 0, "changed_token_scores": 2067},
+        "split_16": {"correct": 52, "changed": 2, "fixes": 0, "regressions": 1, "changed_token_scores": 2067},
+        "combined_16": {"correct": 53, "changed": 3, "fixes": 1, "regressions": 1, "changed_token_scores": 2067},
+        "grouped_16": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 0, "changed_token_scores": 2014},
+        "draft_32": {"correct": 53, "changed": 3, "fixes": 1, "regressions": 1, "changed_token_scores": 2268},
+        "layers_32": {"correct": 53, "changed": 2, "fixes": 1, "regressions": 1, "changed_token_scores": 2268},
+        "split_32": {"correct": 53, "changed": 4, "fixes": 2, "regressions": 2, "changed_token_scores": 2268},
+        "combined_32": {"correct": 54, "changed": 3, "fixes": 2, "regressions": 1, "changed_token_scores": 2268},
+        "grouped_32": {"correct": 54, "changed": 4, "fixes": 2, "regressions": 1, "changed_token_scores": 2227},
+        "restricted_32": {"correct": 53, "changed": 3, "fixes": 1, "regressions": 1, "changed_token_scores": 2067}
+      },
+      "paired": {
+        "combined_32": {"correct": 54, "changed": 2, "fixes": 1, "regressions": 0},
+        "restricted_32": {"correct": 53, "changed": 2, "fixes": 0, "regressions": 1},
+        "split_32": {"correct": 53, "changed": 1, "fixes": 0, "regressions": 1}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 160,
+      "answer_tokens": 10177,
+      "results": {
+        "dense": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 0},
+        "draft_16": {"correct": 89, "changed": 1, "fixes": 0, "regressions": 1, "changed_token_scores": 6742},
+        "layers_16": {"correct": 88, "changed": 2, "fixes": 0, "regressions": 2, "changed_token_scores": 6742},
+        "split_16": {"correct": 89, "changed": 1, "fixes": 0, "regressions": 1, "changed_token_scores": 6742},
+        "combined_16": {"correct": 88, "changed": 2, "fixes": 0, "regressions": 2, "changed_token_scores": 6742},
+        "grouped_16": {"correct": 87, "changed": 3, "fixes": 0, "regressions": 3, "changed_token_scores": 6501},
+        "draft_32": {"correct": 89, "changed": 1, "fixes": 0, "regressions": 1, "changed_token_scores": 7444},
+        "layers_32": {"correct": 88, "changed": 2, "fixes": 0, "regressions": 2, "changed_token_scores": 7444},
+        "split_32": {"correct": 90, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 7444},
+        "combined_32": {"correct": 87, "changed": 3, "fixes": 0, "regressions": 3, "changed_token_scores": 7444},
+        "grouped_32": {"correct": 88, "changed": 2, "fixes": 0, "regressions": 2, "changed_token_scores": 7326},
+        "restricted_32": {"correct": 88, "changed": 2, "fixes": 0, "regressions": 2, "changed_token_scores": 6742}
+      },
+      "paired": {
+        "combined_32": {"correct": 87, "changed": 1, "fixes": 0, "regressions": 1},
+        "restricted_32": {"correct": 88, "changed": 1, "fixes": 1, "regressions": 0},
+        "split_32": {"correct": 90, "changed": 3, "fixes": 3, "regressions": 0}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 160,
+      "answer_tokens": 4505,
+      "results": {
+        "dense": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 0},
+        "draft_16": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 2819},
+        "layers_16": {"correct": 29, "changed": 1, "fixes": 0, "regressions": 0, "changed_token_scores": 2819},
+        "split_16": {"correct": 29, "changed": 4, "fixes": 1, "regressions": 1, "changed_token_scores": 2819},
+        "combined_16": {"correct": 29, "changed": 4, "fixes": 1, "regressions": 1, "changed_token_scores": 2819},
+        "grouped_16": {"correct": 30, "changed": 3, "fixes": 1, "regressions": 0, "changed_token_scores": 2734},
+        "draft_32": {"correct": 29, "changed": 2, "fixes": 0, "regressions": 0, "changed_token_scores": 3106},
+        "layers_32": {"correct": 29, "changed": 2, "fixes": 0, "regressions": 0, "changed_token_scores": 3106},
+        "split_32": {"correct": 30, "changed": 6, "fixes": 2, "regressions": 1, "changed_token_scores": 3106},
+        "combined_32": {"correct": 29, "changed": 4, "fixes": 1, "regressions": 1, "changed_token_scores": 3106},
+        "grouped_32": {"correct": 28, "changed": 4, "fixes": 1, "regressions": 2, "changed_token_scores": 3037},
+        "restricted_32": {"correct": 29, "changed": 4, "fixes": 1, "regressions": 1, "changed_token_scores": 2819}
+      },
+      "paired": {
+        "combined_32": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0},
+        "restricted_32": {"correct": 29, "changed": 0, "fixes": 0, "regressions": 0},
+        "split_32": {"correct": 30, "changed": 2, "fixes": 1, "regressions": 0}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 160,
+      "answer_tokens": 22944,
+      "results": {
+        "dense": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 0},
+        "draft_16": {"correct": 48, "changed": 1, "fixes": 0, "regressions": 1, "changed_token_scores": 15842},
+        "layers_16": {"correct": 48, "changed": 1, "fixes": 0, "regressions": 1, "changed_token_scores": 15842},
+        "split_16": {"correct": 49, "changed": 4, "fixes": 2, "regressions": 2, "changed_token_scores": 15842},
+        "combined_16": {"correct": 49, "changed": 4, "fixes": 2, "regressions": 2, "changed_token_scores": 15842},
+        "grouped_16": {"correct": 51, "changed": 4, "fixes": 3, "regressions": 1, "changed_token_scores": 15405},
+        "draft_32": {"correct": 50, "changed": 1, "fixes": 1, "regressions": 0, "changed_token_scores": 17418},
+        "layers_32": {"correct": 49, "changed": 0, "fixes": 0, "regressions": 0, "changed_token_scores": 17418},
+        "split_32": {"correct": 50, "changed": 3, "fixes": 2, "regressions": 1, "changed_token_scores": 17418},
+        "combined_32": {"correct": 51, "changed": 2, "fixes": 2, "regressions": 0, "changed_token_scores": 17418},
+        "grouped_32": {"correct": 52, "changed": 4, "fixes": 3, "regressions": 0, "changed_token_scores": 17194},
+        "restricted_32": {"correct": 50, "changed": 5, "fixes": 3, "regressions": 2, "changed_token_scores": 15842}
+      },
+      "paired": {
+        "combined_32": {"correct": 51, "changed": 2, "fixes": 2, "regressions": 0},
+        "restricted_32": {"correct": 50, "changed": 3, "fixes": 1, "regressions": 2},
+        "split_32": {"correct": 50, "changed": 1, "fixes": 0, "regressions": 1}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}
