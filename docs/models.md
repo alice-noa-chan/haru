@@ -148,5 +148,8 @@ each variant. Remove the sample limit for a full task evaluation.
 python -m haru.v4_eval --model runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --review runs/sora-review/review.pt --effort medium --path hybrid --tasks arc_easy --limit 8 --output runs/sora-review/arc-check.json
 ```
 
-The harness scores only answer tokens. It records the review file hash,
+The harness uses the shared `score_answers` function in
+`haru/answer_scores.py`. It sorts prompt and answer pairs by total length
+for batching and restores the original order before returning scores.
+Only answer tokens contribute to the sum. The harness records the review file hash,
 path, effort and adaptive setting when a review module is supplied.

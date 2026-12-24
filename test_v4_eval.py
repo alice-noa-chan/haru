@@ -34,6 +34,9 @@ class ScoringTest(unittest.TestCase):
         lm = PilotLM(m, tok, batch_size=2)
         rows = [(None, list(range(13)), [14]), (None, [1], [2] * 8), (None, [1, 2], [3, 4])]
         self.assertEqual(lm._loglikelihood_tokens([]), [])
+        with self.assertRaisesRegex(ValueError, "nonempty prefix"):
+            lm._loglikelihood_tokens([(None, [], [1])])
+
         scores = lm._loglikelihood_tokens(rows)
         for (_, prefix, answer), (score, match) in zip(rows, scores):
             ids = torch.tensor([(prefix + answer)[-9:]])
