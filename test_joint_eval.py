@@ -6,13 +6,22 @@ import numpy as np
 import torch
 
 from haru.architecture import Decoder
-from haru.joint_eval import evaluate, load_arm
+from haru.joint_eval import evaluate, load_arm, validation_order
 from haru.joint_trial import ARMS, make_arm
 from haru.reasoning_io import digest
 from test_reasoning import small_config
 
 
 class JointEvaluationTests(unittest.TestCase):
+    def test_confirmation_keeps_the_original_order_and_skips_prior_rows(self):
+        order = np.random.default_rng(671).permutation(8332)
+        np.testing.assert_array_equal(validation_order(8332), order[1664:1792])
+        second = validation_order(8332, True)
+        self.assertEqual(len(set(second)), 128)
+        self.assertFalse(set(order[:1792]) & set(second))
+        with self.assertRaises(ValueError):
+            validation_order(1919, True)
+
     def test_off_and_independent_baseline(self):
         base = Decoder(small_config())
         models = {k: make_arm(base, k, 7) for k in ARMS}

@@ -90,14 +90,22 @@ def evaluate(models, rows):
     )
 
 
+def validation_order(size, confirm=False):
+    start = 1792 if confirm else 1664
+    indices = np.random.default_rng(671).permutation(size)[start : start + 128]
+    if len(indices) != 128:
+        raise ValueError("Expected 128 separate validation rows")
+    return indices
+
+
 def run(args):
     if args.output.exists():
         raise FileExistsError(args.output)
     models, meta, report = load_trial(args)
     valid = read_rows(args.data, meta, "valid")
-    indices = np.random.default_rng(671).permutation(len(valid))[1664:1792]
-    if len(indices) != 128:
-        raise ValueError("Expected 128 separate validation rows")
+    indices = validation_order(len(valid), args.confirm)
+    if args.confirm:
+        report["confirmation"] = True
     report.update(validation_order=checksum(indices), **evaluate(models, valid[indices]))
     atomic_json(args.output, report)
     print(args.run, {k: round(v["delta_nll"], 7) for k, v in report["against_dense"].items()}, flush=True)
@@ -111,4 +119,6 @@ def parser():
 
 
 if __name__ == "__main__":
-    run(parser().parse_args())
+    p = parser()
+    p.add_argument("--confirm", action="store_true", help="Use the next 128 rows with no overlap")
+    run(p.parse_args())

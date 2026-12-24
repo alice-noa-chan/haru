@@ -88,3 +88,15 @@ measure, subtract the preference for the first answer on the second prompt
 from its preference on the first prompt. A positive change counts as the
 right direction even if both prompts still favor the same option. Report
 these separately so a small change cannot count as solving the pair.
+
+## Repeat the early training measurement
+
+The first scratch seed showed lower loss with the block-five edit
+disabled after training. Check both scratch seeds on another set of
+128 windows. Rerun the English command with the corresponding scratch
+folder, add `--confirm` and use `confirmation.json` as the output.
+Keep all three models fixed. Select rows 1792 through 1919 of shuffle
+671. Compare the block-five backbone with and without its edit against
+the independent control. Keep the final block in the report as a
+comparison. The second sample tests sensitivity to the validation rows.
+It cannot replace a new training seed or a longer run.
