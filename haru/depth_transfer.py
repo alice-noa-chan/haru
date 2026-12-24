@@ -8,7 +8,7 @@ from tokenizers import Tokenizer
 from torch.nn import functional as F
 
 from haru.architecture.depth import DepthPolicy
-from haru.gate_transfer import TASKS, evaluate_batches, questions
+from haru.gate_transfer import TASKS, answer_positions, evaluate_batches, questions
 from haru.profiles import load_profile
 from haru.reasoning_io import digest, load_base, load_review
 from haru.runtime import atomic_json
@@ -16,10 +16,7 @@ from haru.runtime import atomic_json
 
 @torch.inference_mode()
 def batch_scores(model, policy, rows):
-    tokens = torch.nn.utils.rnn.pad_sequence([torch.tensor(x[0]) for x in rows], batch_first=True)
-    offsets = [range(start - 1, len(ids) - 1) for ids, start, *_ in rows]
-    r = torch.tensor([i for i, span in enumerate(offsets) for _ in span])
-    pos = torch.tensor([t for span in offsets for t in span])
+    tokens, r, pos = answer_positions(rows)
     anchor, draft, rope = model.draft_state(tokens[:, :-1])
 
     def score(state):

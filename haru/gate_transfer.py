@@ -77,12 +77,17 @@ def actions(gates, features, context, cutoff):
     return picks
 
 
-@torch.inference_mode()
-def batch_scores(base, reader, gates, rows):
+def answer_positions(rows):
     tokens = torch.nn.utils.rnn.pad_sequence([torch.tensor(row[0]) for row in rows], batch_first=True)
     offsets = [range(start - 1, len(ids) - 1) for ids, start, *_ in rows]
     r = torch.tensor([i for i, span in enumerate(offsets) for _ in span])
     pos = torch.tensor([t for span in offsets for t in span])
+    return tokens, r, pos
+
+
+@torch.inference_mode()
+def batch_scores(base, reader, gates, rows):
+    tokens, r, pos = answer_positions(rows)
     inputs = tokens[:, :-1]
     hidden, context = context_states(base, inputs)
     total = {}

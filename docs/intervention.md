@@ -139,6 +139,14 @@ comparison. Score the next 256 validation windows after confirmation.
 Count improvements and regressions when the gold token is absent from
 the visible prefix. Such a token can never be promoted by a copy-only edit.
 
+To repeat the public comparison, run the gate transfer command with
+`haru.vocab_transfer` as the module and `runs/vocab-1337/public.json`
+as the output. Use the corresponding files for 1338. The test checks
+weak copying as well as both vocabulary readers. In the JSON, actions
+1 and 3 apply quarter and full corrections respectively. Copy policies
+use their gate seeds as suffixes. Reusing the same 640 items is a
+diagnostic comparison and supplies no new independent benchmark sample.
+
 Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
 For seed 1338 use its base and the matching review from sora-review-120-b.
 
