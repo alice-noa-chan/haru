@@ -109,3 +109,19 @@ python -m haru.inference --profile sora --base eleven-muon-1337/model.pt --token
 The link reader is independent of the earlier `--review` weights and
 does not use the loop, hybrid or adaptive settings. It operates only
 on the visible prefix at generation time.
+
+## Check where a reader could change a public answer
+
+Use the [cached evaluation inputs](long_rate.md) from the four full
+public tasks. The audit checks the same tokenizer, ordered requests and
+base checkpoint. It examines only positions that predict answer tokens.
+
+```sh
+python -m haru.link_audit --requests requests.json.gz --reference results/long_rate/old-1337.json --output audit-1337.json route-1337/reader.pt varied-1337/reader.pt
+```
+
+A possible intervention requires more than half the total mass on one
+completed token. The maximum budget bounds every shorter budget because
+finished mass never decreases. If the count is zero, the reviewer must
+keep all draft logits. A nonzero count is an upper bound. It requires
+full scoring to establish any change in accuracy.
