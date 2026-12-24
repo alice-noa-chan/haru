@@ -87,3 +87,17 @@ Mix comparisons use dense as their reference. The four variants
 use half. Each fit comparison uses all 96 half training rows.
 
 See the [mix results](fresh_results.md) for both seeds and source counts.
+
+## Repeat the selected comparison
+
+Replace the module with `haru.fresh_repeat` after the first mix
+evaluation. Train another original-source control and another half
+mix from the same starting model. Take positions 7,680 through
+7,775 from the unused part of the pilot shuffle. Draw new education
+and June windows without replacement after removing the first
+draw's indices. Check the actual window contents for exact repeats.
+
+Keep the same three validation panels to isolate the effect of the
+training draw. Apply the original threshold to both seeds again.
+This checks sensitivity to training examples. An independent final
+test still requires separate data.
