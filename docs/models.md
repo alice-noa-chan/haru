@@ -112,6 +112,11 @@ generates up to 32 new tokens greedily. Each step recomputes the current
 context and projects only the last position into the vocabulary.
 There is no incremental KV cache in this pilot.
 
+Generation on CUDA uses BF16 on Ampere and newer GPUs and FP16 on
+older GPUs. PyTorch SDPA chooses a supported attention kernel, including
+Flash Attention when available. CPU generation and the diagnostic
+evaluation commands keep full precision.
+
 ## Compare budgets
 
 ```sh

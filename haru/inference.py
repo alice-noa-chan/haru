@@ -1,6 +1,7 @@
 """Generate a short continuation with a matched Haru or Sora pilot."""
 
 import argparse
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -11,6 +12,14 @@ from haru.profiles import PILOTS, load_profile
 from haru.reasoning_io import load_base, load_review
 
 
+def generation_precision(device):
+    if device.type != "cuda":
+        return nullcontext()
+    # Half-precision inputs let SDPA select Flash Attention on supported GPUs.
+    dtype = torch.bfloat16 if torch.cuda.get_device_capability(device)[0] >= 8 else torch.float16
+    return torch.autocast("cuda", dtype=dtype)
+
+
 @torch.inference_mode()
 def generate(model, tokenizer, prompt, max_new_tokens, **options):
     ids = tokenizer.encode(prompt).ids
@@ -19,14 +28,15 @@ def generate(model, tokenizer, prompt, max_new_tokens, **options):
     if not ids or max_new_tokens < 1 or None in (pad, eos) or pad in ids:
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
-    for _ in range(max_new_tokens):
-        window = torch.tensor([ids[-model.cfg.context :]], device=device)
-        logits = model(window, positions=(slice(None), -1), **options)
-        logits[0, pad] = -torch.inf
-        token = int(logits[0].argmax())
-        if token == eos:
-            break
-        ids.append(token)
+    with generation_precision(device):
+        for _ in range(max_new_tokens):
+            window = torch.tensor([ids[-model.cfg.context :]], device=device)
+            logits = model(window, positions=(slice(None), -1), **options)
+            logits[0, pad] = -torch.inf
+            token = int(logits[0].argmax())
+            if token == eos:
+                break
+            ids.append(token)
     return tokenizer.decode(ids)
 
 
