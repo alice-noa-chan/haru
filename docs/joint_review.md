@@ -72,3 +72,16 @@ the continued dense control. The paired table uses each reviewer's own
 draft and compares the continued dense model with the original pilot.
 The accepted count is the number of answer positions with the edit on.
 Use these data for diagnosis only. The samples have been evaluated before.
+
+## Follow changes to a fact
+
+Repeat the continuation English command with `haru.joint_pairs` and a
+fresh `pairs.json` output. This diagnostic uses the same 80 pairs as the
+[earlier reasoning check](../V4.md#optional-review-on-a-frozen-dense-model).
+Each prompt has two options. The second prompt changes which one is correct.
+Normalize log likelihood by the number of answer tokens as in the original
+test. A strict success requires both answers to be right. As a secondary
+measure, subtract the preference for the first answer on the second prompt
+from its preference on the first prompt. A positive change counts as the
+right direction even if both prompts still favor the same option. Report
+these separately so a small change cannot count as solving the pair.
