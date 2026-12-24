@@ -115,3 +115,27 @@ scored batches of 16 answers on the T4 in FP32.
 These are public benchmark splits. Some questions have appeared in
 earlier development samples. We compare all final checkpoints without
 selecting a model on individual questions.
+
+## Final results for seed 1337
+
+After 100,007,936 targets, the main validation NLL went from 3.421679
+to 3.422130. The higher rate first fell behind at update 3,520 and the
+ordering changed several more times. The [full comparison](../results/long_rate/comparison-1337.json)
+contains all 20 measurements, including the final evaluation.
+
+| Task | Correct at 0.0008 | Correct at 0.0012 | Fixed | Lost | Paired p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HellaSwag | 2,741 | 2,720 | 410 | 431 | 0.490 |
+| ARC-Easy | 799 | 794 | 140 | 145 | 0.813 |
+| ARC-Challenge | 246 | 240 | 56 | 62 | 0.645 |
+| PIQA | 988 | 976 | 117 | 129 | 0.483 |
+
+The [new model](../results/long_rate/new-1337.json) fixed 723 answers
+and lost 767. All four changes were small relative to the number of
+answers that changed. Holding the public scores fixed would require
+71.64% on ArithMark-4 to tie the reference score, up from 69.58%.
+
+The additional English sample moved from 3.412726 to 3.411790 with
+paired standard error 0.002465 for the change. In the least frequent
+group, the higher rate increased loss by 0.008777 at the end of training.
+Its early advantage in that group did not last.
