@@ -56,3 +56,36 @@ correct predictions. Its paired standard errors for loss changes were
 Always blending at this depth raised mean NLL by 0.001625 / 0.002669.
 The gate reduced this cost on both seeds. Neither seed showed a clear
 loss improvement over the original dense model.
+
+## Public validation screen
+
+We scored 512 validation questions with 128 from each of ARC Easy,
+PIQA, ARC Challenge and HellaSwag. The dense scores, input file hashes
+and counts of answer tokens matched the earlier context review tests.
+See the [first seed](../results/peer/transfer-1337.json) and
+[second seed](../results/peer/transfer-1338.json). All numbers below
+count correct answers.
+
+| Method | One pass, 1337 / 1338 | Two passes, 1337 / 1338 |
+| --- | ---: | ---: |
+| Dense reference | 167 / 167 | 167 / 167 |
+| Recurrent peer alone | 173 / 164 | 171 / 162 |
+| Always blend 25% | 169 / 171 | 170 / 172 |
+| Accept or keep | 168 / 168 | 168 / 165 |
+| Also allow contrast | 163 / 168 | 164 / 167 |
+
+The separately trained single-pass control scored 171 / 159 alone
+and 170 / 167 when blended. The two-pass decision fixed 2 / 1 answers
+and lost 1 / 3. Its benefit did not repeat across seeds. The fixed
+two-pass blend fixed 7 / 8 and lost 4 / 3. We selected that blend
+after this comparison for a separate check. It raised English NLL
+on both seeds, so an accuracy gain on these questions alone would
+not establish a better general language model.
+
+## Greedy generation
+
+We compared the original decoder and the two-pass decision on the same
+16 English prompts per seed. Each continuation had 16 tokens. The
+decision changed 1 / 3 continuations. Both methods repeated 6 / 0
+four-token sequences out of 208 per seed. This small diagnostic covers
+the accept-or-keep path only. It cannot measure long-form quality.
