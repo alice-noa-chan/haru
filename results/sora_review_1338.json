@@ -1,0 +1,250 @@
+{
+  "binding": {
+    "product": {
+      "profile": "sora",
+      "name": "Sora-20M-v1",
+      "architecture": "haru",
+      "domain": "general_english",
+      "language": "en"
+    },
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "review_sha256": "9ece56f07d970976d59eefe3d565a4dc2f7f90c62905faa33bfa23cefb563c31",
+  "training": {
+    "seed": 42,
+    "updates": 120,
+    "batch": 1,
+    "lr": 0.0005,
+    "tokens": 30720
+  },
+  "seed": 4821,
+  "rows": 16,
+  "device": "cpu",
+  "results": {
+    "none": {
+      "tokens": 4096,
+      "nll": 3.3315339125429766,
+      "delta_nll": 0.0,
+      "correct": 1512,
+      "fixes": 0,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "loop-low": {
+      "tokens": 4096,
+      "nll": 3.331595300570207,
+      "delta_nll": 6.138802723043568e-05,
+      "correct": 1514,
+      "fixes": 3,
+      "regressions": 1,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "loop-medium": {
+      "tokens": 4096,
+      "nll": 3.3317677093342173,
+      "delta_nll": 0.00023379679124069241,
+      "correct": 1514,
+      "fixes": 5,
+      "regressions": 3,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "loop-high": {
+      "tokens": 4096,
+      "nll": 3.3324443841000644,
+      "delta_nll": 0.0009104715570877886,
+      "correct": 1514,
+      "fixes": 10,
+      "regressions": 8,
+      "relations": {
+        "pairs": 80,
+        "correct": 80,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 1,
+        "ties": 0
+      }
+    },
+    "loop-xhigh": {
+      "tokens": 4096,
+      "nll": 3.335124712662088,
+      "delta_nll": 0.0035908001191113925,
+      "correct": 1509,
+      "fixes": 22,
+      "regressions": 25,
+      "relations": {
+        "pairs": 80,
+        "correct": 80,
+        "strict": 1,
+        "fixes": 1,
+        "regressions": 2,
+        "ties": 0
+      }
+    },
+    "hunsu-low": {
+      "tokens": 4096,
+      "nll": 3.331499802517813,
+      "delta_nll": -3.4110025163514024e-05,
+      "correct": 1515,
+      "fixes": 3,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hunsu-medium": {
+      "tokens": 4096,
+      "nll": 3.331494047972967,
+      "delta_nll": -3.986457000948462e-05,
+      "correct": 1516,
+      "fixes": 4,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hunsu-high": {
+      "tokens": 4096,
+      "nll": 3.3315762873005497,
+      "delta_nll": 4.237475757307152e-05,
+      "correct": 1521,
+      "fixes": 10,
+      "regressions": 1,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hunsu-xhigh": {
+      "tokens": 4096,
+      "nll": 3.3321321916973083,
+      "delta_nll": 0.0005982791543317489,
+      "correct": 1515,
+      "fixes": 12,
+      "regressions": 9,
+      "relations": {
+        "pairs": 80,
+        "correct": 80,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 1,
+        "ties": 0
+      }
+    },
+    "hybrid-low": {
+      "tokens": 4096,
+      "nll": 3.331490896879293,
+      "delta_nll": -4.3015663683476646e-05,
+      "correct": 1512,
+      "fixes": 0,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hybrid-medium": {
+      "tokens": 4096,
+      "nll": 3.331448212267823,
+      "delta_nll": -8.5700275153755e-05,
+      "correct": 1512,
+      "fixes": 0,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hybrid-high": {
+      "tokens": 4096,
+      "nll": 3.3313713112877146,
+      "delta_nll": -0.00016260125526201819,
+      "correct": 1513,
+      "fixes": 1,
+      "regressions": 0,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hybrid-xhigh": {
+      "tokens": 4096,
+      "nll": 3.3312667910555795,
+      "delta_nll": -0.00026712148739704844,
+      "correct": 1515,
+      "fixes": 4,
+      "regressions": 1,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    },
+    "hybrid-adaptive-xhigh": {
+      "tokens": 4096,
+      "nll": 3.331378284288199,
+      "delta_nll": -0.00015562825477744013,
+      "correct": 1513,
+      "fixes": 2,
+      "regressions": 1,
+      "relations": {
+        "pairs": 80,
+        "correct": 81,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  }
+}

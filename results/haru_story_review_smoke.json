@@ -1,0 +1,138 @@
+{
+  "binding": {
+    "product": {
+      "profile": "haru",
+      "name": "Haru-20M-v4",
+      "architecture": "haru",
+      "domain": "korean_story",
+      "language": "ko"
+    },
+    "base_sha256": "a99b1087aeae3b1439670bbc85206abc65ed45696c20bf8f5f041bbc0db6837e",
+    "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+  },
+  "review_sha256": "d7c19af8b1f2c628ad2f7ee057f63e4bf6eb6dd17f5f35510c3715fca4bdd21a",
+  "training": {
+    "seed": 42,
+    "updates": 12,
+    "batch": 1,
+    "lr": 0.0005,
+    "tokens": 1247
+  },
+  "seed": 4821,
+  "rows": 2,
+  "device": "cpu",
+  "results": {
+    "none": {
+      "tokens": 211,
+      "nll": 9.083434055201815,
+      "delta_nll": 0.0,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "loop-low": {
+      "tokens": 211,
+      "nll": 9.080936675953074,
+      "delta_nll": -0.0024973792487411137,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "loop-medium": {
+      "tokens": 211,
+      "nll": 9.077904407446983,
+      "delta_nll": -0.005529647754831901,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "loop-high": {
+      "tokens": 211,
+      "nll": 9.072245857726907,
+      "delta_nll": -0.011188197474909055,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "loop-xhigh": {
+      "tokens": 211,
+      "nll": 9.062975203256471,
+      "delta_nll": -0.02045885194534374,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hunsu-low": {
+      "tokens": 211,
+      "nll": 9.07947003784903,
+      "delta_nll": -0.003964017352786674,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hunsu-medium": {
+      "tokens": 211,
+      "nll": 9.07506509527776,
+      "delta_nll": -0.008368959924056067,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hunsu-high": {
+      "tokens": 211,
+      "nll": 9.067951270189331,
+      "delta_nll": -0.015482785012484727,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hunsu-xhigh": {
+      "tokens": 211,
+      "nll": 9.054476792213476,
+      "delta_nll": -0.028957262988339103,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hybrid-low": {
+      "tokens": 211,
+      "nll": 9.078301165341202,
+      "delta_nll": -0.005132889860614216,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hybrid-medium": {
+      "tokens": 211,
+      "nll": 9.07245207058875,
+      "delta_nll": -0.010981984613066036,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hybrid-high": {
+      "tokens": 211,
+      "nll": 9.06267291335698,
+      "delta_nll": -0.020761141844835327,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hybrid-xhigh": {
+      "tokens": 211,
+      "nll": 9.045002797203606,
+      "delta_nll": -0.038431257998208866,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    },
+    "hybrid-adaptive-xhigh": {
+      "tokens": 211,
+      "nll": 9.05664203743234,
+      "delta_nll": -0.026792017769474555,
+      "correct": 0,
+      "fixes": 0,
+      "regressions": 0
+    }
+  }
+}

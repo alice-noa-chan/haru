@@ -7,6 +7,9 @@ training runs and release weights. The [Sora research log](V4.md) covers
 the English experiments previously called v4. Neither new model is released.
 See [model profiles and training data](docs/models.md) for the shared
 architecture, independent release names and the larger sizing study.
+The [optional reasoning module](docs/models.md#optional-reasoning) supports
+five effort levels. The [two-seed check](V4.md#optional-review-on-a-frozen-dense-model)
+found no gain on paired questions. The default remains dense.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
