@@ -121,6 +121,12 @@ scores of the same 16 guesses. It uses 19,359,882 parameters with
 the Sora pilot. The [public question results](value_results.md)
 support keeping review off by default.
 
+The [shortlist trial](width_review.md) compares 16 and 32 final
+guesses. A [separate pair network](duel.md#generate-with-a-fitted-head)
+can change the odds of the leading two guesses alone or together
+with the wide reviewer. The [pair results](duel_results.md) show
+why both options remain experimental.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the

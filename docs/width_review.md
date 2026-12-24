@@ -1,5 +1,8 @@
 # Does a longer final shortlist improve Sora's answers?
 
+Read the [two-seed results](width_results.md) for the changes in
+loss, token ranking and public question accuracy.
+
 The [coverage check](candidate_coverage.md) found more missing
 targets by widening the final list than by adding guesses from
 earlier blocks. Now test whether a trained head can use them.

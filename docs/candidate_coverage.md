@@ -45,8 +45,6 @@ matched dense list missed. The dense list found 864 / 873 that the
 union missed. For tokens absent from the visible prefix, the union
 added 325 / 354 hits and the dense expansion added 978 / 992.
 
-Start the next ranking comparison with the final block's top 32.
-The matched dense list had a variable size at each position, so
-the figures above are not scores for a fixed list of 32. Keep the
-existing top 16 as the control. These measurements address which
-tokens to include. Earlier layers may still help score them.
+The matched dense list had a variable size at each position.
+The [follow-up experiment](width_results.md) compared fixed lists
+of 16 and 32 and measured whether earlier layers helped rank them.

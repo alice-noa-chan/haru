@@ -1,5 +1,8 @@
 # Can a direct comparison improve the first choice?
 
+The [results](duel_results.md) cover the fresh English windows,
+both public samples and the matched generation check.
+
 In the [width trial](width_review.md) the combined 32 reviewer
 occasionally promoted a candidate ranked 17 through 32 to first
 place. None of those promotions matched the target. This follow-up
