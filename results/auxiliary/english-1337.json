@@ -1,0 +1,66 @@
+{
+  "settings": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1337,
+    "plan": "continue",
+    "order": "296a4d6184d4b4c1f2d94ec4385a398fbf80597fe20ae4898e301629cdc66d57",
+    "steps": 48,
+    "batch": 2,
+    "targets": 24576,
+    "base_lr": 5e-05,
+    "reader_lr": 0.002,
+    "warmup": 8,
+    "torch": "2.12.1+cpu",
+    "threads": 4
+  },
+  "control": "6660cdf94aadc809b5bd60cb02a79de0fdcf431592733a16833c65cd809cb3fb",
+  "training": {"early": "7ac2b0e6a62ec4f6853f37b96ebed3c4bb8e797d93e8a6f9307509b4e8d8707c", "revisit": "2fdc326df09c17405b20734ef8622439a016f3996ae27e3a3d7b1e99cea8c733", "future": "d2bed3fa9ccdd517fe1b090e611ad0e7e53fc030d3e6da9218a99a73ba5aa289"},
+  "evaluation": {
+    "first": {
+      "rows": "f2523bb3e20c337e6f4c4185e8cedd0ae6a95ba315271a31670fe16ab6f94e1e",
+      "targets": 16384,
+      "final": {
+        "dense": {"correct": 6013, "changed": 0, "fixes": 0, "regressions": 0, "nll": 3.3598649902932953, "delta_nll": 0.0, "paired_se": 0.0, "better_rows": 0},
+        "early": {"correct": 5935, "changed": 2024, "fixes": 240, "regressions": 318, "nll": 3.4027960306236227, "delta_nll": 0.04293104033032735, "paired_se": 0.0027561757885954936, "better_rows": 0},
+        "revisit": {"correct": 5937, "changed": 2021, "fixes": 241, "regressions": 317, "nll": 3.402703315263763, "delta_nll": 0.04283832497046758, "paired_se": 0.0027569562338544, "better_rows": 0},
+        "future": {"correct": 5943, "changed": 1920, "fixes": 227, "regressions": 297, "nll": 3.3979358921516254, "delta_nll": 0.038070901858330064, "paired_se": 0.002416886834330938, "better_rows": 0},
+        "injected": {"correct": 5926, "changed": 2096, "fixes": 244, "regressions": 331, "nll": 3.4042632710073177, "delta_nll": 0.04439828071402241, "paired_se": 0.002887434342120493, "better_rows": 1}
+      },
+      "block_seven": {
+        "dense": {"correct": 2597, "changed": 0, "fixes": 0, "regressions": 0, "nll": 8.126957324480525, "delta_nll": 0.0, "paired_se": 0.0, "better_rows": 0},
+        "early": {"correct": 2982, "changed": 4649, "fixes": 634, "regressions": 249, "nll": 6.455121656640138, "delta_nll": -1.6718356678403863, "paired_se": 0.03985369659897046, "better_rows": 64},
+        "revisit": {"correct": 2984, "changed": 4648, "fixes": 634, "regressions": 247, "nll": 6.454528744000092, "delta_nll": -1.672428580480433, "paired_se": 0.03982435433208076, "better_rows": 64},
+        "future": {"correct": 2953, "changed": 4313, "fixes": 588, "regressions": 232, "nll": 6.498728955562971, "delta_nll": -1.6282283689175538, "paired_se": 0.03772161561095066, "better_rows": 64},
+        "refined": {"correct": 2979, "changed": 4630, "fixes": 626, "regressions": 244, "nll": 6.456824314344049, "delta_nll": -1.670133010136476, "paired_se": 0.04006106723853983, "better_rows": 64}
+      },
+      "revisit_vs_early": {"correct": 5937, "changed": 38, "fixes": 6, "regressions": 4, "nll": 3.402703315263763, "delta_nll": -9.271535985977408e-05, "paired_se": 5.3368994800165585e-05, "better_rows": 39},
+      "injected_vs_revisit": {"correct": 5926, "changed": 418, "fixes": 54, "regressions": 65, "nll": 3.4042632710073177, "delta_nll": 0.0015599557435548306, "paired_se": 0.00048004892744919644, "better_rows": 20},
+      "refined_vs_first": {"correct": 2979, "changed": 484, "fixes": 31, "regressions": 36, "nll": 6.456824314344049, "delta_nll": 0.0022955703439571096, "paired_se": 0.0010221846838993818, "better_rows": 24}
+    },
+    "repeat": {
+      "rows": "332c70f6e4d1eee98516e5cd4c21d85f6e873b4e91e0b101a8d42d9f97f9da69",
+      "targets": 16384,
+      "final": {
+        "dense": {"correct": 5892, "changed": 0, "fixes": 0, "regressions": 0, "nll": 3.434993884539505, "delta_nll": 0.0, "paired_se": 0.0, "better_rows": 0},
+        "early": {"correct": 5820, "changed": 1996, "fixes": 237, "regressions": 309, "nll": 3.476156932736256, "delta_nll": 0.04116304819675065, "paired_se": 0.0025464980298894268, "better_rows": 1},
+        "revisit": {"correct": 5821, "changed": 1992, "fixes": 237, "regressions": 308, "nll": 3.476097559510891, "delta_nll": 0.041103674971386006, "paired_se": 0.002550319059430989, "better_rows": 1},
+        "future": {"correct": 5837, "changed": 1905, "fixes": 234, "regressions": 289, "nll": 3.470997383656491, "delta_nll": 0.03600349911698597, "paired_se": 0.0023711224398309722, "better_rows": 2},
+        "injected": {"correct": 5807, "changed": 2123, "fixes": 252, "regressions": 337, "nll": 3.477519351737933, "delta_nll": 0.04252546719842787, "paired_se": 0.0026839615092819928, "better_rows": 0}
+      },
+      "block_seven": {
+        "dense": {"correct": 2662, "changed": 0, "fixes": 0, "regressions": 0, "nll": 8.05176905452366, "delta_nll": 0.0, "paired_se": 0.0, "better_rows": 0},
+        "early": {"correct": 3064, "changed": 4636, "fixes": 617, "regressions": 215, "nll": 6.405015524895603, "delta_nll": -1.6467535296280564, "paired_se": 0.04349868879099788, "better_rows": 64},
+        "revisit": {"correct": 3064, "changed": 4641, "fixes": 616, "regressions": 214, "nll": 6.40482929111341, "delta_nll": -1.6469397634102498, "paired_se": 0.043425533697853735, "better_rows": 64},
+        "future": {"correct": 3026, "changed": 4352, "fixes": 580, "regressions": 216, "nll": 6.446800892105743, "delta_nll": -1.6049681624179173, "paired_se": 0.041162574518182185, "better_rows": 64},
+        "refined": {"correct": 3067, "changed": 4625, "fixes": 625, "regressions": 220, "nll": 6.410169013346026, "delta_nll": -1.6416000411776333, "paired_se": 0.043811605722616435, "better_rows": 64}
+      },
+      "revisit_vs_early": {"correct": 5821, "changed": 36, "fixes": 5, "regressions": 4, "nll": 3.476097559510891, "delta_nll": -5.9373225364645066e-05, "paired_se": 4.61449273114307e-05, "better_rows": 39},
+      "injected_vs_revisit": {"correct": 5807, "changed": 459, "fixes": 55, "regressions": 69, "nll": 3.477519351737933, "delta_nll": 0.0014217922270418626, "paired_se": 0.0004973592295128133, "better_rows": 22},
+      "refined_vs_first": {"correct": 3067, "changed": 512, "fixes": 49, "regressions": 46, "nll": 6.410169013346026, "delta_nll": 0.005339722232616584, "paired_se": 0.000990622777352484, "better_rows": 14}
+    }
+  }
+}
