@@ -84,3 +84,19 @@ prefix supplies one next-token target. Compare complete groups, unrestricted
 top-1 answers and ordinary English loss. A gain on familiar wording alone
 does not justify enabling a head. Require gains on changed wording and
 both question orders without degrading ordinary English on both seeds.
+
+## Transfer to multiple-choice questions
+
+```sh
+python -m haru.transfer_probe --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --mix runs/mix-1337 --recall runs/recall-1337 --exclude runs/haru4-data/exclude --output runs/mix-1337/transfer.json
+```
+
+Use the same 128 ARC-Easy validation items and 128 PIQA validation items
+per base seed. Sample without replacement with seed 182. Compare the
+dense model, the two replay arms and protected recall at medium effort.
+Compute the sum of answer log probabilities divided by the number of
+characters in the answer. Each prefix includes the question and earlier
+answer tokens. Tests compare batched and incremental prefix scores.
+ARC-Easy validation differs from the official test split. PIQA validation
+was also used for the earlier public evaluation. These are development
+diagnostics. Never train on these questions or publish the subset as a rank.
