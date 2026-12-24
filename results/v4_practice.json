@@ -1,0 +1,310 @@
+{
+  "practice/eleven-muon-0/transfer.json": {
+    "weight": 0.0,
+    "updates": 128,
+    "parent_step": 1280,
+    "parent": "eleven-muon-1337",
+    "replay_tokens": 262144,
+    "extra_candidate_tokens": 0,
+    "seed": 2026,
+    "seconds": 6.247545728000205,
+    "replay_sha256": "b78742aebabf2e31de2069c6beafc711edffe18a1ecc12fb8cf1f56f43525313",
+    "validation_nll": 3.7454217933118343
+  },
+  "practice/eleven-muon-0/relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 11,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 976,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 3,
+        "regressions": 4,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 55,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 9,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 3,
+        "regressions": 3,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 73,
+        "strict": 9,
+        "fixes": 11,
+        "regressions": 2,
+        "ties": 0
+      }
+    }
+  },
+  "practice/wide-edit-0.2/transfer.json": {
+    "weight": 0.2,
+    "updates": 128,
+    "parent_step": 1280,
+    "parent": "wide-edit-1337",
+    "replay_tokens": 262144,
+    "extra_candidate_tokens": 134860,
+    "seed": 2026,
+    "seconds": 13.327118621999944,
+    "replay_sha256": "b78742aebabf2e31de2069c6beafc711edffe18a1ecc12fb8cf1f56f43525313",
+    "validation_nll": 3.7767311818897724
+  },
+  "practice/wide-edit-0.2/relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "hunsu",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 62,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 1,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      }
+    }
+  },
+  "practice/wide-edit-0/transfer.json": {
+    "weight": 0.0,
+    "updates": 128,
+    "parent_step": 1280,
+    "parent": "wide-edit-1337",
+    "replay_tokens": 262144,
+    "extra_candidate_tokens": 0,
+    "seed": 2026,
+    "seconds": 7.69370597499983,
+    "replay_sha256": "b78742aebabf2e31de2069c6beafc711edffe18a1ecc12fb8cf1f56f43525313",
+    "validation_nll": 3.7737129479646683
+  },
+  "practice/wide-edit-0/relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 12,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 864,
+      "context": 1024,
+      "mode": "hunsu",
+      "steps": 2,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 2,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 62,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 58,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 6,
+        "ties": 0
+      }
+    }
+  },
+  "practice/eleven-muon-0.2/transfer.json": {
+    "weight": 0.2,
+    "updates": 128,
+    "parent_step": 1280,
+    "parent": "eleven-muon-1337",
+    "replay_tokens": 262144,
+    "extra_candidate_tokens": 134860,
+    "seed": 2026,
+    "seconds": 11.504770987000029,
+    "replay_sha256": "b78742aebabf2e31de2069c6beafc711edffe18a1ecc12fb8cf1f56f43525313",
+    "validation_nll": 3.74829950556159
+  },
+  "practice/eleven-muon-0.2/relations.json": {
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 11,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 976,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "seed": 4821,
+    "results": {
+      "color": {
+        "pairs": 64,
+        "correct": 65,
+        "strict": 1,
+        "fixes": 5,
+        "regressions": 3,
+        "ties": 0
+      },
+      "place": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 9,
+        "regressions": 9,
+        "ties": 0
+      },
+      "owner": {
+        "pairs": 64,
+        "correct": 66,
+        "strict": 2,
+        "fixes": 4,
+        "regressions": 2,
+        "ties": 0
+      },
+      "state": {
+        "pairs": 64,
+        "correct": 64,
+        "strict": 0,
+        "fixes": 0,
+        "regressions": 0,
+        "ties": 0
+      },
+      "number": {
+        "pairs": 64,
+        "correct": 63,
+        "strict": 0,
+        "fixes": 7,
+        "regressions": 8,
+        "ties": 0
+      }
+    }
+  }
+}
