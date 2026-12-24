@@ -15,11 +15,19 @@ from haru.reasoning_io import digest, load_base
 from haru.runtime import atomic_json
 
 
-def examples(path, count):
+def sample_indices(size, count, followup=False):
+    initial = np.random.default_rng(182).choice(size, count, replace=False)
+    if not followup:
+        return initial
+    remaining = np.setdiff1d(np.arange(size), initial)
+    return np.random.default_rng(398).choice(remaining, count, replace=False)
+
+
+def examples(path, count, *, followup=False):
     from pyarrow.parquet import read_table
 
     data = read_table(path)
-    indices = np.random.default_rng(182).choice(len(data), count, replace=False)
+    indices = sample_indices(len(data), count, followup)
     for row in data.take(indices).to_pylist():
         if "choices" in row:
             choices = row["choices"]["text"]
@@ -47,7 +55,7 @@ def encode(tok, samples):
 
 
 @torch.inference_mode()
-def batch_scores(base, tails, head, rows):
+def batch_scores(base, tails, readers, rows):
     ids = torch.nn.utils.rnn.pad_sequence([torch.tensor(row[0]) for row in rows], batch_first=True)
     offsets = [range(start - 1, len(tokens) - 1) for tokens, start, *_ in rows]
     row = torch.tensor([i for i, span in enumerate(offsets) for _ in span])
@@ -67,13 +75,14 @@ def batch_scores(base, tails, head, rows):
         hidden = base.norm(blocks[1](blocks[0](stem, rope), rope))
         logits = F.linear(hidden[row, col], base.embedding.weight)
         output[key] = score(logits)
-        if key == "dense":
-            # The reviewer sees only the prefix for the selected position.
+        if key != "dense":
+            continue
+        for name, head in readers.items():
             reviewed = []
             for indices in torch.arange(len(row)).split(64):
                 take = row[indices]
                 reviewed.append(head(hidden[take], inputs[take], col[indices], logits[indices], effort="medium"))
-            output["protected"] = score(torch.cat(reviewed))
+            output[name] = score(torch.cat(reviewed))
     return output
 
 
@@ -88,12 +97,12 @@ def compare(pred, reference, gold):
     )
 
 
-def evaluate(base, tails, head, tok, samples):
+def evaluate(base, tails, readers, tok, samples):
     rows = encode(tok, samples)
-    scores = {key: [np.full(len(options), np.nan) for _, options, _ in samples] for key in [*tails, "protected"]}
+    scores = {key: [np.full(len(options), np.nan) for _, options, _ in samples] for key in [*tails, *readers]}
     for start in range(0, len(rows), 12):
         batch = rows[start : start + 12]
-        for key, values in batch_scores(base, tails, head, batch).items():
+        for key, values in batch_scores(base, tails, readers, batch).items():
             for (_, _, index, option, length), value in zip(batch, values, strict=True):
                 scores[key][index][option] = value / length
     if not all(np.isfinite(row).all() for lists in scores.values() for row in lists):
@@ -101,7 +110,8 @@ def evaluate(base, tails, head, tok, samples):
     predictions = {key: np.array([row.argmax() for row in choices]) for key, choices in scores.items()}
     gold = np.array([i for _, _, i in samples])
     report = {key: compare(pred, predictions["dense"], gold) for key, pred in predictions.items()}
-    report["enriched_vs_uniform"] = compare(predictions["enriched"], predictions["uniform"], gold)
+    if "enriched" in predictions:
+        report["enriched_vs_uniform"] = compare(predictions["enriched"], predictions["uniform"], gold)
     return report
 
 
@@ -139,7 +149,7 @@ def run(args):
     )
     for task in ("ARC-Easy", "piqa"):
         path = args.exclude / (task + "-validation.parquet")
-        result = evaluate(base, tails, head, tok, list(examples(path, args.count)))
+        result = evaluate(base, tails, {"protected": head}, tok, list(examples(path, args.count)))
         report["tasks"][task] = dict(sha256=digest(path), scores=result)
         print(task, result, flush=True)
     atomic_json(args.output, report)

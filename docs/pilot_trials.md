@@ -148,6 +148,18 @@ to set it. Score ordinary English on the next 512 validation prefixes
 after the previous study. A cutoff can reduce false edits while losing
 useful answers. Count both effects before considering deployment.
 
+For a separate transfer check run the command below with both seeds.
+
+```sh
+python -m haru.order_transfer --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --exclude runs/haru4-data/exclude --reader runs/order-1337/mixed.pt --output runs/order-1337/transfer.json
+```
+
+This uses another 128 validation questions per task. It removes the first
+sample by row index, then draws without replacement with seed 398. Score
+the mixed reader with and without the cutoff on exactly the same questions.
+Both use one association read per answer token. Compare each to the dense
+checkpoint on this second sample only.
+
 ## Haru story padding
 
 ```sh
