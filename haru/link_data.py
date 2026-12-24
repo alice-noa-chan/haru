@@ -115,6 +115,7 @@ class Chains:
                 "no_road",
                 "bridge",
                 "no_bridge",
+                "choice",
             )
             or hops not in HOPS
         ):
@@ -147,6 +148,10 @@ class Chains:
         if split in ("bridge", "no_bridge"):
             phrase = BRIDGE[int(split == "no_bridge")]
             edges = [(src, phrase, dst) for src, _, dst in edges]
+        if split == "choice":
+            # Each source also names a destination that it cannot reach.
+            edges = [(src, BRIDGE[j], path[i + 1]) for i, src in enumerate(a[:-1]) for j, path in enumerate((a, b))]
+            rng.shuffle(edges)
         if split in ("road", "no_road"):
             question = (" We begin our trip at", ". The last stop is")
             phrase = " has a direct road leading to" if split == "road" else " does not have a road to"
@@ -156,10 +161,15 @@ class Chains:
             labels = []
             for src, phrase, dst in edges:
                 if swap and dst in (a[-1], b[-1]):
-                    dst = b[-1] if dst == a[-1] else a[-1]
+                    if split == "choice":
+                        # Change only the two articles and leave every node in place.
+                        phrase = BRIDGE[int(dst == a[-1])]
+                    else:
+                        dst = b[-1] if dst == a[-1] else a[-1]
                 origin = len(ids)
                 ids.extend([src, *self.words[phrase], dst])
-                labels.append((len(ids) - 1, len(ids) - 1 - origin))
+                if phrase != BRIDGE[1]:
+                    labels.append((len(ids) - 1, len(ids) - 1 - origin))
                 ids.extend(self.words["."])
             ids.extend(self.words[question[0]])
             start = len(ids)
@@ -180,6 +190,7 @@ class Chains:
             "no_road": 8410,
             "bridge": 9211,
             "no_bridge": 9211,
+            "choice": 9413,
         }.get(split, 513)
         rng = random.Random(seed + hops)
         return [x for _ in range(count) for x in self.pair(rng, hops, split)]

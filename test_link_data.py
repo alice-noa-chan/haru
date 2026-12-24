@@ -18,6 +18,22 @@ class Tokens:
 
 
 class ChainTests(unittest.TestCase):
+    def test_choose_between_two_destinations_from_each_source(self):
+        c = Chains(Tokens())
+        for n in HOPS:
+            a, b = c.cases(n, "choice", 1)
+            self.assertEqual(Counter(a.ids), Counter(b.ids))
+            self.assertEqual(sum(i != j for i, j in zip(a.ids, b.ids, strict=True)), 2)
+            self.assertEqual(a.path[:-1], b.path[:-1])
+            self.assertNotEqual(a.path[-1], b.path[-1])
+            for case in (a, b):
+                edges = {case.ids[j - d]: case.ids[j] for j, d in case.edges}
+                self.assertEqual(len(edges), n)
+                node = case.ids[-1 - case.query]
+                for target in case.path:
+                    self.assertEqual(edges[node], target)
+                    node = target
+
     def test_minimal_pair(self):
         c = Chains(Tokens())
         positive = c.cases(4, "bridge", 1)

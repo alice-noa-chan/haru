@@ -74,7 +74,7 @@ def run(args):
     if args.span:
         splits += ("road", "no_road")
     if args.longer:
-        splits += ("bridge", "no_bridge")
+        splits += ("bridge", "no_bridge", "choice")
     for split in splits:
         result[split] = {}
         for n in HOPS:

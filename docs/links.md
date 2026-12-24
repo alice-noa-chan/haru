@@ -175,6 +175,12 @@ change between the two versions of each fact is "a" versus "no".
 Count correct pairs on the affirmative set and false interventions
 on the negative set before choosing a reader.
 
+The extra `choice` split puts both kinds of fact in the same prompt.
+Each source has one real bridge and one denied bridge. Shuffle all facts.
+In the second prompt swap "a" and "no" at the final fork. Every name
+stays in place. A pair counts only if the prediction follows the stated
+bridge on both prompts. The reader sees no labels at inference.
+
 Run these commands from the repository root to train the last variant
 in a new directory and try a two-link question. For a saved run,
 skip training and point `--links` at its `reader.pt` file.
