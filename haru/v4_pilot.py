@@ -88,6 +88,9 @@ def run(args, config=None):
         config = product.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     pad = meta.get("pad_id", -100)
+    micro = args.story_microbatch
+    if micro and (args.profile != "haru" or pad != 0 or not 1 <= micro <= args.batch):
+        raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
     if "pad_id" in meta and (args.profile != "haru" or pad != 0):
         raise ValueError("Padded story samples require --profile haru and pad ID 0")
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
@@ -162,6 +165,9 @@ def run(args, config=None):
     if product:
         identity["product"] = product.identity()
         identity["pad_id"] = pad
+    if micro:
+        identity["story_microbatch"] = micro
+        from haru.story_batches import backward as story_backward
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
     if args.resume:
@@ -191,8 +197,9 @@ def run(args, config=None):
         sample = valid[: args.eval_rows]
         total = 0.0
         weight = 0
-        for start in range(0, len(sample), args.batch):
-            rows = sample[start : start + args.batch]
+        eval_batch = micro or args.batch
+        for start in range(0, len(sample), eval_batch):
+            rows = sample[start : start + eval_batch]
             count = int(np.count_nonzero(rows[:, 1:] != pad)) if pad != -100 else len(rows)
             total += float(loss(rows, bypass)) * count
             weight += count
@@ -214,8 +221,12 @@ def run(args, config=None):
                     group["lr"] = lr * min(1.0, (step + 1) / min(args.warmup, args.updates))
                 optimizer.zero_grad(set_to_none=True)
             supervise = args.review_every and (step + 1) % args.review_every == 0
-            value = loss(train[order[pos : pos + args.batch]], supervise=supervise)
-            scaler.scale(value).backward()
+            rows = train[order[pos : pos + args.batch]]
+            if micro:
+                value = story_backward(model, rows, micro, "sorted", scaler=scaler, dtype=dtype)
+            else:
+                value = loss(rows, supervise=supervise)
+                scaler.scale(value).backward()
             for optimizer, _ in optimizers:
                 scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -290,6 +301,8 @@ def run(args, config=None):
     )
     if product:
         report["product"] = product.identity()
+    if micro:
+        report["story_microbatch"] = micro
     save_atomic(
         args.output / "model.pt",
         dict(
@@ -318,6 +331,9 @@ def parser():
     p.add_argument("--muon-lr", type=float, default=0.0)
     p.add_argument("--steps", type=int, default=1)
     p.add_argument("--batch", type=int, default=8)
+    p.add_argument(
+        "--story-microbatch", type=int, default=0, help="Group padded Haru rows by length inside each update"
+    )
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--eval-rows", type=int, default=128)
     p.add_argument("--lr", type=float, default=0.0008)

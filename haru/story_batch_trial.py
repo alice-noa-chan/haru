@@ -6,32 +6,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch.nn import functional as F
 
 from haru.profiles import load_profile
 from haru.reasoning_io import load_base, load_sample
 from haru.runtime import atomic_json
+from haru.story_batches import METHODS, backward, chunks
 from haru.v4_pilot import read_rows
-
-METHODS = ("fixed", "select", "sorted")
-
-
-def chunks(rows, micro, method):
-    if method not in METHODS or micro < 1:
-        raise ValueError("Unknown method or invalid microbatch size")
-    lengths = (rows[:, 1:] != 0).sum(1)
-    if not lengths.all() or not np.array_equal(rows[:, 1:] != 0, np.arange(rows.shape[1] - 1) < lengths[:, None]):
-        raise ValueError("Use nonempty right-padded stories")
-    if method == "sorted":
-        order = np.argsort(lengths, kind="stable")
-        lengths = lengths[order]
-        rows = rows[order]
-    for start in range(0, len(rows), micro):
-        stop = start + micro
-        width = rows.shape[1] - 1
-        if method == "sorted":
-            width = min(width, 8 * ((int(lengths[start:stop].max()) + 7) // 8))
-        yield rows[start:stop, : width + 1]
 
 
 def count_positions(rows, method, micro=4):
@@ -41,26 +21,6 @@ def count_positions(rows, method, micro=4):
         for i in range(0, len(rows), 16)
         for chunk in chunks(rows[i : i + 16], micro, method)
     )
-
-
-def backward(model, rows, micro, method):
-    model.zero_grad(set_to_none=True)
-    total = int(np.count_nonzero(rows[:, 1:]))
-    loss = 0.0
-    for chunk in chunks(rows, micro, method):
-        batch = torch.tensor(chunk.astype(np.int64))
-        labels = batch[:, 1:]
-        if method == "fixed":
-            logits = model(batch[:, :-1]).flatten(0, 1)
-            targets = labels.flatten()
-        else:
-            mask = labels != 0
-            logits = model(batch[:, :-1], positions=mask)
-            targets = labels[mask]
-        value = F.cross_entropy(logits, targets, ignore_index=0, reduction="sum") / total
-        value.backward()
-        loss += float(value.detach())
-    return loss
 
 
 def run(args):
@@ -91,7 +51,7 @@ def run(args):
     for round_id in range(3):
         for method in METHODS[round_id:] + METHODS[:round_id]:
             start = time.perf_counter()
-            loss = backward(base, sample, 4, method)
+            loss = float(backward(base, sample, 4, method))
             report["seconds"][method].append(time.perf_counter() - start)
             if round_id == 0:
                 grad = torch.cat([p.grad.flatten() for p in base.parameters()])

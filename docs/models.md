@@ -51,6 +51,12 @@ Only the original filtered Sora pilot is recognized by hashes without a
 profile label. New weights store the model identity in the checkpoint.
 The commands above are short pilot examples. No full training run is scheduled.
 
+For padded Haru stories, add `--batch 16 --story-microbatch 4` to
+`haru.v4_pilot` to sort each update by length. The four smaller passes
+share one real-token denominator and one optimizer step. Keep the
+microbatch size unchanged when resuming. Omit the flag for the original
+fixed-width path. See the [batching study](pilot_trials.md#haru-story-padding).
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds
