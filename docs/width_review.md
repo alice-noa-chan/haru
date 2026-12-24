@@ -26,3 +26,25 @@ lower loss on both slices of both seeds. Report changes to the top
 choice, first occurrences and targets ranked 17 through 32 separately.
 Require better public accuracy on both seeds before recommending a
 default change.
+
+## Fit the eight matched reviewers
+
+```sh
+python -m haru.width_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/width-lab/1337
+```
+
+At each width fit four versions. Draft uses only the final scores
+and rank. Layers adds scores from blocks 4, 7 and 10. Split adds
+nearby and distant occurrences to the draft features. Combined
+uses all of these. Reuse the original four-epoch training recipe
+and its seed 472. Apply each edit without the draft error guard.
+Each version preserves the total probability of its list.
+
+Also compare the grouped correction from the candidate study at
+both widths. The restricted control takes the combined 32 model's
+first 16 adjustments exactly as predicted and normalizes them over
+the first 16 only. This keeps the trained weights and fractional
+ranks fixed. It isolates the effect of letting the extra candidates
+move. Report loss differences and paired standard errors across
+windows. Count how often a rank from 17 through 32 wins and how
+often that winner matches the target.
