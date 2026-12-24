@@ -65,3 +65,43 @@ The new transfer set asks about marbles with two unseen actions. Use
 the number of pairs with both unrestricted answers correct as its
 primary result. Check the repeated absolute arm against its original
 English loss and five evaluation groups before interpreting changes.
+
+## Results with the original practice set
+
+The two [1337](../results/counts/1337.json) and
+[1338](../results/counts/1338.json) reports include the original pilot,
+the repeated uniform control and all four objectives. The two uniform
+runs reproduced every per-window validation loss from the topic study.
+The synthetic training prompts added 28,112 prefix tokens per run.
+The same 524,288 natural English targets were used in all arms.
+
+Each entry below counts pairs where both directions were correct when
+the options were the two possible outcomes. The first four tests have
+56 pairs. The final test has 40. The two numbers use seeds 1337 and 1338.
+
+| Objective | Familiar verbs | Unseen verbs | Distractor | Digits | Change by two |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Uniform control | 0 / 0 | 1 / 1 | 2 / 0 | 0 / 0 | 3 / 0 |
+| Old | 3 / 0 | 7 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Opposite | 10 / 14 | 4 / 11 | 5 / 2 | 0 / 1 | 1 / 5 |
+| Absolute | 9 / 6 | 1 / 0 | 1 / 0 | 0 / 1 | 2 / 1 |
+| Middle | 4 / 6 | 5 / 9 | 5 / 2 | 0 / 0 | 3 / 2 |
+
+Training against the opposite change helped on familiar verbs. On unseen
+verbs the direct contrast with the old-count objective went in opposite
+directions across seeds. When the old count was the alternative at
+evaluation, the old objective scored 24 and 13 on unseen verbs. With
+two possible outcomes it scored 7 and 0. That gap is a reason to report
+the harder test.
+
+| Objective | Unseen verbs, nine numbers | Unseen verbs, full vocabulary | English NLL change | Public correct out of 1,152 |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform | 0 / 0 | 0 / 0 | 0 / 0 | 387 / 389 |
+| Old | 0 / 0 | 0 / 0 | +0.000132 / +0.000202 | 386 / 391 |
+| Opposite | 0 / 3 | 0 / 0 | +0.000030 / +0.000229 | 387 / 389 |
+| Absolute | 1 / 0 | 1 / 0 | +0.001055 / +0.001292 | 385 / 390 |
+| Middle | 1 / 1 | 0 / 0 | +0.000215 / +0.000392 | 387 / 390 |
+
+Only full-vocabulary training produced any unrestricted pair success on
+unseen verbs, and only on one seed. None of these changes establishes
+general arithmetic reasoning or a public-task improvement.
