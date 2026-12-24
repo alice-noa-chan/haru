@@ -1,5 +1,8 @@
 # Should Sora accept a specific edit?
 
+See the [two-seed results](value_results.md) for the decision,
+the equal-pass comparison and the public question scores.
+
 Freeze the 100M-token dense model and the combined head from the
 [candidate trial](candidate_review.md). The earlier guard predicted
 a draft mistake. Here the target is the reduction in next-token loss

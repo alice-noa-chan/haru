@@ -161,7 +161,7 @@ answer on one seed and a tie on the other cannot establish a gain.
 Keep the 19,358,528-parameter dense model as the default. The
 candidate reviewer can improve mean token loss, but none of these
 comparisons shows a reliable improvement on public questions.
-This sample cannot give a leaderboard rank. For a follow-up, train a
-decision on the change in loss from a proposed edit using independent
-training examples. Compare it with always accepting that same edit.
-This would directly test whether the proposed change helps.
+This sample cannot give a leaderboard rank. The
+[follow-up study](value_results.md) trained a decision on the
+change in loss from a specific edit using independent examples.
+It also tested whether a second pass was worth the extra work.

@@ -33,6 +33,10 @@ The [candidate reviewer](docs/candidate_results.md) compares the
 16 leading guesses using recent tokens, distant tokens and three
 earlier layers. It adds 1,250 parameters. Keeping separate probability
 totals for new and repeated tokens reduced errors on first occurrences.
+The [optional value rules](docs/value_review.md#generate-with-a-fitted-rule)
+can request a second look at selected positions. The
+[two-seed comparison](docs/value_results.md) found a small reduction
+in token loss and no consistent improvement on public questions.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">

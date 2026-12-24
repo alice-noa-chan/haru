@@ -114,6 +114,13 @@ to new tokens and repeated tokens separately. All versions use one
 dense pass. See the [measurements](candidate_results.md) for the
 tradeoff between these two groups.
 
+The [value decoder](value_review.md#generate-with-a-fitted-rule)
+adds four decisions to the combined candidate head. Its five effort
+settings control how many times the small reviewer can update the
+scores of the same 16 guesses. It uses 19,359,882 parameters with
+the Sora pilot. The [public question results](value_results.md)
+support keeping review off by default.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the
