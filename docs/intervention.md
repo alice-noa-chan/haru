@@ -111,3 +111,17 @@ Recompute every routed test prediction with its actual earlier states.
 Use the same English rows as the other decisions. Compare with fixed
 depths and the original adaptive gate. Time seven runs after warmup on
 one 96-token window. Only the last position is projected for timing.
+
+## Transfer without refitting
+
+Run `python -m haru.gate_transfer --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --reader runs/order-1337/mixed.pt --exclude runs/haru4-data/exclude --output runs/context-1337/public.json`.
+Keep both gate fits under decisions-1337-233 and decisions-1337-997 in
+runs. The context fit is in context-1337. Use the equivalent paths for 1338.
+
+Use 160 validation questions each from ARC-Easy, ARC-Challenge, PIQA and
+HellaSwag. Remove the earlier two 128-item subsets for ARC-Easy and PIQA.
+The existing full pilot evaluation already saw PIQA and HellaSwag validation.
+These are internal comparisons. Use the same sample and character-normalized
+answer likelihood for all arms. Verify that scoring a padded batch matches
+predicting each token from its own prefix. Decisions are made before the
+answer token reaches the scorer.
