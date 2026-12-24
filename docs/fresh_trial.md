@@ -101,3 +101,15 @@ Keep the same three validation panels to isolate the effect of the
 training draw. Apply the original threshold to both seeds again.
 This checks sensitivity to training examples. An independent final
 test still requires separate data.
+
+## Audit shorter matches
+
+Use `haru.window_overlap.overlap` on the original training array
+with one Boolean inclusion mask per seed and the three validation
+panels as arrays of the same token type. Replay each verified pilot
+shuffle and mark only its first 390,656 windows. Use widths 8, 13
+and 32. The four-token filter speeds up the scan. Count a match
+only after comparing the entire span. Never cross a 257-token
+window boundary. Count each matched validation position once even
+if the same phrase occurred many times in training. Check the short
+continuations separately using their training schedules.
