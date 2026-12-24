@@ -11,6 +11,7 @@ from tokenizers import Tokenizer
 
 from haru.runtime import atomic_json
 from haru.v4_corpus import Filter, PromptIndex, accepted_documents
+from haru.v4_segments import layout
 
 
 def record(counts, tokens, length):
@@ -21,6 +22,11 @@ def record(counts, tokens, length):
     counts["used_targets"] += used
     counts["documents_used"] += int(used > 0)
     counts["final_eos_targets"] += int(used > 0 and used == tokens)
+    if length >= 64 and length % 64 == 0:
+        for seg in layout(tokens, length):
+            counts["bucket_positions"] += seg.width
+            counts["bucket_overlap"] += seg.overlap
+            counts["bucket_padding"] += seg.width - (seg.stop - seg.start)
 
 
 def measure(paths, data, exclude):
