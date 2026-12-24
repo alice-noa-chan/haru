@@ -66,3 +66,26 @@ With adaptive stopping, a gate probability at or below 0.5 freezes
 that position. The batch can exit once every position has stopped.
 The implementation still computes complete windows while any token
 is active. More passes alone do not establish better reasoning.
+
+## Fit the optional module
+
+Use a completed dense pilot and its original sample. For example, the
+first English seed has unused rows after its original training shuffle.
+
+```sh
+python -m haru.train_reasoning --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/sora-review --updates 12 --batch 1
+```
+
+Each 12-update cycle visits all three paths at all four positive budgets.
+The trainer checks the original shuffle and skips all reserved rows. It
+stops if the remaining sample is too small. The dense decoder stays frozen.
+The default device is CPU. Use `--device cuda` for mixed precision and
+automatic PyTorch attention kernel selection on a compatible GPU.
+
+For each real target, the trainer compares the last ungated proposal with
+the state before that pass. A gain in log probability raises the gate target
+through sigmoid(40 × gain). The loss adds the final cross-entropy, 0.25 times
+the proposal cross-entropy and 0.05 times the gate loss. The next token is
+only used for supervision. The saved review.pt contains the extra weights
+and identifies the exact base checkpoint and tokenizer by SHA-256.
+One cycle is a smoke test. It cannot establish a quality improvement.
