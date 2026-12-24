@@ -25,3 +25,17 @@ targets that can be suggested from those that cannot. The latter can
 lose probability even if the top prediction is unchanged. Use the
 existing public question samples for a separate transfer check.
 No benchmark questions or answers enter training.
+
+## Fit the heads
+
+Use the first 1,024 unused training windows after replaying the pilot's
+shuffle. Each update uses four rows of 128 predictions. Fit all five
+heads once on the same 131,072 targets per seed. Keep every dense weight
+fixed. Each checkpoint belongs to one exact base and tokenizer.
+
+```sh
+python -m haru.context_fit --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/context-lab/1337
+```
+
+Repeat with 1338 in both paths. Use new output folders. The stored
+training losses describe individual batches and cannot compare runs.
