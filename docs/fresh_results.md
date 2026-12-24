@@ -42,3 +42,32 @@ which text the model handled better. See the first draw for
 [1337](../results/fresh/mix-1337.json) and
 [1338](../results/fresh/mix-1338.json). The short run cannot
 establish the best ratio for a full training run.
+
+## Regularization on identical half-mix examples
+
+Use the unchanged half run as the reference. This compares the
+same 96 fitted windows and the same 49,152 validation targets.
+Positive fit deltas mean the model learned those examples less
+closely. Positive validation deltas indicate worse predictions.
+
+| Change | Fitted loss delta | Mean validation delta | Net correct |
+| --- | ---: | ---: | ---: |
+| AdamW decay 0.1 | +0.000048 / +0.000044 | -0.000001 / -0.000004 | +3 / -5 |
+| Readout dropout 5% | +0.004216 / +0.004157 | +0.000052 / +0.000548 | +8 / -17 |
+| Reduce rate after 8 | +0.068951 / +0.069242 | +0.000794 / +0.000050 | -17 / -17 |
+| Reduce rate after 24 | +0.042550 / +0.042661 | +0.000801 / +0.000132 | -12 / -2 |
+
+The early rate reduction cut the gain on fitted examples by about
+41% on both seeds. It also lost 17 correct validation predictions
+on each seed. Higher weight decay barely changed loss during this
+short run at a low learning rate. None cleared the transfer screen.
+Keep the original settings for matched continuations. Longer runs
+may need a different schedule.
+
+We also reproduced the original mix losses and counted token
+changes on the same forward passes. Relative to the dense control,
+half fixed 340 / 385 errors and lost 310 / 357 correct tokens.
+Fresh fixed 495 / 535 and lost 466 / 534. This gives half a net
+gain of 30 / 28 and fresh a gain of 29 / 1. See
+[1337](../results/fresh/variants-1337.json) and
+[1338](../results/fresh/variants-1338.json).
