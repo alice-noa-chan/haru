@@ -47,3 +47,23 @@ together. Also ask about nodes with no outgoing fact. Report whether
 the reviewer overrides the draft on these unsupported requests.
 The model receives only token IDs. Training labels for local links
 and the route are separate from inference inputs.
+
+## Train two versions
+
+Each update contains 12 route pairs and eight ordinary English prefixes
+from training rows unused by the dense pilot. Every position in the
+English prefixes is a negative example. The local version learns just
+the offsets. The route version also learns which node to reach at each
+step and where to stop. It adds 0.2 times the mean negative log
+probability of those supervised nodes. Both versions keep all 11 dense
+blocks and the original embedding frozen.
+
+```sh
+python -m haru.link_train --base eleven-muon-1337/model.pt --data clean --output local-1337 --seed 910
+python -m haru.link_train --base eleven-muon-1337/model.pt --data clean --output route-1337 --seed 910 --route
+```
+
+Use seed 911 for both versions on base 1338. Compare the local and
+route objectives within each seed. Training uses synthetic facts and
+intermediate labels. This measures supervised transfer to longer paths.
+It does not establish that the original dense model learned to reason.
