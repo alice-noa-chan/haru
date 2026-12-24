@@ -71,3 +71,24 @@ Fresh fixed 495 / 535 and lost 466 / 534. This gives half a net
 gain of 30 / 28 and fresh a gain of 29 / 1. See
 [1337](../results/fresh/variants-1337.json) and
 [1338](../results/fresh/variants-1338.json).
+
+## Second draw
+
+We trained new dense and half runs on 96 windows per arm using
+a separate draw. None of the selected pilot-source windows in
+either draw matched a complete window seen by its starting model.
+The extra sources were already checked against both pilot splits.
+Each comparison kept one identical pilot-source row in each batch.
+
+| Seed | Pilot validation | Education validation | June validation | Equal source mean | Net correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1337 | -0.001111 | -0.001774 | -0.003063 | -0.001983 | +48 |
+| 1338 | -0.001037 | -0.001823 | -0.005792 | -0.002884 | +6 |
+
+Half passed on both seeds again. The second draw fixed 359 / 305
+errors and lost 311 / 299 correct tokens. The score changes are
+small relative to the number of changed answers. The common
+validation panels isolate training variation but cannot serve
+as independent confirmation on unseen validation data. See
+[1337](../results/fresh/repeat-1337.json) and
+[1338](../results/fresh/repeat-1338.json).
