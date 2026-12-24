@@ -2,7 +2,7 @@ import random
 import unittest
 from collections import Counter
 
-from haru.link_data import HOPS, Chains, batch
+from haru.link_data import HOPS, Chains, batch, perturb
 
 
 class Tokens:
@@ -18,6 +18,19 @@ class Tokens:
 
 
 class ChainTests(unittest.TestCase):
+    def test_substitutions_and_negatives(self):
+        c = Chains(Tokens())
+        original = c.cases(8, "transfer", 1)[0]
+        changed = perturb(original, [900], random.Random(1))
+        self.assertIn(900, changed.ids)
+        self.assertNotIn(900, original.ids)
+        for j, d in original.edges:
+            for k in (j, j - d, -1 - original.query):
+                self.assertEqual(original.ids[k], changed.ids[k])
+        for x in c.cases(3, "denied", 2):
+            self.assertEqual(x.edges, [])
+            self.assertEqual(x.path, [])
+
     def test_new_wording_preserves_graph(self):
         c = Chains(Tokens())
         c.train = c.test

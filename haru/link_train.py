@@ -9,7 +9,7 @@ from tokenizers import Tokenizer
 from torch.nn import functional as F
 
 from haru.architecture.links import LinkDecoder, follow
-from haru.link_data import Chains, Example, batch
+from haru.link_data import Chains, Example, batch, perturb
 from haru.profiles import load_profile
 from haru.reasoning_io import load_base, load_sample
 from haru.runtime import atomic_json
@@ -55,6 +55,7 @@ def train(args):
     order = unused_rows(identity, len(rows), args.updates * 8)
     chains = Chains(Tokenizer.from_file(str(tokenizer)))
     wording = random.Random(args.seed + 1000) if args.varied else None
+    extra = random.Random(args.seed + 2000)
     model = LinkDecoder(base)
     reader = model.reader
     optimizer = torch.optim.AdamW(reader.parameters(), lr=0.003)
@@ -63,6 +64,10 @@ def train(args):
         examples = []
         for _ in range(12):
             examples.extend(chains.pair(rng, rng.randint(1, 4), "train", wording=wording))
+        if args.robust:
+            examples = [perturb(x, chains.train, extra) for x in examples]
+            for _ in range(2):
+                examples.extend(chains.pair(extra, extra.randint(1, 4), "negative"))
         examples.extend(Example(row[:64].tolist(), [], 0, []) for row in rows[indices])
         optimizer.zero_grad(set_to_none=True)
         value = loss(reader, examples, args.route)
@@ -77,6 +82,7 @@ def train(args):
         updates=args.updates,
         route=args.route,
         varied=args.varied,
+        robust=args.robust,
         order=checksum(order),
         parameters=sum(p.numel() for p in model.parameters()),
         history=history,
@@ -95,4 +101,5 @@ if __name__ == "__main__":
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--route", action="store_true")
     p.add_argument("--varied", action="store_true")
+    p.add_argument("--robust", action="store_true", help="Add word substitutions and explicit negative links")
     train(p.parse_args())

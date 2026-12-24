@@ -26,6 +26,8 @@ MORE_QUESTIONS = (
     (" Starting at", ", the last stop is"),
 )
 FRESH = (" Our route starts at", ". The final point is")
+TRANSFER = (" We leave from", ". The last location is")
+NEGATIVE = (" is not linked to", " never goes to", " does not point to", " is far from")
 
 
 class Example(NamedTuple):
@@ -58,6 +60,10 @@ class Chains:
                 " Travel from",
                 ". The final location is",
                 " has a road to",
+                " marks the way to",
+                " does not lead to",
+                *NEGATIVE,
+                *TRANSFER,
                 *FRESH,
                 *MORE_RELATIONS,
                 *[x for pair in MORE_QUESTIONS for x in pair],
@@ -67,11 +73,15 @@ class Chains:
         }
 
     def pair(self, rng, hops, split, *, wording=None):
-        if split not in ("train", "held", "verb", "question", "both", "broken", "fresh") or hops not in HOPS:
+        if (
+            split
+            not in ("train", "held", "verb", "question", "both", "broken", "fresh", "transfer", "negative", "denied")
+            or hops not in HOPS
+        ):
             raise ValueError("Unknown chain split or length")
         if wording is not None and split != "train":
             raise ValueError("Only training examples can vary their wording")
-        nodes = rng.sample(self.train if split == "train" else self.test, 2 * (hops + 1))
+        nodes = rng.sample(self.train if split in ("train", "negative") else self.test, 2 * (hops + 1))
         a, b = nodes[: hops + 1], nodes[hops + 1 :]
         relations = (" takes you to",) if split in ("verb", "both") else RELATIONS
         question = (
@@ -86,6 +96,12 @@ class Chains:
         if split == "fresh":
             question = FRESH
             edges = [(src, " has a road to", dst) for src, _, dst in edges]
+        if split == "transfer":
+            question = TRANSFER
+            edges = [(src, " marks the way to", dst) for src, _, dst in edges]
+        if split in ("negative", "denied"):
+            phrase = " does not lead to" if split == "denied" else rng.choice(NEGATIVE)
+            edges = [(src, phrase, dst) for src, _, dst in edges]
         for swap in (False, True):
             ids = list(self.words["Routes:"])
             labels = []
@@ -101,11 +117,26 @@ class Chains:
             ids.append(a[0] if split != "broken" else rng.choice([i for i in self.test if i not in nodes]))
             ids.extend(self.words[question[1]])
             path = [*a[1:-1], b[-1] if swap else a[-1]] if split != "broken" else []
-            yield Example(ids, labels, len(ids) - 1 - start, path)
+            if split in ("negative", "denied"):
+                yield Example(ids, [], len(ids) - 1 - start, [])
+            else:
+                yield Example(ids, labels, len(ids) - 1 - start, path)
 
     def cases(self, hops, split, count):
-        rng = random.Random((1731 if split == "fresh" else 513) + hops)
+        seed = {"fresh": 1731, "transfer": 7112, "denied": 7113}.get(split, 513)
+        rng = random.Random(seed + hops)
         return [x for _ in range(count) for x in self.pair(rng, hops, split)]
+
+
+def perturb(example, words, rng):
+    """Replace some internal words while preserving all node and offset labels."""
+    ids = example.ids.copy()
+    for dest, distance in example.edges:
+        if distance >= 4 and rng.random() < 0.5:
+            ids[rng.randrange(dest - distance + 2, dest - 1)] = rng.choice(words)
+    if example.query >= 4 and rng.random() < 0.5:
+        ids[-2] = rng.choice(words)
+    return example._replace(ids=ids)
 
 
 def batch(examples):

@@ -61,10 +61,12 @@ def run(args):
     paths = dict(local=args.local, route=args.route)
     if args.varied:
         paths["varied"] = args.varied
+    if args.robust:
+        paths["robust"] = args.robust
     readers = {k: load_reader(base, binding, path).reader for k, path in paths.items()}
     chains = Chains(Tokenizer.from_file(str(args.tokenizer)))
     result = {}
-    for split in ("held", "verb", "question", "both", "broken", "fresh"):
+    for split in ("held", "verb", "question", "both", "broken", "fresh", "denied", "transfer"):
         result[split] = {}
         for n in HOPS:
             examples = chains.cases(n, split, args.pairs)
@@ -82,4 +84,5 @@ if __name__ == "__main__":
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--pairs", type=int, default=32)
     p.add_argument("--varied", type=Path)
+    p.add_argument("--robust", type=Path)
     run(p.parse_args())

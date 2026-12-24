@@ -96,6 +96,19 @@ and a question beginning with "Our route starts at". No version trains
 on either exact phrase. Check the six- and eight-link results separately.
 The earlier wording tests are now development checks.
 
+## Check explicit negatives and new phrasing
+
+Use `--route --varied --robust` to replace some internal words in long
+relations and question endings while preserving the endpoints. Add
+four prompts with explicitly absent or irrelevant links per update.
+These are extra examples. This combined test cannot isolate the effect
+of the substitutions. Use `--robust robust-1337/reader.pt` at evaluation.
+
+Use new graph seeds for "marks the way to" and "does not lead to".
+For the first, ask a new question form beginning with "We leave from".
+For the second, count any top prediction override as a false intervention.
+Check the earlier route tests for regressions.
+
 ## Generate one answer
 
 Use a link reader only with the Sora checkpoint and tokenizer it was
