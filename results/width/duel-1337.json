@@ -1,0 +1,162 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "trial": "8ec0584efdc5d8c1ad5cfd86c3c23bf2e416121ca816ba3061ddc8188d64f066",
+  "train_pairs": 29909,
+  "weights": "6cbab11afde1fc5b2ccf0353e29b5eb192996ba44a3a0cc0daf91388982eb0a3",
+  "evaluation": {
+    "first": {
+      "rows": "5d75dd5fa4e11037dd4e4a99c219e8561411455da681b9faa446f7179eaf339c",
+      "targets": 16384,
+      "correct": 5657,
+      "second": 1688,
+      "nll": 3.5314968472478245,
+      "results": {
+        "wide": {
+          "nll": 3.526437207909437,
+          "delta": -0.005059639338387711,
+          "paired_se": 0.0015035546712144304,
+          "improved_windows": 79,
+          "correct": 5637,
+          "changed": 1251,
+          "fixes": 150,
+          "lost": 170,
+          "available": {"count": 5020, "delta": -0.06748312214777649, "fixes": 130, "lost": 67},
+          "absent": {"count": 11364, "delta": 0.022515676017396492, "fixes": 20, "lost": 103},
+          "second_wins": 885
+        },
+        "draft": {
+          "nll": 3.530979361638542,
+          "delta": -0.000517485609282442,
+          "paired_se": 0.00039066186653528704,
+          "improved_windows": 66,
+          "correct": 5652,
+          "changed": 283,
+          "fixes": 73,
+          "lost": 78,
+          "available": {"count": 5020, "delta": 0.0032907332136314056, "fixes": 28, "lost": 34},
+          "absent": {"count": 11364, "delta": -0.002199750524015592, "fixes": 45, "lost": 44},
+          "second_wins": 283
+        },
+        "context": {
+          "nll": 3.5310046316032633,
+          "delta": -0.0004922156445612558,
+          "paired_se": 0.000467161865361663,
+          "improved_windows": 72,
+          "correct": 5639,
+          "changed": 618,
+          "fixes": 120,
+          "lost": 138,
+          "available": {"count": 5020, "delta": -0.005590153694381199, "fixes": 63, "lost": 40},
+          "absent": {"count": 11364, "delta": 0.0017597774045496307, "fixes": 57, "lost": 98},
+          "second_wins": 618
+        },
+        "combined": {
+          "nll": 3.5309608788115487,
+          "delta": -0.000535968436275569,
+          "paired_se": 0.00047302462170612924,
+          "improved_windows": 71,
+          "correct": 5638,
+          "changed": 738,
+          "fixes": 137,
+          "lost": 156,
+          "available": {"count": 5020, "delta": -0.005159709792170031, "fixes": 74, "lost": 44},
+          "absent": {"count": 11364, "delta": 0.0015065501845085035, "fixes": 63, "lost": 112},
+          "second_wins": 738
+        },
+        "merged": {
+          "nll": 3.525800265906434,
+          "delta": -0.005696581341390505,
+          "paired_se": 0.0014407566488966207,
+          "improved_windows": 80,
+          "correct": 5630,
+          "changed": 1067,
+          "fixes": 160,
+          "lost": 187,
+          "available": {"count": 5020, "delta": -0.062094124663014526, "fixes": 98, "lost": 59},
+          "absent": {"count": 11364, "delta": 0.019216800168161817, "fixes": 62, "lost": 128},
+          "second_wins": 685
+        }
+      }
+    },
+    "repeat": {
+      "rows": "ad42e64ca08557fc9f18b7a0cc8ab357f99c864d4310986ebcedf840c6b3254d",
+      "targets": 16384,
+      "correct": 5806,
+      "second": 1678,
+      "nll": 3.442404864297676,
+      "results": {
+        "wide": {
+          "nll": 3.4410671978174205,
+          "delta": -0.0013376664802553506,
+          "paired_se": 0.0015656304524712488,
+          "improved_windows": 66,
+          "correct": 5813,
+          "changed": 1217,
+          "fixes": 152,
+          "lost": 145,
+          "available": {"count": 4987, "delta": -0.06033411695397014, "fixes": 131, "lost": 63},
+          "absent": {"count": 11397, "delta": 0.024477486499688113, "fixes": 21, "lost": 82},
+          "second_wins": 848
+        },
+        "draft": {
+          "nll": 3.442620238909156,
+          "delta": 0.00021537461147991266,
+          "paired_se": 0.0003726323503061589,
+          "improved_windows": 59,
+          "correct": 5838,
+          "changed": 333,
+          "fixes": 110,
+          "lost": 78,
+          "available": {"count": 4987, "delta": 0.0046406649110062835, "fixes": 46, "lost": 32},
+          "absent": {"count": 11397, "delta": -0.001721005376564135, "fixes": 64, "lost": 46},
+          "second_wins": 333
+        },
+        "context": {
+          "nll": 3.442476420348835,
+          "delta": 7.155605115882757e-05,
+          "paired_se": 0.0004885207950595684,
+          "improved_windows": 58,
+          "correct": 5820,
+          "changed": 754,
+          "fixes": 161,
+          "lost": 147,
+          "available": {"count": 4987, "delta": -0.0043725040492544375, "fixes": 80, "lost": 49},
+          "absent": {"count": 11397, "delta": 0.0020161491652029577, "fixes": 81, "lost": 98},
+          "second_wins": 754
+        },
+        "combined": {
+          "nll": 3.4422640272102756,
+          "delta": -0.00014083708740031398,
+          "paired_se": 0.000504868808015986,
+          "improved_windows": 63,
+          "correct": 5832,
+          "changed": 857,
+          "fixes": 191,
+          "lost": 165,
+          "available": {"count": 4987, "delta": -0.004088578174018085, "fixes": 94, "lost": 57},
+          "absent": {"count": 11397, "delta": 0.0015865810751830697, "fixes": 97, "lost": 108},
+          "second_wins": 857
+        },
+        "merged": {
+          "nll": 3.4410410529399043,
+          "delta": -0.0013638113577716382,
+          "paired_se": 0.0014733318405485494,
+          "improved_windows": 63,
+          "correct": 5829,
+          "changed": 1183,
+          "fixes": 214,
+          "lost": 191,
+          "available": {"count": 4987, "delta": -0.05486071457330524, "fixes": 121, "lost": 61},
+          "absent": {"count": 11397, "delta": 0.022044897630195903, "fixes": 93, "lost": 130},
+          "second_wins": 809
+        }
+      }
+    }
+  },
+  "pair_parameters": 19359345,
+  "merged_parameters": 19360595
+}
