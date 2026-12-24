@@ -65,3 +65,18 @@ control fits one positive score multiplier within the original top
 ordering. All policies leave the total shortlist probability intact.
 Count actual passes per position and report paired standard errors
 over 128 windows in each validation slice.
+
+## Check transfer to public questions
+
+```sh
+python -m haru.value_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --source runs/candidate-lab/1337 --output runs/value-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Run again with `--replicate` for the other 640 questions. Keep all
+rules fixed. The first 512 questions and the other 640 come from
+the earlier candidate evaluation. They have no rows in common.
+Score the options using summed log probability per character.
+Compare all four efforts with dense and with the unguarded one-pass
+edit. In particular, check whether allowing a second pass at medium
+effort helps on both seeds and both question samples. The accepted
+count measures positions where the policy applied a nonzero edit.
