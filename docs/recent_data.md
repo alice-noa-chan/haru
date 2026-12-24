@@ -55,3 +55,8 @@ Use the local source manifest next to the JSONL for the original
 shard URL, revision, selection criteria and rights notes. Its
 statistics include an estimate using the old document split. The
 table above uses the actual binary files and the new host split.
+
+The [selection record](../results/corpus/june-source.json) includes
+the pinned revision, original shard hash, filter order, rejection
+counts and hashes of the eight references. For the combined sample,
+follow the [additional data instructions](extra_data.md).
