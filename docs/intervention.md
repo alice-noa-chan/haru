@@ -99,6 +99,20 @@ one token in the batch remains active. Report the mean requested depth
 and the maximum executed depth separately. A fixed route must reproduce
 the original logits at each of the five budgets.
 
+### Separate English confirmation
+
+For example run `python -m haru.gate_confirm --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --data runs/haru4-data/clean --reader runs/order-1337/mixed.pt --output runs/confirm-1337` after the context trial. Repeat for both seeds.
+
+Use rows 1152 through 1407 of the same seeded validation shuffle.
+These windows do not overlap the earlier gate test. Keep the saved
+policies fixed. Also cap accepted changes at one quarter and fit a new
+binary policy directly to the loss difference from quarter edits on
+the original English training rows. Select its cutoff by calibration
+loss. Report the standard error across 256 window means. Separate
+the number of dense errors recoverable by any of the three strengths
+from the results a live policy achieves. That upper bound uses the
+answer and cannot be used for prediction.
+
 Run `python -m haru.depth_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --review runs/sora-review-120/review.pt --output runs/depth-1337`.
 For seed 1338 use its base and the matching review from sora-review-120-b.
 
