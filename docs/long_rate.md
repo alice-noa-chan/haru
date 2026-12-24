@@ -70,3 +70,28 @@ python -m haru.rate_holdout --data clean --plan plan-1337.json --model rate-1337
 Pass a saved step-1,280 checkpoint in place of the final model for the
 intermediate comparison. Only the original seed 1337 has a retained
 checkpoint at that step. Use both seeds for the final comparison.
+
+## Results after 20,971,520 training targets
+
+Both runs reproduced the validation loss from their separate 320-step
+pilots exactly. The [checked histories](../results/long_rate/step1280.json)
+include the full training order hashes and the SHA-256 digests of the
+saved checkpoints. Negative changes favor the higher rate.
+
+| Update | Seed 1337 NLL change | Seed 1338 NLL change |
+| ---: | ---: | ---: |
+| 320 | -0.065731 | -0.066571 |
+| 640 | -0.022500 | -0.038491 |
+| 960 | -0.012347 | -0.028868 |
+| 1,280 | -0.006279 | -0.016106 |
+
+At step 1,280 the losses moved from 3.824049 to 3.817769 and from
+3.850380 to 3.834274. Only seed 1338 cleared the 0.01 threshold.
+The advantage narrowed at every measurement on both seeds.
+
+On the additional 131,072 targets, seed 1337 improved on 300 of 512
+windows. The mean change was -0.008242 with paired standard error
+0.003267. The least frequent tokens had the largest loss reduction
+at 0.022967, but 55 fewer correct top predictions. The total number
+of correct predictions fell by nine. No matching intermediate weights
+were available for the historical seed 1338.
