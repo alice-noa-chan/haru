@@ -13,3 +13,34 @@ output with the unedited output from the same weights and with a separately
 trained dense control. The first comparison measures the immediate effect
 of the edit. The second includes any change to what the backbone learned.
 The default Sora model and its checkpoints stay unchanged.
+
+## Fit both controls and reviewers
+
+Run the following command with the original filtered sample.
+
+```sh
+python -m haru.joint_trial --plan scratch --data runs/haru4-data/clean --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --output runs/joint-scratch-1337
+```
+
+Repeat for 1338, then replace scratch with continue in both arguments.
+Use four CPU threads and fresh output folders. Scratch uses the pilot
+only to verify the data and replay its shuffle. It initializes all weights
+from the seed. Continue trains every parameter from the 100M-token pilot
+and starts a fresh optimizer. The pilot file stays read-only.
+
+Skip 5,432 unused training windows reserved by earlier studies. Use the
+next 192 windows for scratch and the following 96 for continuation. Each
+update uses two 256-token rows. For each seed and plan, keep initial
+dense weights, order and optimizer settings identical across all three
+arms. Train with AdamW, betas 0.9 and 0.95, weight decay 0.01, gradient
+norm limit 1 and eight warmup steps. Peak learning rates are 0.0008 from
+scratch, 0.00005 for continuation and 0.002 for the reviewer. These short
+CPU checks use a different optimizer schedule from the long Muon pilot.
+
+Use the quarter edit from block five as the primary comparison. Use the
+final block as an equal-size alternative. Report both against dense and
+their own unedited state over the next 128 validation rows of shuffle
+671 starting at index 1664. Require a loss reduction of at least 0.01
+on both seeds before considering a change to the default. Check the same
+640 development questions on the continued models. The scratch runs
+only measure early training dynamics.
