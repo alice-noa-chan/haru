@@ -100,3 +100,20 @@ answer tokens. Tests compare batched and incremental prefix scores.
 ARC-Easy validation differs from the official test split. PIQA validation
 was also used for the earlier public evaluation. These are development
 diagnostics. Never train on these questions or publish the subset as a rank.
+
+## Association follow-up
+
+The first retrieval study failed to solve the changed wording. Test a
+second design that looks for local associations at any position in the
+visible prefix. Each source has six earlier and three later neighbors.
+All positions beyond the current query stay hidden. Features describe
+the token's surface form, frequency in training text and repeat count
+inside the prefix. A separate abstention slot can keep the draft unchanged
+up to a small residual. The total logit increase is bounded by ten.
+
+The experiment compares two and six practice forms at the same example
+count and hides the repeat features in a control arm. The original place
+tasks are now development data. Reserve three new transfer tasks using
+roles and objects, including reversed order and an intervening sentence.
+All answer tokens are selected from the visible prefix by the reader.
+It receives no list of candidates.

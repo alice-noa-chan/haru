@@ -50,7 +50,11 @@ def questions(split, count, seed=379):
 
 
 def encode_questions(tok, split, count):
-    for row in questions(split, count):
+    yield from encode_rows(tok, questions(split, count))
+
+
+def encode_rows(tok, rows):
+    for row in rows:
         prompt = tok.encode(row.prompt).ids
         options = []
         for answer in (row.answer, row.alternative):
