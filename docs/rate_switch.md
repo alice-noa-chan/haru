@@ -18,3 +18,18 @@ Repeat with seed 1338. Compare step 1,600 and step 1,920 against both
 constant-rate histories. Continue the branch if both seeds improve
 validation NLL by at least 0.01 over the better control at step 1,920.
 This measures English next-token prediction only.
+
+## Local diagnostic when no T4 is available
+
+Use the original model and optimizer states twice. Compare eight new
+updates on the same 512 rows in CPU FP32. Each update accumulates
+gradients over 16 groups of four windows. Score the first 128 validation
+windows after one, four and eight updates. The two arms use the same
+CPU implementation and omit FP16 scaling.
+
+```sh
+python -m haru.switch_check --data clean --start rate-1337/step1280.pt --output check-1337.json
+```
+
+Compare only within this experiment. It cannot replace the longer T4
+experiment or be spliced into the historical FP16 loss curves.
