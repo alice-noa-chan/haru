@@ -1,0 +1,24 @@
+{
+  "info": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1338,
+    "source": "c9ee9ca81f7788774425519799e9d82c1b1f15df56e74e044e688841f03fbdfc"
+  },
+  "trial": "07f0ac4f01431f4502b8630c76d0d371a547d317fde8c211527dc0ead2cd062d",
+  "evaluation": {
+    "first": {
+      "2": {"eligible": 16384, "selected": 10173, "routed": -0.00034114946619290265, "random": -0.00022922434206831127, "exhaustive": -0.00036022341090635734, "difference": -0.00011192512412459138, "paired_se": 6.322949437545556e-05, "changed": 141, "fixes": 15, "lost": 17},
+      "4": {"eligible": 10173, "selected": 6614, "routed": 3.2404687166476265e-05, "random": 1.1227366893177893e-05, "exhaustive": 5.525533046224496e-06, "difference": 2.117732027329836e-05, "paired_se": 4.296445952897745e-05, "changed": 104, "fixes": 8, "lost": 7},
+      "8": {"eligible": 6614, "selected": 4072, "routed": 4.900572195598585e-05, "random": 4.002785184413053e-05, "exhaustive": 7.438124532033186e-05, "difference": 8.977870111855306e-06, "paired_se": 3.2744113309323e-05, "changed": 55, "fixes": 3, "lost": 2}
+    },
+    "repeat": {
+      "2": {"eligible": 16384, "selected": 10162, "routed": -0.000383508720500636, "random": -0.0002756056353287323, "exhaustive": -0.0003959758462714902, "difference": -0.00010790308517190372, "paired_se": 5.972700836309706e-05, "changed": 103, "fixes": 9, "lost": 9},
+      "4": {"eligible": 10162, "selected": 6598, "routed": -0.00021252726874720906, "random": -0.00019907943239122158, "exhaustive": -0.00028799049842476165, "difference": -1.3447836355987465e-05, "paired_se": 4.9926996997879595e-05, "changed": 109, "fixes": 6, "lost": 9},
+      "8": {"eligible": 6598, "selected": 4101, "routed": 2.3468175109897516e-06, "random": -2.5997137383300955e-05, "exhaustive": -4.527838039702914e-05, "difference": 2.8343954894290693e-05, "paired_se": 3.485018617252591e-05, "changed": 66, "fixes": 3, "lost": 0}
+    }
+  }
+}
