@@ -1,0 +1,13 @@
+{
+  "train": {"windows": 35220, "documents": 6706, "hosts": 6207, "tokens": 9016320},
+  "valid": {"windows": 1737, "documents": 322, "hosts": 300, "tokens": 444672},
+  "skipped": {"no_new_window": 405, "duplicate_window": 1},
+  "filter_counts": {"accepted": 7433},
+  "profile": "sora",
+  "length": 256,
+  "vocab": 8192,
+  "source_sha256": "05ac5b7a3130c901b4deda4c97ffd776808855a32bbf67e37cfbf3860844da20",
+  "reference_rows": {"data-validation.parquet": 10042, "data-test.parquet": 10003, "piqa-validation.parquet": 1838, "piqa-test.parquet": 3084, "ARC-Easy-validation.parquet": 570, "ARC-Easy-test.parquet": 2376, "ARC-Challenge-validation.parquet": 299, "ARC-Challenge-test.parquet": 1172},
+  "sha256": {"train.bin": "3a480f93139cf846487452e26181b9ddad6d65f19a1ea51a58ccf12ab2d447d6", "valid.bin": "8ac628f807c0de713d46802d5e49e7f7fb2488cc0cf8bed507ff4bb57595c5e2", "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"},
+  "manifest_sha256": "cca6375f21543d9d7760050736ff9b145f1e9ac836e1a47165a467afdac966bb"
+}
