@@ -50,8 +50,20 @@ def outcomes(features, draft, edit, targets):
     return Examples(features, *(torch.stack(x, dim=1) for x in (nll, top, correct, changed)))
 
 
+def context_states(base, ids):
+    """Use the mean of a middle layer up to each query, including that position."""
+    hidden, rope = base.embed(ids)
+    middle = len(base.blocks) // 2
+    for depth, block in enumerate(base.blocks, 1):
+        hidden = block(hidden, rope)
+        if depth == middle:
+            counts = torch.arange(1, ids.size(1) + 1, device=ids.device)
+            context = F.rms_norm(hidden, (hidden.size(-1),)).cumsum(1) / counts[None, :, None]
+    return base.norm(hidden), context
+
+
 @torch.no_grad()
-def collect(base, reader, rows, english=False):
+def collect(base, reader, rows, english=False, *, with_context=False):
     results = []
     size = 4 if english else 32
     for start in range(0, len(rows), size):
@@ -68,11 +80,16 @@ def collect(base, reader, rows, english=False):
             last = torch.tensor([len(x) - 1 for x in seq])
             r = torch.arange(len(seq))
             ids = torch.nn.utils.rnn.pad_sequence([torch.tensor(x) for x in seq], batch_first=True)
-        hidden = dense_features(base, ids)
+        if with_context:
+            hidden, context = context_states(base, ids)
+        else:
+            hidden = dense_features(base, ids)
         for idx in torch.arange(len(r)).split(128):
             states = hidden[r[idx], last[idx]]
             draft = F.linear(states, base.embedding.weight)
             features, edit = reader(states, ids[r[idx]], last[idx], draft)
+            if with_context:
+                features = torch.cat((features, context[r[idx], last[idx]]), dim=1)
             results.append(outcomes(features, draft, edit, targets[idx]))
     return combine(results)
 

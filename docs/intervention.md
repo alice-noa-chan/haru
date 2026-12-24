@@ -72,3 +72,18 @@ A policy that accepts nothing is a fallback and counts as no gain.
 The primary learned policy is risk. Compare it to dense, unconditional
 review, the previous confidence cutoff and the other learned policies.
 No benchmark items are used to fit the gates or choose cutoffs.
+
+## Earlier context and matched decisions
+
+Run `python -m haru.context_trial` with the same base, reader and data
+as the cache command and a fresh `--output runs/context-1337`. Repeat
+for the other base. Use two gate seeds for all four variants.
+
+Keep the risk objective fixed. Compare the final state against the final
+state plus the mean normalized state of block five over the causal prefix.
+Independently replace the 640 place prompts with 320 matched pairs.
+Only the intervening event changes within a pair. Keep the arithmetic
+rows. All four arms use the same matched calibration set. The original
+evaluation sets motivated this follow-up. Three more forms use unseen
+names, places and event wording. They test keeping a location, going
+to the other location and ignoring an unrelated phone call.
