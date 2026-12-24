@@ -1,5 +1,8 @@
 # Learning when to accept a review
 
+See the [measured results](intervention_results.md) for accuracy,
+latency and the replication on a separate set of questions.
+
 The earlier [copying checks](pilot_results.md#when-copying-gives-the-wrong-answer)
 found two ways to lose a correct answer. An unrelated word can appear twice,
 or a question can require an answer absent from the prompt. This study trains

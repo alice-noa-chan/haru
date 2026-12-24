@@ -128,3 +128,51 @@ and do not estimate GPU throughput or cached generation speed.
 
 The depth selector did not consistently save time at the same cap.
 A low average requested depth can hide expensive full-window execution.
+
+## Letting the reviewer suggest any token
+
+We trained two rank-64 projections for 128 updates each on a separate
+24,576 English targets per base. Both used the shared vocabulary of
+8,192 tokens. Each adds 49,152 parameters. One reviewer plus one
+12,993-parameter gate brings the model to 19,420,673 parameters.
+
+The next 24,576 validation targets gave the following results in
+`vocab.json`. Counts show how many more or fewer top predictions were
+correct compared with dense on these same windows.
+
+| Change | 1337 NLL change | 1338 NLL change | Net correct, 1337 / 1338 |
+| --- | ---: | ---: | ---: |
+| Block five, quarter | -0.000236 | -0.000127 | -3 / +4 |
+| Block five, full | +0.000704 | +0.000887 | -19 / +21 |
+| Final block, quarter | -0.000510 | -0.000646 | 0 / +12 |
+| Final block, learned quarter | -0.000507 | -0.000646 | +2 / +12 |
+| Final block, full | +0.000905 | +0.000602 | -22 / -12 |
+
+With hindsight, the final block could recover 142 and 157 dense errors
+at some strength, compared with 67 and 62 for copying. Of those final
+block recoveries, 95 and 93 involved answers absent from the prefix.
+Copying recovered zero such answers. The new reader expanded the set of
+possible fixes. The learned quarter gate accepted 22,652 and 24,576 edits,
+giving nearly the same loss as applying every quarter edit.
+
+### Replication with unchanged weights
+
+The fixed block-five quarter edit gained one HellaSwag answer on each
+base in the first 640 questions. We selected this path before drawing
+128 more questions per task. The 512 new rows exclude every row in
+the first comparison. The two bases still share the same questions.
+See `vocab_public.json` and `replication.json` for results by task.
+
+| Path | First 640, 1337 / 1338 | Separate 512, 1337 / 1338 |
+| --- | ---: | ---: |
+| Dense | 221 / 229 | 167 / 167 |
+| Block five, quarter | 222 / 230 | 169 / 165 |
+| Block five, learned quarter | 222 / 230 | 167 / 165 |
+| Final block, quarter | 222 / 228 | 168 / 165 |
+| Weak copy, either gate seed | 221 / 230 | 167 / 167 |
+
+On the separate sample the selected path fixed two answers and lost none
+on 1337. On 1338 it fixed one and lost three. The improvement did not
+repeat across both bases. These small trials support keeping review
+optional. They leave open how a jointly trained reviewer would behave
+with more training data.

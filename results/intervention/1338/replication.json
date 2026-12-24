@@ -1,0 +1,92 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "base_seed": 1338,
+  "artifacts": {"copy": "8822413daf78a5192fc88a7706353d69cbc61e9c9732588c97b61ae0841ac60e", "weak_233": "86520fe39bf9a022a63be7a179381931fefb3ba0c678bda7bed227ead061d6d7", "weak_997": "809466e69acbf77c48fe312bcf6ca7928ad5249940ed2e534a92ad8b45b96dbd", "middle": "7f5045c425b6a5d81a8a01719248c30058494821474d3690a733b805ce41726c", "last": "701ab17cd00c4fed83cbbba55767b97df117697cff6c5edd025c72f979b2c148"},
+  "selection_seed": 4141,
+  "tasks": {
+    "ARC-Easy": {
+      "items": 128,
+      "answer_tokens": 2620,
+      "results": {
+        "dense": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "copy_quarter": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 2620},
+        "copy_full": {"correct": 38, "changed": 4, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "copy_gated_233": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 941},
+        "copy_gated_997": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 929},
+        "middle_quarter": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "middle_full": {"correct": 38, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "middle_gated_1": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2513},
+        "middle_gated_3": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 1244},
+        "last_quarter": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "last_full": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "last_gated_1": {"correct": 38, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 2620},
+        "last_gated_3": {"correct": 39, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 1495}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 128,
+      "answer_tokens": 7617,
+      "results": {
+        "dense": {"correct": 66, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "copy_quarter": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "copy_full": {"correct": 66, "changed": 4, "fixes": 2, "regressions": 2, "accepted": 7617},
+        "copy_gated_233": {"correct": 67, "changed": 1, "fixes": 1, "regressions": 0, "accepted": 2848},
+        "copy_gated_997": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 2619},
+        "middle_quarter": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "middle_full": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "middle_gated_1": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7058},
+        "middle_gated_3": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 3280},
+        "last_quarter": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "last_full": {"correct": 64, "changed": 4, "fixes": 1, "regressions": 3, "accepted": 7617},
+        "last_gated_1": {"correct": 66, "changed": 2, "fixes": 1, "regressions": 1, "accepted": 7617},
+        "last_gated_3": {"correct": 64, "changed": 2, "fixes": 0, "regressions": 2, "accepted": 4333}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 128,
+      "answer_tokens": 3468,
+      "results": {
+        "dense": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "copy_quarter": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "copy_full": {"correct": 26, "changed": 3, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "copy_gated_233": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 1151},
+        "copy_gated_997": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 1185},
+        "middle_quarter": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "middle_full": {"correct": 25, "changed": 1, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "middle_gated_1": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3357},
+        "middle_gated_3": {"correct": 24, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 1680},
+        "last_quarter": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "last_full": {"correct": 26, "changed": 5, "fixes": 1, "regressions": 0, "accepted": 3468},
+        "last_gated_1": {"correct": 25, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 3468},
+        "last_gated_3": {"correct": 25, "changed": 1, "fixes": 0, "regressions": 0, "accepted": 2000}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 128,
+      "answer_tokens": 18307,
+      "results": {
+        "dense": {"correct": 37, "changed": 0, "fixes": 0, "regressions": 0, "accepted": 0},
+        "copy_quarter": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "copy_full": {"correct": 36, "changed": 4, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "copy_gated_233": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 7386},
+        "copy_gated_997": {"correct": 37, "changed": 1, "fixes": 0, "regressions": 0, "accepted": 7502},
+        "middle_quarter": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "middle_full": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "middle_gated_1": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 16951},
+        "middle_gated_3": {"correct": 36, "changed": 1, "fixes": 0, "regressions": 1, "accepted": 9085},
+        "last_quarter": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "last_full": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "last_gated_1": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 18307},
+        "last_gated_3": {"correct": 36, "changed": 2, "fixes": 0, "regressions": 1, "accepted": 9013}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}

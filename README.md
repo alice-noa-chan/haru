@@ -12,6 +12,8 @@ five effort levels. The [two-seed check](V4.md#optional-review-on-a-frozen-dense
 found no gain on paired questions. The default remains dense.
 See the [pretraining experiments](docs/pilot_results.md) for data mix,
 retrieval, word order, negative controls and optional story batching.
+The [review experiments](docs/intervention_results.md) measure when
+to accept a suggestion, how many passes to run and which layer to use.
 
 <p align="center">
   <img src="assets/haru.png" alt="Haru character" width="420">
