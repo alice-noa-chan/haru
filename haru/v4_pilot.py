@@ -87,6 +87,9 @@ def run(args, config=None):
         verify_profile_data(product, meta, hashes)
         config = product.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
+    pad = meta.get("pad_id", -100)
+    if "pad_id" in meta and (args.profile != "haru" or pad != 0):
+        raise ValueError("Padded story samples require --profile haru and pad ID 0")
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
         raise ValueError("Review supervision requires Hunsu and a positive interval")
     train = read_rows(args.data, meta, "train")
@@ -158,6 +161,7 @@ def run(args, config=None):
     )
     if product:
         identity["product"] = product.identity()
+        identity["pad_id"] = pad
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
     if args.resume:
@@ -180,16 +184,19 @@ def run(args, config=None):
             if supervise:
                 return review_loss(*model(batch[:, :-1], compare=True), batch[:, 1:])
             scores = model(batch[:, :-1], bypass=bypass)
-            return F.cross_entropy(scores.flatten(0, 1), batch[:, 1:].reshape(-1))
+            return F.cross_entropy(scores.flatten(0, 1), batch[:, 1:].reshape(-1), ignore_index=pad)
 
     @torch.no_grad()
     def evaluate(bypass=False):
         sample = valid[: args.eval_rows]
         total = 0.0
+        weight = 0
         for start in range(0, len(sample), args.batch):
             rows = sample[start : start + args.batch]
-            total += float(loss(rows, bypass)) * len(rows)
-        return total / len(sample)
+            count = int(np.count_nonzero(rows[:, 1:] != pad)) if pad != -100 else len(rows)
+            total += float(loss(rows, bypass)) * count
+            weight += count
+        return total / weight
 
     def clock():
         if cuda:
@@ -252,6 +259,9 @@ def run(args, config=None):
     if not all(math.isfinite(x) for x in (initial, final, bypass)):
         raise RuntimeError("Non-finite validation loss. No final checkpoint saved.")
     tokens = args.batch * args.updates * meta["length"]
+    if pad != -100:
+        chosen = order[: args.batch * args.updates]
+        tokens = sum(int(np.count_nonzero(train[chosen[i : i + 4096], 1:] != pad)) for i in range(0, len(chosen), 4096))
     report = dict(
         config=asdict(cfg),
         parameters=sum(p.numel() for p in model.parameters()),

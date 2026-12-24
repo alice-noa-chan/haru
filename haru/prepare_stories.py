@@ -10,7 +10,7 @@ import numpy as np
 
 from haru.profiles import load_profile
 from haru.runtime import atomic_json
-from haru.v4_data import fit, windows
+from haru.v4_data import fit
 
 
 def stories(path, limit, seen):
@@ -23,7 +23,16 @@ def stories(path, limit, seen):
                 yield text
 
 
-def prepare(source, output, train_docs=8000, valid_docs=1000, length=256):
+def story_rows(tokens, length, eos, pad):
+    if length < 1 or pad == eos or pad in tokens:
+        raise ValueError("Use a positive length and reserve the pad token for padding")
+    ids = [*tokens, eos]
+    for start in range(0, len(tokens), length):
+        row = ids[start : start + length + 1]
+        yield row + [pad] * (length + 1 - len(row))
+
+
+def prepare(source, output, train_docs=8000, valid_docs=1000, length=128):
     profile = load_profile("haru")
     if min(train_docs, valid_docs, length) < 1 or length > profile.config.context:
         raise ValueError("Check sample size and context length")
@@ -35,16 +44,22 @@ def prepare(source, output, train_docs=8000, valid_docs=1000, length=256):
     tokenizer = fit(train, profile.config.vocab)
     output.mkdir(parents=True, exist_ok=False)
     tokenizer.save(str(output / "tokenizer.json"))
-    meta = dict(profile=profile.key, length=length, vocab=profile.config.vocab, sha256={})
+    pad = tokenizer.token_to_id("<pad>")
+    eos = tokenizer.token_to_id("<eos>")
+    meta = dict(profile=profile.key, length=length, vocab=profile.config.vocab, pad_id=pad, sha256={})
     for split, documents in (("train", train), ("valid", valid)):
-        count = 0
+        count = targets = 0
         with (output / f"{split}.bin").open("wb") as stream:
-            for row in windows(tokenizer, documents, length):
-                stream.write(np.asarray(row, dtype="<u2").tobytes())
-                count += 1
+            for start in range(0, len(documents), 256):
+                for item in tokenizer.encode_batch(documents[start : start + 256]):
+                    tokens = item.ids
+                    targets += len(tokens)
+                    for row in story_rows(tokens, length, eos, pad):
+                        stream.write(np.asarray(row, dtype="<u2").tobytes())
+                        count += 1
         if not count:
             raise ValueError("No full windows. Increase the sample size or lower the window length.")
-        meta[split] = dict(documents=len(documents), windows=count, tokens=count * length)
+        meta[split] = dict(documents=len(documents), windows=count, tokens=targets)
     for name in ["tokenizer.json", "train.bin", "valid.bin"]:
         with (output / name).open("rb") as f:
             meta["sha256"][name] = hashlib.file_digest(f, "sha256").hexdigest()
@@ -58,7 +73,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--train-docs", type=int, default=8000)
     p.add_argument("--valid-docs", type=int, default=1000)
-    p.add_argument("--length", type=int, default=256)
+    p.add_argument("--length", type=int, default=128)
     print(prepare(**vars(p.parse_args())))
 
 
