@@ -83,3 +83,16 @@ runs. The English and public comparisons use xhigh. The heads trained
 with windows of 128 predictions. Longer searches can overemphasize
 repeated words. Generation computes similarities for the last query
 only. The reviewer cannot be combined with the other review flags.
+
+## Check greedy repetition
+
+```sh
+python -m haru.context_generation --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/context-lab/1337
+```
+
+Take the first 32 uninterrupted 48-token prefixes after row 4607 in
+the same validation shuffle. Generate up to 32 tokens greedily, stopping
+at the first end marker. Within each continuation count four-token
+sequences after their first appearance. Count overlapping matches.
+Compare the both head at xhigh with the original model. This small
+check can expose repetition, but cannot establish writing quality.
