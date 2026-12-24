@@ -97,3 +97,39 @@ Prompt-only review retained a loss benefit on both seeds. It reduced
 both fixes and regressions. These figures measure next-token prediction
 when given the real preceding text. The greedy repetition test above
 uses the model's own continuation.
+
+## Public validation questions
+
+We used the same local English validation samples as the
+[previous review trials](intervention_results.md). Each sample covers
+ARC Easy, ARC Challenge, PIQA and HellaSwag. The two samples have
+no questions in common. Both seeds see the same questions. We checked
+the file hashes, answer token counts and dense scores against the
+earlier reports. The first experiment allowed suggestions from earlier
+answer tokens. The follow-up used only words from the question.
+
+| Head and suggestion source | First 640 correct | Separate 512 correct | Total out of 1,152 |
+| --- | ---: | ---: | ---: |
+| Dense | 221 / 229 | 167 / 167 | 388 / 396 |
+| Both, entire prefix | 222 / 231 | 166 / 165 | 388 / 396 |
+| Both, prompt only | 221 / 233 | 168 / 166 | 389 / 399 |
+| Lexical, prompt only | 223 / 231 | 169 / 166 | 392 / 397 |
+| Middle, prompt only | 224 / 232 | 169 / 165 | 393 / 397 |
+| Last, prompt only | 220 / 233 | 168 / 166 | 388 / 399 |
+| States, prompt only | 222 / 231 | 168 / 164 | 390 / 395 |
+| Both at quarter strength, prompt only | 222 / 231 | 167 / 167 | 389 / 398 |
+
+The primary unrestricted head lost its initial gain on the separate
+sample. Prompt-only review with both blocks fixed 7 / 14 and lost
+6 / 11 answers across both samples. Its net changes on the separate
+sample were +1 / -1. The small pooled gains are exploratory. We reused
+these samples across multiple experiments and tested several variants.
+
+See unrestricted reports for [1337](../results/context/questions-1337.json)
+and [1338](../results/context/questions-1338.json) and prompt-only reports
+for [1337](../results/context/prompt-questions-1337.json) and
+[1338](../results/context/prompt-questions-1338.json).
+
+Keep dense decoding as the default. The context head helps predict
+repeated words in ordinary text, but it still increases repetition
+during generation. These samples give no leaderboard rank.
