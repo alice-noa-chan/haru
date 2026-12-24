@@ -81,3 +81,17 @@ change to the dense top prediction as an override. Each reader scores
 all efforts using the same frozen weights and intermediate states.
 The main transfer test uses six and eight links with new names, then
 checks whether the result survives the wording changes.
+
+## Wording follow-up
+
+The first route model followed long paths with familiar wording but
+rarely recognized "takes you to". Repeat the route objective using
+`--route --varied` in a new folder. A separate random stream changes
+only phrasing. The node IDs, edge order, endpoints and English negative
+examples stay fixed. Pass this third reader to the evaluation command
+with `--varied varied-1337/reader.pt`.
+
+The fresh split uses a new graph seed, the relation "has a road to"
+and a question beginning with "Our route starts at". No version trains
+on either exact phrase. Check the six- and eight-link results separately.
+The earlier wording tests are now development checks.

@@ -54,6 +54,7 @@ def train(args):
     rows = read_rows(args.data, meta, "train")
     order = unused_rows(identity, len(rows), args.updates * 8)
     chains = Chains(Tokenizer.from_file(str(tokenizer)))
+    wording = random.Random(args.seed + 1000) if args.varied else None
     model = LinkDecoder(base)
     reader = model.reader
     optimizer = torch.optim.AdamW(reader.parameters(), lr=0.003)
@@ -61,7 +62,7 @@ def train(args):
     for step, indices in enumerate(order.reshape(-1, 8), 1):
         examples = []
         for _ in range(12):
-            examples.extend(chains.pair(rng, rng.randint(1, 4), "train"))
+            examples.extend(chains.pair(rng, rng.randint(1, 4), "train", wording=wording))
         examples.extend(Example(row[:64].tolist(), [], 0, []) for row in rows[indices])
         optimizer.zero_grad(set_to_none=True)
         value = loss(reader, examples, args.route)
@@ -75,6 +76,7 @@ def train(args):
         seed=args.seed,
         updates=args.updates,
         route=args.route,
+        varied=args.varied,
         order=checksum(order),
         parameters=sum(p.numel() for p in model.parameters()),
         history=history,
@@ -92,4 +94,5 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=910)
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--route", action="store_true")
+    p.add_argument("--varied", action="store_true")
     train(p.parse_args())

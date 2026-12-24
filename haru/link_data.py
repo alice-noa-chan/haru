@@ -18,6 +18,14 @@ QUESTIONS = (
     (" Begin at", ". The destination is"),
 )
 HOPS = (1, 2, 3, 4, 6, 8)
+MORE_RELATIONS = (" sends you to", " brings you to", " goes directly to", " is linked to", " has a path to")
+MORE_QUESTIONS = (
+    (" Go from", ". The final city is"),
+    (" Start from", ". The last place is"),
+    (" We begin at", ". The final answer is"),
+    (" Starting at", ", the last stop is"),
+)
+FRESH = (" Our route starts at", ". The final point is")
 
 
 class Example(NamedTuple):
@@ -49,14 +57,20 @@ class Chains:
                 " takes you to",
                 " Travel from",
                 ". The final location is",
+                " has a road to",
+                *FRESH,
+                *MORE_RELATIONS,
+                *[x for pair in MORE_QUESTIONS for x in pair],
                 *RELATIONS,
                 *[x for pair in QUESTIONS for x in pair],
             )
         }
 
-    def pair(self, rng, hops, split):
-        if split not in ("train", "held", "verb", "question", "both", "broken") or hops not in HOPS:
+    def pair(self, rng, hops, split, *, wording=None):
+        if split not in ("train", "held", "verb", "question", "both", "broken", "fresh") or hops not in HOPS:
             raise ValueError("Unknown chain split or length")
+        if wording is not None and split != "train":
+            raise ValueError("Only training examples can vary their wording")
         nodes = rng.sample(self.train if split == "train" else self.test, 2 * (hops + 1))
         a, b = nodes[: hops + 1], nodes[hops + 1 :]
         relations = (" takes you to",) if split in ("verb", "both") else RELATIONS
@@ -65,6 +79,13 @@ class Chains:
         )
         edges = [(path[i], rng.choice(relations), path[i + 1]) for path in (a, b) for i in range(hops)]
         rng.shuffle(edges)
+        if wording is not None:
+            # Keep the graph and the order of every edge identical to the first trial.
+            question = wording.choice((*QUESTIONS, *MORE_QUESTIONS))
+            edges = [(src, wording.choice((*RELATIONS, *MORE_RELATIONS)), dst) for src, _, dst in edges]
+        if split == "fresh":
+            question = FRESH
+            edges = [(src, " has a road to", dst) for src, _, dst in edges]
         for swap in (False, True):
             ids = list(self.words["Routes:"])
             labels = []
@@ -83,7 +104,7 @@ class Chains:
             yield Example(ids, labels, len(ids) - 1 - start, path)
 
     def cases(self, hops, split, count):
-        rng = random.Random(513 + hops)
+        rng = random.Random((1731 if split == "fresh" else 513) + hops)
         return [x for _ in range(count) for x in self.pair(rng, hops, split)]
 
 

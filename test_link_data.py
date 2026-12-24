@@ -18,6 +18,22 @@ class Tokens:
 
 
 class ChainTests(unittest.TestCase):
+    def test_new_wording_preserves_graph(self):
+        c = Chains(Tokens())
+        c.train = c.test
+        left, right = random.Random(8), random.Random(8)
+        for hops in (1, 3, 4):
+            original = c.pair(left, hops, "train")
+            varied = c.pair(right, hops, "train", wording=random.Random(49))
+            for a, b in zip(original, varied, strict=True):
+                self.assertEqual(a.path, b.path)
+                self.assertEqual(
+                    [(a.ids[j - k], a.ids[j]) for j, k in a.edges], [(b.ids[j - k], b.ids[j]) for j, k in b.edges]
+                )
+        self.assertEqual(left.getstate(), right.getstate())
+        with self.assertRaises(ValueError):
+            list(c.pair(left, 1, "fresh", wording=right))
+
     def test_questions_and_multisets_match(self):
         c = Chains(Tokens())
         for n in HOPS:

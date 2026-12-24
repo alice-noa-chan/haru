@@ -68,10 +68,12 @@ def run(args):
         raise ValueError("Use a new output file and positive pair count")
     base, _, binding = load_base(load_profile("sora"), args.base, args.tokenizer)
     paths = dict(local=args.local, route=args.route)
+    if args.varied:
+        paths["varied"] = args.varied
     readers = {k: load_reader(base, binding, path).reader for k, path in paths.items()}
     chains = Chains(Tokenizer.from_file(str(args.tokenizer)))
     result = {}
-    for split in ("held", "verb", "question", "both", "broken"):
+    for split in ("held", "verb", "question", "both", "broken", "fresh"):
         result[split] = {}
         for n in HOPS:
             examples = chains.cases(n, split, args.pairs)
@@ -88,4 +90,5 @@ if __name__ == "__main__":
     for key in ("base", "tokenizer", "local", "route", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--pairs", type=int, default=32)
+    p.add_argument("--varied", type=Path)
     run(p.parse_args())
