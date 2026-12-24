@@ -6,6 +6,7 @@ from dataclasses import asdict
 
 import torch
 
+from haru.architecture.links import LinkDecoder
 from haru.architecture.reasoning import ReasoningDecoder
 from haru.profiles import SORA_PILOT, verify_profile_data
 from haru.v4_pilot import verify_sample
@@ -50,6 +51,15 @@ def load_sample(profile, root, identity):
     ):
         raise ValueError("Use the same sample and padding as the dense pilot")
     return meta
+
+
+def load_reader(base, binding, path):
+    state = torch.load(path, weights_only=True, map_location="cpu")
+    if state["binding"] != binding:
+        raise ValueError("Use the exact pilot and tokenizer for this reader")
+    model = LinkDecoder(base)
+    model.reader.load_state_dict(state["reader"])
+    return model.eval()
 
 
 def load_review(base, binding, path):

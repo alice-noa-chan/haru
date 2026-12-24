@@ -9,7 +9,7 @@ from tokenizers import Tokenizer
 
 from haru.architecture.reasoning import EFFORTS, PATHS
 from haru.profiles import PILOTS, load_profile
-from haru.reasoning_io import load_base, load_review
+from haru.reasoning_io import load_base, load_reader, load_review
 
 
 def generation_precision(device):
@@ -48,6 +48,10 @@ def add_review_options(parser):
 
 
 def review_options(parser, args):
+    if getattr(args, "links", None):
+        if args.profile != "sora" or args.review or args.adaptive or args.path != "hybrid":
+            parser.error("Use --links with Sora and only an effort setting")
+        return dict(effort=args.effort)
     if args.effort != "none" and not args.review:
         parser.error("Positive effort requires trained --review weights")
     if args.adaptive and args.effort == "none":
@@ -63,6 +67,7 @@ def main():
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
     add_review_options(parser)
+    parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
@@ -73,6 +78,8 @@ def main():
     model = base
     if args.review:
         model = load_review(base, binding, args.review)
+    if args.links:
+        model = load_reader(base, binding, args.links)
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")

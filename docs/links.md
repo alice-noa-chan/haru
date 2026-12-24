@@ -95,3 +95,17 @@ The fresh split uses a new graph seed, the relation "has a road to"
 and a question beginning with "Our route starts at". No version trains
 on either exact phrase. Check the six- and eight-link results separately.
 The earlier wording tests are now development checks.
+
+## Generate one answer
+
+Use a link reader only with the Sora checkpoint and tokenizer it was
+trained with. Ask for one new token. Use `--effort none` to see the
+dense prediction on the same prompt.
+
+```sh
+python -m haru.inference --profile sora --base eleven-muon-1337/model.pt --tokenizer clean/tokenizer.json --links route-1337/reader.pt --effort medium --max-new-tokens 1 --prompt "Routes: red leads to blue. blue leads to gold. Start at red. The last stop is"
+```
+
+The link reader is independent of the earlier `--review` weights and
+does not use the loop, hybrid or adaptive settings. It operates only
+on the visible prefix at generation time.

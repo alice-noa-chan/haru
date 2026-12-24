@@ -7,7 +7,8 @@ import torch
 from haru.architecture import Decoder
 from haru.architecture.links import LinkDecoder
 from haru.link_data import Example, batch
-from haru.link_eval import evaluate, load_reader, metrics
+from haru.link_eval import evaluate, metrics
+from haru.reasoning_io import load_reader
 from test_reasoning import small_config
 
 

@@ -6,21 +6,12 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
-from haru.architecture.links import LinkDecoder, combine, follow
+from haru.architecture.links import combine, follow
 from haru.architecture.reasoning import EFFORTS
 from haru.link_data import HOPS, Chains, batch
 from haru.profiles import load_profile
-from haru.reasoning_io import digest, load_base
+from haru.reasoning_io import digest, load_base, load_reader
 from haru.runtime import atomic_json
-
-
-def load_reader(base, binding, path):
-    state = torch.load(path, weights_only=True, map_location="cpu")
-    if state["binding"] != binding:
-        raise ValueError("Use the exact pilot and tokenizer for this reader")
-    model = LinkDecoder(base)
-    model.reader.load_state_dict(state["reader"])
-    return model.eval()
 
 
 def metrics(pred, gold, draft):
