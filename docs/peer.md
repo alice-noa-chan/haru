@@ -75,3 +75,21 @@ Use none for original dense generation. Low, medium, high and xhigh
 run one, two, four and eight peer passes. The CLI uses the keep-or-accept
 gate. Contrast is an evaluation control. The peer cannot run with
 another optional reviewer.
+
+## Evaluate real English predictions
+
+```sh
+python -m haru.peer_measure --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/peer-lab/1337
+```
+
+Shuffle validation rows with NumPy seed 671. Take rows 6000 through
+6127 and score 128 targets per row. Mark a target as absent if its
+token ID never occurs in the visible prefix, including the first word.
+This is a tokenizer-level test. New subword tokens can appear within
+a familiar word. All methods use the same draft and target positions.
+
+The once rows use the single-pass training control. Peer rows use the
+recurrent head alone. Mix rows always move the draft one quarter toward
+the peer. Gate rows can also keep the draft. Signed rows can additionally
+move away. The number after each name gives the pass count. Report
+the paired standard error over windows.
