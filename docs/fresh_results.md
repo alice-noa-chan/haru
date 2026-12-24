@@ -92,3 +92,28 @@ validation panels isolate training variation but cannot serve
 as independent confirmation on unseen validation data. See
 [1337](../results/fresh/repeat-1337.json) and
 [1338](../results/fresh/repeat-1338.json).
+
+## Exposure to exact phrases
+
+We checked the short training draws for
+[1337](../results/fresh/overlap-1337.json) and
+[1338](../results/fresh/overlap-1338.json) against all three panels.
+The two counts per source are matching span positions and affected
+validation windows. There were at most five matching eight-token
+positions per run and no matching 13-token spans. We checked those
+counts a second time with the [window scanner](../haru/window_overlap.py).
+
+The [100M-token exposure check](../results/fresh/pilot-overlap.json)
+found shared phrases in the earlier training data. The numbers below
+count affected validation windows out of 64 per source for seeds
+1337 and 1338. Each window counts once per width.
+
+| Width | Pilot | Education | June |
+| --- | ---: | ---: | ---: |
+| 8 tokens | 43 / 43 | 50 / 51 | 51 / 51 |
+| 13 tokens | 10 / 10 | 10 / 9 | 6 / 6 |
+| 32 tokens | 0 / 0 | 1 / 1 | 0 / 0 |
+
+A shared phrase can be ordinary language. These matches alone do
+not establish memorization. The test misses paraphrases and
+matches that cross a window boundary.

@@ -1,0 +1,42 @@
+{
+  "train_windows": 390656,
+  "rows": {"pilot": "6b66a1696f220beeded2c8b8028217cf8ee77ba3736d6575986062583df1ce2a", "education": "678e4f0d4ce250274ea7500b2c0d2102cccf3b0feccdb0f871907dbbd975eeac", "june": "a20894c4f49ce9150c9494c4633439d9aa68eaba97e1b45c8c1e325d34cc2122"},
+  "widths": {
+    "13": {
+      "1337": {
+        "pilot": {"positions": 54, "windows": 10, "total": 15680},
+        "education": {"positions": 73, "windows": 10, "total": 15680},
+        "june": {"positions": 13, "windows": 6, "total": 15680}
+      },
+      "1338": {
+        "pilot": {"positions": 54, "windows": 10, "total": 15680},
+        "education": {"positions": 70, "windows": 9, "total": 15680},
+        "june": {"positions": 13, "windows": 6, "total": 15680}
+      }
+    },
+    "32": {
+      "1337": {
+        "pilot": {"positions": 0, "windows": 0, "total": 14464},
+        "education": {"positions": 1, "windows": 1, "total": 14464},
+        "june": {"positions": 0, "windows": 0, "total": 14464}
+      },
+      "1338": {
+        "pilot": {"positions": 0, "windows": 0, "total": 14464},
+        "education": {"positions": 1, "windows": 1, "total": 14464},
+        "june": {"positions": 0, "windows": 0, "total": 14464}
+      }
+    },
+    "8": {
+      "1337": {
+        "pilot": {"positions": 504, "windows": 43, "total": 16000},
+        "education": {"positions": 527, "windows": 50, "total": 16000},
+        "june": {"positions": 244, "windows": 51, "total": 16000}
+      },
+      "1338": {
+        "pilot": {"positions": 498, "windows": 43, "total": 16000},
+        "education": {"positions": 523, "windows": 51, "total": 16000},
+        "june": {"positions": 241, "windows": 51, "total": 16000}
+      }
+    }
+  }
+}

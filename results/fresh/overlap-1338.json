@@ -1,0 +1,39 @@
+{
+  "seed": 1338,
+  "draws": {
+    "first": {
+      "dense": {
+        "schedule": "03b20e7c0d921ca8bc780945eb5dfe3d37900ceecccb04a686f176ea137c1565",
+        "8": {"pilot": [0, 0], "education": [4, 1], "june": [0, 0]},
+        "13": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "32": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]}
+      },
+      "half": {
+        "schedule": "dabf6cbacb88ec837cda81310c180ee9f1c5e16d638824df48704c4f5f403a07",
+        "8": {"pilot": [0, 0], "education": [1, 1], "june": [0, 0]},
+        "13": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "32": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]}
+      },
+      "fresh": {
+        "schedule": "5cacb808394c4a7d31a3b97ab283a9192caf0738b9dac143c25ad740ac0df11e",
+        "8": {"pilot": [0, 0], "education": [1, 1], "june": [0, 0]},
+        "13": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "32": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]}
+      }
+    },
+    "repeat": {
+      "dense": {
+        "schedule": "4069181160461ad014dca58eb73004134649def40f57101ae3637bb156496f9b",
+        "8": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "13": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "32": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]}
+      },
+      "half": {
+        "schedule": "a5f8a9a70d8d29d106472ee508266aded2f0ca6275652d55d9e50f5be133fe72",
+        "8": {"pilot": [0, 0], "education": [0, 0], "june": [1, 1]},
+        "13": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]},
+        "32": {"pilot": [0, 0], "education": [0, 0], "june": [0, 0]}
+      }
+    }
+  }
+}
