@@ -89,3 +89,30 @@ We compared the original decoder and the two-pass decision on the same
 decision changed 1 / 3 continuations. Both methods repeated 6 / 0
 four-token sequences out of 208 per seed. This small diagnostic covers
 the accept-or-keep path only. It cannot measure long-form quality.
+
+## Fixed blend on the other 640 questions
+
+After seeing the 512-question screen we kept the recurrent checkpoint,
+two passes and 25% blend fixed. We verified that all four tasks used
+disjoint validation indices across samples. Both samples had already
+been used in other Sora experiments. See the [1337](../results/peer/replication-1337.json)
+and [1338](../results/peer/replication-1338.json) comparisons.
+
+| Sample | Dense correct | Fixed blend correct | Net correct |
+| --- | ---: | ---: | ---: |
+| First 512 | 167 / 167 | 170 / 172 | +3 / +5 |
+| Other 640 | 221 / 229 | 220 / 228 | -1 / -1 |
+| Combined 1,152 | 388 / 396 | 390 / 400 | +2 / +4 |
+
+The fixed blend corrected 8 / 7 answers and lost 9 / 8 on the second
+sample. The first gain did not repeat. Combining the samples includes
+the questions that influenced selection. The small pooled increase
+cannot establish a leaderboard improvement.
+
+## Decision
+
+Keep the dense model as the default. The peer can recover some tokens
+missing from the prefix. Its own predictions are weaker than dense,
+and the gate cannot consistently tell which disagreements to trust.
+Extra passes after the second did not address those problems.
+No full training run or leaderboard submission was made.
