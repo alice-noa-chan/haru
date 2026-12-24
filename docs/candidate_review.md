@@ -68,3 +68,17 @@ Record changes, fixes and regressions against the same frozen dense
 predictions. The gate count tells how many positions allow an edit,
 including cases where the correct token was outside the top 16.
 This is an exploratory local sample and cannot establish a rank.
+
+## Check free generation
+
+```sh
+python -m haru.candidate_generation --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/candidate-lab/1337
+```
+
+Reuse the peer study's 16 English prefixes of 48 tokens. Let each
+model choose its own next 16 tokens greedily. Suppress padding and
+stop counting at the first end marker. Compare the guarded draft
+control, the guarded combined head and the same head without the
+guard. Count repeated four-token phrases within each continuation.
+A lower count can also come from ending earlier, so check the
+number of generated tokens and available phrases together.

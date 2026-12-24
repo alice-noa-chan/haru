@@ -24,7 +24,9 @@ def continuations(model, ids, effort, pad, eos, steps, *, prompt_only=False):
     start = ids.size(1)
     for step in range(steps):
         options = {"generated": step} if prompt_only else {}
-        logits = model(ids, positions=(slice(None), -1), effort=effort, **options)
+        if effort is not None:
+            options["effort"] = effort
+        logits = model(ids, positions=(slice(None), -1), **options)
         logits[:, pad] = -torch.inf
         ids = torch.cat((ids, logits.argmax(-1, keepdim=True)), 1)
     rows = ids[:, start:].tolist()
