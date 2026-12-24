@@ -93,3 +93,17 @@ recurrent head alone. Mix rows always move the draft one quarter toward
 the peer. Gate rows can also keep the draft. Signed rows can additionally
 move away. The number after each name gives the pass count. Report
 the paired standard error over windows.
+
+## Recheck the separate public sample
+
+```sh
+python -m haru.peer_public --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --output runs/peer-lab/1337 --exclude runs/haru4-data/exclude
+```
+
+Use the same separate 512 validation questions as the
+[context review experiment](context_results.md). There are 128 questions
+from each of ARC Easy, PIQA, ARC Challenge and HellaSwag. Compare
+one and two passes with the frozen control and the original pilot.
+Divide each option's summed log probability by its character count.
+The accepted count records how many answer tokens used a nonzero
+peer contribution. This is a local comparison on a reused sample.
