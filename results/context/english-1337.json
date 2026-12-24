@@ -1,0 +1,172 @@
+{
+  "fit": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "base_seed": 1337,
+    "initialization": 647,
+    "parameters": 19358817,
+    "targets": 131072,
+    "order": "390f73f4ca699a3fdc0ede30421039ef4710ace852137ce05bd83ba17c734d00",
+    "heads": {"lexical": "e2294fde6e511e9b7b546eb36c03c5e6400ecdb397d976bf3e0962aa9a89bba2", "middle": "56bfd46b8e5522f76453c9327a989b5b8cac8f4a94bb2cce2c0913f78d1e090e", "last": "3e2500eed7e5701f6836ef674aabbd1b3e4eb3fc50b84de9fdb851e1a80c9311", "both": "54eeb235548b5f98780bec49bb01e8526e79c797226394f5a002c845e8d6bc65", "states": "6c45a5228f5bda5c5c7ea9ccd4d0fdae019575faccdec4975e7958825097cf91"},
+    "history": {
+      "lexical": {"1": 3.6521785259246826, "64": 3.713580846786499, "128": 3.253746509552002, "256": 3.3727478981018066},
+      "middle": {"1": 3.6542131900787354, "64": 3.713728666305542, "128": 3.252653121948242, "256": 3.3729426860809326},
+      "last": {"1": 3.651984453201294, "64": 3.712217092514038, "128": 3.2474582195281982, "256": 3.369408369064331},
+      "both": {"1": 3.653985023498535, "64": 3.7124569416046143, "128": 3.247204065322876, "256": 3.3695123195648193},
+      "states": {"1": 3.6539950370788574, "64": 3.7140188217163086, "128": 3.247098445892334, "256": 3.367643117904663}
+    }
+  },
+  "results": {
+    "128": {
+      "dense": {
+        "nll": 3.491063484143915,
+        "delta": 0.0,
+        "paired_se": 0.0,
+        "improved_windows": 0,
+        "correct": 11559,
+        "changed": 0,
+        "fixes": 0,
+        "lost": 0,
+        "available": {"count": 10205, "delta": 0.0, "fixes": 0, "lost": 0},
+        "absent": {"count": 22563, "delta": 0.0, "fixes": 0, "lost": 0}
+      },
+      "lexical": {
+        "nll": 3.4799879894290795,
+        "delta": -0.01107549471483571,
+        "paired_se": 0.0013807102141815165,
+        "improved_windows": 159,
+        "correct": 11592,
+        "changed": 1066,
+        "fixes": 119,
+        "lost": 86,
+        "available": {"count": 10205, "delta": -0.0824602149015063, "fixes": 119, "lost": 41},
+        "absent": {"count": 22563, "delta": 0.021211039412052265, "fixes": 0, "lost": 45}
+      },
+      "middle": {
+        "nll": 3.478936213012454,
+        "delta": -0.012127271131461281,
+        "paired_se": 0.0015023494056330088,
+        "improved_windows": 165,
+        "correct": 11592,
+        "changed": 1219,
+        "fixes": 141,
+        "lost": 108,
+        "available": {"count": 10205, "delta": -0.0922767756010738, "fixes": 141, "lost": 53},
+        "absent": {"count": 22563, "delta": 0.024123479793167344, "fixes": 0, "lost": 55}
+      },
+      "last": {
+        "nll": 3.4744514767199557,
+        "delta": -0.01661200742395974,
+        "paired_se": 0.0018504050276453268,
+        "improved_windows": 176,
+        "correct": 11600,
+        "changed": 1508,
+        "fixes": 182,
+        "lost": 141,
+        "available": {"count": 10205, "delta": -0.12297332208716599, "fixes": 182, "lost": 71},
+        "absent": {"count": 22563, "delta": 0.03149406074685176, "fixes": 0, "lost": 70}
+      },
+      "both": {
+        "nll": 3.4742285956808048,
+        "delta": -0.01683488846311043,
+        "paired_se": 0.0018879862280432233,
+        "improved_windows": 174,
+        "correct": 11603,
+        "changed": 1500,
+        "fixes": 180,
+        "lost": 136,
+        "available": {"count": 10205, "delta": -0.1252115449468603, "fixes": 180, "lost": 67},
+        "absent": {"count": 22563, "delta": 0.03218269693850582, "fixes": 0, "lost": 69}
+      },
+      "states": {
+        "nll": 3.474450452891245,
+        "delta": -0.01661303125267022,
+        "paired_se": 0.0018660050609178734,
+        "improved_windows": 171,
+        "correct": 11585,
+        "changed": 1709,
+        "fixes": 199,
+        "lost": 173,
+        "available": {"count": 10205, "delta": -0.1322490710166976, "fixes": 199, "lost": 86},
+        "absent": {"count": 22563, "delta": 0.03568789441288399, "fixes": 0, "lost": 87}
+      }
+    },
+    "256": {
+      "dense": {
+        "nll": 3.456898207757992,
+        "delta": 0.0,
+        "paired_se": 0.0,
+        "improved_windows": 0,
+        "correct": 23464,
+        "changed": 0,
+        "fixes": 0,
+        "lost": 0,
+        "available": {"count": 26500, "delta": 0.0, "fixes": 0, "lost": 0},
+        "absent": {"count": 39036, "delta": 0.0, "fixes": 0, "lost": 0}
+      },
+      "lexical": {
+        "nll": 3.4369011849739417,
+        "delta": -0.019997022784050245,
+        "paired_se": 0.001964126186307556,
+        "improved_windows": 193,
+        "correct": 23582,
+        "changed": 3944,
+        "fixes": 478,
+        "lost": 360,
+        "available": {"count": 26500, "delta": -0.11297906611047143, "fixes": 478, "lost": 232},
+        "absent": {"count": 39036, "delta": 0.043124817264883084, "fixes": 0, "lost": 128}
+      },
+      "middle": {
+        "nll": 3.435498062689106,
+        "delta": -0.0214001450688861,
+        "paired_se": 0.002122260412033456,
+        "improved_windows": 192,
+        "correct": 23604,
+        "changed": 4350,
+        "fixes": 546,
+        "lost": 406,
+        "available": {"count": 26500, "delta": -0.12452538345663815, "fixes": 546, "lost": 259},
+        "absent": {"count": 39036, "delta": 0.04860750984645946, "fixes": 0, "lost": 147}
+      },
+      "last": {
+        "nll": 3.4287466543212695,
+        "delta": -0.028151553436722265,
+        "paired_se": 0.0026221245888443084,
+        "improved_windows": 202,
+        "correct": 23639,
+        "changed": 5362,
+        "fixes": 706,
+        "lost": 531,
+        "available": {"count": 26500, "delta": -0.16178297534261343, "fixes": 706, "lost": 340},
+        "absent": {"count": 39036, "delta": 0.06256554566426441, "fixes": 0, "lost": 191}
+      },
+      "both": {
+        "nll": 3.4284999686577,
+        "delta": -0.028398239100292266,
+        "paired_se": 0.002656799554922723,
+        "improved_windows": 201,
+        "correct": 23635,
+        "changed": 5302,
+        "fixes": 699,
+        "lost": 528,
+        "available": {"count": 26500, "delta": -0.16401993533401182, "fixes": 699, "lost": 330},
+        "absent": {"count": 39036, "delta": 0.06366997870362125, "fixes": 0, "lost": 198}
+      },
+      "states": {
+        "nll": 3.4309590033611572,
+        "delta": -0.025939204396834947,
+        "paired_se": 0.0025587853566420393,
+        "improved_windows": 189,
+        "correct": 23570,
+        "changed": 6187,
+        "fixes": 775,
+        "lost": 669,
+        "available": {"count": 26500, "delta": -0.17169116717804375, "fixes": 775, "lost": 435},
+        "absent": {"count": 39036, "delta": 0.07300605161561595, "fixes": 0, "lost": 234}
+      }
+    }
+  }
+}
