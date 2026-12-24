@@ -1,0 +1,80 @@
+{
+  "settings": {
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "seed": 1338,
+    "plan": "continue",
+    "order": "ac47e25fc31a495ea158021753400fb455081cf3c8ea708e33c333b8217e1f43",
+    "steps": 48,
+    "batch": 2,
+    "targets": 24576,
+    "base_lr": 5e-05,
+    "reader_lr": 0.002,
+    "warmup": 8,
+    "torch": "2.12.1+cpu",
+    "threads": 4
+  },
+  "control": "1306ce80f7ac2ae7ad3ec9b705529a51bd2047f5bff16fa937ea80b9ae9a0a47",
+  "training": {"early": "fedbf46e0f7baefda2b03ec7d30002fab55571f1d282dccb8feba4d07b97f792", "revisit": "6d64030f16ec72b800a9cb6f895b5b1d137f68dfb8d28d357bdd91bb815242c6", "future": "acec0cb4c1ca4d568e50c2faafadce3966ab0ee0ddb17891365093916d3dce8c"},
+  "tasks": {
+    "ARC-Easy": {
+      "items": 128,
+      "answer_tokens": 2620,
+      "results": {
+        "dense": {"correct": 40, "changed": 0, "fixes": 0, "regressions": 0},
+        "early": {"correct": 41, "changed": 5, "fixes": 2, "regressions": 1},
+        "revisit": {"correct": 41, "changed": 5, "fixes": 2, "regressions": 1},
+        "future": {"correct": 40, "changed": 5, "fixes": 1, "regressions": 1}
+      },
+      "paired": {
+        "revisit": {"correct": 41, "changed": 0, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+    },
+    "piqa": {
+      "items": 128,
+      "answer_tokens": 7617,
+      "results": {
+        "dense": {"correct": 65, "changed": 0, "fixes": 0, "regressions": 0},
+        "early": {"correct": 65, "changed": 4, "fixes": 2, "regressions": 2},
+        "revisit": {"correct": 65, "changed": 4, "fixes": 2, "regressions": 2},
+        "future": {"correct": 64, "changed": 5, "fixes": 2, "regressions": 3}
+      },
+      "paired": {
+        "revisit": {"correct": 65, "changed": 0, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3"
+    },
+    "ARC-Challenge": {
+      "items": 128,
+      "answer_tokens": 3468,
+      "results": {
+        "dense": {"correct": 26, "changed": 0, "fixes": 0, "regressions": 0},
+        "early": {"correct": 27, "changed": 7, "fixes": 2, "regressions": 1},
+        "revisit": {"correct": 27, "changed": 7, "fixes": 2, "regressions": 1},
+        "future": {"correct": 27, "changed": 7, "fixes": 2, "regressions": 1}
+      },
+      "paired": {
+        "revisit": {"correct": 27, "changed": 0, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    "hellaswag": {
+      "items": 128,
+      "answer_tokens": 18307,
+      "results": {
+        "dense": {"correct": 38, "changed": 0, "fixes": 0, "regressions": 0},
+        "early": {"correct": 37, "changed": 7, "fixes": 1, "regressions": 2},
+        "revisit": {"correct": 37, "changed": 7, "fixes": 1, "regressions": 2},
+        "future": {"correct": 38, "changed": 7, "fixes": 2, "regressions": 2}
+      },
+      "paired": {
+        "revisit": {"correct": 37, "changed": 0, "fixes": 0, "regressions": 0}
+      },
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    }
+  }
+}

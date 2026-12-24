@@ -83,3 +83,30 @@ gain produced no extra correct tokens on either seed. The primary
 0.01 threshold was missed again. We kept the public comparison
 limited to the original arms. See [1337](../results/auxiliary/transfer-1337.json)
 and [1338](../results/auxiliary/transfer-1338.json).
+
+## Transfer to public questions
+
+We used the same 640 questions and the additional 512 questions
+as earlier experiments. These are development checks. Repeated use
+can bias model selection. The two columns in each cell are seeds
+1337 and 1338. Changes are relative to the matched dense continuation.
+
+| Model | Correct of 640 | Correct of 512 | Correct of 1,152 | Changed choices | Net correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dense | 222 / 228 | 167 / 169 | 389 / 397 | 0 / 0 | 0 / 0 |
+| Early | 224 / 230 | 165 / 170 | 389 / 400 | 66 / 57 | 0 / +3 |
+| Revisit | 222 / 230 | 165 / 170 | 387 / 400 | 66 / 57 | -2 / +3 |
+| Future | 219 / 225 | 164 / 169 | 383 / 394 | 61 / 60 | -6 / -3 |
+
+On the first 640 questions early prediction fixed 13 errors and
+lost 11 correct answers on each seed. The extra 512 erased that
+small gain on seed 1337. See the first set for
+[1337](../results/auxiliary/public-1337.json) and
+[1338](../results/auxiliary/public-1338.json) and the second set for
+[1337](../results/auxiliary/additional-1337.json) and
+[1338](../results/auxiliary/additional-1338.json).
+
+Keep the dense default. The stronger auxiliary losses hurt final
+language modeling on both seeds. The lighter loss had a tiny and
+mixed effect. This short continuation cannot predict the results
+of training from scratch or a leaderboard rank.
