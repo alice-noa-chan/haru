@@ -129,3 +129,19 @@ storage separately from learned parameters. The place diagnostics have
 already informed this design. The three object tasks provide a new
 check of transfer. Report every arm and keep the dense default if
 transfer fails on the reversed order or ordinary language degrades.
+
+## Haru story padding
+
+```sh
+python -m haru.story_batch_trial --data runs/haru-v4-data --base runs/haru-story-smoke/model.pt --output runs/haru-story-smoke/batching.json
+```
+
+Count positions across the entire prepared training sample. Time a
+forward and backward pass on the same 16 rows in four microbatches
+after warmup. Rotate the order for three rounds. The fixed arm projects
+every position. The select arm projects only real target positions.
+The sorted arm also orders rows by length within each update and rounds
+each microbatch width up to eight. Each loss uses the same denominator
+across all four microbatches. Compare the gradient of every weight and
+reject relative L2 error above 0.00001. This CPU test has no optimizer
+step and cannot measure GPU throughput or story quality.
