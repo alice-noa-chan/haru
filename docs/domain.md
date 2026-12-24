@@ -42,3 +42,21 @@ the shared embedding. Keep the same learning rate after warmup. Record
 the original pilot without updating it. Compare per-window losses with
 both the original pilot and the continued uniform control. Keep public
 scores separate from training and row selection.
+
+## Compare exported dense weights
+
+Use the existing development samples. Encode them locally with the same
+tokenizer. Transfer the question file only to the evaluation command.
+It is independent of the row plans.
+
+```sh
+python -m haru.pilot_questions --tokenizer clean/tokenizer.json --exclude exclude --output questions.json
+python -m haru.pilot_transfer --device cuda --questions questions.json --output scores domain-1337/*.pt domain-1338/*.pt
+```
+
+The first sample has 160 questions per task. The second has 128 different
+questions per task. Score each option by summed log likelihood divided
+by its character count. For the 80 pairs, normalize by answer token count
+as in the original pilot and reject ties. Score in FP32. Each report
+keeps predictions and the hashes of the questions and checkpoint.
+These are development samples reused from earlier work.
