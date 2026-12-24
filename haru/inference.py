@@ -1,0 +1,65 @@
+"""Generate a short continuation with a matched Haru or Sora pilot."""
+
+import argparse
+from pathlib import Path
+
+import torch
+from tokenizers import Tokenizer
+
+from haru.architecture.reasoning import EFFORTS, PATHS
+from haru.profiles import PILOTS, load_profile
+from haru.reasoning_io import load_base, load_review
+
+
+@torch.inference_mode()
+def generate(model, tokenizer, prompt, max_new_tokens, **options):
+    ids = tokenizer.encode(prompt).ids
+    pad = tokenizer.token_to_id("<pad>")
+    eos = tokenizer.token_to_id("<eos>")
+    if not ids or max_new_tokens < 1 or None in (pad, eos) or pad in ids:
+        raise ValueError("Use a nonempty prompt without padding and a positive generation length")
+    device = next(model.parameters()).device
+    for _ in range(max_new_tokens):
+        window = torch.tensor([ids[-model.cfg.context :]], device=device)
+        logits = model(window, positions=(slice(None), -1), **options)
+        logits[0, pad] = -torch.inf
+        token = int(logits[0].argmax())
+        if token == eos:
+            break
+        ids.append(token)
+    return tokenizer.decode(ids)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=PILOTS, required=True)
+    parser.add_argument("--base", type=Path, required=True)
+    parser.add_argument("--tokenizer", type=Path, required=True)
+    parser.add_argument("--review", type=Path)
+    parser.add_argument("--effort", choices=EFFORTS, default="none")
+    parser.add_argument("--path", choices=PATHS, default="hybrid")
+    parser.add_argument("--adaptive", action="store_true")
+    parser.add_argument("--prompt", required=True)
+    parser.add_argument("--max-new-tokens", type=int, default=32)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    args = parser.parse_args()
+    if args.effort != "none" and not args.review:
+        parser.error("Positive effort requires trained --review weights")
+    if args.adaptive and args.effort == "none":
+        parser.error("Select a positive effort for adaptive stopping")
+    profile = load_profile(args.profile)
+    base, _, binding = load_base(profile, args.base, args.tokenizer)
+    model = base
+    options = {}
+    if args.review:
+        model = load_review(base, binding, args.review)
+        options = dict(effort=args.effort, path=args.path, adaptive=args.adaptive)
+    tokenizer = Tokenizer.from_file(str(args.tokenizer))
+    if tokenizer.get_vocab_size() != profile.config.vocab:
+        parser.error("Tokenizer vocabulary size differs from the profile")
+    model.to(args.device).eval()
+    print(generate(model, tokenizer, args.prompt, args.max_new_tokens, **options))
+
+
+if __name__ == "__main__":
+    main()

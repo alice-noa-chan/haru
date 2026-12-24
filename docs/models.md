@@ -89,3 +89,17 @@ the proposal cross-entropy and 0.05 times the gate loss. The next token is
 only used for supervision. The saved review.pt contains the extra weights
 and identifies the exact base checkpoint and tokenizer by SHA-256.
 One cycle is a smoke test. It cannot establish a quality improvement.
+
+## Generate a short continuation
+
+```sh
+python -m haru.inference --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --review runs/sora-review/review.pt --prompt "The door opened" --effort medium --path hybrid
+python -m haru.inference --profile haru --base runs/haru-story-pilot/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --prompt "어느 날 아기 토끼가" --effort none
+```
+
+Use a Korean prompt with the story checkpoint. A positive effort requires
+trained review weights for that exact base. Add `--adaptive` to let the
+gate stop early. Without extra flags the CLI uses the dense path and
+generates up to 32 new tokens greedily. Each step recomputes the current
+context and projects only the last position into the vocabulary.
+There is no incremental KV cache in this pilot.
