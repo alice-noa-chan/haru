@@ -100,6 +100,12 @@ with its training folder. The effort setting controls passes through
 the narrower block. The decision can keep the original draft at each
 position. See [the two-seed results](peer_results.md) before enabling it.
 
+The [joint peer training experiment](peer_training.md) uses a fresh
+model and fits rules that decide whether to run another pass. Its
+[generation command](peer_training.md#inspect-a-calibrated-scratch-checkpoint)
+loads the new dense weights, peer and stopping rules together. This
+experiment has its own checkpoint format.
+
 ## Fit the optional module
 
 Use a completed dense pilot and its original sample. For example, the
