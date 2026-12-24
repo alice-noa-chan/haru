@@ -125,3 +125,14 @@ completed token. The maximum budget bounds every shorter budget because
 finished mass never decreases. If the count is zero, the reviewer must
 keep all draft logits. A nonzero count is an upper bound. It requires
 full scoring to establish any change in accuracy.
+
+To check the effect on task accuracy, recompute every candidate answer
+with and without review in FP32 on CPU. Check the unedited score against
+the saved reference within 0.001 nats. Keep the exact reference scores
+elsewhere. Replay the resulting file with the local harness. The file
+records the reader hash and how many answers used the CPU check.
+
+```sh
+python -m haru.link_rescore --requests requests.json.gz --scores dense.json --base eleven-muon-1337/model.pt --tokenizer clean/tokenizer.json --reader varied-1337/reader.pt --output checked.json
+python -m haru.cached_eval --model eleven-muon-1337/model.pt --tokenizer clean/tokenizer.json --scores checked.json --output metrics.json
+```

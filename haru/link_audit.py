@@ -16,14 +16,15 @@ from haru.runtime import atomic_json
 
 
 @torch.inference_mode()
-def screen(reader, pairs, context):
+def screen(reader, pairs, context, *, affected=None):
     total = candidates = possible = 0
     # Match the harness order within each answer, including left truncation.
-    pairs = sorted(pairs, key=lambda pair: len(pair[0]) + len(pair[1]))
+    order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][0]) + len(pairs[i][1]))
     for offset in range(0, len(pairs), 64):
         inputs = []
         spans = []
-        for prompt, answer in pairs[offset : offset + 64]:
+        for index in order[offset : offset + 64]:
+            prompt, answer = pairs[index]
             if not prompt or not 0 < len(answer) <= context:
                 raise ValueError("Invalid answer boundaries")
             seq = (prompt + answer)[-context - 1 : -1]
@@ -43,7 +44,10 @@ def screen(reader, pairs, context):
             # Completed mass only increases. The last pass bounds every earlier effort.
             for _, done in follow(ids[r], c, links[r], start[r], reader.vocab, 8):
                 pass
-            possible += int((done.amax(-1) > 0.5).sum())
+            accepted = done.amax(-1) > 0.5
+            possible += int(accepted.sum())
+            if affected is not None:
+                affected.update(order[offset + i] for i in r[accepted].tolist())
     return dict(answer_tokens=total, requests=candidates, possible=possible)
 
 

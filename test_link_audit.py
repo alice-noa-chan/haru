@@ -20,7 +20,9 @@ class Fixture:
 class AuditTests(unittest.TestCase):
     def test_only_answer_positions_can_trigger(self):
         pairs = [([1, 2, 1, 7], [4]), ([1, 2, 1, 7, 3], [9]), ([1, 2, 1], [7, 4]), ([3, 7], [2])]
-        result = screen(Fixture(), pairs, 8)
+        affected = set()
+        result = screen(Fixture(), pairs, 8, affected=affected)
+        self.assertEqual(affected, {0, 2})
         self.assertEqual(result, dict(answer_tokens=5, requests=3, possible=2))
         self.assertEqual(screen(Fixture(), [pairs[0]], 2)["possible"], 0)
         with self.assertRaises(ValueError):
