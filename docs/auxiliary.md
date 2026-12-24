@@ -91,3 +91,17 @@ follow-up choice made after seeing the original results. Keep the
 unchanged dense continuation as the reference. Test the new weight
 on a separate English slice and on the June 2026 sample before
 considering any additional public evaluation.
+
+## Compare against unseen pilot rows and separate hosts
+
+```sh
+python -m haru.aux_transfer --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --control runs/joint-continue-1337 --output runs/aux-lab/1337 --recent runs/recent-2026-25
+```
+
+Use 64 validation rows from offset 7936 of the original shuffle.
+For the [June sample](recent_data.md), take one first window from
+each of 64 randomly selected validation hosts. Verify the file
+hashes, tokenizer, vocabulary and window size. Compare all arms
+against continued dense within each sample. The June test measures
+language modeling on another source. It cannot tell whether a
+model knows facts published in June.
