@@ -1,0 +1,804 @@
+{
+  "means": {
+    "eleven-muon": {
+      "mean_nll": 3.403532865464239,
+      "perplexity": 30.07014639506287,
+      "mean_speed": 43586.00283161872,
+      "mean_time": 2294.724696852498,
+      "strict": 10
+    },
+    "wide-hunsu": {
+      "mean_nll": 3.421736694256166,
+      "perplexity": 30.622550875542984,
+      "mean_speed": 40817.15380095901,
+      "mean_time": 2458.7523298124997,
+      "strict": 24
+    }
+  },
+  "seeds": [
+    {
+      "sample": {
+        "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+        "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+        "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+      },
+      "offset": 4608,
+      "limit": 3724,
+      "baseline": "eleven-muon-1337",
+      "summary": {
+        "eleven-muon-1337": {
+          "nll": 3.397882354918919,
+          "delta": 0.0,
+          "fraction_better": 0.0
+        },
+        "wide-hunsu-1337": {
+          "nll": 3.411064418666985,
+          "delta": 0.01318206374806569,
+          "fraction_better": 0.4092373791621912
+        }
+      },
+      "runs": {
+        "eleven-muon-1337": {
+          "updates": 6104,
+          "seconds": 2317.602259583,
+          "history": [
+            {
+              "updates": 320,
+              "seconds": 118.98771707000003,
+              "nll": 4.651918441057205
+            },
+            {
+              "updates": 640,
+              "seconds": 241.6269512450001,
+              "nll": 4.20056414604187
+            },
+            {
+              "updates": 960,
+              "seconds": 365.61042261700004,
+              "nll": 3.953993484377861
+            },
+            {
+              "updates": 1280,
+              "seconds": 489.77879263,
+              "nll": 3.8240485340356827
+            },
+            {
+              "updates": 1600,
+              "seconds": 608.7427234220002,
+              "nll": 3.747644931077957
+            },
+            {
+              "updates": 1920,
+              "seconds": 729.8172848470001,
+              "nll": 3.6912482529878616
+            },
+            {
+              "updates": 2240,
+              "seconds": 851.1671431250004,
+              "nll": 3.645495280623436
+            },
+            {
+              "updates": 2560,
+              "seconds": 972.5666803130005,
+              "nll": 3.6135623306035995
+            },
+            {
+              "updates": 2880,
+              "seconds": 1093.7372861070005,
+              "nll": 3.5852910727262497
+            },
+            {
+              "updates": 3200,
+              "seconds": 1215.0998901630003,
+              "nll": 3.5579071193933487
+            },
+            {
+              "updates": 3520,
+              "seconds": 1336.2960948070001,
+              "nll": 3.5369702577590942
+            },
+            {
+              "updates": 3840,
+              "seconds": 1457.6885781570002,
+              "nll": 3.5155177414417267
+            },
+            {
+              "updates": 4160,
+              "seconds": 1579.147825184,
+              "nll": 3.498376041650772
+            },
+            {
+              "updates": 4480,
+              "seconds": 1700.77699658,
+              "nll": 3.4827672243118286
+            },
+            {
+              "updates": 4800,
+              "seconds": 1822.2666097779995,
+              "nll": 3.4676603376865387
+            },
+            {
+              "updates": 5120,
+              "seconds": 1943.7278419529996,
+              "nll": 3.4597479701042175
+            },
+            {
+              "updates": 5440,
+              "seconds": 2065.3475350049994,
+              "nll": 3.4483236223459244
+            },
+            {
+              "updates": 5760,
+              "seconds": 2186.977927872,
+              "nll": 3.4357708394527435
+            },
+            {
+              "updates": 6080,
+              "seconds": 2308.4811758429996,
+              "nll": 3.420207992196083
+            }
+          ],
+          "seed": 1337,
+          "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+          "batch": 64,
+          "lr": 0.0008,
+          "muon_lr": 0.01,
+          "warmup": 40,
+          "review_every": 0,
+          "config": {
+            "vocab": 8192,
+            "width": 384,
+            "layers": 11,
+            "heads": 12,
+            "kv_heads": 2,
+            "ffn": 976,
+            "context": 1024,
+            "mode": "dense",
+            "steps": 1,
+            "rank": 64,
+            "full_rope": false,
+            "head_gate": true,
+            "smear": false,
+            "taper": 0,
+            "value_residual": false,
+            "fixed_memory": false,
+            "shared_review": false,
+            "depth_mix": false
+          },
+          "params": 19358528,
+          "model_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+          "relations": {
+            "color": {
+              "pairs": 64,
+              "correct": 66,
+              "strict": 2,
+              "fixes": 4,
+              "regressions": 3,
+              "ties": 0
+            },
+            "place": {
+              "pairs": 64,
+              "correct": 67,
+              "strict": 3,
+              "fixes": 3,
+              "regressions": 0,
+              "ties": 0
+            },
+            "owner": {
+              "pairs": 64,
+              "correct": 65,
+              "strict": 2,
+              "fixes": 2,
+              "regressions": 3,
+              "ties": 0
+            },
+            "state": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "number": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 4,
+              "regressions": 4,
+              "ties": 0
+            }
+          },
+          "tokens": 100007936,
+          "tokens_per_second": 43151.46638577845,
+          "device": "Tesla T4",
+          "precision": "torch.float16",
+          "backend": "efficient",
+          "torch": "2.14.1+cu130",
+          "final_nll": 3.4216794073581696,
+          "bypass_nll": 3.6263938397169113
+        },
+        "wide-hunsu-1337": {
+          "updates": 6104,
+          "seconds": 2604.2303433550005,
+          "history": [
+            {
+              "updates": 320,
+              "seconds": 138.57284741900003,
+              "nll": 4.659650057554245
+            },
+            {
+              "updates": 640,
+              "seconds": 277.07813020900016,
+              "nll": 4.186014860868454
+            },
+            {
+              "updates": 960,
+              "seconds": 415.68770820400005,
+              "nll": 3.960924059152603
+            },
+            {
+              "updates": 1280,
+              "seconds": 554.0478606290003,
+              "nll": 3.841781258583069
+            },
+            {
+              "updates": 1600,
+              "seconds": 689.1239488220003,
+              "nll": 3.765955775976181
+            },
+            {
+              "updates": 1920,
+              "seconds": 825.1651834910003,
+              "nll": 3.7088462859392166
+            },
+            {
+              "updates": 2240,
+              "seconds": 961.2759419649997,
+              "nll": 3.666079267859459
+            },
+            {
+              "updates": 2560,
+              "seconds": 1097.4107789139994,
+              "nll": 3.6307506412267685
+            },
+            {
+              "updates": 2880,
+              "seconds": 1233.2847870349992,
+              "nll": 3.601394534111023
+            },
+            {
+              "updates": 3200,
+              "seconds": 1369.4053266629994,
+              "nll": 3.575343608856201
+            },
+            {
+              "updates": 3520,
+              "seconds": 1505.5127955839994,
+              "nll": 3.5524463653564453
+            },
+            {
+              "updates": 3840,
+              "seconds": 1641.6606473499992,
+              "nll": 3.5301726162433624
+            },
+            {
+              "updates": 4160,
+              "seconds": 1777.5849965969996,
+              "nll": 3.5126688480377197
+            },
+            {
+              "updates": 4480,
+              "seconds": 1913.7181639629994,
+              "nll": 3.5006815642118454
+            },
+            {
+              "updates": 4800,
+              "seconds": 2049.799248489999,
+              "nll": 3.485771730542183
+            },
+            {
+              "updates": 5120,
+              "seconds": 2185.92310186,
+              "nll": 3.4768451750278473
+            },
+            {
+              "updates": 5440,
+              "seconds": 2321.8176146539995,
+              "nll": 3.460890769958496
+            },
+            {
+              "updates": 5760,
+              "seconds": 2457.9390462589995,
+              "nll": 3.4535761773586273
+            },
+            {
+              "updates": 6080,
+              "seconds": 2594.033319937,
+              "nll": 3.4366985261440277
+            }
+          ],
+          "seed": 1337,
+          "order": "511ef5fb758462f3ba15407e8bcf482234a700ecd4c967f903f6685816c3d7f8",
+          "batch": 64,
+          "lr": 0.0008,
+          "muon_lr": 0.01,
+          "warmup": 40,
+          "review_every": 0,
+          "config": {
+            "vocab": 8192,
+            "width": 384,
+            "layers": 12,
+            "heads": 12,
+            "kv_heads": 2,
+            "ffn": 864,
+            "context": 1024,
+            "mode": "hunsu",
+            "steps": 2,
+            "rank": 64,
+            "full_rope": false,
+            "head_gate": true,
+            "smear": false,
+            "taper": 0,
+            "value_residual": false,
+            "fixed_memory": false,
+            "shared_review": false,
+            "depth_mix": false
+          },
+          "params": 19334401,
+          "review": {
+            "tokens": 953344,
+            "correct": 343043,
+            "draft_correct": 342533,
+            "fixes": 1153,
+            "regressions": 643,
+            "mean_gate": 0.9999937073884794
+          },
+          "model_sha256": "5356a484cb1557444133172f29f6c195b7c53f367a4ac27c7782009f4c5817d7",
+          "relations": {
+            "color": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "place": {
+              "pairs": 64,
+              "correct": 73,
+              "strict": 9,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "owner": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "state": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "number": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            }
+          },
+          "tokens": 100007936,
+          "tokens_per_second": 38402.108421469704,
+          "device": "Tesla T4",
+          "precision": "torch.float16",
+          "backend": "efficient",
+          "torch": "2.14.1+cu130",
+          "final_nll": 3.4365300089120865,
+          "bypass_nll": 3.4424986839294434
+        }
+      }
+    },
+    {
+      "sample": {
+        "train.bin": "b62f71519bfad393937b63c83dfd3be6a7f8ee785a31b9c012615f87540aac5e",
+        "valid.bin": "fe4114c12f25e7d5d19afce768a938913f6484c2a7847d19a68160775d7d95c1",
+        "tokenizer.json": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+      },
+      "offset": 4608,
+      "limit": 3724,
+      "baseline": "eleven-muon-1338",
+      "summary": {
+        "eleven-muon-1338": {
+          "nll": 3.409183376009559,
+          "delta": 0.0,
+          "fraction_better": 0.0
+        },
+        "wide-hunsu-1338": {
+          "nll": 3.432408969845347,
+          "delta": 0.023225593835787664,
+          "fraction_better": 0.34371643394199786
+        }
+      },
+      "runs": {
+        "eleven-muon-1338": {
+          "updates": 6104,
+          "seconds": 2271.847134121996,
+          "history": [
+            {
+              "updates": 320,
+              "seconds": 121.83321662199978,
+              "nll": 4.669503927230835
+            },
+            {
+              "updates": 640,
+              "seconds": 242.99924665299932,
+              "nll": 4.231587260961533
+            },
+            {
+              "updates": 960,
+              "seconds": 364.2138590249997,
+              "nll": 3.9899735152721405
+            },
+            {
+              "updates": 1280,
+              "seconds": 485.17229336199944,
+              "nll": 3.850379854440689
+            },
+            {
+              "updates": 1600,
+              "seconds": 606.1695716029999,
+              "nll": 3.7668202221393585
+            },
+            {
+              "updates": 1920,
+              "seconds": 727.3512869010001,
+              "nll": 3.710309386253357
+            },
+            {
+              "updates": 2240,
+              "seconds": 848.7361734979995,
+              "nll": 3.655208244919777
+            },
+            {
+              "updates": 2560,
+              "seconds": 969.9828765859984,
+              "nll": 3.6249966770410538
+            },
+            {
+              "updates": 2880,
+              "seconds": 1091.436942766999,
+              "nll": 3.592564895749092
+            },
+            {
+              "updates": 3200,
+              "seconds": 1212.868692816999,
+              "nll": 3.570025309920311
+            },
+            {
+              "updates": 3520,
+              "seconds": 1334.1341595099984,
+              "nll": 3.5451817363500595
+            },
+            {
+              "updates": 3840,
+              "seconds": 1455.3681426879975,
+              "nll": 3.5283575505018234
+            },
+            {
+              "updates": 4160,
+              "seconds": 1576.5038753419976,
+              "nll": 3.5072832107543945
+            },
+            {
+              "updates": 4480,
+              "seconds": 1698.082352325997,
+              "nll": 3.4940711706876755
+            },
+            {
+              "updates": 4800,
+              "seconds": 1819.4127770709965,
+              "nll": 3.4777548909187317
+            },
+            {
+              "updates": 5120,
+              "seconds": 1940.7664439069958,
+              "nll": 3.467063620686531
+            },
+            {
+              "updates": 5440,
+              "seconds": 2048.390870574996,
+              "nll": 3.4566128700971603
+            },
+            {
+              "updates": 5760,
+              "seconds": 2155.995928622996,
+              "nll": 3.445079952478409
+            },
+            {
+              "updates": 6080,
+              "seconds": 2263.768961185996,
+              "nll": 3.435660168528557
+            }
+          ],
+          "seed": 1338,
+          "order": "82c69d2c81eee81cde3fd11520667435edf372c40c59ba764f5ea4ceda090722",
+          "batch": 64,
+          "lr": 0.0008,
+          "muon_lr": 0.01,
+          "warmup": 40,
+          "review_every": 0,
+          "config": {
+            "vocab": 8192,
+            "width": 384,
+            "layers": 11,
+            "heads": 12,
+            "kv_heads": 2,
+            "ffn": 976,
+            "context": 1024,
+            "mode": "dense",
+            "steps": 1,
+            "rank": 64,
+            "full_rope": false,
+            "head_gate": true,
+            "smear": false,
+            "taper": 0,
+            "value_residual": false,
+            "fixed_memory": false,
+            "shared_review": false,
+            "depth_mix": false
+          },
+          "params": 19358528,
+          "model_sha256": "26be6490e269ece166550971ffd5c51b1ae629a233a0692a660cc17458567b88",
+          "relations": {
+            "color": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 1,
+              "fixes": 16,
+              "regressions": 14,
+              "ties": 0
+            },
+            "place": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 6,
+              "regressions": 6,
+              "ties": 0
+            },
+            "owner": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 2,
+              "fixes": 8,
+              "regressions": 8,
+              "ties": 0
+            },
+            "state": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "number": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            }
+          },
+          "tokens": 100007936,
+          "tokens_per_second": 44020.539277459,
+          "device": "Tesla T4",
+          "precision": "torch.float16",
+          "backend": "efficient",
+          "torch": "2.14.1+cu130",
+          "final_nll": 3.434455081820488,
+          "bypass_nll": 3.6178314834833145
+        },
+        "wide-hunsu-1338": {
+          "updates": 6104,
+          "seconds": 2313.2743162699994,
+          "history": [
+            {
+              "updates": 320,
+              "seconds": 121.29018956600004,
+              "nll": 4.659484088420868
+            },
+            {
+              "updates": 640,
+              "seconds": 242.47127887400006,
+              "nll": 4.215303897857666
+            },
+            {
+              "updates": 960,
+              "seconds": 363.520229537,
+              "nll": 3.9831273406744003
+            },
+            {
+              "updates": 1280,
+              "seconds": 484.48679528799994,
+              "nll": 3.8596436977386475
+            },
+            {
+              "updates": 1600,
+              "seconds": 605.62739901,
+              "nll": 3.7826023995876312
+            },
+            {
+              "updates": 1920,
+              "seconds": 726.594105882,
+              "nll": 3.7259549349546432
+            },
+            {
+              "updates": 2240,
+              "seconds": 847.651009137,
+              "nll": 3.6786328554153442
+            },
+            {
+              "updates": 2560,
+              "seconds": 968.8469194009998,
+              "nll": 3.6443261951208115
+            },
+            {
+              "updates": 2880,
+              "seconds": 1090.260234543,
+              "nll": 3.61679045855999
+            },
+            {
+              "updates": 3200,
+              "seconds": 1211.371005929,
+              "nll": 3.591077983379364
+            },
+            {
+              "updates": 3520,
+              "seconds": 1332.424461398,
+              "nll": 3.5685900896787643
+            },
+            {
+              "updates": 3840,
+              "seconds": 1453.5673034899999,
+              "nll": 3.5511780083179474
+            },
+            {
+              "updates": 4160,
+              "seconds": 1575.496774907,
+              "nll": 3.5342420488595963
+            },
+            {
+              "updates": 4480,
+              "seconds": 1696.6939822999998,
+              "nll": 3.5167560130357742
+            },
+            {
+              "updates": 4800,
+              "seconds": 1817.9253481779997,
+              "nll": 3.502441480755806
+            },
+            {
+              "updates": 5120,
+              "seconds": 1939.1888207219995,
+              "nll": 3.488085091114044
+            },
+            {
+              "updates": 5440,
+              "seconds": 2061.6171990349994,
+              "nll": 3.481390103697777
+            },
+            {
+              "updates": 5760,
+              "seconds": 2182.8610229889996,
+              "nll": 3.4706123769283295
+            },
+            {
+              "updates": 6080,
+              "seconds": 2304.1746684109994,
+              "nll": 3.4578238427639008
+            }
+          ],
+          "seed": 1338,
+          "order": "82c69d2c81eee81cde3fd11520667435edf372c40c59ba764f5ea4ceda090722",
+          "batch": 64,
+          "lr": 0.0008,
+          "muon_lr": 0.01,
+          "warmup": 40,
+          "review_every": 0,
+          "config": {
+            "vocab": 8192,
+            "width": 384,
+            "layers": 12,
+            "heads": 12,
+            "kv_heads": 2,
+            "ffn": 864,
+            "context": 1024,
+            "mode": "hunsu",
+            "steps": 2,
+            "rank": 64,
+            "full_rope": false,
+            "head_gate": true,
+            "smear": false,
+            "taper": 0,
+            "value_residual": false,
+            "fixed_memory": false,
+            "shared_review": false,
+            "depth_mix": false
+          },
+          "params": 19334401,
+          "review": {
+            "tokens": 953344,
+            "correct": 340304,
+            "draft_correct": 339653,
+            "fixes": 2998,
+            "regressions": 2347,
+            "mean_gate": 1.0
+          },
+          "model_sha256": "f6cdd8d34d192a5551153df4a31bbcb6cd3240704c7f59094c47190be7542ffe",
+          "relations": {
+            "color": {
+              "pairs": 64,
+              "correct": 65,
+              "strict": 2,
+              "fixes": 2,
+              "regressions": 1,
+              "ties": 0
+            },
+            "place": {
+              "pairs": 64,
+              "correct": 73,
+              "strict": 9,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "owner": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 1,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "state": {
+              "pairs": 64,
+              "correct": 64,
+              "strict": 0,
+              "fixes": 0,
+              "regressions": 0,
+              "ties": 0
+            },
+            "number": {
+              "pairs": 64,
+              "correct": 67,
+              "strict": 3,
+              "fixes": 3,
+              "regressions": 1,
+              "ties": 0
+            }
+          },
+          "tokens": 100007936,
+          "tokens_per_second": 43232.19918044831,
+          "device": "Tesla T4",
+          "precision": "torch.float16",
+          "backend": "efficient",
+          "torch": "2.14.1+cu130",
+          "final_nll": 3.457347258925438,
+          "bypass_nll": 3.4694265574216843
+        }
+      }
+    }
+  ]
+}
