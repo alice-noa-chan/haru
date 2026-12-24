@@ -1,0 +1,183 @@
+{
+  "binding": {
+    "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+    "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+    "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+  },
+  "base_seed": 1337,
+  "reader_sha256": "3a21d838fc1c6be373d476f18f6c155a73a17cc0d52eeddafa92a919097f58fd",
+  "results": {
+    "dense": {
+      "english_test": {"count": 12288, "actions": [12288, 0, 0, 0], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 0, "nll": 3.4669692512711485, "delta_nll": 0.0},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [192, 0, 0, 0], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.597795774539311, "delta_nll": 0.0, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [192, 0, 0, 0], "correct": 99, "fixes": 0, "regressions": 0, "top1": 41, "changed": 0, "nll": 3.797968693698446, "delta_nll": 0.0, "complete": 0},
+      "exchange": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 37, "changed": 0, "nll": 3.7503598437954984, "delta_nll": 0.0, "complete": 0},
+      "unrelated": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 47, "changed": 0, "nll": 3.5080927464490137, "delta_nll": 0.0, "complete": 0}
+    },
+    "always": {
+      "english_test": {"count": 12288, "actions": [0, 0, 0, 12288], "correct": 4236, "fixes": 39, "regressions": 168, "top1": 4236, "changed": 1145, "nll": 3.546404299260877, "delta_nll": 0.07943504801668884},
+      "original": {"count": 192, "actions": [0, 0, 0, 192], "correct": 192, "fixes": 97, "regressions": 0, "top1": 192, "changed": 123, "nll": 0.05106827530577599, "delta_nll": -2.8977158864339194, "complete": 48},
+      "irrelevant": {"count": 192, "actions": [0, 0, 0, 192], "correct": 97, "fixes": 56, "regressions": 53, "top1": 95, "changed": 126, "nll": 2.67758959262513, "delta_nll": -0.21072661022966108, "complete": 0},
+      "absent": {"count": 140, "actions": [0, 0, 0, 140], "correct": 19, "fixes": 0, "regressions": 54, "top1": 0, "changed": 122, "nll": 8.4532548393522, "delta_nll": 0.4072560514722552},
+      "clean": {"count": 192, "actions": [0, 0, 0, 192], "correct": 159, "fixes": 76, "regressions": 11, "top1": 152, "changed": 179, "nll": 1.2279287762430613, "delta_nll": -5.147130488107602, "complete": 15},
+      "noise": {"count": 192, "actions": [0, 0, 0, 192], "correct": 96, "fixes": 36, "regressions": 36, "top1": 46, "changed": 107, "nll": 4.448630891585101, "delta_nll": -2.5886402130126953, "complete": 0},
+      "update": {"count": 192, "actions": [0, 0, 0, 192], "correct": 131, "fixes": 0, "regressions": 3, "top1": 0, "changed": 174, "nll": 6.900641928116481, "delta_nll": 0.30284615357716876, "complete": 7},
+      "swap": {"count": 192, "actions": [0, 0, 0, 192], "correct": 13, "fixes": 0, "regressions": 85, "top1": 0, "changed": 179, "nll": 7.459349580109119, "delta_nll": 0.08686426778634389, "complete": 0},
+      "keep": {"count": 192, "actions": [0, 0, 0, 192], "correct": 192, "fixes": 93, "regressions": 0, "top1": 192, "changed": 151, "nll": 0.03421443033994365, "delta_nll": -3.7637542573114238, "complete": 48},
+      "exchange": {"count": 192, "actions": [0, 0, 0, 192], "correct": 0, "fixes": 0, "regressions": 97, "top1": 0, "changed": 156, "nll": 8.284907832741737, "delta_nll": 4.534547987704475, "complete": 0},
+      "unrelated": {"count": 192, "actions": [0, 0, 0, 192], "correct": 96, "fixes": 49, "regressions": 50, "top1": 96, "changed": 154, "nll": 3.9269950201038077, "delta_nll": 0.4189022850866119, "complete": 0}
+    },
+    "last_233": {
+      "english_test": {"count": 12288, "actions": [12288, 0, 0, 0], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 0, "nll": 3.4669692512711485, "delta_nll": 0.0},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [192, 0, 0, 0], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.597795774539311, "delta_nll": 0.0, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [192, 0, 0, 0], "correct": 99, "fixes": 0, "regressions": 0, "top1": 41, "changed": 0, "nll": 3.797968693698446, "delta_nll": 0.0, "complete": 0},
+      "exchange": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 37, "changed": 0, "nll": 3.7503598437954984, "delta_nll": 0.0, "complete": 0},
+      "unrelated": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 47, "changed": 0, "nll": 3.5080927464490137, "delta_nll": 0.0, "complete": 0}
+    },
+    "last_997": {
+      "english_test": {"count": 12288, "actions": [12288, 0, 0, 0], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 0, "nll": 3.4669692512711485, "delta_nll": 0.0},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [192, 0, 0, 0], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.597795774539311, "delta_nll": 0.0, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [192, 0, 0, 0], "correct": 99, "fixes": 0, "regressions": 0, "top1": 41, "changed": 0, "nll": 3.797968693698446, "delta_nll": 0.0, "complete": 0},
+      "exchange": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 37, "changed": 0, "nll": 3.7503598437954984, "delta_nll": 0.0, "complete": 0},
+      "unrelated": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 47, "changed": 0, "nll": 3.5080927464490137, "delta_nll": 0.0, "complete": 0}
+    },
+    "context_233": {
+      "english_test": {"count": 12288, "actions": [12288, 0, 0, 0], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 0, "nll": 3.4669692512711485, "delta_nll": 0.0},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [192, 0, 0, 0], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.597795774539311, "delta_nll": 0.0, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [192, 0, 0, 0], "correct": 99, "fixes": 0, "regressions": 0, "top1": 41, "changed": 0, "nll": 3.797968693698446, "delta_nll": 0.0, "complete": 0},
+      "exchange": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 37, "changed": 0, "nll": 3.7503598437954984, "delta_nll": 0.0, "complete": 0},
+      "unrelated": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 47, "changed": 0, "nll": 3.5080927464490137, "delta_nll": 0.0, "complete": 0}
+    },
+    "context_997": {
+      "english_test": {"count": 12288, "actions": [12288, 0, 0, 0], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 0, "nll": 3.4669692512711485, "delta_nll": 0.0},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [192, 0, 0, 0], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.597795774539311, "delta_nll": 0.0, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [192, 0, 0, 0], "correct": 99, "fixes": 0, "regressions": 0, "top1": 41, "changed": 0, "nll": 3.797968693698446, "delta_nll": 0.0, "complete": 0},
+      "exchange": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 37, "changed": 0, "nll": 3.7503598437954984, "delta_nll": 0.0, "complete": 0},
+      "unrelated": {"count": 192, "actions": [192, 0, 0, 0], "correct": 97, "fixes": 0, "regressions": 0, "top1": 47, "changed": 0, "nll": 3.5080927464490137, "delta_nll": 0.0, "complete": 0}
+    },
+    "matched_233": {
+      "english_test": {"count": 12288, "actions": [12108, 0, 0, 180], "correct": 4363, "fixes": 0, "regressions": 2, "top1": 4363, "changed": 11, "nll": 3.4674048812299376, "delta_nll": 0.0004356299607385002},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [188, 0, 0, 4], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 4, "nll": 6.603748279313247, "delta_nll": 0.005952504773934682, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [135, 0, 0, 57], "correct": 128, "fixes": 29, "regressions": 0, "top1": 94, "changed": 53, "nll": 2.5493238716693063, "delta_nll": -1.2486448201040428, "complete": 13},
+      "exchange": {"count": 192, "actions": [164, 0, 0, 28], "correct": 82, "fixes": 0, "regressions": 15, "top1": 37, "changed": 27, "nll": 4.352818256244063, "delta_nll": 0.6024584124485651, "complete": 0},
+      "unrelated": {"count": 192, "actions": [164, 0, 0, 28], "correct": 94, "fixes": 5, "regressions": 8, "top1": 58, "changed": 28, "nll": 3.5646064721104267, "delta_nll": 0.056513731057445206, "complete": 0}
+    },
+    "matched_997": {
+      "english_test": {"count": 12288, "actions": [12223, 0, 0, 65], "correct": 4364, "fixes": 0, "regressions": 1, "top1": 4364, "changed": 4, "nll": 3.46729504019727, "delta_nll": 0.0003257889267160863},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 74, "changed": 0, "nll": 2.888316192353765, "delta_nll": 0.0, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [192, 0, 0, 0], "correct": 94, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 6.3750592557092505, "delta_nll": 0.0, "complete": 0},
+      "noise": {"count": 192, "actions": [192, 0, 0, 0], "correct": 96, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.037271110961835, "delta_nll": 0.0, "complete": 0},
+      "update": {"count": 192, "actions": [190, 0, 0, 2], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 2, "nll": 6.601298814018567, "delta_nll": 0.0035030394792556763, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [126, 0, 0, 66], "correct": 134, "fixes": 35, "regressions": 0, "top1": 104, "changed": 63, "nll": 2.3732559734538277, "delta_nll": -1.4247127162913482, "complete": 15},
+      "exchange": {"count": 192, "actions": [137, 0, 0, 55], "correct": 68, "fixes": 0, "regressions": 29, "top1": 32, "changed": 52, "nll": 4.962597515434027, "delta_nll": 1.2122376722594101, "complete": 0},
+      "unrelated": {"count": 192, "actions": [137, 0, 0, 55], "correct": 97, "fixes": 13, "regressions": 13, "top1": 70, "changed": 52, "nll": 3.5417316493076214, "delta_nll": 0.03363890697558721, "complete": 0}
+    },
+    "combined_233": {
+      "english_test": {"count": 12288, "actions": [12057, 0, 0, 231], "correct": 4365, "fixes": 0, "regressions": 0, "top1": 4365, "changed": 6, "nll": 3.4681074171450077, "delta_nll": 0.0011381658746169403},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [188, 0, 0, 4], "correct": 94, "fixes": 1, "regressions": 1, "top1": 74, "changed": 2, "nll": 2.9210159896101686, "delta_nll": 0.03269979745770494, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [190, 0, 0, 2], "correct": 94, "fixes": 0, "regressions": 0, "top1": 1, "changed": 2, "nll": 6.3349046017974615, "delta_nll": -0.040154654532670975, "complete": 0},
+      "noise": {"count": 192, "actions": [170, 0, 0, 22], "correct": 98, "fixes": 7, "regressions": 5, "top1": 2, "changed": 6, "nll": 6.711315713822842, "delta_nll": -0.32595539341370267, "complete": 0},
+      "update": {"count": 192, "actions": [115, 0, 0, 77], "correct": 133, "fixes": 0, "regressions": 1, "top1": 0, "changed": 70, "nll": 6.702262225250403, "delta_nll": 0.10446645071109135, "complete": 8},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [0, 0, 0, 192], "correct": 192, "fixes": 93, "regressions": 0, "top1": 192, "changed": 151, "nll": 0.03421443033994365, "delta_nll": -3.7637542573114238, "complete": 48},
+      "exchange": {"count": 192, "actions": [6, 0, 0, 186], "correct": 2, "fixes": 0, "regressions": 95, "top1": 2, "changed": 154, "nll": 8.120541113739213, "delta_nll": 4.370181267460187, "complete": 0},
+      "unrelated": {"count": 192, "actions": [12, 0, 0, 180], "correct": 98, "fixes": 47, "regressions": 46, "top1": 96, "changed": 147, "nll": 3.8627622125043217, "delta_nll": 0.3546694793427984, "complete": 1}
+    },
+    "combined_997": {
+      "english_test": {"count": 12288, "actions": [12109, 0, 0, 179], "correct": 4366, "fixes": 1, "regressions": 0, "top1": 4366, "changed": 7, "nll": 3.4675200263732044, "delta_nll": 0.0005507751020559226},
+      "original": {"count": 192, "actions": [192, 0, 0, 0], "correct": 95, "fixes": 0, "regressions": 0, "top1": 69, "changed": 0, "nll": 2.9487841670246175, "delta_nll": 0.0, "complete": 0},
+      "irrelevant": {"count": 192, "actions": [188, 0, 0, 4], "correct": 94, "fixes": 1, "regressions": 1, "top1": 74, "changed": 2, "nll": 2.9210159896101686, "delta_nll": 0.03269979745770494, "complete": 0},
+      "absent": {"count": 140, "actions": [140, 0, 0, 0], "correct": 73, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 8.045998787879943, "delta_nll": 0.0},
+      "clean": {"count": 192, "actions": [180, 0, 0, 12], "correct": 93, "fixes": 1, "regressions": 2, "top1": 6, "changed": 11, "nll": 6.148831125348806, "delta_nll": -0.2262281316022078, "complete": 0},
+      "noise": {"count": 192, "actions": [153, 0, 0, 39], "correct": 98, "fixes": 11, "regressions": 9, "top1": 12, "changed": 23, "nll": 6.499439870628218, "delta_nll": -0.5378312381605307, "complete": 0},
+      "update": {"count": 192, "actions": [97, 0, 0, 95], "correct": 134, "fixes": 0, "regressions": 0, "top1": 0, "changed": 90, "nll": 6.726307809352875, "delta_nll": 0.12851203481356302, "complete": 9},
+      "swap": {"count": 192, "actions": [192, 0, 0, 0], "correct": 98, "fixes": 0, "regressions": 0, "top1": 0, "changed": 0, "nll": 7.372485312322776, "delta_nll": 0.0, "complete": 0},
+      "keep": {"count": 192, "actions": [0, 0, 0, 192], "correct": 192, "fixes": 93, "regressions": 0, "top1": 192, "changed": 151, "nll": 0.03421443033994365, "delta_nll": -3.7637542573114238, "complete": 48},
+      "exchange": {"count": 192, "actions": [0, 0, 0, 192], "correct": 0, "fixes": 0, "regressions": 97, "top1": 0, "changed": 156, "nll": 8.284907832741737, "delta_nll": 4.534547987704475, "complete": 0},
+      "unrelated": {"count": 192, "actions": [0, 0, 0, 192], "correct": 96, "fixes": 49, "regressions": 50, "top1": 96, "changed": 154, "nll": 3.9269950201038077, "delta_nll": 0.4189022850866119, "complete": 0}
+    }
+  },
+  "calibration": {
+    "last_233": {
+      "cutoff": 1.0,
+      "english": {"count": 6144, "actions": [6144, 0, 0, 0], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 0, "nll": 3.5534432984048294, "delta_nll": 0.0},
+      "cases": {"count": 248, "actions": [248, 0, 0, 0], "correct": 119, "fixes": 0, "regressions": 0, "top1": 28, "changed": 0, "nll": 4.610496402267487, "delta_nll": 0.0}
+    },
+    "last_997": {
+      "cutoff": 1.0,
+      "english": {"count": 6144, "actions": [6144, 0, 0, 0], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 0, "nll": 3.5534432984048294, "delta_nll": 0.0},
+      "cases": {"count": 248, "actions": [248, 0, 0, 0], "correct": 119, "fixes": 0, "regressions": 0, "top1": 28, "changed": 0, "nll": 4.610496402267487, "delta_nll": 0.0}
+    },
+    "context_233": {
+      "cutoff": 1.0,
+      "english": {"count": 6144, "actions": [6144, 0, 0, 0], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 0, "nll": 3.5534432984048294, "delta_nll": 0.0},
+      "cases": {"count": 248, "actions": [248, 0, 0, 0], "correct": 119, "fixes": 0, "regressions": 0, "top1": 28, "changed": 0, "nll": 4.610496402267487, "delta_nll": 0.0}
+    },
+    "context_997": {
+      "cutoff": 1.0,
+      "english": {"count": 6144, "actions": [6144, 0, 0, 0], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 0, "nll": 3.5534432984048294, "delta_nll": 0.0},
+      "cases": {"count": 248, "actions": [248, 0, 0, 0], "correct": 119, "fixes": 0, "regressions": 0, "top1": 28, "changed": 0, "nll": 4.610496402267487, "delta_nll": 0.0}
+    },
+    "matched_233": {
+      "cutoff": 0.5,
+      "english": {"count": 6144, "actions": [6064, 0, 0, 80], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 1, "nll": 3.553602629360313, "delta_nll": 0.00015933095566348734},
+      "cases": {"count": 248, "actions": [160, 0, 0, 88], "correct": 149, "fixes": 33, "regressions": 3, "top1": 91, "changed": 79, "nll": 3.1320225520279155, "delta_nll": -1.4784738488735691}
+    },
+    "matched_997": {
+      "cutoff": 0.7,
+      "english": {"count": 6144, "actions": [6112, 0, 0, 32], "correct": 2113, "fixes": 0, "regressions": 1, "top1": 2113, "changed": 3, "nll": 3.553527228027472, "delta_nll": 8.39296227847323e-05},
+      "cases": {"count": 248, "actions": [159, 0, 0, 89], "correct": 149, "fixes": 33, "regressions": 3, "top1": 91, "changed": 81, "nll": 3.1304380394557807, "delta_nll": -1.480058361445704}
+    },
+    "combined_233": {
+      "cutoff": 0.6,
+      "english": {"count": 6144, "actions": [6082, 0, 0, 62], "correct": 2114, "fixes": 0, "regressions": 0, "top1": 2114, "changed": 5, "nll": 3.554183186077713, "delta_nll": 0.000739887675308637},
+      "cases": {"count": 248, "actions": [150, 0, 0, 98], "correct": 152, "fixes": 36, "regressions": 3, "top1": 98, "changed": 87, "nll": 2.984811339622191, "delta_nll": -1.6256850616585823}
+    },
+    "combined_997": {
+      "cutoff": 0.4,
+      "english": {"count": 6144, "actions": [6118, 0, 0, 26], "correct": 2115, "fixes": 1, "regressions": 0, "top1": 2115, "changed": 2, "nll": 3.552664972394022, "delta_nll": -0.0007783260205087572},
+      "cases": {"count": 248, "actions": [152, 0, 0, 96], "correct": 152, "fixes": 36, "regressions": 3, "top1": 97, "changed": 86, "nll": 2.989102516898833, "delta_nll": -1.6213938843819402}
+    }
+  }
+}
