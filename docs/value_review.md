@@ -45,3 +45,23 @@ positions still active before calling the head again.
 Use none for the untouched dense model. Low, medium, high and xhigh
 allow up to one, two, four and eight head passes. These limits bound
 computation. They do not imply better answers at higher effort.
+
+## Fit and score the decisions
+
+```sh
+python -m haru.value_trial --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --source runs/candidate-lab/1337 --output runs/value-lab/1337
+```
+
+Use only the 65,536 fit targets to learn the four rules. At each
+checkpoint, the training labels are the change in the true token's
+log probability from dense at this depth and the next depth. Use
+zero when it falls outside the shortlist. At eight passes there is
+no next depth. The final rule uses only its current estimate.
+
+Compare low effort with always applying the proposal. Include the
+original error guard, fixed depths and adaptive limits. A separate
+control fits one positive score multiplier within the original top
+16. It can improve probability estimates without changing their
+ordering. All policies leave the total shortlist probability intact.
+Count actual passes per position and report paired standard errors
+over 128 windows in each validation slice.
