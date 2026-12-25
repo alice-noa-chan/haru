@@ -153,5 +153,36 @@
       }
     },
     "weights_sha256": "c8d85f4068eeb7658d77f78184d1a38ff53532c05c47a73b4f3fd7380f675350"
+  },
+  "haru_student": {
+    "dataset": "skt/kobest_v1",
+    "revision": "a5ea15e3ac77ed694b79f6204eb31889a2ba989f",
+    "lm_eval": "0.4.9",
+    "examples": 4561,
+    "macro_accuracy": 0.4488605311099014,
+    "chance": 0.45,
+    "tasks": {
+      "kobest_boolq": {
+        "accuracy": 0.5049857549857549,
+        "n": 1404
+      },
+      "kobest_copa": {
+        "accuracy": 0.491,
+        "n": 1000
+      },
+      "kobest_hellaswag": {
+        "accuracy": 0.264,
+        "n": 500
+      },
+      "kobest_sentineg": {
+        "accuracy": 0.49622166246851385,
+        "n": 397
+      },
+      "kobest_wic": {
+        "accuracy": 0.4880952380952381,
+        "n": 1260
+      }
+    },
+    "weights_sha256": "bc8223e5fa8bc877627553945ee37d77ef25bc3a9a3e0a945e79cb6d7f3933fc"
   }
 }

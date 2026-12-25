@@ -79,6 +79,7 @@ all five previously reported scores at the original precision.
 | v3 Student | 50.36 | 51.30 | 30.20 | 56.42 | 48.81 | 47.42 |
 | v3 Teacher | 49.64 | 52.00 | 31.40 | 57.18 | 48.81 | 47.81 |
 | Haru v4 | 50.21 | 50.70 | 29.60 | 49.37 | 48.89 | 45.75 |
+| Haru Student v4 | 50.50 | 49.10 | 26.40 | 49.62 | 48.81 | 44.89 |
 | Haru Large v4 | 50.21 | 51.10 | 29.40 | 52.90 | 48.81 | 46.48 |
 
 Use lm-eval 0.4.9 with Transformers 4.57.1. Keep the five test files

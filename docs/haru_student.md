@@ -15,6 +15,7 @@ at update 30,985. The student had lower validation loss at the first
 | Perplexity on 9,078 reserved stories | **6.3912** | 6.7157 |
 | Bits per character on 512 story excerpts | **0.9289** | 0.9516 |
 | Bits per character on 128 textbook excerpts | 5.9528 | **5.8168** |
+| KoBEST mean accuracy across five tasks | **45.75%** | 44.89% |
 | Both facts correct out of 48 pairs | 0 | 0 |
 | Pairs with an unchanged answer | 47 | 48 |
 | Training loop time | 915.5 s | 1,629.8 s |
@@ -25,6 +26,11 @@ assigned higher probability to the continuation in 374 of 512 test
 stories. The student's story BPC rose by 0.0227 with a paired 95%
 interval from 0.0194 to 0.0260. Textbook BPC fell by 2.28%. Both
 models still scored much worse on textbooks than v3 Student.
+
+The [KoBEST scores](../results/haru_kobest.json) use all 4,561 examples.
+The student's mean was 0.87 percentage points lower before rounding.
+The largest drop was on HellaSwag, from 29.6% to 26.4%. Both overall
+scores were close to the 45% random baseline.
 
 The timing comparison uses two separate RTX 5090 rentals. It excludes
 the cost of training Large. Both models use the same architecture at
