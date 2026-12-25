@@ -65,6 +65,19 @@ may overlap the v3 test data. Do not infer an architecture effect.
 
 ## KoBEST zero-shot accuracy
 
+These [local results](../results/haru_kobest.json) cover all 4,561
+examples. The values are percentages. Repeating the v2 run reproduced
+all five previously reported scores at the original precision.
+
+| Base model | BoolQ | COPA | HellaSwag | SentiNeg | WiC | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random choice | 50 | 50 | 25 | 50 | 50 | 45 |
+| v2.0 | 50.71 | 52.90 | 31.40 | 50.88 | 48.81 | 46.94 |
+| v3 Student | 50.36 | 51.30 | 30.20 | 56.42 | 48.81 | 47.42 |
+| v3 Teacher | 49.64 | 52.00 | 31.40 | 57.18 | 48.81 | 47.81 |
+| Haru v4 | 50.21 | 50.70 | 29.60 | 49.37 | 48.89 | 45.75 |
+| Haru Large v4 | 50.21 | 51.10 | 29.40 | 52.90 | 48.81 | 46.48 |
+
 Use lm-eval 0.4.9 with Transformers 4.57.1. Keep the five test files
 from [KoBEST v1](https://huggingface.co/datasets/skt/kobest_v1/tree/a5ea15e3ac77ed694b79f6204eb31889a2ba989f)
 locally as `boolq.jsonl`, `copa.jsonl`, `hellaswag.jsonl`,
