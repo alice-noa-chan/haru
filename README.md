@@ -10,6 +10,9 @@ the English experiments previously called v4. Both Korean base models
 finished their [first full runs](docs/main_story.md#completed-runs).
 Their [Transformers exports](docs/haru_v4_export.md) are local. See the
 [comparison with earlier Haru models](docs/haru_family.md).
+Two local Large experiments add a [mixed-domain output layer](docs/domain_adapter.md)
+and a [Korean phrase reader](docs/span_memory.md). Both are optional. The
+existing base checkpoints and Transformers exports do not include them.
 The [matched distillation run](docs/haru_student.md) kept the small
 model size fixed. Ordinary Haru had lower story perplexity than the student.
 See [model profiles and training data](docs/models.md) for the shared

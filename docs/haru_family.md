@@ -2,6 +2,8 @@
 
 For a separate experiment using the frozen Large model, see the
 [Korean extractive reader and its limits](span_memory.md).
+The [mixed-domain output layer](domain_adapter.md) also uses these exact
+test passages to measure the tradeoff between textbooks and stories.
 
 ## Results on shared passages
 

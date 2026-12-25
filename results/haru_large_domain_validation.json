@@ -1,0 +1,78 @@
+{
+  "plain": {
+    "seed": 351,
+    "length": 64,
+    "train_per_domain": 64,
+    "val_per_domain": 24,
+    "epochs": 2,
+    "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+    "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "domains": {
+      "story": {
+        "base_bpt": 3.550801992416382,
+        "adapted_bpt": 3.715390920639038,
+        "improved": 2
+      },
+      "textbooks": {
+        "base_bpt": 8.641454696655273,
+        "adapted_bpt": 7.362510681152344,
+        "improved": 24
+      },
+      "wiki": {
+        "base_bpt": 9.765541076660156,
+        "adapted_bpt": 8.38389778137207,
+        "improved": 24
+      },
+      "web": {
+        "base_bpt": 9.597575187683105,
+        "adapted_bpt": 8.805745124816895,
+        "improved": 24
+      }
+    },
+    "parameters": 49952,
+    "adapter": "d292049d3e2bcd792896f6565c4942a19acc786fb0a8895e607342e208e39437",
+    "gated": false
+  },
+  "gated": {
+    "seed": 351,
+    "length": 64,
+    "train_per_domain": 64,
+    "val_per_domain": 24,
+    "epochs": 2,
+    "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+    "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "domains": {
+      "story": {
+        "base_bpt": 3.550801992416382,
+        "adapted_bpt": 3.5568361282348633,
+        "improved": 9
+      },
+      "textbooks": {
+        "base_bpt": 8.641454696655273,
+        "adapted_bpt": 7.361660003662109,
+        "improved": 24
+      },
+      "wiki": {
+        "base_bpt": 9.765541076660156,
+        "adapted_bpt": 8.38461685180664,
+        "improved": 24
+      },
+      "web": {
+        "base_bpt": 9.597575187683105,
+        "adapted_bpt": 8.810465812683105,
+        "improved": 24
+      }
+    },
+    "gated": true,
+    "parameters": 62273,
+    "adapter": "5cf7a9299ad77dc98618882934e60de0283d5ad0f6f6592623cf81bdcdfb453b"
+  },
+  "audit": {
+    "matches": {
+      "story": 0,
+      "textbooks": 0
+    },
+    "train_windows": 256,
+    "unique_32grams": 8704
+  }
+}
