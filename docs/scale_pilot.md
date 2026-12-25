@@ -28,3 +28,15 @@ detail. The test split stays closed.
 Each update uses four windows. The books arm replaces the fourth
 story with a textbook window. The mixed arm also replaces the third
 with a rule example. All arms use the same validation windows.
+
+Run `python -m checks.scale_trial --model 20m --data runs/scale/1337.json
+--output runs/scale/20m-1337.json`. Use transformer, 50m or 100m for
+the other sizes. Compare --mix books and --mix mixed at 20m. Each run
+starts fresh with AdamW, four warmup steps, peak rate 0.0008 and norm
+clipping at one. GPU training uses BF16 autocast. Evaluation uses
+float32. Report loss in nats per target at the start, midpoint and end.
+The seen loss covers the first eight windows. Only the final weights
+answer the 48 reversal pairs and continue four new situations greedily.
+Review each completion for a coherent action, satisfaction of the
+constraints and a distinct useful idea. Count repeated four-grams
+separately. No overlap score can establish human creativity.
