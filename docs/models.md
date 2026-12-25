@@ -63,6 +63,23 @@ share one real-token denominator and one optimizer step. Keep the
 microbatch size unchanged when resuming. Omit the flag for the original
 fixed-width path. See the [batching study](pilot_trials.md#haru-story-padding).
 
+## Check the prepared data
+
+Run these read-only checks before choosing a training budget.
+
+```sh
+python -m checks.pilot_data --profile haru --data runs/haru-v4-data
+python -m checks.pilot_data --profile sora --data runs/haru4-data/clean
+```
+
+The check verifies file hashes, tokenizer size, token IDs, padding and
+target counts. It keeps one copy of each distinct validation row in
+memory and scans training rows in groups of 4,096. The overlap count
+includes each matching validation row once, even when the same row
+appears many times in training. A short ending may occur in unrelated
+stories. Inspect the length and target count before drawing conclusions.
+This check cannot find paraphrases, partial overlaps or benchmark leaks.
+
 ## Reduce memory use during dense training
 
 Use `--loss-chunk 128` with a dense pilot to project at most 128 real
