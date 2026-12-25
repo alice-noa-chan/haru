@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
+from haru.architecture import Decoder
 from haru.architecture.reasoning import EFFORTS, PATHS
 from haru.architecture.recurrence import ContextDecoder
 from haru.profiles import PILOTS, load_profile
@@ -22,19 +23,27 @@ def generation_precision(device):
 
 
 @torch.inference_mode()
-def generate(model, tokenizer, prompt, max_new_tokens, **options):
+def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **options):
     ids = tokenizer.encode(prompt).ids
     pad = tokenizer.token_to_id("<pad>")
     eos = tokenizer.token_to_id("<eos>")
     if not ids or max_new_tokens < 1 or None in (pad, eos) or pad in ids:
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
+    cache = None
+    if use_cache and not options and isinstance(model, Decoder) and model.cacheable and not model.training:
+        if len(ids) < model.cfg.context and max_new_tokens > 1:
+            cache = model.new_cache()
     with generation_precision(device):
         for step in range(max_new_tokens):
-            window = torch.tensor([ids[-model.cfg.context :]], device=device)
+            # Cropping removes history from every layer. Recompute the exact rolling window.
+            if cache is not None and cache.length == model.cfg.context:
+                cache = None
+            length = 1 if cache is not None and cache.length else model.cfg.context
+            window = torch.tensor([ids[-length:]], device=device)
             if isinstance(model, ContextDecoder):
                 options["generated"] = step
-            logits = model(window, positions=(slice(None), -1), **options)
+            logits = cache.step(window) if cache is not None else model(window, positions=(slice(None), -1), **options)
             logits[0, pad] = -torch.inf
             token = int(logits[0].argmax())
             if token == eos:
@@ -99,6 +108,7 @@ def main():
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
+    parser.add_argument("--no-cache", action="store_true", help="Recompute the full dense prefix at each step")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
     options = review_options(parser, args)
@@ -122,7 +132,7 @@ def main():
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")
     model.to(args.device).eval()
-    print(generate(model, tokenizer, args.prompt, args.max_new_tokens, **options))
+    print(generate(model, tokenizer, args.prompt, args.max_new_tokens, use_cache=not args.no_cache, **options))
 
 
 if __name__ == "__main__":

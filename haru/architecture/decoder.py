@@ -1,4 +1,4 @@
-"""Causal v4 decoder for full-window training and likelihood scoring."""
+"""Causal decoder for training, likelihood scoring and incremental generation."""
 
 import math
 from dataclasses import dataclass, replace
@@ -89,20 +89,47 @@ class Decoder(nn.Module):
             x = x[positions]
         return F.linear(self.norm(x), self.embedding.weight)
 
-    def embed(self, ids):
+    def embed(self, ids, *, offset=0):
         length = ids.size(1)
-        if not 0 < length <= self.cfg.context:
+        if offset < 0 or not 0 < length <= self.cfg.context - offset:
             raise ValueError("Invalid input length")
         x = self.embedding(ids)
         if self.cfg.smear:
             x = x + self.mix_previous.tanh() * F.pad(x[:, :-1], (0, 0, 1, 0))
         dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
-        rope = (self.cos[:length].to(dtype), self.sin[:length].to(dtype))
+        span = slice(offset, offset + length)
+        rope = (self.cos[span].to(dtype), self.sin[span].to(dtype))
         return x, rope
+
+    @property
+    def cacheable(self):
+        return self.cfg.mode == "dense" and not self.cfg.value_residual and not self.cfg.smear
+
+    def new_cache(self):
+        from .cache import DenseCache
+
+        return DenseCache(self)
+
+    def dense_states(self, ids, *, bypass=False, cache=None):
+        """Run the standard dense stack, optionally omitting the historical critic block."""
+        if self.cfg.mode != "dense" or self.cfg.value_residual:
+            raise ValueError("Use the standard dense path")
+        x, rope = self.embed(ids, offset=0 if cache is None else cache.length)
+        for i, block in enumerate(self.blocks):
+            if bypass and i == self.cfg.layers - 3:
+                continue
+            kv = None if cache is None else cache.layer(i, ids, rope[0].dtype)
+            x = block(x, rope, cache=kv)
+        return x
 
     def forward(self, ids, *, bypass=False, compare=False, positions=None):
         if compare and (bypass or self.cfg.mode != "hunsu"):
             raise ValueError("Only an active Hunsu path can return a comparison")
+        if self.cfg.mode == "dense" and not self.cfg.value_residual:
+            x = self.dense_states(ids, bypass=bypass)
+            if positions is not None:
+                x = x[positions]
+            return F.linear(self.norm(x), self.embedding.weight)
         x, rope = self.embed(ids)
         first_value = None
         anchors = []

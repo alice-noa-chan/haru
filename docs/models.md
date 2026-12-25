@@ -63,6 +63,17 @@ share one real-token denominator and one optimizer step. Keep the
 microbatch size unchanged when resuming. Omit the flag for the original
 fixed-width path. See the [batching study](pilot_trials.md#haru-story-padding).
 
+## Dense generation
+
+Plain dense generation in `haru.inference` caches native GQA keys and values
+by default. Pass `--no-cache` for the full-prefix reference. Each request
+owns its cache. The first cropped window and all later windows use full
+recomputation so the discarded prefix cannot affect retained states.
+Experimental reviewers keep their existing paths. For a Python caller,
+use `cache = model.eval().new_cache()` and `cache.step(ids)` with only new,
+unpadded tokens in each call. Keep the batch order, weights, device and
+precision fixed. Each call returns the final next-token logits.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds

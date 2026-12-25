@@ -26,7 +26,7 @@ class Block(nn.Module):
         self.gate_up = nn.Linear(c.width, 2 * c.ffn, bias=False)
         self.down = nn.Linear(c.ffn, c.width, bias=False)
 
-    def forward(self, x, rope, *, memory=None, return_memory=False, first_value=None):
+    def forward(self, x, rope, *, memory=None, return_memory=False, first_value=None, cache=None):
         c = self.c
         batch, length, _ = x.shape
         q, k, v, g = self.qkv_gate(self.pre(x)).split([c.width, self.kv, self.kv, c.heads], -1)
@@ -41,12 +41,27 @@ class Block(nn.Module):
             v = (v + first_value) * 0.5
         if memory is not None:
             k, v = memory
+        mask = None
+        causal = True
+        if cache is not None:
+            # Store only the native KV heads. Expand for older GPUs after the write.
+            keys, values = cache
+            keys[:, :, -length:].copy_(k)
+            values[:, :, -length:].copy_(v)
+            k, v = keys, values
+            past = k.size(2) - length
+            if past:
+                # SDPA's rectangular causal mask aligns to the upper left. New queries
+                # are at the right edge, and a single new token can see every key.
+                causal = False
+                if length > 1:
+                    mask = torch.ones(length, k.size(2), dtype=torch.bool, device=x.device).tril_(past)
         projected = (k, v)
         # Flash and math SDPA support native GQA. Older CUDA devices use expanded heads.
         if q.is_cuda and torch.cuda.get_device_capability(q.device)[0] < 8:
             repeats = c.heads // c.kv_heads
             k, v = k.repeat_interleave(repeats, 1), v.repeat_interleave(repeats, 1)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=q.size(1) != k.size(1))
+        y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal, enable_gqa=q.size(1) != k.size(1))
         y = y.transpose(1, 2)
         if c.head_gate:
             y = y * g.sigmoid().unsqueeze(-1)
