@@ -12,7 +12,9 @@ architecture, independent release names and the larger sizing study.
 The [checks before a large run](docs/dense_checks.md) cover the two
 100M data samples, the CPU backward pass and the limits of the story pilot.
 The [full local story audit](docs/dense_checks.md#full-local-korean-story-data)
-counts 202 million training targets. The [goal order experiment](docs/goal_order.md)
+counts 202 million training targets with the haru_large vocabulary.
+The [Haru v4 plan](results/haru_v4_main_plan.json) counts 217.6 million
+targets with the original Haru vocabulary. The [goal order experiment](docs/goal_order.md)
 tests whether a former intention can override the current request.
 The [Korean data comparison](docs/korean_results.md) covers the original
 and corrected rule files, vocabulary costs and estimated source shares.
