@@ -105,3 +105,20 @@ four round means. Times include the dense prefix and peer decisions.
 They exclude file loading, tokenization, model checks and sampling.
 This test measures this machine's decoding path. It does not
 measure batched throughput or GPU latency.
+
+## Check a different training target on new hosts
+
+Keep the training features, ridge penalty, effort ceiling and pass
+cost unchanged. Fit two alternative rules. The error rule predicts
+how often advice turns a wrong answer into a correct one minus the
+reverse. The joint rule adds the zero-or-one error to next-token
+loss with coefficient one. Both use only the original training labels.
+
+Use the May preparation command with `--start-document 512`. Reserve
+128 hosts outside both earlier panels. Use the same command as the
+routing evaluation with `haru.route_confirm` as the module.
+Require more correct tokens than dense, no increase in loss and
+fewer than two average passes on both seeds. Do not tune the rules
+on these answers. Report separately how many errors any allowed
+depth could have fixed and how many correct answers any depth
+could have lost. These counts use the answers after evaluation.
