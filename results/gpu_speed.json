@@ -1,0 +1,758 @@
+{
+  "torch": "2.12.1+cu130",
+  "batch": 64,
+  "updates": 256,
+  "excluded": 64,
+  "measurements": [
+    {
+      "offer_gpu": "RTX 5080",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "rate_usd_per_hour": 0.2755555555555555,
+      "ready_seconds": 89.49522018432617,
+      "session_seconds": 145.32209181785583,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3854347264,
+        "block_seconds": [
+          2.5889903493225574,
+          2.4805659661069512,
+          2.5695707057602704,
+          2.468751674052328
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          1.3618950368836522,
+          0.33578205667436123,
+          0.340912111569196,
+          0.43140328163281083
+        ],
+        "targets_per_second": 179299.1115144862,
+        "seconds_per_step": 0.03916087680166432,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1213.399767699569,
+        "projected_run_seconds": 1225.0878256916333,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.09377215455911264
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9234583040,
+        "block_seconds": [
+          7.7780605289153755,
+          7.569154463242739,
+          7.956756496336311,
+          7.656500391662121
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          2.0343452082015574,
+          1.0792921306565404,
+          1.0402632225304842,
+          1.3036410957574844
+        ],
+        "targets_per_second": 54110.46249650986,
+        "seconds_per_step": 0.12074172578771443,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 3741.061631806544,
+        "projected_run_seconds": 3775.1837608102164,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.288964682926214
+      },
+      "both_seconds": 5000.27158650185,
+      "both_usd": 0.3827368374853267
+    },
+    {
+      "offer_gpu": "RTX 5090",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rate_usd_per_hour": 0.48103703703703704,
+      "ready_seconds": 116.37718796730042,
+      "session_seconds": 155.18207025527954,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3854347264,
+        "block_seconds": [
+          2.1779965655878186,
+          1.906052827835083,
+          1.8684702198952436,
+          1.8644934361800551
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          1.5802985597401857,
+          0.31626120023429394,
+          0.2800604607909918,
+          0.3317625895142555
+        ],
+        "targets_per_second": 239071.83173636298,
+        "seconds_per_step": 0.029369877520366572,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 910.0256549685582,
+        "projected_run_seconds": 920.8827046069637,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.12304963546744078
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9234583040,
+        "block_seconds": [
+          4.550132004544139,
+          4.445814294740558,
+          4.652252119965851,
+          4.488251842558384
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          2.1792186088860035,
+          1.2923504654318094,
+          1.032314240001142,
+          0.9253884311765432
+        ],
+        "targets_per_second": 92328.98687098316,
+        "seconds_per_step": 0.07076207425658747,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 2192.492108766106,
+        "projected_run_seconds": 2229.325713287069,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.2978856210305808
+      },
+      "both_seconds": 3150.2084178940327,
+      "both_usd": 0.42093525649802155
+    },
+    {
+      "offer_gpu": "RTX 5090",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rate_usd_per_hour": 0.48103703703703704,
+      "ready_seconds": 141.37053322792053,
+      "session_seconds": 180.4702422618866,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3854347264,
+        "block_seconds": [
+          2.1603634105995297,
+          1.8898615976795554,
+          1.8712488813325763,
+          1.8622462498024106
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          1.592656492255628,
+          0.3537310278043151,
+          0.3317024623975158,
+          0.33396528102457523
+        ],
+        "targets_per_second": 239737.59180029805,
+        "seconds_per_step": 0.029288316295909073,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 907.4984804287426,
+        "projected_run_seconds": 919.6497989776107,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.12288489289219348
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9234583040,
+        "block_seconds": [
+          4.589280431158841,
+          4.479554811492562,
+          4.679225300438702,
+          4.520132237114012
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          2.1421537147834897,
+          1.4210586939007044,
+          1.3087957296520472,
+          0.9911876870319247
+        ],
+        "targets_per_second": 91704.00160415912,
+        "seconds_per_step": 0.07124433515127748,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 2207.4344803271815,
+        "projected_run_seconds": 2250.180353851989,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.3006722472821979
+      },
+      "both_seconds": 3169.8301528295997,
+      "both_usd": 0.42355714017439133
+    },
+    {
+      "offer_gpu": "RTX 3090",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "rate_usd_per_hour": 0.19555555555555557,
+      "ready_seconds": 205.80106163024902,
+      "session_seconds": 302.4456193447113,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          5.336335874002543,
+          5.074529157001962,
+          5.069350548001239,
+          5.086763494997285
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          2.6689777619976667,
+          0.656429702998139,
+          0.6609607209975366,
+          0.8495863490061311
+        ],
+        "targets_per_second": 88514.3182922148,
+        "seconds_per_step": 0.0793262666666692,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 2457.924372666745,
+        "projected_run_seconds": 2480.804552733022,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.13475975348179378
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          13.528579249999893,
+          13.275391965999006,
+          13.89123685999948,
+          13.441598650999367
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          3.8243111180017877,
+          2.02382751299956,
+          2.0072198509988084,
+          2.390470351001568
+        ],
+        "targets_per_second": 30890.562773530295,
+        "seconds_per_step": 0.2115011847760305,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 6553.152709100529,
+        "projected_run_seconds": 6617.810180771843,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.35948598512834706
+      },
+      "both_seconds": 9098.614733504864,
+      "both_usd": 0.4942457386101408
+    },
+    {
+      "offer_gpu": "RTX 4080",
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "rate_usd_per_hour": 0.26370370370370366,
+      "ready_seconds": 154.76935529708862,
+      "session_seconds": 234.32489609718323,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          5.071822736877948,
+          4.457208167994395,
+          4.546517607057467,
+          4.722734672948718
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          3.1350333301816136,
+          0.6926224809139967,
+          0.6507867828477174,
+          0.7151528801769018
+        ],
+        "targets_per_second": 98213.95727668241,
+        "seconds_per_step": 0.07149198150000302,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 2215.1790467775936,
+        "projected_run_seconds": 2239.0050032333747,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.1640094199899344
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          9.744764087023214,
+          9.401548487134278,
+          9.868531077867374,
+          9.513808494899422
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          3.7326677409000695,
+          1.866527919890359,
+          1.7938829462509602,
+          1.7708164870273322
+        ],
+        "targets_per_second": 43580.31817624819,
+        "seconds_per_step": 0.14991608364531808,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 4644.999935666536,
+        "projected_run_seconds": 4703.729512187235,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.3445530259956081
+      },
+      "both_seconds": 6942.73451542061,
+      "both_usd": 0.5085624459855425
+    },
+    {
+      "offer_gpu": "RTX 4090",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "rate_usd_per_hour": 0.42222222222222217,
+      "ready_seconds": 374.56210350990295,
+      "session_seconds": 445.87641286849976,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          4.44176360219717,
+          4.0517077362164855,
+          4.074055085889995,
+          4.078170632012188
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          3.066679861396551,
+          0.732366593554616,
+          0.7041260804980993,
+          0.7522229012101889
+        ],
+        "targets_per_second": 110466.84292964771,
+        "seconds_per_step": 0.06356215340686806,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1969.473323311807,
+        "projected_run_seconds": 1994.4951556323358,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.23392227133959492
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          7.533465054817498,
+          7.379413212649524,
+          7.516683283261955,
+          7.393259457312524
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          3.5709296353161335,
+          2.264120789244771,
+          2.238114884123206,
+          1.8842319333925843
+        ],
+        "targets_per_second": 56278.47671473693,
+        "seconds_per_step": 0.11609039558970835,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 3596.9448169515235,
+        "projected_run_seconds": 3667.786075521144,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.4301724409561835
+      },
+      "both_seconds": 5662.28123115348,
+      "both_usd": 0.6640947122957784
+    },
+    {
+      "offer_gpu": "A100 SXM4",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "rate_usd_per_hour": 0.551111111111111,
+      "ready_seconds": 121.44697499275208,
+      "session_seconds": 175.5214602947235,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          3.0146767953410745,
+          2.871660452336073,
+          2.8373006163164973,
+          2.827677695080638
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          1.6986292079091072,
+          0.4094672054052353,
+          0.3848171727731824,
+          0.5061708781868219
+        ],
+        "targets_per_second": 157922.81216435603,
+        "seconds_per_step": 0.044461660227777124,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1377.644542157674,
+        "projected_run_seconds": 1391.5355962681203,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.2130252023916628
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          6.707223094068468,
+          6.5390698704868555,
+          6.839039657264948,
+          6.597668150439858
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          2.2806315757334232,
+          1.2407832387834787,
+          1.1709818057715893,
+          1.2833985053002834
+        ],
+        "targets_per_second": 62796.60397750069,
+        "seconds_per_step": 0.10404050874058157,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 3223.5911228181794,
+        "projected_run_seconds": 3262.174376579933,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.49939459592087854
+      },
+      "both_seconds": 4653.709972848053,
+      "both_usd": 0.7124197983125413
+    },
+    {
+      "offer_gpu": "A100 PCIE",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "rate_usd_per_hour": 0.6888888888888889,
+      "ready_seconds": 206.83365774154663,
+      "session_seconds": 270.05145478248596,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          4.020883713965304,
+          3.780892101000063,
+          3.7611020531039685,
+          3.7424128650454804
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          2.5716348690912127,
+          0.5308370250277221,
+          0.512632411904633,
+          0.613756496924907
+        ],
+        "targets_per_second": 119468.39543382639,
+        "seconds_per_step": 0.058772953224737044,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1821.0799556684774,
+        "projected_run_seconds": 1839.6550685775949,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.35203276003645334
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          7.005303810001351,
+          6.8186415559612215,
+          7.112661120016128,
+          6.86924252694007
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          2.857122096931562,
+          1.458832292119041,
+          1.39106052799616,
+          1.4372407390037552
+        ],
+        "targets_per_second": 60306.640415562775,
+        "seconds_per_step": 0.10833617293186155,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 3356.6879821207986,
+        "projected_run_seconds": 3402.3775795907663,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.6510722528846528
+      },
+      "both_seconds": 5242.032648168361,
+      "both_usd": 1.003105012921106
+    },
+    {
+      "offer_gpu": "A100 PCIE",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "rate_usd_per_hour": 0.888888888888889,
+      "ready_seconds": 155.44644403457642,
+      "session_seconds": 219.31105971336365,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3807071232,
+        "block_seconds": [
+          3.919671703130007,
+          3.7176431119441986,
+          3.7061647039372474,
+          3.680654395138845
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          2.572512950748205,
+          0.655724790180102,
+          0.6339159118942916,
+          0.6781909798737615
+        ],
+        "targets_per_second": 121404.34848452982,
+        "seconds_per_step": 0.05783574068239735,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1792.040425044082,
+        "projected_run_seconds": 1814.2091034542393,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 0.44795286505042947
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9188445696,
+        "block_seconds": [
+          6.915257355896756,
+          6.726875694002956,
+          7.00869801803492,
+          6.776407285127789
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          3.0952043591532856,
+          1.9333568590227515,
+          1.865008301800117,
+          1.6786904078908265
+        ],
+        "targets_per_second": 61155.03910486919,
+        "seconds_per_step": 0.10683323436023784,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 3310.120933417609,
+        "projected_run_seconds": 3370.0490533734264,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 0.8321108773761547
+      },
+      "both_seconds": 5184.2581568276655,
+      "both_usd": 1.2800637424265842
+    },
+    {
+      "offer_gpu": "H100 SXM",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "rate_usd_per_hour": 2.871644444444444,
+      "ready_seconds": 281.55700159072876,
+      "session_seconds": 332.7460906505585,
+      "haru": {
+        "parameters": 19358528,
+        "peak_bytes": 3854347264,
+        "block_seconds": [
+          3.6051786318421364,
+          3.0286267399787903,
+          3.136940076947212,
+          3.0807554088532925
+        ],
+        "block_targets": [
+          449934,
+          451347,
+          448827,
+          447956
+        ],
+        "extra_seconds": [
+          3.087776316329837,
+          0.5135973431169987,
+          0.4886176362633705,
+          0.5481819100677967
+        ],
+        "targets_per_second": 145801.75415489345,
+        "seconds_per_step": 0.04815792825926716,
+        "full_steps": 30985,
+        "full_targets": 217614029,
+        "projected_training_seconds": 1492.1734071133928,
+        "projected_run_seconds": 1510.8645537640548,
+        "mean_batch_max": 158.3269323866387,
+        "data_hash": "c1606085e513899b065f52d793f57c8d1be9f6d1ce1af42a5b6666e629f86ef4",
+        "selected_batch_max": 158.3203125,
+        "timed_batch_max": 159.4375,
+        "projected_usd": 1.2051849450346062
+      },
+      "haru_large": {
+        "parameters": 98752000,
+        "peak_bytes": 9234583040,
+        "block_seconds": [
+          4.5416708048433065,
+          4.800318481400609,
+          4.669029867276549,
+          4.310720883309841
+        ],
+        "block_targets": [
+          417405,
+          417281,
+          419871,
+          417259
+        ],
+        "extra_seconds": [
+          3.0180911384522915,
+          1.7509765084832907,
+          1.3315947260707617,
+          1.1745064985007048
+        ],
+        "targets_per_second": 91030.81986614387,
+        "seconds_per_step": 0.07177119391659896,
+        "full_steps": 30984,
+        "full_targets": 202230304,
+        "projected_training_seconds": 2223.758672311902,
+        "projected_run_seconds": 2272.59686724407,
+        "mean_batch_max": 142.61557578104828,
+        "data_hash": "b9830f067a962d212650022895a53234ac3e7f2e28843b760087733a8e1f914d",
+        "selected_batch_max": 142.59375,
+        "timed_batch_max": 142.75520833333334,
+        "projected_usd": 1.8128028245231338
+      },
+      "both_seconds": 3783.4614210081245,
+      "both_usd": 3.01798776955774
+    }
+  ]
+}
