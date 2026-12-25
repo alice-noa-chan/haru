@@ -75,12 +75,15 @@ def run(args):
     for split in ("combination", "paraphrase"):
         check_split(inputs.tokenizer, examples, sets[split])
     torch.manual_seed(args.seed)
-    writer, losses = fit_writer(inputs, examples, steps=360, copy_word=args.copy_word, goal_only=args.goal_only)
+    writer, losses = fit_writer(
+        inputs, examples, steps=360, copy_word=args.copy_word, goal_only=args.goal_only, stream=args.stream
+    )
     torch.manual_seed(args.seed + 1)
-    judge, ranks = fit_judge(inputs, examples, steps=100)
+    judge, ranks = fit_judge(inputs, examples, steps=100, stream=args.stream)
     settings = dict(
         binding=binding,
         seed=args.seed,
+        stream=args.stream,
         copy_word=args.copy_word,
         goal_only=args.goal_only,
         goal_memory=args.goal_memory,
@@ -123,6 +126,7 @@ if __name__ == "__main__":
     p = parser()
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--seed", type=int, default=41)
+    p.add_argument("--stream", action="store_true", help="Recompute each feature batch instead of retaining it")
     p.add_argument("--copy-word", action="store_true", help="Learn when to repeat a word from the story")
     p.add_argument("--goal-only", action="store_true", help="Hide actor and object identities from the plan")
     p.add_argument("--goal-memory", action="store_true", help="Retrieve practice goals from shared Korean fragments")

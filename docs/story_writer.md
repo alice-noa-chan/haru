@@ -86,9 +86,14 @@ training. The first suffix prediction uses the state at the last
 actor token. Padding has no target loss. The judge compares the
 demonstration with the alternatives under that same request.
 
-The training helper caches a small practice set on the model device.
-Use it for bounded checks. Its feature cache grows with the number
-and length of demonstrations, so do not pass a full corpus to it.
+The default keeps practice features in memory for small repeated
+trials. Pass `--stream` to either training check to rebuild features
+on demand. This bounds the number of examples per feature batch at
+32 for the pointer and eight for the writer and judge. It costs extra
+computation. The pointer and judge accumulate gradients before one
+update, weighting the last group by its real size. The writer still
+takes one step per batch. The raw demonstrations remain in memory.
+Use the dense pilot's memory-mapped data path for pretraining text.
 
 ## Decode with both heads
 

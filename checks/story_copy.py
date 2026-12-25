@@ -69,7 +69,7 @@ def run(args):
     sets = dict(transfer=list(examples(True)), fixed=fixed, challenge=list(challenge()), longer=list(longer_chains()))
     check_splits(tok, dict(train=[("", [p], []) for p, _ in train], **sets))
     torch.manual_seed(args.seed)
-    pointer = train_pointer(tok, train, 120, reduced=args.reduced, latest=args.latest)
+    pointer = train_pointer(tok, train, 120, reduced=args.reduced, latest=args.latest, stream=args.stream)
     args.output.mkdir(parents=True)
     path = args.output / "pointer.pt"
     save_atomic(path, dict(binding=binding, symbols=pointer.symbols, pointer=pointer.state_dict(), latest=args.latest))
@@ -77,6 +77,7 @@ def run(args):
     info = dict(
         binding=binding,
         seed=args.seed,
+        stream=args.stream,
         steps=120,
         varied=args.varied,
         handoffs=args.handoffs,
@@ -101,6 +102,7 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--profile", choices=STORY_PROFILES, default="haru")
     parser.add_argument("--seed", type=int, default=41)
+    parser.add_argument("--stream", action="store_true", help="Recompute groups of up to 32 pointer examples")
     parser.add_argument("--varied", action="store_true", help="Add practice with other word orders and distractors")
     parser.add_argument("--handoffs", action="store_true", help="Practice two consecutive handoffs")
     parser.add_argument("--latest", action="store_true", help="Score the last occurrence instead of using a GRU")

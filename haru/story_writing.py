@@ -9,6 +9,7 @@ from torch.nn.utils.rnn import pad_sequence
 
 from haru.architecture.story_memory import parts
 from haru.architecture.story_writer import EndingJudge, StoryWriter
+from haru.practice_batches import PracticeBatches
 
 
 @dataclass(frozen=True)
@@ -136,7 +137,7 @@ def teacher_batch(inputs, writer, examples):
     return hidden, previous, torch.stack(contexts), torch.tensor(plans, device=inputs.device), compressed, labels
 
 
-def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=False):
+def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=False, stream=False):
     if not examples or min(batch, steps) < 1:
         raise ValueError("Use a positive budget and training examples")
     output_ids = {token for item in examples for token in inputs.ids(item.body)}
@@ -145,10 +146,10 @@ def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=F
         output_ids.add(inputs.model.cfg.vocab)
     writer = StoryWriter(inputs.model.cfg.width, sorted(output_ids), goal_only=goal_only).to(inputs.device)
     optimizer = torch.optim.AdamW(writer.parameters(), lr=0.008)
-    blocks = [teacher_batch(inputs, writer, examples[i : i + batch]) for i in range(0, len(examples), batch)]
+    blocks = PracticeBatches(examples, batch, lambda rows: teacher_batch(inputs, writer, rows), stream=stream)
     losses = []
     for step in range(steps):
-        hidden, previous, context, plan, compressed, labels = blocks[step % len(blocks)]
+        (hidden, previous, context, plan, compressed, labels), _ = blocks[step % len(blocks)]
         optimizer.zero_grad(set_to_none=True)
         delta, _ = writer(hidden, previous, context, plan)
         loss = writer.loss(compressed, delta, labels)
@@ -159,21 +160,32 @@ def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=F
     return writer.eval(), losses
 
 
-def fit_judge(inputs, examples, *, steps):
+def judge_batch(inputs, examples):
+    rows = [inputs.judge_inputs(item.request, [(item.actor, item.body), *item.alternatives]) for item in examples]
+    return tuple(torch.stack(column) for column in zip(*rows, strict=True))
+
+
+def fit_judge(inputs, examples, *, steps, stream=False):
     """Rank the demonstrated ending above each wrong actor, goal or item."""
     if not examples or steps < 1 or any(not item.alternatives for item in examples):
         raise ValueError("Use at least one competing ending and a positive budget")
+    if len({len(row.alternatives) for row in examples}) != 1:
+        raise ValueError("Use the same number of alternatives for every example")
     judge = EndingJudge(inputs.model.cfg.width).to(inputs.device)
     optimizer = torch.optim.AdamW(judge.parameters(), lr=0.04)
-    rows = [inputs.judge_inputs(item.request, [(item.actor, item.body), *item.alternatives]) for item in examples]
-    batch = tuple(torch.stack(column) for column in zip(*rows, strict=True))
+    batches = PracticeBatches(
+        examples, 8 if stream else len(examples), lambda rows: judge_batch(inputs, rows), stream=stream
+    )
     losses = []
     for _ in range(steps):
         optimizer.zero_grad(set_to_none=True)
-        scores = judge(*batch)
-        loss = F.softplus(scores[:, 1:] - scores[:, :1]).mean()
-        loss.backward()
+        total = 0.0
+        for batch, weight in batches:
+            scores = judge(*batch)
+            loss = weight * F.softplus(scores[:, 1:] - scores[:, :1]).mean()
+            loss.backward()
+            total += float(loss.detach())
         torch.nn.utils.clip_grad_norm_(judge.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
-        losses.append(float(loss.detach()))
+        losses.append(total)
     return judge.eval(), losses
