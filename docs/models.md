@@ -98,6 +98,14 @@ This check cannot find paraphrases, partial overlaps or benchmark leaks.
 
 ## Reduce memory use during dense training
 
+Start with `--microbatch` to process fewer rows at once. For example,
+`--batch 5 --microbatch 2` makes three passes over 2, 2 and 1 rows.
+All five rows contribute to one optimizer step. Sora weights each group
+by its share of the batch. Haru sorts stories by length, trims padding
+and divides by the total number of real targets in the update. The older
+`--story-microbatch` flag still works for Haru. Choose one flag and keep
+the size fixed when you resume. Validation also uses the smaller groups.
+
 Use `--loss-chunk 128` with a dense pilot to project at most 128 real
 targets at a time. During backward, PyTorch recomputes each projection
 and its cross-entropy. The tied embedding still receives input and output

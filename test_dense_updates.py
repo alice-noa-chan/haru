@@ -1,0 +1,95 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from haru.architecture import Config, Decoder
+from haru.v4_pilot import backward_fixed, parser, run
+
+
+class DenseUpdates(unittest.TestCase):
+    def setUp(self):
+        torch.manual_seed(17)
+        self.cfg = Config(vocab=32, width=16, layers=4, heads=2, kv_heads=1, ffn=24)
+        self.rows = torch.randint(0, 32, (15, 9))
+
+    def test_short_last_group_preserves_every_gradient(self):
+        model = Decoder(self.cfg)
+        scaler = torch.amp.GradScaler("cuda", enabled=False)
+
+        def loss(rows):
+            return F.cross_entropy(model(rows[:, :-1]).transpose(1, 2), rows[:, 1:])
+
+        batch = self.rows[:5]
+        reference = loss(batch)
+        reference.backward()
+        gradients = [p.grad for p in model.parameters()]
+        model.zero_grad(set_to_none=True)
+        actual = backward_fixed(batch, 2, loss, scaler)
+        torch.testing.assert_close(actual, reference)
+        for param, expected in zip(model.parameters(), gradients, strict=True):
+            torch.testing.assert_close(param.grad, expected, rtol=1e-5, atol=1e-6)
+
+    def make_args(self, root):
+        meta = {"length": 8, "vocab": 32}
+        for name in ("train", "valid"):
+            meta[name] = {"windows": len(self.rows)}
+            self.rows.numpy().astype(np.dtype("<u2")).tofile(root / f"{name}.bin")
+        (root / "manifest.json").write_text(json.dumps(meta), encoding="utf-8")
+        return parser().parse_args(
+            [
+                "--data",
+                str(root),
+                "--output",
+                str(root / "whole"),
+                "--device",
+                "cpu",
+                "--updates",
+                "3",
+                "--batch",
+                "5",
+                "--microbatch",
+                "2",
+                "--eval-rows",
+                "4",
+                "--loss-chunk",
+                "7",
+                "--checkpoint-blocks",
+                "--muon-lr",
+                "0.01",
+            ]
+        )
+
+    def test_resume_preserves_weights_and_data_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = self.make_args(root)
+            whole = run(args, self.cfg)
+            self.assertEqual(whole["tokens"], 120)
+            args.output = root / "split"
+            args.stop_after = 1
+            run(args, self.cfg)
+            args.resume = True
+            args.stop_after = 0
+            args.microbatch = 3
+            with self.assertRaisesRegex(ValueError, "changed"):
+                run(args, self.cfg)
+            args.microbatch = 2
+            split = run(args, self.cfg)
+            self.assertEqual(whole["order_sha256"], split["order_sha256"])
+            self.assertEqual(whole["final_nll"], split["final_nll"])
+            weights = [torch.load(root / name / "model.pt", weights_only=True)["model"] for name in ("whole", "split")]
+            torch.testing.assert_close(*weights, rtol=0, atol=0)
+
+    def test_invalid_microbatch_cannot_create_a_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.make_args(Path(directory))
+            for size in (-1, 6):
+                args.microbatch = size
+                with self.assertRaisesRegex(ValueError, "microbatch"):
+                    run(args, self.cfg)
+            self.assertFalse(args.output.exists())

@@ -47,6 +47,18 @@ def target_counts(rows, pad):
     return counts
 
 
+def backward_fixed(rows, size, loss, scaler):
+    """Accumulate gradients for equal-width rows before a single optimizer step."""
+    total = 0.0
+    for start in range(0, len(rows), size):
+        part = rows[start : start + size]
+        # The last group may be smaller. Each target still gets the same weight.
+        value = loss(part) * (len(part) / len(rows))
+        scaler.scale(value).backward()
+        total = total + value.detach()
+    return total
+
+
 def verify_sample(root, meta):
     hashes = {}
     for name in ("train.bin", "valid.bin", "tokenizer.json"):
@@ -109,15 +121,18 @@ def run(args, config=None):
         config = product.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     pad = meta.get("pad_id", -100)
-    micro = args.story_microbatch
+    micro = getattr(args, "microbatch", 0)
+    if micro and (args.story_microbatch or cfg.mode != "dense" or not 1 <= micro <= args.batch):
+        raise ValueError("Choose one dense microbatch size between one and the batch size")
+    if args.story_microbatch and (args.profile != "haru" or pad != 0 or not 1 <= args.story_microbatch <= args.batch):
+        raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
+    micro = args.story_microbatch or micro
     chunk = getattr(args, "loss_chunk", 0)
     checkpoint_blocks = getattr(args, "checkpoint_blocks", False)
     if checkpoint_blocks and (cfg.mode != "dense" or cfg.value_residual):
         raise ValueError("Block checkpointing needs the standard dense decoder")
     if chunk < 0 or (chunk and (cfg.mode != "dense" or cfg.value_residual)):
         raise ValueError("Use a nonnegative loss chunk with the standard dense decoder")
-    if micro and (args.profile != "haru" or pad != 0 or not 1 <= micro <= args.batch):
-        raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
     if "pad_id" in meta and (args.profile != "haru" or pad != 0):
         raise ValueError("Padded story samples require --profile haru and pad ID 0")
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
@@ -198,9 +213,11 @@ def run(args, config=None):
         identity["pad_id"] = pad
     if monitor:
         identity["monitor_train_rows"] = monitor
+    micro_key = "story_microbatch" if pad == 0 else "microbatch"
     if micro:
-        identity["story_microbatch"] = micro
-        from haru.story_batches import backward as story_backward
+        identity[micro_key] = micro
+        if pad == 0:
+            from haru.story_batches import backward as story_backward
     if chunk:
         identity["loss_chunk"] = chunk
     if checkpoint_blocks:
@@ -292,8 +309,10 @@ def run(args, config=None):
                 optimizer.zero_grad(set_to_none=True)
             supervise = args.review_every and (step + 1) % args.review_every == 0
             rows = train[order[pos : pos + args.batch]]
-            if micro:
+            if micro and pad == 0:
                 value = story_backward(model, rows, micro, "sorted", scaler=scaler, dtype=dtype, loss_chunk=chunk)
+            elif micro:
+                value = backward_fixed(rows, micro, loss, scaler)
             else:
                 value = loss(rows, supervise=supervise)
                 scaler.scale(value).backward()
@@ -389,7 +408,7 @@ def run(args, config=None):
     if product:
         report["product"] = product.identity()
     if micro:
-        report["story_microbatch"] = micro
+        report[micro_key] = micro
     if chunk:
         report["loss_chunk"] = chunk
     if checkpoint_blocks:
@@ -422,6 +441,7 @@ def parser():
     p.add_argument("--muon-lr", type=float, default=0.0)
     p.add_argument("--steps", type=int, default=1)
     p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--microbatch", type=int, default=0, help="Process part of a dense batch at a time")
     p.add_argument("--loss-chunk", type=int, default=0, help="Recompute dense vocabulary logits in chunks of N tokens")
     p.add_argument("--checkpoint-blocks", action="store_true", help="Recompute each dense block during backward")
     p.add_argument(
