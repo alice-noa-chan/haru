@@ -46,7 +46,9 @@ is selected on the user's behalf.
 
 Run `python -m haru.export_story haru --dataset OWNER/NAME` with
 the actual dataset credit from the local data record. Repeat for
-`haru_large`. The command reads the original training outputs and
+`haru_large`. Add `--comparison runs/story-bytes.json` to include the
+matched continuation score. The exporter checks the checkpoint hash
+and story count before writing it. The command reads the training outputs and
 validation reports and creates runs/huggingface/haru_4 and haru_4_large.
 The JSON checksum records stay beside the folders. Do not include
 training logs, optimizer states, credentials or raw stories in either

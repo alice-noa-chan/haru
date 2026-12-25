@@ -62,12 +62,35 @@ def validation_metrics(folder, report):
     return metrics
 
 
+def matched_metric(path, metrics):
+    result = json.loads(path.read_bytes())
+    score = result[metrics["profile"]]
+    if (
+        score["checkpoint_sha256"] != metrics["checkpoint_sha256"]
+        or result["stories"] != metrics["reserved"]["rows"]
+        or result["continuation_bytes"] <= 0
+        or not math.isfinite(score["bits_per_byte"])
+        or score["bits_per_byte"] <= 0
+    ):
+        raise ValueError("The story comparison does not match the selected checkpoint")
+    return dict(stories=result["stories"], continuation_bytes=result["continuation_bytes"], **score)
+
+
 def card(name, source, report, metrics):
     if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", source):
         raise ValueError("Use a dataset ID in owner/name form")
     c = report["config"]
     evaluation = metrics["reserved"]
     title = "Haru v4" if name == "haru" else "Haru Large v4"
+    comparison = ""
+    if "continuations" in metrics:
+        score = metrics["continuations"]
+        comparison = f"""
+We also gave each Haru model the text before the first space in those
+same stories. This model scored **{score["bits_per_byte"]:.5f} bits per
+UTF-8 byte** on the remaining {score["continuation_bytes"]:,} bytes,
+including the first space and excluding EOS and padding. Lower is better.
+"""
     return f"""---
 language:
 - ko
@@ -142,10 +165,11 @@ selection, the mean negative log likelihood was **{evaluation["nll"]:.4f}**
 nats per non-padding target and perplexity was **{evaluation["perplexity"]:.2f}**.
 Per-token scores depend on the vocabulary. They do not directly compare
 models with different tokenizers.
-
+{comparison}
 In an internal diagnostic the model answered both variants of
 **{metrics["fact_reversals"]["strict"]} out of 48** paired questions correctly.
-Each pair changes one story fact. Scoring ranks the two candidate answers by
+Each pair changes one story fact. The model picked the same answer in
+{metrics["fact_reversals"]["unchanged"]} pairs. Scoring ranks the two candidate answers by
 mean log probability per answer token. These development checks do not
 establish general reasoning, creativity or public benchmark performance.
 
@@ -173,7 +197,7 @@ def check_contents(path):
     return {key: sha256(path / key) for key in sorted(names)}
 
 
-def export(name, source, destination):
+def export(name, source, destination, comparison=None):
     folder = Path("runs") / (name + "-main")
     data = Path("runs/haru-v4-screened" if name == "haru" else "runs/haru-screened")
     target = destination / FOLDERS[name]
@@ -181,6 +205,8 @@ def export(name, source, destination):
         raise FileExistsError(target)
     model, meta, report = selected(name, data, folder)
     metrics = validation_metrics(folder, report)
+    if comparison is not None:
+        metrics["continuations"] = matched_metric(comparison, metrics)
     metrics["selected_targets"] = selected_targets(data, meta, report)
     if metrics["selected_update"] == report["updates"] and metrics["selected_targets"] != report["tokens"]:
         raise ValueError("Final target count changed")
@@ -207,6 +233,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("profile", choices=FOLDERS)
     p.add_argument("--dataset", required=True)
+    p.add_argument("--comparison", type=Path, help="Optional output from checks.story_bytes")
     p.add_argument("--destination", type=Path, default=Path("runs/huggingface"))
     args = p.parse_args()
-    export(args.profile, args.dataset, args.destination)
+    export(args.profile, args.dataset, args.destination, args.comparison)
