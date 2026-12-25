@@ -120,3 +120,23 @@ wording of the same four reserved problems. Each story comes with
 two possible events, giving or keeping the object. The correct actor
 must change. These tasks test recombination of demonstrated actions.
 They cannot show that a model invented an action on its own.
+
+## Run the bounded writing check
+
+Use fresh output folders. The example uses the last-mention pointer.
+
+```sh
+python -m checks.story_copy --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/story-copy-latest --varied --reduced --handoffs --latest
+python -m checks.story_writer --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --output runs/story-writer
+python -m haru.story_compose --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --heads runs/story-writer/heads.pt --goal "햇빛이 너무 강해 눈을 뜨기 어려웠어요." --story "태호가 담요를 챙겼어요. 태호는 예나에게 담요를 건넸어요. 마침 담요를 들고 있던"
+```
+
+The writer takes 360 updates in batches of eight. The judge takes
+100 updates on the same 48 demonstrations and their alternatives.
+The decoder and pointer stay frozen. Evaluation reloads the saved
+weights before generating any text. It never supplies an actor or
+an ending to the generator. The exact check counts two different
+complete references only once each. A pair passes if both actions
+match after each version of the handoff. The separate judge control
+counts how often the reference beats all three supplied alternatives.
+An exact comparison can miss a good paraphrase. Inspect the samples.

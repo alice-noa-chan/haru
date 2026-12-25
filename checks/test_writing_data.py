@@ -1,11 +1,23 @@
 import unittest
 from dataclasses import replace
 
+from checks.story_writer import assess
 from checks.writing_data import check_split, practice, scenes
 from haru.v4_data import fit
 
 
 class WritingDataTests(unittest.TestCase):
+    def test_identical_or_truncated_plans_cannot_count_as_two_endings(self):
+        scene = next(scenes("combination"))
+        a, b = [dict(text=text, stopped=True) for text in scene.answers()]
+        output = dict(actor=scene.actor, endings=[a, b], pick=0)
+        self.assertTrue(assess(scene, output)["both"])
+        for second in (a, dict(b, stopped=False)):
+            output["endings"][1] = second
+            self.assertEqual(assess(scene, output)["valid_attempts"], 1)
+        failed = assess(scene, dict(actor=None, endings=[], pick=None))
+        self.assertFalse(any(failed.values()))
+
     def test_all_four_held_combinations_are_absent_even_from_negative_examples(self):
         tok = fit(["abc"], 258)
         train = practice()
