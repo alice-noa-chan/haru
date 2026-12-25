@@ -21,3 +21,11 @@ each window boundary and reject broken documents. Validation documents
 take priority over training duplicates. Fit BPE on training text only.
 This creates separate local research packs. They are not compatible
 with existing model weights or the screened Korean training pack.
+
+Run `python -m checks.joint_trial runs/scale/joint runs/scale/languages`.
+All six CPU runs use the same shared vocabulary, 20M shape, 32 AdamW
+updates and 16,384 targets. Compare eight Korean windows with six
+Korean plus two English windows, then replace the last English window
+with Japanese. The fixed validation sample has 24 windows per language.
+This isolates early learning on the chosen slices. The experimental
+ratios are not a recommendation for the full corpus.
