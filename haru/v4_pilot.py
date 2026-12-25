@@ -145,7 +145,7 @@ def rate_factor(update, warmup, updates, cosine_end=None):
     return cosine_end + (1 - cosine_end) * (1 + math.cos(math.pi * progress)) / 2
 
 
-def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None):
+def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None, continuation=None):
     change = rate_change(args)
     check_only = getattr(args, "check_only", False)
     longest = getattr(args, "check_longest", False)
@@ -216,7 +216,17 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
     valid = read_rows(args.data, meta, "valid")
     if cfg.vocab != meta["vocab"] or meta["length"] > cfg.context or min(args.batch, args.updates, args.eval_rows) < 1:
         raise ValueError("Invalid pilot dimensions")
-    if args.batch * args.updates > len(train):
+    pass_steps = len(train) // args.batch
+    if continuation is not None:
+        if (
+            args.updates != 2 * pass_steps
+            or not args.monitor_train_rows
+            or cfg.mode != "dense"
+            or distillation is not None
+            or study is not None
+        ):
+            raise ValueError("Continue a monitored dense run for exactly two full passes")
+    elif args.batch * args.updates > len(train):
         raise ValueError("Use at most one shuffled pass in the pilot")
     backend = backend_for(device, args.backend)
     cuda = device.type == "cuda"
@@ -261,6 +271,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
         )
         model.load_state_dict(base.state_dict(), strict=False)
         del base
+    if continuation is not None:
+        origin = continuation.prepare(model, product, hashes, pass_steps, args.batch)
     model.to(device)
     matrices = [p for p in model.parameters() if p.ndim == 2 and p is not model.embedding.weight]
     adam = list(model.parameters())
@@ -272,6 +284,10 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
     scaler = torch.amp.GradScaler("cuda", enabled=cuda and dtype == torch.float16, init_scale=1024)
     if longest:
         order = longest_rows(train, args.batch, pad)
+    elif continuation is not None:
+        from haru.story_continuation import continuation_order
+
+        order = continuation_order(len(train), args.batch, args.seed)
     else:
         order = np.random.default_rng(args.seed).permutation(len(train))
     order_hash = hashlib.sha256(order[: args.batch * args.updates].astype("<i8").tobytes()).hexdigest()
@@ -308,6 +324,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
     if checkpoint_blocks:
         identity["checkpoint_blocks"] = True
     identity.update(change)
+    if continuation is not None:
+        identity["continuation"] = origin
     if distillation is not None:
         identity["distillation"] = distillation.identity
     if longest:
@@ -338,7 +356,10 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
         initial = state["initial"]
         if monitor:
             best_snapshot = state["best"]
-            best = min(history, key=lambda row: row["nll"])
+            candidates = history
+            if continuation is not None:
+                candidates = [dict(updates=0, nll=initial), *history]
+            best = min(candidates, key=lambda row: row["nll"])
             if best_snapshot["completed"] != best["updates"] or best_snapshot["validation_nll"] != best["nll"]:
                 raise ValueError("The best checkpoint does not match the resumed training history")
         del state
@@ -400,6 +421,14 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
             initial = evaluate(sample=valid[: min(args.batch, args.eval_rows)])
         elif not args.resume:
             initial = evaluate()
+            if continuation is not None:
+                best_snapshot = dict(
+                    model={k: v.to("cpu", copy=True) for k, v in model.state_dict().items()},
+                    completed=0,
+                    elapsed=0.0,
+                    history=[],
+                    validation_nll=initial,
+                )
         if not math.isfinite(initial):
             raise RuntimeError("Non-finite initial validation loss")
         start = clock()
@@ -458,7 +487,9 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
                 print(cfg.mode, step + 1, float(value.detach()), flush=True)
             stop = step + 1 == args.stop_after
             if step + 1 < args.updates and (
-                stop or (args.checkpoint_every and (step + 1) % args.checkpoint_every == 0)
+                stop
+                or (args.checkpoint_every and (step + 1) % args.checkpoint_every == 0)
+                or (continuation is not None and step + 1 == pass_steps)
             ):
                 elapsed += clock() - start
                 nll = evaluate()
@@ -526,6 +557,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None)
         bypass_nll=bypass,
     )
     report.update(change)
+    if continuation is not None:
+        report["continuation"] = origin
     if distillation is not None:
         report["distillation"] = distillation.identity
     if trim_validation:

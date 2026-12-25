@@ -111,7 +111,12 @@ def checkpoint_decoder(identity):
     profile = load_profile(key)
     if not profile.matches_identity(product) or identity["config"] != asdict(profile.config):
         raise ValueError("Checkpoint dimensions or model name differ from the profile")
-    return profile.build()
+    model = profile.build()
+    if "continuation" in identity:
+        from haru.story_continuation import restore_gate
+
+        restore_gate(model, identity)
+    return model
 
 
 def main():

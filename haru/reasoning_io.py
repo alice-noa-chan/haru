@@ -36,6 +36,10 @@ def load_base(profile, path, tokenizer):
     if tokenizer_hash != state["tokenizer_sha256"] or tokenizer_hash != identity["hashes"]["tokenizer.json"]:
         raise ValueError("Tokenizer does not match the dense checkpoint")
     base = profile.build()
+    if "continuation" in identity:
+        from haru.story_continuation import restore_gate
+
+        restore_gate(base, identity)
     base.load_state_dict(state["model"])
     base.requires_grad_(False)
     binding = dict(product=product, base_sha256=digest(path), tokenizer_sha256=tokenizer_hash)
