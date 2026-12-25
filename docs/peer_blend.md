@@ -66,3 +66,20 @@ The original gate is a control. Each report lists strengths in increasing
 order. A change from one wrong answer to another counts as a change only.
 The paired standard error uses window means. Read the training split as a
 fit diagnostic. Only development and May determine the result.
+
+## Check for overfitting after the first comparison
+
+Run `python -m haru.blend_check runs/blend-1337` and repeat for 1338.
+Hold out every fourth training window in turn. Fit on nested subsets of 48,
+96 and 192 of the other windows, using the same fold order for both seeds.
+Each size predicts all 32,768 targets once outside its fit. This separates
+windows. It does not enforce document separation or retrain the dense pilot.
+
+For a second control, keep each window's histogram of edit strengths and
+assign those strengths randomly to positions within that window. Calculate
+the exact expected loss and correct count by weighting each strength's
+window average by its frequency. This measures whether the placement of
+edits helps. The shuffled control does not enforce the protection rule.
+Report uncertainty across windows. Overlapping training folds make those
+standard errors descriptive. This diagnostic cannot change the original
+[decision](peer_blend_results.md).
