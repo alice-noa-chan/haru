@@ -56,6 +56,27 @@ def review_rows(identity, size, count, seed, replay):
     return np.random.default_rng(seed).choice(seen, count, replace=False)
 
 
+def parent_shuffle(identity, parent):
+    """Bind replay to the same first pass used by the original reviewer."""
+    origin = identity.get("continuation")
+    if not origin:
+        raise ValueError("Parent replay requires a continued checkpoint")
+    with parent.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != origin["parent_sha256"]:
+            raise ValueError("Wrong parent checkpoint for replay")
+        stream.seek(0)
+        checkpoint = torch.load(stream, map_location="meta", weights_only=True)
+    source = checkpoint["identity"]
+    if (
+        source["updates"] != origin["previous_updates"]
+        or checkpoint["completed"] != source["updates"]
+        or "continuation" in source
+        or any(source[k] != identity[k] for k in ("config", "hashes", "batch", "product"))
+    ):
+        raise ValueError("Parent training identity differs")
+    return source
+
+
 def train(args):
     if args.updates < 1 or args.updates % len(SCHEDULE) or args.batch < 1 or not 0 < args.lr < 1:
         raise ValueError("Use complete 12-update cycles, a positive batch and a learning rate below one")
@@ -65,6 +86,11 @@ def train(args):
     meta = load_sample(profile, args.data, identity)
     rows = read_rows(args.data, meta, "train")
     replay = getattr(args, "replay_train", False)
+    parent = getattr(args, "replay_parent", None)
+    if parent is not None:
+        if not replay:
+            raise ValueError("Use --replay-train with --replay-parent")
+        identity = parent_shuffle(identity, parent)
     order = review_rows(identity, len(rows), args.updates * args.batch, args.seed, replay)
     args.output.mkdir(parents=True, exist_ok=False)
     device = torch.device(args.device)
@@ -97,6 +123,8 @@ def train(args):
         tokens += int((targets != pad).sum())
     settings = dict(seed=args.seed, updates=args.updates, batch=args.batch, lr=args.lr, tokens=tokens)
     settings["source"] = "replayed_train" if replay else "unused_train"
+    if parent is not None:
+        settings["parent_order"] = identity["order"]
     settings["indices_sha256"] = hashlib.sha256(order.astype("<i8").tobytes()).hexdigest()
     save_atomic(
         args.output / "review.pt",
@@ -109,6 +137,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=(*PILOTS, "haru_large"), required=True)
     parser.add_argument("--replay-train", action="store_true", help="Sample verified training rows after a full run")
+    parser.add_argument(
+        "--replay-parent", type=Path, help="Use the verified parent shuffle for a matched continuation comparison"
+    )
     for name in ("base", "data", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")

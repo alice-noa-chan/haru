@@ -99,4 +99,12 @@ story and 128 textbook passages as the earlier family comparison.
 Run `python -m checks.prompt_compare --models haru_large haru_large_epoch3 --efforts none --probe`
 to compare greedy outputs and the 24 object prompts. These two commands
 use the validation winner. The original reviewer belongs to different
-weights and cannot be used with the continuation.
+weights and cannot be used with the continuation. Fit a matching reviewer
+on the same 480 windows as the original reviewer with the following command.
+The parent digest, training data and original shuffle are checked before
+sampling. The new reviewer remains bound to the continued weights.
+
+```sh
+python -m haru.train_reasoning --profile haru_large --base runs/haru_large-epoch3/best.pt --data runs/haru-screened --output runs/prompt-review/haru_large_epoch3 --updates 120 --batch 4 --seed 42 --replay-train --replay-parent runs/haru_large-main/best.pt
+python -m checks.prompt_compare --models haru_large_epoch3 --efforts none low medium high xhigh --probe --output runs/prompt-review/epoch3.json
+```

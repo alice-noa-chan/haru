@@ -13,11 +13,29 @@ import torch
 from haru.architecture.reasoning import ReviewOutput
 from haru.profiles import load_profile
 from haru.reasoning_io import digest, load_base, load_review
-from haru.train_reasoning import review_loss, review_rows, train, unused_rows
+from haru.train_reasoning import parent_shuffle, review_loss, review_rows, train, unused_rows
 from test_reasoning import small_config
 
 
 class ReviewTrainingTests(unittest.TestCase):
+    def test_replay_parent_requires_matching_training_data_and_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "parent.pt"
+            source = dict(
+                updates=4, seed=7, batch=2, config={}, hashes={"train.bin": "abc"}, product={"profile": "haru_large"}
+            )
+            torch.save(dict(completed=4, identity=source), path)
+            origin = dict(parent_sha256=digest(path), previous_updates=4)
+            continued = dict(source, seed=8, updates=8, continuation=origin)
+            self.assertEqual(parent_shuffle(continued, path), source)
+            for invalid in (
+                source,
+                dict(continued, hashes={}),
+                dict(continued, continuation=dict(origin, parent_sha256="wrong")),
+            ):
+                with self.assertRaises(ValueError):
+                    parent_shuffle(invalid, path)
+
     def test_replay_only_uses_verified_training_indices(self):
         seen = np.random.default_rng(7).permutation(10)[:8]
         identity = dict(seed=7, batch=2, updates=4, order=hashlib.sha256(seen.astype("<i8").tobytes()).hexdigest())

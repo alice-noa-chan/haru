@@ -56,15 +56,15 @@ def display(name, effort, prompts, entry):
 
 
 def prepare(name, reviewed):
-    if name == "haru_large_epoch3" and reviewed:
-        raise ValueError("The continued Large model has no matching reviewer. Use --efforts none.")
     codec = Codec(name)
-    if name in LEGACY or name == "haru_large_epoch3":
+    if name in LEGACY:
         model, weights = load(name)
         return model, None, codec, dict(weights=digest(weights))
-    folder = "haru-student" if name == "haru_student" else name + "-main"
-    profile = load_profile("haru_large" if name == "haru_large" else "haru")
-    base, _, binding = load_base(profile, Path("runs") / folder / "best.pt", codec.path)
+    folder = {"haru_student": "haru-student", "haru_large_epoch3": "haru_large-epoch3"}.get(name, name + "-main")
+    profile = load_profile("haru_large" if name in ("haru_large", "haru_large_epoch3") else "haru")
+    base, identity, binding = load_base(profile, Path("runs") / folder / "best.pt", codec.path)
+    if ("continuation" in identity) != (name == "haru_large_epoch3"):
+        raise ValueError("Use the matching Large checkpoint")
     review = None
     info = dict(weights=binding["base_sha256"])
     if reviewed:
