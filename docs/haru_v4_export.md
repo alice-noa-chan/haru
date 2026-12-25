@@ -24,3 +24,10 @@ The latter stories were held out from checkpoint selection in this run.
 Both scores use real prediction targets including EOS, with padding
 ignored. The two vocabularies differ, so their per-token losses cannot
 be compared directly. These are internal validation results.
+
+`haru.story_hub` keeps the original tokenizer bytes and saves one
+float32 safetensors file. The verifier checks every tensor, token IDs,
+full logits, left-padded batches and cached and uncached greedy generation.
+Test the round trip with `python -m unittest test_story_hub`. The
+included LICENSE-CODE covers the implementation. No weight license
+is selected on the user's behalf.
