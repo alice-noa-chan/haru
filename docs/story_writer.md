@@ -105,3 +105,18 @@ scores and the zero-based index of the selected ending.
 Because the plans share an actor, the judge cannot rescue a wrong
 opening. Test owner selection separately. The saved heads require the
 exact base, tokenizer and pointer used for training.
+
+## Separate practice from new combinations
+
+The controlled fabric task has four objects, four problems and two
+demonstrated actions per problem. We reserve four of the sixteen
+object and problem combinations. Both the correct and deliberately
+wrong endings in practice exclude these combinations. A token-level
+check compares complete prompts and suffixes without the actor name.
+
+The familiar split changes the names. The combination split holds
+back an object and problem pairing. The paraphrase split changes the
+wording of the same four reserved problems. Each story comes with
+two possible events, giving or keeping the object. The correct actor
+must change. These tasks test recombination of demonstrated actions.
+They cannot show that a model invented an action on its own.
