@@ -88,6 +88,7 @@ def run(args):
     ):
         raise ValueError("The training state is incomplete")
     identity = partial["identity"]
+    peaks = {"before_stop": partial["peak_allocated_bytes"]}
     del partial
     seconds["after_restart"] = call("split", "--resume")
     full, resumed = read("full/model.pt"), read("split/model.pt")
@@ -100,9 +101,13 @@ def run(args):
         interrupted_at=middle,
         process_seconds=seconds,
         resume_bytes=(args.output / "split/resume.pt").stat().st_size,
+        peak_allocated_bytes=peaks,
+        tokens_per_second={},
     )
     for name in ("full", "split"):
         info = json.loads((args.output / name / "report.json").read_bytes())
+        peaks["full" if name == "full" else "after_restart"] = info["peak_allocated_bytes"]
+        report["tokens_per_second"][name] = info["tokens_per_second"]
         report[name] = {k: info[k] for k in ("initial_nll", "final_nll", "parameters", "tokens", "device")}
     atomic_json(args.output / "audit.json", report)
     if report["changed"] or report["full"] != report["split"] or report["completed"] != updates:

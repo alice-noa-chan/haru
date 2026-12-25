@@ -208,6 +208,12 @@ backward pass and a loss chunk of 64. The audit checks all final
 tensors, target counts and losses for exact equality. It records
 checkpoint bytes and wall time including process startup. Use a fresh
 folder with space for both final checkpoints and one training state.
+On CUDA the audit lists peak allocated bytes for each process, including
+the interrupted process after its optimizer update. CPU runs report
+`null` for each peak. PyTorch allocated memory excludes unused cached
+blocks and other processes. Throughput counts real targets over the
+training time of each path. It excludes checkpoint writes and evaluation.
+Timing and memory do not enter the equality check.
 The historical Sora command still runs eight steps unless passed
 `--small`. Other named profiles use the short check by default.
 

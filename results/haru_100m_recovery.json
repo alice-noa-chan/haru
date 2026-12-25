@@ -55,11 +55,20 @@
   "completed": 2,
   "interrupted_at": 1,
   "process_seconds": {
-    "full": 35.133736600051634,
-    "before_stop": 27.851812200038694,
-    "after_restart": 23.918737399973907
+    "full": 35.069324400043115,
+    "before_stop": 26.616313499980606,
+    "after_restart": 22.842734799953178
   },
   "resume_bytes": 840541361,
+  "peak_allocated_bytes": {
+    "before_stop": null,
+    "full": null,
+    "after_restart": null
+  },
+  "tokens_per_second": {
+    "full": 14.848987970399332,
+    "split": 14.750272006200756
+  },
   "full": {
     "initial_nll": 9.879717936074682,
     "final_nll": 9.662321099100659,

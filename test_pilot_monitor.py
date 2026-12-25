@@ -49,9 +49,12 @@ class MonitorTests(unittest.TestCase):
         args.stop_after = 2
         run(args, self.config)
         snapshot = torch.load(args.output / "resume.pt", weights_only=True)
+        self.assertIsNone(snapshot["peak_allocated_bytes"])
         args.stop_after = 0
         args.resume = True
         report = run(args, self.config)
+        self.assertIsNone(report["peak_allocated_bytes"])
+        self.assertGreater(report["tokens_per_second"], 0)
         best = torch.load(args.output / "best.pt", weights_only=True)
         final = torch.load(args.output / "model.pt", weights_only=True)
         checks = [*report["history"], report["monitor"]["final"]]

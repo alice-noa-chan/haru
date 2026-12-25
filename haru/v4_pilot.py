@@ -191,7 +191,7 @@ def run(args, config=None):
         if (args.output / "report.json").exists():
             raise FileExistsError("This run is already complete")
         args.output.mkdir(parents=True, exist_ok=args.resume)
-    elif cuda:
+    if cuda:
         torch.cuda.reset_peak_memory_stats(device)
     torch.manual_seed(args.seed)
     if product:
@@ -332,6 +332,9 @@ def run(args, config=None):
             torch.cuda.synchronize(device)
         return time.perf_counter()
 
+    def peak_bytes():
+        return torch.cuda.max_memory_allocated(device) if cuda else None
+
     with sdpa_kernel(kernel):
         if check_only:
             initial = evaluate(sample=valid[: min(args.batch, args.eval_rows)])
@@ -379,7 +382,7 @@ def run(args, config=None):
                     validation_nll=initial,
                     train_nll=float(value.detach()),
                     gradient_norm=float(norm),
-                    peak_allocated_bytes=torch.cuda.max_memory_allocated(device) if cuda else None,
+                    peak_allocated_bytes=peak_bytes(),
                 )
             old_scale = scaler.get_scale()
             for optimizer, _ in optimizers:
@@ -407,6 +410,7 @@ def run(args, config=None):
                         optimizers=[opt.state_dict() for opt, _ in optimizers],
                         scaler=scaler.state_dict(),
                         completed=step + 1,
+                        peak_allocated_bytes=peak_bytes(),
                         initial=initial,
                         elapsed=elapsed,
                         history=history,
@@ -450,6 +454,7 @@ def run(args, config=None):
         tokens=tokens,
         seconds=seconds,
         tokens_per_second=tokens / seconds,
+        peak_allocated_bytes=peak_bytes(),
         initial_nll=initial,
         final_nll=final,
         bypass_nll=bypass,
