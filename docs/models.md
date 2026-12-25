@@ -295,6 +295,22 @@ checkpoint identity. Do not change kernels when resuming. A build
 without this kernel will fail instead of silently using math attention.
 The CUDA option remains `--backend flash`.
 
+### Exercise the full context
+
+```sh
+python -m checks.korean_context --profile haru-100m --pilot runs/haru-100m-sample --device cpu --backend cpu-flash --output runs/korean-context.json
+```
+
+This diagnostic reads two long Korean textbook records with the
+frozen pilot tokenizer. One validation document supplies the initial
+loss. A different training prefix supplies a full backward pass.
+Each row uses 2,049 contiguous tokens for 2,048 predictions at the
+100M size. No passages are joined and no stop token is inserted at
+the cut. Temporary inputs are discarded. Only record hashes, line
+numbers and model checks are saved. No optimizer step is taken.
+This checks the computation at full width and does not measure whether
+the model can remember a fact from a long passage.
+
 For padded data, also run a second check with `--check-longest`.
 Sorting microbatches by length can make a random check much cheaper
 than a batch of long stories. The second check picks the longest real
