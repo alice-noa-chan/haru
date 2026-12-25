@@ -1,0 +1,1405 @@
+{
+  "sample": {
+    "profile": "haru-100m",
+    "length": 256,
+    "vocab": 16384,
+    "pad_id": 0,
+    "balance_tails": true,
+    "screen_sha256": "164b764d5d0f6d4686fb72fee08474189a7dd93aaf3e800dcf0f48044e32c209",
+    "pilot": true,
+    "parent_sha256": {
+      "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+      "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "valid": {
+      "documents": 512,
+      "windows": 512,
+      "tokens": 52087
+    },
+    "train": {
+      "documents": 8192,
+      "windows": 8192,
+      "tokens": 820201
+    },
+    "sha256": {
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+      "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+      "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a"
+    }
+  },
+  "runs": {
+    "pilot": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 98752000,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1337,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "347cba66443082ae71b06838a9173654e6d7e0998fbc7bd230f006f9e82255da",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 6.504253813996911,
+          "nll": 5.4549391442212025,
+          "train_nll": 5.269603859095898,
+          "gap": 0.18533528512530495
+        },
+        {
+          "updates": 64,
+          "seconds": 12.73294079490006,
+          "nll": 4.793307604338734,
+          "train_nll": 4.685965198702025,
+          "gap": 0.10734240563670916
+        },
+        {
+          "updates": 96,
+          "seconds": 18.961211631074548,
+          "nll": 4.432869651873705,
+          "train_nll": 4.348534784891073,
+          "gap": 0.08433486698263248
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 25.193218543194234,
+      "tokens_per_second": 32556.419839479833,
+      "peak_allocated_bytes": 2974456320,
+      "initial_nll": 9.869619047269008,
+      "final_nll": 4.246115338193442,
+      "bypass_nll": 4.2680606989472505,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.246115338193442,
+          "train_nll": 4.173162794076124,
+          "gap": 0.07295254411731822
+        },
+        "best_update": 128,
+        "best_nll": 4.246115338193442
+      },
+      "product": {
+        "profile": "haru-100m",
+        "name": "Haru-100M-study",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "story_microbatch": 16
+    },
+    "wide": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 98752000,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1337,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "347cba66443082ae71b06838a9173654e6d7e0998fbc7bd230f006f9e82255da",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 5.651657184585929,
+          "nll": 5.454041042724242,
+          "train_nll": 5.268756726422356,
+          "gap": 0.18528431630188624
+        },
+        {
+          "updates": 64,
+          "seconds": 11.00551943667233,
+          "nll": 4.7949860489838425,
+          "train_nll": 4.690332668119264,
+          "gap": 0.10465338086457887
+        },
+        {
+          "updates": 96,
+          "seconds": 16.383298649452627,
+          "nll": 4.432015501390176,
+          "train_nll": 4.3464861517971,
+          "gap": 0.08552934959307645
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 21.75408247113228,
+      "tokens_per_second": 37703.31389928344,
+      "peak_allocated_bytes": 6711945216,
+      "initial_nll": 9.869619048639603,
+      "final_nll": 4.2476666684427595,
+      "bypass_nll": 4.270185996185439,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.2476666684427595,
+          "train_nll": 4.1698380840264475,
+          "gap": 0.07782858441631202
+        },
+        "best_update": 128,
+        "best_nll": 4.2476666684427595
+      },
+      "product": {
+        "profile": "haru-100m",
+        "name": "Haru-100M-study",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "transformer": {
+      "config": {
+        "vocab": 16384,
+        "width": 320,
+        "layers": 13,
+        "heads": 10,
+        "kv_heads": 10,
+        "ffn": 1045,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": true,
+        "head_gate": false,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 19270720,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1337,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "347cba66443082ae71b06838a9173654e6d7e0998fbc7bd230f006f9e82255da",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 2.2191176945343614,
+          "nll": 6.309726562136977,
+          "train_nll": 6.2144554046334575,
+          "gap": 0.09527115750351989
+        },
+        {
+          "updates": 64,
+          "seconds": 4.135396587662399,
+          "nll": 5.4777908409283125,
+          "train_nll": 5.387049404255395,
+          "gap": 0.09074143667291779
+        },
+        {
+          "updates": 96,
+          "seconds": 6.0582546116784215,
+          "nll": 5.113994937407019,
+          "train_nll": 5.029084341030677,
+          "gap": 0.0849105963763419
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 7.98247198946774,
+      "tokens_per_second": 102750.25093507279,
+      "peak_allocated_bytes": 2992399360,
+      "initial_nll": 9.77494415128363,
+      "final_nll": 4.979433866398245,
+      "bypass_nll": 4.979433866398245,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.979433866398245,
+          "train_nll": 4.891249706379418,
+          "gap": 0.08818416001882667
+        },
+        "best_update": 128,
+        "best_nll": 4.979433866398245
+      },
+      "product": {
+        "profile": "study-transformer",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "20m": {
+      "config": {
+        "vocab": 16384,
+        "width": 320,
+        "layers": 13,
+        "heads": 10,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 19271552,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1337,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "347cba66443082ae71b06838a9173654e6d7e0998fbc7bd230f006f9e82255da",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 2.1523540439084172,
+          "nll": 6.062284083485858,
+          "train_nll": 5.904293034636859,
+          "gap": 0.1579910488489995
+        },
+        {
+          "updates": 64,
+          "seconds": 3.9891397645696998,
+          "nll": 5.314244907317659,
+          "train_nll": 5.201758071751271,
+          "gap": 0.11248683556638817
+        },
+        {
+          "updates": 96,
+          "seconds": 5.831367360427976,
+          "nll": 4.98267069964947,
+          "train_nll": 4.873088291538572,
+          "gap": 0.10958240811089759
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 7.677254278212786,
+      "tokens_per_second": 106835.20048666897,
+      "peak_allocated_bytes": 3236597248,
+      "initial_nll": 9.779312556302532,
+      "final_nll": 4.8353133581476,
+      "bypass_nll": 4.861690121767567,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.8353133581476,
+          "train_nll": 4.727358325699001,
+          "gap": 0.10795503244859894
+        },
+        "best_update": 128,
+        "best_nll": 4.8353133581476
+      },
+      "product": {
+        "profile": "study-20m",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "50m": {
+      "config": {
+        "vocab": 16384,
+        "width": 576,
+        "layers": 11,
+        "heads": 9,
+        "kv_heads": 3,
+        "ffn": 1600,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 49653760,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1337,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "347cba66443082ae71b06838a9173654e6d7e0998fbc7bd230f006f9e82255da",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 3.510523329488933,
+          "nll": 5.575278919936384,
+          "train_nll": 5.4088340947419695,
+          "gap": 0.1664448251944144
+        },
+        {
+          "updates": 64,
+          "seconds": 6.696928419172764,
+          "nll": 4.898644952557346,
+          "train_nll": 4.796068473630738,
+          "gap": 0.1025764789266077
+        },
+        {
+          "updates": 96,
+          "seconds": 9.89160649292171,
+          "nll": 4.549484518750892,
+          "train_nll": 4.466116176753368,
+          "gap": 0.08336834199752374
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 14.004947802983224,
+      "tokens_per_second": 58565.08796307597,
+      "peak_allocated_bytes": 4518623232,
+      "initial_nll": 9.808768626680003,
+      "final_nll": 4.377176391696393,
+      "bypass_nll": 4.431495354564057,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.377176391696393,
+          "train_nll": 4.296212726815233,
+          "gap": 0.08096366488116047
+        },
+        "best_update": 128,
+        "best_nll": 4.377176391696393
+      },
+      "product": {
+        "profile": "study-50m",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "transformer-b": {
+      "config": {
+        "vocab": 16384,
+        "width": 320,
+        "layers": 13,
+        "heads": 10,
+        "kv_heads": 10,
+        "ffn": 1045,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": true,
+        "head_gate": false,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 19270720,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1338,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "b0aa0926a3c99e8679ed80b2d6a173692cee3f0f51bcf188f68b10528ce070dd",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 3.351805125363171,
+          "nll": 6.285588691961096,
+          "train_nll": 6.217847580861187,
+          "gap": 0.06774111109990955
+        },
+        {
+          "updates": 64,
+          "seconds": 5.265662000514567,
+          "nll": 5.455933530114419,
+          "train_nll": 5.420035515787458,
+          "gap": 0.03589801432696138
+        },
+        {
+          "updates": 96,
+          "seconds": 7.182568764314055,
+          "nll": 5.113706136578656,
+          "train_nll": 5.085946098079696,
+          "gap": 0.02776003849895936
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 9.094274208880961,
+      "tokens_per_second": 90188.72547289562,
+      "peak_allocated_bytes": 3006601216,
+      "initial_nll": 9.761220460040844,
+      "final_nll": 4.977519777756937,
+      "bypass_nll": 4.977519777756937,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.977519777756937,
+          "train_nll": 4.954383010236938,
+          "gap": 0.023136767519998713
+        },
+        "best_update": 128,
+        "best_nll": 4.977519777756937
+      },
+      "product": {
+        "profile": "study-transformer",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "20m-b": {
+      "config": {
+        "vocab": 16384,
+        "width": 320,
+        "layers": 13,
+        "heads": 10,
+        "kv_heads": 2,
+        "ffn": 864,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 19271552,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1338,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "b0aa0926a3c99e8679ed80b2d6a173692cee3f0f51bcf188f68b10528ce070dd",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 2.1564695024862885,
+          "nll": 6.037742096235461,
+          "train_nll": 5.929649693347928,
+          "gap": 0.10809240288753319
+        },
+        {
+          "updates": 64,
+          "seconds": 3.99241438601166,
+          "nll": 5.3070883940761355,
+          "train_nll": 5.25200483378901,
+          "gap": 0.0550835602871258
+        },
+        {
+          "updates": 96,
+          "seconds": 5.833399031311274,
+          "nll": 4.988093484807047,
+          "train_nll": 4.942673894139874,
+          "gap": 0.04541959066717283
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 7.667929380200803,
+      "tokens_per_second": 106965.12178604872,
+      "peak_allocated_bytes": 3249792000,
+      "initial_nll": 9.774436606479215,
+      "final_nll": 4.83793146909846,
+      "bypass_nll": 4.868766760386224,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.83793146909846,
+          "train_nll": 4.804360212641203,
+          "gap": 0.03357125645725656
+        },
+        "best_update": 128,
+        "best_nll": 4.83793146909846
+      },
+      "product": {
+        "profile": "study-20m",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "50m-b": {
+      "config": {
+        "vocab": 16384,
+        "width": 576,
+        "layers": 11,
+        "heads": 9,
+        "kv_heads": 3,
+        "ffn": 1600,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 49653760,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1338,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "b0aa0926a3c99e8679ed80b2d6a173692cee3f0f51bcf188f68b10528ce070dd",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 3.498279992491007,
+          "nll": 5.555274678239732,
+          "train_nll": 5.432761699180633,
+          "gap": 0.12251297905909908
+        },
+        {
+          "updates": 64,
+          "seconds": 6.680954933166504,
+          "nll": 4.891773729644764,
+          "train_nll": 4.832847281331277,
+          "gap": 0.058926448313487256
+        },
+        {
+          "updates": 96,
+          "seconds": 9.869096522219479,
+          "nll": 4.5562187616745,
+          "train_nll": 4.531346966871173,
+          "gap": 0.024871794803326353
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 13.049019005149603,
+      "tokens_per_second": 62855.37630654992,
+      "peak_allocated_bytes": 4526842368,
+      "initial_nll": 9.81938010378934,
+      "final_nll": 4.391812195076852,
+      "bypass_nll": 4.420822186783972,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.391812195076852,
+          "train_nll": 4.377849533750195,
+          "gap": 0.013962661326657688
+        },
+        "best_update": 128,
+        "best_nll": 4.391812195076852
+      },
+      "product": {
+        "profile": "study-50m",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    },
+    "100m-b": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "parameters": 98752000,
+      "device": "NVIDIA GeForce RTX 5090",
+      "torch": "2.12.1+cu130",
+      "backend": "flash",
+      "precision": "torch.bfloat16",
+      "seed": 1338,
+      "review_every": 0,
+      "muon_lr": 0.01,
+      "order_sha256": "b0aa0926a3c99e8679ed80b2d6a173692cee3f0f51bcf188f68b10528ce070dd",
+      "sample_sha256": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "warmup": 12,
+      "history": [
+        {
+          "updates": 32,
+          "seconds": 5.641053467988968,
+          "nll": 5.467313098425911,
+          "train_nll": 5.349211710808141,
+          "gap": 0.11810138761777011
+        },
+        {
+          "updates": 64,
+          "seconds": 10.985782830044627,
+          "nll": 4.796908477320906,
+          "train_nll": 4.7514529666586975,
+          "gap": 0.0454555106622081
+        },
+        {
+          "updates": 96,
+          "seconds": 16.332071562297642,
+          "nll": 4.434773049064691,
+          "train_nll": 4.4160147963414085,
+          "gap": 0.018758252723282354
+        }
+      ],
+      "lr": 0.0008,
+      "updates": 128,
+      "batch": 64,
+      "validation_rows": 256,
+      "tokens": 820201,
+      "seconds": 21.66869132593274,
+      "tokens_per_second": 37851.89366828059,
+      "peak_allocated_bytes": 6725583360,
+      "initial_nll": 9.845493063646096,
+      "final_nll": 4.247472254274701,
+      "bypass_nll": 4.266783903695746,
+      "cosine_end": 0.1,
+      "trim_validation": true,
+      "monitor": {
+        "train_rows": 128,
+        "final": {
+          "updates": 128,
+          "nll": 4.247472254274701,
+          "train_nll": 4.243669990384214,
+          "gap": 0.003802263890486657
+        },
+        "best_update": 128,
+        "best_nll": 4.247472254274701
+      },
+      "product": {
+        "profile": "study-100m",
+        "language": "ko"
+      },
+      "story_microbatch": 64
+    }
+  },
+  "quality": {
+    "transformer": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 해요. 그런데 갑자기 바람이 불어 작은 곰은 깜짝 놀랐어요. 꼬마 나비는 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 그림을 그렸어요. 둘은 서로 손을 잡고 다시",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 깜짝 놀랐어요. 복실이는 깜짝 놀라 뒤로 물러났어요. 복실이는 용기를 내어 친구에게 다가가 조심스럽게 다가갔어요. \"우리 같이 놀자!\"라고 다정하게 말했어요. 둘은 함께 웃으며 고맙다고 말했어요.",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 불어 작은 곰은 깜짝 놀랐어요. 민서는 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 나누어 주었어요. 민서는 이제 다시 한번 천천히 걸어갔어요",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 갑자기 바람이 불어 지우는 마음이 들었어요. 지우는 작은 곰은 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 그림을 그렸어요. 지우는 친구의 손을 잡고 다시 한번 천천히 걸어갔어요",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        }
+      ]
+    },
+    "20m": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 해요. 그런데 갑자기 바람이 불어 종이가 멀리 날아갔어요. 토리는 깜짝 놀라 뒤로 물러났어요. 토리는 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 그림을 그렸어요. 둘은",
+          "tokens": 32,
+          "repeated": 4,
+          "four_grams": 29
+        },
+        {
+          "text": " 너무 많이 주면 꽃들이 핀 작은 곰은 조금 무서웠어요. 작은 곰은 작은 곰은 작은 곰은 조금 무서웠어요. 작은 곰은 작은 곰은 작은 곰은 작은 곰은 작은 곰은 작은 곰은 작은",
+          "tokens": 32,
+          "repeated": 16,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 불어 종이가 멀리 날아갔어요. 민서는 속상해서 입술을 삐죽거렸어요. 그때 옆에 있던 친구가 다가와 함께 그림을 그렸어요. 둘은 서로 손을 잡고 함께 그림을 그렸어요.",
+          "tokens": 32,
+          "repeated": 1,
+          "four_grams": 29
+        },
+        {
+          "text": " 너무 많이 맺혀서 밖이 보이지 않았어요. 그때 옆에 있던 친구가 다가와 함께 춤을 췄어요. 둘은 서로 먼저 집으로 돌아갔어요. 둘은 서로 먼저 집으로 돌아갔어요. 둘은 서로 마주 보며",
+          "tokens": 32,
+          "repeated": 6,
+          "four_grams": 29
+        }
+      ]
+    },
+    "50m": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 50,
+        "strict": 2,
+        "ties": 0,
+        "unchanged": 46
+      },
+      "outputs": [
+        {
+          "text": " 했어요. 그런데 갑자기 하늘에서 비가 내리기 시작했어요. 친구는 서로 먼저 집으로 돌아갈 시간이 되었어요. 친구는 서로 먼저 집으로 돌아갈 시간이 되었어요. 그때 어디선가 작은 소리가 나는 곳으로 천천히",
+          "tokens": 32,
+          "repeated": 6,
+          "four_grams": 29
+        },
+        {
+          "text": " 물을 주고 있었어요. 그런데 갑자기 바람이 쌩 불어서 종이가 멀리 날아갔어요. 동글이는 깜짝 놀라 눈을 크게 떴어요. 그때 옆에 있던 친구가 다가와 함께 물을 주었어요. 둘은 서로 먼저",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 하늘에서 비가 내려서 밖에서 놀 수 없어요. 다람쥐는 깜짝 놀라 눈을 크게 떴어요. 다람쥐는 당황해서 어쩔 줄 몰라 하며 가만히 서 있었어요. 다람쥐는 용기를 내어",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 아주 빠르게 달려갔어요. 그런데 갑자기 바람이 쌩 불어서 종이가 멀리 날아갔어요. 반짝이는 깜짝 놀라 눈을 크게 떴어요. 그때 옆에 있던 친구가 다가와 함께 춤을 췄어요. 둘은 서로 먼저",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        }
+      ]
+    },
+    "wide": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 했어요. 친구는 서로 먼저 집으로 돌아와 작은 목소리로 말을 걸었어요. 친구는 서로 먼저 집으로 돌아와 따뜻한 마음을 담아 맛있는 간식을 나누어 먹었어요. 친구는 서로 먼저 나누어 먹었어요. 서로",
+          "tokens": 32,
+          "repeated": 4,
+          "four_grams": 29
+        },
+        {
+          "text": " 조금 무서웠어요. 지우는 작은 새 한 마리가 날아왔어요. 지우는 새가 놀라지 않게 조심조심 다가갔어요. 지우는 새가 놀라지 않게 조심조심 다가갔어요. 새가 놀라지 않게 조심조심 다가갔어요. 새가 놀라지",
+          "tokens": 32,
+          "repeated": 10,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 쌩 불어서 종이가 멀리 날아갔어요. 고양이는 깜짝 놀라 눈을 크게 떴어요. 고양이는 무서워서 몸을 움츠렸어요. 고양이는 용기를 내어 다시 한번 천천히 걸어갔어요. \"",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 방 안을 천천히 걸어갔어요. 그런데 갑자기 비가 내리기 시작했어요. 고양이는 깜짝 놀라 눈이 커졌어요. 고양이는 밖으로 나가지 못해 마음이 조금 무서웠어요. 고양이는 용기를 내어 친구에게 다가갔어요. \"",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        }
+      ]
+    },
+    "transformer-b": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 불어와 작은 곰은 깜짝 놀랐어요. 친구는 서로 손을 잡고 천천히 걸어갔어요. \"미안해, 내가 더 이상 무섭지 않아요. 친구는 서로 손을 잡고 함께",
+          "tokens": 32,
+          "repeated": 2,
+          "four_grams": 29
+        },
+        {
+          "text": " 작은 곰은 깜짝 놀랐어요. 그런데 갑자기 바람이 쌩 하고 싶어서 발을 동동 굴렀어요. 그때 옆에 있던 친구가 다가와 함께 나누어 주었어요. 친구는 서로 손을 잡고 함께 나누어 주었어요.",
+          "tokens": 32,
+          "repeated": 1,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 쌩 불어와 작은 곰은 깜짝 놀랐어요. 작은 곰은 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 나누어 주었어요. 친구는 서로 손을 잡고",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 마음이 조금 무서웠어요. 그때 옆에 있던 친구가 다가와 함께 나누어 주었어요. 친구는 서로 손을 잡고 함께 나누어 주었어요. 둘은 서로 손을 잡고 함께 춤을 춰요. 둘은 서로 손을",
+          "tokens": 32,
+          "repeated": 3,
+          "four_grams": 29
+        }
+      ]
+    },
+    "20m-b": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 해요. 그런데 갑자기 바람이 쌩 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 있었어요. 친구는 서로 마주 보며",
+          "tokens": 32,
+          "repeated": 16,
+          "four_grams": 29
+        },
+        {
+          "text": " 깜짝 놀랐어요. 그런데 갑자기 바람이 쌩 하고 하고 하고 하고 하고 하고 하고 하고 하고 있었어요. 그때 옆에 있던 친구가 다가와 함께 물을 너무 많이 주면 꽃들이 핀 작은 곰은",
+          "tokens": 32,
+          "repeated": 5,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 쌩 하고 하고 하고 하고 하고 하고 하고 하고 하고 하고 있었어요. 그때 옆에 있던 친구가 다가와 함께 다시 한번 천천히 걸어갔어요. 둘은 서로 마주",
+          "tokens": 32,
+          "repeated": 6,
+          "four_grams": 29
+        },
+        {
+          "text": " 작은 곰은 조금 무서웠어요. 그때 작은 곰은 작은 곰은 깜짝 놀랐어요. 작은 곰은 작은 곰은 작은 곰은 조심스럽게 다가갔어요. 작은 곰은 용기를 내어 작은 곰은 조심스럽게 다가갔어요. 작은",
+          "tokens": 32,
+          "repeated": 5,
+          "four_grams": 29
+        }
+      ]
+    },
+    "50m-b": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 50,
+        "strict": 2,
+        "ties": 0,
+        "unchanged": 46
+      },
+      "outputs": [
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 쌩쌩 불어 친구가 먼저 가 버렸어요. 친구는 서로 먼저 가 버렸어요. 친구는 서로 먼저 가 버렸어요. 친구는 서로 먼저 가 버려서 마음이 조금 속상했어요",
+          "tokens": 32,
+          "repeated": 11,
+          "four_grams": 29
+        },
+        {
+          "text": " 조금 무서웠어요. 그때 어디선가 작은 소리가 나는 곳을 향해 빠르게 달려갔어요. 지우는 소리가 나는 곳을 보니 작은 소리가 나는 곳을 향해 천천히 걸어갔어요. 그곳에는 작은 새 한 마리가 있었어요",
+          "tokens": 32,
+          "repeated": 2,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그때 어디선가 작은 소리가 나는 곳을 보니 작은 발소리가 들려왔어요. 지우는 소리가 나는 곳을 보니 작은 발소리가 들려왔어요. 소리가 나는 곳을 보니 작은 곰은 깜짝 놀랐어요. 그곳에는",
+          "tokens": 32,
+          "repeated": 7,
+          "four_grams": 29
+        },
+        {
+          "text": " 살금살금 다가갔어요. 그런데 갑자기 바람이 쌩 하고 불어와 서준이는 깜짝 놀랐어요. 서준이는 깜짝 놀라 눈을 감고 스르르 열렸어요. 하지만 친구가 먼저 집으로 돌아갈 시간이 너무 작아서 잘 안 되었어요",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        }
+      ]
+    },
+    "100m-b": {
+      "pairs": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "outputs": [
+        {
+          "text": " 해요. 친구는 서로 먼저 가 버려서 마음이 조금 무서웠어요. 그때 친구가 다가와 함께 힘을 합쳐 모래를 조심조심 다가갔어요. 둘은 서로 손을 잡고 함께 춤을 춰요. 이제는 혼자가 아니라",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 조금 무서웠어요. 그때 어디선가 작은 북소리가 들려왔어요. 토끼는 소리가 나는 곳을 향해 조심조심 걸어갔어요. 그곳에는 작은 새 한 마리가 있었어요. 토끼는 새가 날개를 파르르 떨며 다가왔어요. 토끼는",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 했어요. 그런데 갑자기 바람이 불어 작은 나뭇가지가 툭 떨어졌어요. 지우는 깜짝 놀라 뒤로 물러났어요. 하지만 옆에 있던 친구가 다가와 함께 모래를 조심조심 모래를 조심조심 다가갔어요. 둘은 서로 손을",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        },
+        {
+          "text": " 작은 나뭇가지가 놓여 있었어요. 그런데 갑자기 바람이 쌩 하고 불어 종이가 날아갔어요. 토끼는 깜짝 놀라 뒤로 물러났어요. 그때 옆에 있던 친구가 다가와 함께 종이를 찾았어요. 둘은 서로 손을",
+          "tokens": 32,
+          "repeated": 0,
+          "four_grams": 29
+        }
+      ]
+    }
+  },
+  "check": {
+    "status": "checked",
+    "identity": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "hashes": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "order": "ef6c08e442e0c92ffe0834d09cf202f25dfbf6950611994076a6e86fba44efcd",
+      "batch": 64,
+      "updates": 128,
+      "lr": 0.0008,
+      "muon_lr": 0.01,
+      "review_every": 0,
+      "warmup": 12,
+      "seed": 1337,
+      "backend": "flash",
+      "eval_rows": 256,
+      "precision": "torch.bfloat16",
+      "torch": "2.12.1+cu130",
+      "product": {
+        "profile": "haru-100m",
+        "name": "Haru-100M-study",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "pad_id": 0,
+      "monitor_train_rows": 128,
+      "trim_validation": true,
+      "story_microbatch": 64,
+      "cosine_end": 0.1,
+      "check_longest": true
+    },
+    "parameters": 98752000,
+    "optimizer_steps": 0,
+    "available_rows": 8192,
+    "planned_rows": 8192,
+    "checked_targets": 8134,
+    "checked_indices": [
+      6589,
+      388,
+      5953,
+      247,
+      2625,
+      756,
+      6173,
+      2714,
+      7518,
+      4253,
+      1188,
+      1906,
+      1948,
+      2880,
+      3666,
+      4795,
+      7517,
+      7807,
+      1573,
+      1689,
+      1949,
+      3664,
+      346,
+      952,
+      3092,
+      3250,
+      5854,
+      6259,
+      6755,
+      6829,
+      48,
+      190,
+      362,
+      795,
+      3672,
+      6172,
+      6907,
+      7220,
+      7464,
+      8063,
+      2190,
+      3627,
+      3665,
+      5147,
+      5708,
+      6113,
+      6114,
+      6515,
+      6587,
+      6625,
+      6876,
+      7648,
+      1997,
+      2189,
+      2623,
+      3785,
+      4039,
+      4937,
+      5060,
+      5442,
+      6063,
+      6331,
+      6732,
+      7171
+    ],
+    "checked_lengths": [
+      136,
+      134,
+      134,
+      133,
+      133,
+      132,
+      132,
+      131,
+      131,
+      130,
+      129,
+      129,
+      129,
+      129,
+      129,
+      129,
+      129,
+      129,
+      128,
+      128,
+      128,
+      128,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      126,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124,
+      124
+    ],
+    "validation_rows": 64,
+    "validation_nll": 9.87981128692627,
+    "train_nll": 9.862236976623535,
+    "gradient_norm": 7.41499137878418,
+    "peak_allocated_bytes": 6565573120
+  },
+  "restart": {
+    "tensors": 114,
+    "changed": [],
+    "max_error": 0.0,
+    "identity": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "hashes": {
+        "train.bin": "57e0e074c766da41e4530fba3f3239ca4e22e371e7185e5aba71c609e719f734",
+        "valid.bin": "98f88dcfad7cd9436ae13bbf31360d0858f1f92979930e8b6dcc40d0d35e378a",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "order": "3006f3c37bf7d0130d32a1948313f538932e73cfa17a1f361744561823d849cd",
+      "batch": 2,
+      "updates": 2,
+      "lr": 0.0008,
+      "muon_lr": 0.01,
+      "review_every": 0,
+      "warmup": 2,
+      "seed": 1337,
+      "backend": "flash",
+      "eval_rows": 2,
+      "precision": "torch.bfloat16",
+      "torch": "2.12.1+cu130",
+      "product": {
+        "profile": "haru-100m",
+        "name": "Haru-100M-study",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "pad_id": 0,
+      "story_microbatch": 1,
+      "loss_chunk": 64,
+      "checkpoint_blocks": true
+    },
+    "completed": 2,
+    "interrupted_at": 1,
+    "process_seconds": {
+      "full": 3.329635732807219,
+      "before_stop": 3.36973422113806,
+      "after_restart": 3.527638097293675
+    },
+    "resume_bytes": 840546225,
+    "peak_allocated_bytes": {
+      "before_stop": 1537018880,
+      "full": 1545677824,
+      "after_restart": 1542514688
+    },
+    "tokens_per_second": {
+      "full": 787.1776171960852,
+      "split": 407.31835823742773
+    },
+    "full": {
+      "initial_nll": 9.879956052166776,
+      "final_nll": 9.640143012160246,
+      "parameters": 98752000,
+      "tokens": 364,
+      "device": "NVIDIA GeForce RTX 5090"
+    },
+    "split": {
+      "initial_nll": 9.879956052166776,
+      "final_nll": 9.640143012160246,
+      "parameters": 98752000,
+      "tokens": 364,
+      "device": "NVIDIA GeForce RTX 5090"
+    }
+  }
+}

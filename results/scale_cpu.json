@@ -1,0 +1,902 @@
+{
+  "100m-1337": {
+    "model": "100m",
+    "mix": "story",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 98752000,
+    "linear_weights": 98727936,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.861220995585123,
+          "textbooks": 9.829855600992838,
+          "rules": 9.86417818069458,
+          "seen": 9.8751802444458
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.061068534851074,
+          "textbooks": 10.610160191853842,
+          "rules": 10.521934668223063,
+          "seen": 7.253253698348999
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.81877859433492,
+          "textbooks": 10.480412483215332,
+          "rules": 10.387702465057373,
+          "seen": 7.3428661823272705
+        }
+      }
+    ],
+    "train_seconds": 48.82309630024247,
+    "max_gradient_norm": 37.6788444519043,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ". 콩이는 함께. 콩이는 함께. 콩이는 함께. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는.",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 콩이는 함께. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는.",
+        "tokens": 32,
+        "repeated": 24,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 콩이는 함께. 콩이는 함께. 콩이는 함께. 콩이는. 콩이는 함께. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는. 콩이는",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 콩이는 민준이는. 콩이는 민준이는. 콩이는 민준이는. 콩이는 민준이는. 콩이는 민준이는. 콩이는 민준이는. 콩이는 함께. 콩이는 함께. 콩이는. 콩이는. 콩이는. 콩이는",
+        "tokens": 32,
+        "repeated": 19,
+        "four_grams": 29
+      }
+    ]
+  },
+  "100m-1338": {
+    "model": "100m",
+    "mix": "story",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 98752000,
+    "linear_weights": 98727936,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.824892520904541,
+          "textbooks": 9.82155179977417,
+          "rules": 9.879776000976562,
+          "seen": 9.852434635162354
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.11657683054606,
+          "textbooks": 10.55088218053182,
+          "rules": 10.439788182576498,
+          "seen": 7.338602304458618
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.809848467508952,
+          "textbooks": 9.968186219533285,
+          "rules": 9.844175656636557,
+          "seen": 7.51773738861084
+        }
+      }
+    ],
+    "train_seconds": 61.57410600001458,
+    "max_gradient_norm": 46.48945617675781,
+    "reversals": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 47
+    },
+    "writing": [
+      {
+        "continuation": ". 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은. 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은. 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은. 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은. 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-1337": {
+    "model": "20m",
+    "mix": "story",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.762259801228842,
+          "textbooks": 9.735095342000326,
+          "rules": 9.769574642181396,
+          "seen": 9.74407434463501
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 7.915622154871623,
+          "textbooks": 9.998447259267172,
+          "rules": 10.007785161336264,
+          "seen": 7.098769903182983
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.741177002588908,
+          "textbooks": 10.05833880106608,
+          "rules": 10.04145590464274,
+          "seen": 7.2390196323394775
+        }
+      }
+    ],
+    "train_seconds": 16.04813189979177,
+    "max_gradient_norm": 25.181795120239258,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-1338": {
+    "model": "20m",
+    "mix": "story",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.77299133936564,
+          "textbooks": 9.71162192026774,
+          "rules": 9.768463770548502,
+          "seen": 9.794005870819092
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 7.956642309824626,
+          "textbooks": 9.901776949564615,
+          "rules": 9.764954884847006,
+          "seen": 7.183692693710327
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.692081530888875,
+          "textbooks": 9.930206457773844,
+          "rules": 9.819239934285482,
+          "seen": 7.2481043338775635
+        }
+      }
+    ],
+    "train_seconds": 14.507144499686547,
+    "max_gradient_norm": 36.8677864074707,
+    "reversals": {
+      "pairs": 48,
+      "correct": 46,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 46
+    },
+    "writing": [
+      {
+        "continuation": ". 그때 그때 그때 그때 그때 그때 그때 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때.",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 그때 그때. 그때 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때.",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 그때 그때 그때. 그때 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때",
+        "tokens": 32,
+        "repeated": 21,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 그때 그때. 그때. 그때. 그때. 그때 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때.",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-books-1337": {
+    "model": "20m",
+    "mix": "books",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.762259801228842,
+          "textbooks": 9.735095342000326,
+          "rules": 9.769574642181396,
+          "seen": 9.754022598266602
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.087158997853598,
+          "textbooks": 8.471795082092285,
+          "rules": 8.967773596445719,
+          "seen": 7.365705728530884
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.88727609316508,
+          "textbooks": 8.133483091990152,
+          "rules": 8.915658156077066,
+          "seen": 7.412109375
+        }
+      }
+    ],
+    "train_seconds": 10.34602569998242,
+    "max_gradient_norm": 57.52843475341797,
+    "reversals": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 47
+    },
+    "writing": [
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-books-1338": {
+    "model": "20m",
+    "mix": "books",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.77299133936564,
+          "textbooks": 9.71162192026774,
+          "rules": 9.768463770548502,
+          "seen": 9.769918441772461
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.114652474721273,
+          "textbooks": 8.468039194742838,
+          "rules": 8.803641160329184,
+          "seen": 7.379067659378052
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.9126787185668945,
+          "textbooks": 8.166316509246826,
+          "rules": 8.71791378657023,
+          "seen": 7.416530609130859
+        }
+      }
+    ],
+    "train_seconds": 24.16223140025977,
+    "max_gradient_norm": 38.1181526184082,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ". 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때. 그때",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-mixed-1337": {
+    "model": "20m",
+    "mix": "mixed",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.762259801228842,
+          "textbooks": 9.735095342000326,
+          "rules": 9.769574642181396,
+          "seen": 9.746274948120117
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.291146914164225,
+          "textbooks": 8.27059030532837,
+          "rules": 7.911794900894165,
+          "seen": 7.226733684539795
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 8.09500241279602,
+          "textbooks": 7.856038649876912,
+          "rules": 7.455664873123169,
+          "seen": 6.945718050003052
+        }
+      }
+    ],
+    "train_seconds": 15.459689300041646,
+    "max_gradient_norm": 99.91766357421875,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ".\n.\n.\n\n.\n\n.\n\n\n.\n.\n.\n.\n.\n.\n.\n.\n.\n",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "continuation": ".\n\n\n\n\n\n\n\n\n\n\n\n의.\n.\n.\n.\n.\n.\n의.\n\n의.",
+        "tokens": 32,
+        "repeated": 17,
+        "four_grams": 29
+      },
+      {
+        "continuation": ".\n\n\n\n.\n\n.\n\n\n.\n\n\n\n\n.\n.\n.\n.\n.\n.\n.\n",
+        "tokens": 32,
+        "repeated": 21,
+        "four_grams": 29
+      },
+      {
+        "continuation": ".\n\n\n.\n.\n\n\n.\n\n.\n\n\n.\n.\n.\n.\n.\n.\n.\n.",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      }
+    ]
+  },
+  "20m-mixed-1338": {
+    "model": "20m",
+    "mix": "mixed",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 19271552,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.77299133936564,
+          "textbooks": 9.71162192026774,
+          "rules": 9.768463770548502,
+          "seen": 9.762810230255127
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.341891447703043,
+          "textbooks": 8.326885223388672,
+          "rules": 7.857147932052612,
+          "seen": 7.220873117446899
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 8.07797900835673,
+          "textbooks": 7.890581210454305,
+          "rules": 7.200449387232463,
+          "seen": 6.894798994064331
+        }
+      }
+    ],
+    "train_seconds": 18.306198199745268,
+    "max_gradient_norm": 28.670869827270508,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 1,
+      "ties": 0,
+      "unchanged": 46
+    },
+    "writing": [
+      {
+        "continuation": "은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은은",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": ".\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n****",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      },
+      {
+        "continuation": ".\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n******",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      }
+    ]
+  },
+  "50m-1337": {
+    "model": "50m",
+    "mix": "story",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 49653760,
+    "linear_weights": 49639104,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.815010706583658,
+          "textbooks": 9.74959389368693,
+          "rules": 9.826417287190756,
+          "seen": 9.747378826141357
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 7.872334957122803,
+          "textbooks": 10.038010915120443,
+          "rules": 10.119643688201904,
+          "seen": 7.096622943878174
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.671712557474772,
+          "textbooks": 10.29696528116862,
+          "rules": 10.167906602223715,
+          "seen": 7.146372318267822
+        }
+      }
+    ],
+    "train_seconds": 20.799974500085227,
+    "max_gradient_norm": 170.88015747070312,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ". 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께 함께 함께 함께 함께. 그때 함께 함께",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께. 그때 함께 함께",
+        "tokens": 32,
+        "repeated": 21,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께 함께 함께 함께 함께 함께 함께. 그때 함께 함께 함께 함께 함께 함께 함께",
+        "tokens": 32,
+        "repeated": 23,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께 함께 함께 함께 함께 함께 함께 함께 함께. 그때 함께. 그때",
+        "tokens": 32,
+        "repeated": 21,
+        "four_grams": 29
+      }
+    ]
+  },
+  "50m-1338": {
+    "model": "50m",
+    "mix": "story",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 49653760,
+    "linear_weights": 49639104,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.81842851638794,
+          "textbooks": 9.790080229441324,
+          "rules": 9.784460226694742,
+          "seen": 9.849339962005615
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 7.905429283777873,
+          "textbooks": 10.174944241841635,
+          "rules": 10.098995685577393,
+          "seen": 7.19011116027832
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.695462703704834,
+          "textbooks": 10.296860059102377,
+          "rules": 10.152325630187988,
+          "seen": 7.3210389614105225
+        }
+      }
+    ],
+    "train_seconds": 28.84526819945313,
+    "max_gradient_norm": 24.694028854370117,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ". 그때 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은",
+        "tokens": 32,
+        "repeated": 21,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은 작은 작은",
+        "tokens": 32,
+        "repeated": 20,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은. 그때 작은 작은 작은 작은 작은 작은",
+        "tokens": 32,
+        "repeated": 17,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 그때 그때 그때 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 콩이는 작은 작은 작은 작은 작은 작은 작은 작은 작은 작은. 그때 작은 작은 작은 작은 작은",
+        "tokens": 32,
+        "repeated": 15,
+        "four_grams": 29
+      }
+    ]
+  },
+  "transformer-1337": {
+    "model": "transformer",
+    "mix": "story",
+    "seed": 1337,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "743875697d2c1184a80924020c604fd71d202dc86de673469fbe71f48963897d",
+    "targets": 8192,
+    "parameters": 19270720,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.78386894861857,
+          "textbooks": 9.76100492477417,
+          "rules": 9.76037629445394,
+          "seen": 9.767793655395508
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 8.080114444096884,
+          "textbooks": 10.29322083791097,
+          "rules": 10.281402428944906,
+          "seen": 7.079590320587158
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.703020890553792,
+          "textbooks": 10.044734795888266,
+          "rules": 10.025371233622232,
+          "seen": 7.225956439971924
+        }
+      }
+    ],
+    "train_seconds": 13.80349800013937,
+    "max_gradient_norm": 15.137527465820312,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": ". 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "continuation": ". 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는 지우는",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      }
+    ]
+  },
+  "transformer-1338": {
+    "model": "transformer",
+    "mix": "story",
+    "seed": 1338,
+    "device": "cpu",
+    "torch": "2.12.1+cpu",
+    "data_sha256": "dabe9633b26a92f701554d41613aa8292e8eb3858160f7549c6acfba30ea3e8f",
+    "targets": 8192,
+    "parameters": 19270720,
+    "linear_weights": 19262080,
+    "history": [
+      {
+        "step": 0,
+        "nll": {
+          "story": 9.77507750193278,
+          "textbooks": 9.747373580932617,
+          "rules": 9.775555928548178,
+          "seen": 9.800417423248291
+        }
+      },
+      {
+        "step": 16,
+        "nll": {
+          "story": 7.9265139897664385,
+          "textbooks": 10.020047187805176,
+          "rules": 9.889327049255371,
+          "seen": 7.195709943771362
+        }
+      },
+      {
+        "step": 32,
+        "nll": {
+          "story": 7.75145149230957,
+          "textbooks": 10.09422222773234,
+          "rules": 10.016234556833902,
+          "seen": 7.389822483062744
+        }
+      }
+    ],
+    "train_seconds": 15.524969799793325,
+    "max_gradient_norm": 25.362136840820312,
+    "reversals": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "writing": [
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      },
+      {
+        "continuation": "................................",
+        "tokens": 32,
+        "repeated": 28,
+        "four_grams": 29
+      }
+    ]
+  }
+}

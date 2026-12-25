@@ -1,0 +1,89 @@
+{
+  "screen": {
+    "val": {
+      "documents": 10103,
+      "counts": {
+        "sensitive_term": 1
+      },
+      "excluded": 1
+    },
+    "train": {
+      "documents": 1983123,
+      "counts": {
+        "contact_or_identifier": 36,
+        "sensitive_term": 59
+      },
+      "excluded": 95
+    }
+  },
+  "pack": {
+    "profile": "haru-100m",
+    "length": 256,
+    "vocab": 16384,
+    "pad_id": 0,
+    "balance_tails": true,
+    "screen_sha256": "164b764d5d0f6d4686fb72fee08474189a7dd93aaf3e800dcf0f48044e32c209",
+    "pilot": false,
+    "parent_sha256": {
+      "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+      "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "valid": {
+      "documents": 10102,
+      "windows": 10102,
+      "tokens": 1031672
+    },
+    "train": {
+      "documents": 1983028,
+      "windows": 1983030,
+      "tokens": 202235786
+    },
+    "sha256": {
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+      "train.bin": "73ddef369b860563c8b9a07e34ef67af03ddc70f0ee9b730c8c9487e91b923f9",
+      "valid.bin": "1a8d21e6715c2db9149b62e4d21146feafade7de4bd94c26b4a2a1c6a057ceed"
+    }
+  },
+  "plan": {
+    "flags": [
+      "--profile",
+      "haru-100m",
+      "--data",
+      "runs\\haru-screened",
+      "--output",
+      "runs\\haru-main",
+      "--updates",
+      "30984",
+      "--batch",
+      "64",
+      "--microbatch",
+      "64",
+      "--warmup",
+      "620",
+      "--cosine-end",
+      "0.1",
+      "--lr",
+      "0.0008",
+      "--muon-lr",
+      "0.01",
+      "--seed",
+      "1337",
+      "--trim-validation",
+      "--eval-rows",
+      "1024",
+      "--monitor-train-rows",
+      "256",
+      "--checkpoint-every",
+      "1000"
+    ],
+    "hashes": {
+      "train.bin": "73ddef369b860563c8b9a07e34ef67af03ddc70f0ee9b730c8c9487e91b923f9",
+      "valid.bin": "1a8d21e6715c2db9149b62e4d21146feafade7de4bd94c26b4a2a1c6a057ceed",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "skipped_rows": 54,
+    "targets": 202230304,
+    "validation_windows": 10102
+  }
+}

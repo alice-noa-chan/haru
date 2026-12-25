@@ -276,6 +276,10 @@ the saved runs. No GPU memory or speedup was measured.
 
 ## Before committing a large compute budget
 
+The [follow-up GPU study](scale_results.md) records the matched
+controls, measured memory, throughput and recovery results for Haru.
+See [the first full run](main_story.md) for the screened schedule.
+
 1. Confirm source permissions and the intended mix and token budget.
    The full local story checks above cover one source and tokenizer.
    Repeat them when adding data or replacing the tokenizer.
