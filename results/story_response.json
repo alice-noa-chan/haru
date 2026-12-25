@@ -1,0 +1,569 @@
+{
+  "pilot": {
+    "binding": {
+      "product": {
+        "profile": "haru",
+        "name": "Haru-20M-v4",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+      "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+      "resume_sha256": "76d1c24bb599cdbced7cb3fd6045560b99a1c7172b33c984e151ed81d573a7c7"
+    },
+    "seed": 1337,
+    "torch": "2.12.1+cpu",
+    "batch": 4,
+    "results": {
+      "base": {
+        "raw": {
+          "pairs": 48,
+          "correct": 47,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 47
+        },
+        "toward": 22,
+        "away": 26,
+        "flat": 0,
+        "mean_shift": -0.00763335128625231,
+        "mean_abs_shift": 0.024904148115052083,
+        "mean_abs_midpoint": 0.8678074946006139,
+        "minus_question": {
+          "pairs": 48,
+          "correct": 47,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 47
+        }
+      },
+      "24": {
+        "raw": {
+          "pairs": 48,
+          "correct": 48,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 48
+        },
+        "toward": 29,
+        "away": 19,
+        "flat": 0,
+        "mean_shift": 0.0049742715226279155,
+        "mean_abs_shift": 0.017922892504268224,
+        "mean_abs_midpoint": 0.5556341737508774,
+        "minus_question": {
+          "pairs": 48,
+          "correct": 49,
+          "strict": 1,
+          "ties": 0,
+          "unchanged": 47
+        }
+      },
+      "initial": {
+        "raw": {
+          "pairs": 48,
+          "correct": 50,
+          "strict": 2,
+          "ties": 0,
+          "unchanged": 46
+        },
+        "toward": 24,
+        "away": 24,
+        "flat": 0,
+        "mean_shift": 0.0026764949162801366,
+        "mean_abs_shift": 0.025464982456631074,
+        "mean_abs_midpoint": 0.22017272313435884,
+        "minus_question": {
+          "pairs": 48,
+          "correct": 50,
+          "strict": 3,
+          "ties": 0,
+          "unchanged": 44
+        }
+      }
+    }
+  },
+  "practice": {
+    "settings": {
+      "binding": {
+        "product": {
+          "profile": "haru",
+          "name": "Haru-20M-v4",
+          "architecture": "haru",
+          "domain": "korean_story",
+          "language": "ko"
+        },
+        "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+        "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "torch": "2.12.1+cpu",
+      "seed": 751,
+      "steps": 24,
+      "lr": 0.0003,
+      "ranking_weight": 4.0,
+      "valid_start": 80,
+      "valid_rows": 16,
+      "hashes": {
+        "train.bin": "750914fa6f7b65fcf6ab27a67b84eb0bfa91283137b1c76ce0219a205c4cefa3",
+        "valid.bin": "e08b4be577f706d2aab9c2c3f832a40a50deded3267c8bce5b7b754362c48630",
+        "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "order": "578945004fc60301d7989f5a78e9d820210461e6b6cb0cfa76120579af374b63",
+      "replay_targets": 2452,
+      "trainable": 2213376
+    },
+    "results": {
+      "base": {
+        "valid_nll": 6.707195672548487,
+        "targets": 1697,
+        "practice": {
+          "pairs": 72,
+          "correct": 75,
+          "strict": 4,
+          "ties": 0,
+          "unchanged": 67,
+          "nll": 8.18603801727295,
+          "ranking": 0.7109079957008362,
+          "tasks": {
+            "color": {
+              "pairs": 24,
+              "correct": 25,
+              "strict": 1,
+              "ties": 0,
+              "unchanged": 23
+            },
+            "holder": {
+              "pairs": 24,
+              "correct": 26,
+              "strict": 3,
+              "ties": 0,
+              "unchanged": 20
+            },
+            "state": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            }
+          }
+        },
+        "transfer": {
+          "pairs": 36,
+          "correct": 35,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 35,
+          "nll": 8.077582359313965,
+          "ranking": 0.7171087861061096,
+          "tasks": {
+            "color": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "holder": {
+              "pairs": 12,
+              "correct": 11,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 11
+            },
+            "state": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            }
+          }
+        },
+        "fixed": {
+          "raw": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "toward": 22,
+          "away": 26,
+          "flat": 0,
+          "mean_shift": -0.00763335128625231,
+          "mean_abs_shift": 0.024904148115052083,
+          "mean_abs_midpoint": 0.8678074946006139,
+          "minus_question": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          }
+        }
+      },
+      "nll": {
+        "valid_nll": 6.98915892688181,
+        "targets": 1697,
+        "practice": {
+          "pairs": 72,
+          "correct": 73,
+          "strict": 1,
+          "ties": 0,
+          "unchanged": 71,
+          "nll": 5.008410453796387,
+          "ranking": 0.7191070914268494,
+          "tasks": {
+            "color": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            },
+            "holder": {
+              "pairs": 24,
+              "correct": 25,
+              "strict": 1,
+              "ties": 0,
+              "unchanged": 23
+            },
+            "state": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            }
+          }
+        },
+        "transfer": {
+          "pairs": 36,
+          "correct": 35,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 35,
+          "nll": 5.569553852081299,
+          "ranking": 0.7190409302711487,
+          "tasks": {
+            "color": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "holder": {
+              "pairs": 12,
+              "correct": 11,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 11
+            },
+            "state": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            }
+          }
+        },
+        "fixed": {
+          "raw": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 1,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "toward": 21,
+          "away": 27,
+          "flat": 0,
+          "mean_shift": -0.010125627451472802,
+          "mean_abs_shift": 0.05147185226281484,
+          "mean_abs_midpoint": 0.6000236699978511,
+          "minus_question": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 3,
+            "ties": 0,
+            "unchanged": 42
+          }
+        }
+      },
+      "ranked": {
+        "valid_nll": 7.022518688127943,
+        "targets": 1697,
+        "practice": {
+          "pairs": 72,
+          "correct": 93,
+          "strict": 21,
+          "ties": 0,
+          "unchanged": 51,
+          "nll": 5.469413757324219,
+          "ranking": 0.6523607969284058,
+          "tasks": {
+            "color": {
+              "pairs": 24,
+              "correct": 29,
+              "strict": 5,
+              "ties": 0,
+              "unchanged": 19
+            },
+            "holder": {
+              "pairs": 24,
+              "correct": 28,
+              "strict": 4,
+              "ties": 0,
+              "unchanged": 20
+            },
+            "state": {
+              "pairs": 24,
+              "correct": 36,
+              "strict": 12,
+              "ties": 0,
+              "unchanged": 12
+            }
+          }
+        },
+        "transfer": {
+          "pairs": 36,
+          "correct": 42,
+          "strict": 6,
+          "ties": 0,
+          "unchanged": 30,
+          "nll": 5.8966803550720215,
+          "ranking": 0.693511426448822,
+          "tasks": {
+            "color": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "holder": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "state": {
+              "pairs": 12,
+              "correct": 18,
+              "strict": 6,
+              "ties": 0,
+              "unchanged": 6
+            }
+          }
+        },
+        "fixed": {
+          "raw": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "toward": 21,
+          "away": 27,
+          "flat": 0,
+          "mean_shift": -0.006492112742529967,
+          "mean_abs_shift": 0.04362180100546937,
+          "mean_abs_midpoint": 0.4728508664502038,
+          "minus_question": {
+            "pairs": 48,
+            "correct": 44,
+            "strict": 1,
+            "ties": 0,
+            "unchanged": 42
+          }
+        }
+      },
+      "replay": {
+        "valid_nll": 6.711232075110982,
+        "targets": 1697,
+        "practice": {
+          "pairs": 72,
+          "correct": 72,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 72,
+          "nll": 8.290360450744629,
+          "ranking": 0.7221046090126038,
+          "tasks": {
+            "color": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            },
+            "holder": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            },
+            "state": {
+              "pairs": 24,
+              "correct": 24,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 24
+            }
+          }
+        },
+        "transfer": {
+          "pairs": 36,
+          "correct": 36,
+          "strict": 0,
+          "ties": 0,
+          "unchanged": 36,
+          "nll": 8.183817863464355,
+          "ranking": 0.7329904437065125,
+          "tasks": {
+            "color": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "holder": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "state": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            }
+          }
+        },
+        "fixed": {
+          "raw": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "toward": 18,
+          "away": 30,
+          "flat": 0,
+          "mean_shift": -0.013324673639403475,
+          "mean_abs_shift": 0.02506161299016743,
+          "mean_abs_midpoint": 0.913014210263888,
+          "minus_question": {
+            "pairs": 48,
+            "correct": 46,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 46
+          }
+        }
+      },
+      "replay_ranked": {
+        "valid_nll": 6.7073102570207475,
+        "targets": 1697,
+        "practice": {
+          "pairs": 72,
+          "correct": 115,
+          "strict": 44,
+          "ties": 0,
+          "unchanged": 27,
+          "nll": 8.44951057434082,
+          "ranking": 0.5292861461639404,
+          "tasks": {
+            "color": {
+              "pairs": 24,
+              "correct": 29,
+              "strict": 6,
+              "ties": 0,
+              "unchanged": 17
+            },
+            "holder": {
+              "pairs": 24,
+              "correct": 42,
+              "strict": 18,
+              "ties": 0,
+              "unchanged": 6
+            },
+            "state": {
+              "pairs": 24,
+              "correct": 44,
+              "strict": 20,
+              "ties": 0,
+              "unchanged": 4
+            }
+          }
+        },
+        "transfer": {
+          "pairs": 36,
+          "correct": 41,
+          "strict": 6,
+          "ties": 0,
+          "unchanged": 29,
+          "nll": 8.413446426391602,
+          "ranking": 0.6271739602088928,
+          "tasks": {
+            "color": {
+              "pairs": 12,
+              "correct": 11,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 11
+            },
+            "holder": {
+              "pairs": 12,
+              "correct": 12,
+              "strict": 0,
+              "ties": 0,
+              "unchanged": 12
+            },
+            "state": {
+              "pairs": 12,
+              "correct": 18,
+              "strict": 6,
+              "ties": 0,
+              "unchanged": 6
+            }
+          }
+        },
+        "fixed": {
+          "raw": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "toward": 25,
+          "away": 23,
+          "flat": 0,
+          "mean_shift": -0.008307738105456037,
+          "mean_abs_shift": 0.037043496966361986,
+          "mean_abs_midpoint": 0.885908696717686,
+          "minus_question": {
+            "pairs": 48,
+            "correct": 45,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 45
+          }
+        }
+      }
+    }
+  }
+}
