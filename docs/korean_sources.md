@@ -23,3 +23,24 @@ The scan counts text characters and UTF-8 bytes before normalization.
 It cannot establish use rights, identify every paraphrase, detect all
 personal information or determine whether the content suits children.
 Legacy tokenizer counts cannot predict the exact size with a new vocabulary.
+
+## Vocabulary comparison
+
+```sh
+python -m checks.korean_tokenizers --tokenizer runs/haru-100m-sample/tokenizer.json --output runs/korean-vocab-study
+```
+
+Keep the pilot vocabulary as a reference. Fit two fresh vocabularies
+of the same size with a budget of 2.4 million characters each. One uses
+only stories. The other reserves 50% for stories, 20% for textbooks
+and 15% each for wiki and web. These proportions are an experiment.
+The existing training mix and tokenizer stay unchanged.
+
+Each quota uses whole documents and must reach 99.5% of its target.
+Both new arms exclude all eligible validation fingerprints, remove
+repeated training documents and skip full prompt matches and reserved
+tokens. Measure the first 256 eligible unique validation documents per
+source, including generated rules that neither new tokenizer practiced.
+The report verifies exact decoding and records input hashes, token
+counts and rows at width 256. A prefix sample may reflect file order.
+It does not measure language quality or prove a full-corpus token count.
