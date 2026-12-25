@@ -1,13 +1,15 @@
-"""Verify an interrupted Sora pilot against an uninterrupted run in separate processes."""
+"""Compare an interrupted dense pilot with an uninterrupted run in separate processes."""
 
 import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import torch
 
+from haru.profiles import DENSE_PROFILES
 from haru.runtime import atomic_json
 
 
@@ -30,14 +32,15 @@ def compare(full, resumed):
     return dict(tensors=len(a), changed=changed, max_error=max_error)
 
 
-def run(args):
-    args.output.mkdir(parents=True, exist_ok=False)
-    common = [
+def command(args):
+    small = args.small or args.profile != "sora"
+    batch, updates = (2, 2) if small else (64, 8)
+    flags = [
         sys.executable,
         "-m",
         "haru.v4_pilot",
         "--profile",
-        "sora",
+        args.profile,
         "--data",
         str(args.data),
         "--device",
@@ -45,50 +48,76 @@ def run(args):
         "--seed",
         "1337",
         "--batch",
-        "64",
+        str(batch),
         "--updates",
-        "8",
+        str(updates),
         "--eval-rows",
-        "64",
+        str(batch),
         "--warmup",
-        "40",
+        "2" if small else "40",
         "--muon-lr",
         "0.01",
         "--lr",
         "0.0008",
     ]
+    if small:
+        flags.extend(["--microbatch", "1", "--loss-chunk", "64", "--checkpoint-blocks"])
+    return flags, updates
+
+
+def run(args):
+    common, updates = command(args)
+    middle = updates // 2
+    args.output.mkdir(parents=True, exist_ok=False)
 
     def call(folder, *flags):
+        start = time.perf_counter()
         subprocess.run([*common, "--output", str(args.output / folder), *flags], check=True)
+        return time.perf_counter() - start
 
     def read(name):
         return torch.load(args.output / name, map_location="cpu", weights_only=True)
 
-    call("full")
-    call("split", "--stop-after", "4")
+    seconds = dict(full=call("full"), before_stop=call("split", "--stop-after", str(middle)))
     partial = read("split/resume.pt")
     if (
-        partial["completed"] != 4
+        partial["completed"] != middle
         or len(partial["optimizers"]) != 2
+        or any(not opt["state"] for opt in partial["optimizers"])
         or (args.device == "cuda" and partial["identity"]["precision"] == "torch.float16" and not partial["scaler"])
     ):
         raise ValueError("The training state is incomplete")
+    identity = partial["identity"]
     del partial
-    call("split", "--resume")
+    seconds["after_restart"] = call("split", "--resume")
     full, resumed = read("full/model.pt"), read("split/model.pt")
+    if identity != full["identity"] or identity["updates"] != updates:
+        raise ValueError("The intermediate and final checkpoints use different schedules")
     report = compare(full, resumed)
-    report.update(identity=full["identity"], completed=full["completed"], interrupted_at=4)
+    report.update(
+        identity=identity,
+        completed=full["completed"],
+        interrupted_at=middle,
+        process_seconds=seconds,
+        resume_bytes=(args.output / "split/resume.pt").stat().st_size,
+    )
     for name in ("full", "split"):
         info = json.loads((args.output / name / "report.json").read_bytes())
         report[name] = {k: info[k] for k in ("initial_nll", "final_nll", "parameters", "tokens", "device")}
     atomic_json(args.output / "audit.json", report)
-    if report["changed"] or report["full"] != report["split"] or report["completed"] != 8:
+    if report["changed"] or report["full"] != report["split"] or report["completed"] != updates:
         raise RuntimeError("The resumed model differs. Check audit.json")
 
 
-if __name__ == "__main__":
+def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    run(p.parse_args())
+    p.add_argument("--profile", choices=DENSE_PROFILES, default="sora")
+    p.add_argument("--small", action="store_true", help="Use two updates with one row per backward pass")
+    return p
+
+
+if __name__ == "__main__":
+    run(parser().parse_args())

@@ -187,6 +187,23 @@ optimizer changes any weight. If a step fails, inspect the input and
 precision settings before restarting from the last good recovery file.
 Use a new output folder when changing the learning rates.
 
+## Verify recovery in separate processes
+
+```sh
+python -m haru.pilot_restart --profile haru-100m --small --data runs/haru-100m-sample --output runs/haru-100m-restart --device cpu
+```
+
+This short experiment updates two disposable models starting from
+the same seed. Each gets two batches of two rows. One runs straight
+through. The other saves both optimizer states after one update and
+resumes in a fresh process. It uses block recomputation, one row per
+backward pass and a loss chunk of 64. The audit checks all final
+tensors, target counts and losses for exact equality. It records
+checkpoint bytes and wall time including process startup. Use a fresh
+folder with space for both final checkpoints and one training state.
+The historical Sora command still runs eight steps unless passed
+`--small`. Other named profiles use the short check by default.
+
 ## Compare validation losses
 
 For padded stories, `haru.v4_compare` now excludes pad targets and weights
