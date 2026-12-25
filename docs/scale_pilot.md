@@ -47,9 +47,10 @@ accepts an in-process study object only for fresh pilot data. Each
 comparison has its own checkpoint identity. The control accepts the
 dense bypass flag because it has no optional review path.
 
-`python -m checks.gpu_questions prepare runs/scale/questions.json`
+`python -m checks.gpu_questions prepare runs/scale/questions.json --profile haru_large`
 encodes the reversal prompts, answer options and four open questions.
 Use the score action with an output file, that question file and the
 run directories. Score final weights in float32. Bring back the JSON
 and run the decode action with an output path and the raw result.
-Only the scores and generated IDs need to leave the machine.
+Use `--profile haru_large` to decode these historical study reports.
+The default Haru vocabulary uses different token IDs.

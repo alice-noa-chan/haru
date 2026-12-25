@@ -13,10 +13,13 @@ This is a conservative first pass. It cannot establish suitability
 for children, rule out personal information or decide licensing.
 Keep the original data and the held-out test files unchanged.
 
-Use `python -m checks.screened_pack --output runs/haru-screened`
+Use `python -m checks.screened_pack --output runs/haru-v4-screened`
 for a separate full pack. Add `--pilot` and choose another path for
 8,192 training documents and 512 validation documents. The copier
 checks source hashes and follows EOS boundaries across windows.
 The original pack must have zero removed duplicates so the raw
 document indices match the packed order. The filtered files retain
 the original vocabulary and should still be treated as private.
+The default source is the 8,192-entry Haru pack in runs/haru-v4-stories.
+For haru_large use `--root runs/haru-100m-stories` and a separate
+output. Both models use the same document exclusions.

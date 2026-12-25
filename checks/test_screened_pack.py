@@ -8,6 +8,12 @@ from checks.screened_pack import copy_split
 
 
 class PackTests(unittest.TestCase):
+    def test_small_haru_rejects_large_token_ids(self):
+        with TemporaryDirectory() as temp:
+            rows = np.array([[8192, 1, 0]], dtype="<u2")
+            with self.assertRaisesRegex(ValueError, "Bad token"):
+                copy_split(rows, Path(temp) / "bad", dict(documents=1, excluded=[]), vocab=8192)
+
     def test_exclusions_follow_whole_documents_even_across_blocks(self):
         rows = np.array([[2, 1, 0]] * 4095 + [[3, 4, 5], [5, 1, 0], [6, 7, 1]], dtype="<u2")
         with TemporaryDirectory() as temp:

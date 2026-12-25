@@ -11,21 +11,34 @@ from haru.answer_scores import score_answers
 from haru.runtime import atomic_json
 
 
-def prepare(output):
+def vocabulary(profile):
+    if profile == "haru":
+        return Path(
+            "runs/haru-v4-balanced/tokenizer.json"
+        ), "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+    if profile == "haru_large":
+        from checks.scale_data import TOKENIZER, VOCAB_HASH
+
+        return TOKENIZER, VOCAB_HASH
+    raise ValueError("Unknown story model")
+
+
+def prepare(output, profile="haru"):
     from tokenizers import Tokenizer
 
-    from checks.scale_data import PROMPTS, TOKENIZER, VOCAB_HASH, digest
+    from checks.scale_data import PROMPTS, digest
     from checks.story_quality import cases
     from haru.v4_relations import encode_pair
 
-    if digest(TOKENIZER) != VOCAB_HASH:
-        raise ValueError("Use the study vocabulary")
-    tok = Tokenizer.from_file(str(TOKENIZER))
+    path, expected = vocabulary(profile)
+    if digest(path) != expected:
+        raise ValueError("Use the selected model vocabulary")
+    tok = Tokenizer.from_file(str(path))
     requests = []
     for _, _, _, prompts, choices in cases():
         for ids, start in encode_pair(tok, prompts, choices):
             requests.append((ids[:start], ids[start:]))
-    atomic_json(output, dict(vocab=VOCAB_HASH, requests=requests, prompts=[tok.encode(s).ids for s in PROMPTS]))
+    atomic_json(output, dict(vocab=expected, requests=requests, prompts=[tok.encode(s).ids for s in PROMPTS]))
 
 
 @torch.inference_mode()
@@ -53,23 +66,33 @@ def run(questions, folders):
         if state["tokenizer_sha256"] != questions["vocab"] or state["completed"] != 128:
             raise ValueError("Unexpected tokenizer or final update")
         key = state["identity"]["product"]["profile"]
-        model = build("100m" if key == "haru-100m" else key.removeprefix("study-"))
+        if key.startswith("study-"):
+            model = build(key.removeprefix("study-"))
+        else:
+            from haru.profiles import checkpoint_decoder
+
+            model = checkpoint_decoder(state["identity"])
         model.load_state_dict(state["model"])
-        report[folder.name] = score(model.eval().cuda(), questions)
+        report[folder.name] = dict(vocab=questions["vocab"], **score(model.eval().cuda(), questions))
         del model, state
     return report
 
 
-def decode(raw):
+def decode(raw, profile="haru"):
     from tokenizers import Tokenizer
 
-    from checks.scale_data import TOKENIZER
+    from checks.scale_data import digest
     from checks.story_quality import summarize
     from haru.context_generation import repeats
 
-    tok = Tokenizer.from_file(str(TOKENIZER))
+    path, expected = vocabulary(profile)
+    if digest(path) != expected:
+        raise ValueError("Changed vocabulary")
+    tok = Tokenizer.from_file(str(path))
     result = {}
     for name, entry in raw.items():
+        if entry.get("vocab", vocabulary("haru_large")[1]) != expected:
+            raise ValueError("The report belongs to a different vocabulary")
         pairs = summarize(torch.tensor(entry["means"], dtype=torch.float64).reshape(-1, 2, 2))
         outputs = []
         for tail in entry["tails"]:
@@ -84,9 +107,10 @@ if __name__ == "__main__":
     p.add_argument("action", choices=("prepare", "score", "decode"))
     p.add_argument("output", type=Path)
     p.add_argument("inputs", nargs="*", type=Path)
+    p.add_argument("--profile", choices=("haru", "haru_large"), default="haru")
     args = p.parse_args()
     if args.action == "prepare":
-        prepare(args.output)
+        prepare(args.output, args.profile)
     else:
         data = json.loads(args.inputs[0].read_bytes())
-        atomic_json(args.output, run(data, args.inputs[1:]) if args.action == "score" else decode(data))
+        atomic_json(args.output, run(data, args.inputs[1:]) if args.action == "score" else decode(data, args.profile))
