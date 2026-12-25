@@ -24,7 +24,7 @@ Add `--reasoning` to include the optional reviewer in the estimate.
 The larger study uses 14 blocks of width 768, a feed-forward width of
 1,984 and a vocabulary of 16,384. The dense version has 98,752,000
 parameters. A 256-wide reviewer brings the total to 99,711,105.
-The larger profile is available for sizing only. It has no dataset,
+The larger profile is available for sizing and synthetic checks only. It has no dataset,
 trained tokenizer or weights. Its vocabulary and widths require a new
 training run. Small checkpoint tensors cannot be loaded directly.
 
@@ -91,6 +91,40 @@ Experimental reviewers keep their existing paths. For a Python caller,
 use `cache = model.eval().new_cache()` and `cache.step(ids)` with only new,
 unpadded tokens in each call. Keep the batch order, weights, device and
 precision fixed. Each call returns the final next-token logits.
+
+## Small Korean pilot and synthetic scale check
+
+The CPU pilot below used 20,132 real training targets in one seed. The
+16 progress windows went from 9.10676 to 6.74232 NLL. On 64 separate
+validation windows (6,633 targets), update 24 scored 7.12154 and update
+48 scored 6.75682. The run checks optimization and checkpoint handling.
+It cannot establish story quality or predict gains at larger scales.
+
+```sh
+python -m haru.v4_pilot --profile haru --data runs/haru-v4-data --output runs/haru-dense-scale-check-48 --device cpu --batch 4 --story-microbatch 2 --loss-chunk 128 --updates 48 --warmup 8 --eval-rows 16 --checkpoint-every 24 --monitor-train-rows 8 --muon-lr 0.01 --seed 1337
+python -m haru.v4_compare --data runs/haru-v4-data --device cpu --batch 4 --offset 16 --limit 64 --output runs/haru-dense-scale-check-48/heldout24.json runs/haru-dense-scale-check-48
+python -m haru.v4_compare --data runs/haru-v4-data --device cpu --batch 4 --offset 16 --limit 64 --final --output runs/haru-dense-scale-check-48/heldout48.json runs/haru-dense-scale-check-48
+python -m checks.dense_scale haru --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json
+python -m checks.dense_scale scale-100m
+```
+
+The check replays synthetic token IDs with one 128-token prefill and
+15 additional predictions. Times include prefill and use the median
+of three runs after warmup on two CPU threads in FP32 (PyTorch 2.12.1).
+Both models agreed on all 16 top choices. The largest absolute logit
+difference was below 0.000006, including a separate check at the last
+supported position. Both passed a 32-token backward pass with finite
+gradients. No optimizer step was taken on the larger profile.
+
+| Weights | Context tested | Allocated KV, batch 1 | Full prefix | Cached | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Haru 19,358,528, update 48 | 1,024 | 5.5 MiB | 0.936 s | 0.188 s | 4.97× |
+| Random 98,752,000 | 2,048 | 56 MiB | 4.028 s | 0.666 s | 6.04× |
+
+These timings describe this CPU and prefix length. Recheck GPU precision,
+throughput and peak memory on the intended training hardware. Before a
+larger training run, compare matched data and compute budgets across seeds,
+including unseen story entities, changed templates and free generation.
 
 ## Optional reasoning
 

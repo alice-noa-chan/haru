@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
+from checks.dense_scale import measure
 from haru.architecture import Config, Decoder
 from haru.inference import generate
 from haru.story_batches import backward
@@ -31,6 +32,14 @@ class DenseScaling(unittest.TestCase):
         actual = generate(self.model, tok, "test", 7)
         self.assertEqual(lengths, [8, 1, 1, 1, 1, 12, 12])
         self.assertEqual(actual, generate(self.model, tok, "test", 7, use_cache=False))
+
+    def test_scale_check_includes_the_last_position(self):
+        model = Decoder(replace(self.cfg, context=150)).eval()
+        result = measure(model, torch.randint(2, 32, (1, 150)))
+        self.assertEqual(result["context"], 150)
+        self.assertEqual(result["top1_agreement"], 16)
+        self.assertLess(result["final_position_error"], 5e-5)
+        self.assertEqual(result["cache_bytes"], 5 * 2 * 2 * 150 * 8 * 4)
 
     def test_cache_parity_and_bounds(self):
         for full in (False, True):
