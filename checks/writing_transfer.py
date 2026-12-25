@@ -19,6 +19,11 @@ NEW_GOALS = (
 )
 
 
+def open_requests():
+    story = "세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던"
+    return [Request(goal, story) for goal in NEW_GOALS]
+
+
 def probes():
     for i, item in enumerate(OBJECTS):
         for give in (True, False):
@@ -56,8 +61,7 @@ def evaluate(inputs, writer, judge):
         rows = [row for row in samples if row["split"] == split]
         counts[split] = dict(requests=len(rows), owner=sum(r["owner"] for r in rows), both=sum(r["both"] for r in rows))
     open_cases = []
-    for goal in NEW_GOALS:
-        request = Request(goal, "세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던")
+    for request in open_requests():
         result = compose(inputs, writer, judge, request, table)
         open_cases.append(dict(prompt=request.prompt, output=result))
     return dict(counts=counts, samples=samples, new_goals=open_cases)

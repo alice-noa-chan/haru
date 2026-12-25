@@ -3,11 +3,19 @@ import unittest
 
 import numpy as np
 
-from checks.story_overlap import documents, normalized, scan
+from checks.purpose_cases import held_out
+from checks.story_overlap import documents, evaluation_prompts, normalized, scan
+from checks.writing_transfer import open_requests
 from haru.v4_data import fit, padded_rows
 
 
 class StoryOverlapTests(unittest.TestCase):
+    def test_audit_includes_open_and_paired_requests(self):
+        prompts = set(evaluation_prompts())
+        requests = open_requests() + [case.request for _, pair in held_out() for case in pair]
+        self.assertEqual(len({r.prompt for r in requests}), 37)
+        self.assertTrue(all(r.prompt in prompts for r in requests))
+
     def test_row_boundaries_and_unicode_normalization(self):
         tok = fit(["abc"], 258)
         prompt = "다래는 연못을 바라보았어요."

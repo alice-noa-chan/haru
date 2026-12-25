@@ -14,7 +14,7 @@ from checks.story_events import challenge, longer_chains
 from checks.story_memory import examples
 from checks.story_quality import cases
 from checks.writing_data import scenes
-from checks.writing_transfer import probes
+from checks.writing_transfer import open_requests, probes
 from haru.profiles import STORY_PROFILES, load_profile
 from haru.runtime import atomic_json
 from haru.v4_pilot import read_rows
@@ -25,6 +25,8 @@ def normalized(text):
 
 
 def evaluation_prompts():
+    for request in open_requests():
+        yield request.prompt
     for _, pair in held_out():
         for case in pair:
             yield case.request.prompt

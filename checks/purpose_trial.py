@@ -6,13 +6,13 @@ import torch
 
 from checks.purpose_cases import held_out, measure
 from checks.purpose_practice import check_split, goal_pairs, practice
-from checks.writing_transfer import NEW_GOALS
+from checks.writing_transfer import open_requests
 from haru.goal_memory import GoalMemory, PairedGoals
 from haru.practice_batches import PracticeBatches
 from haru.reasoning_io import digest
 from haru.runtime import atomic_json
 from haru.story_compose import compose, load_heads, load_inputs, parser
-from haru.story_writing import Request, fit_judge, fit_writer, teacher_batch, weakest_action
+from haru.story_writing import fit_judge, fit_writer, teacher_batch, weakest_action
 from haru.utf8_sampling import utf8_table
 from haru.v4_pilot import save_atomic
 
@@ -29,8 +29,7 @@ def evaluate(inputs, writer, judge, table, pairs):
         samples.append(
             dict(split=split, prompts=[case.request.prompt for case in pair], outputs=outputs, scores=scores)
         )
-    story = "세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던"
-    probes = {goal: compose(inputs, writer, judge, Request(goal, story), table) for goal in NEW_GOALS}
+    probes = {request.goal: compose(inputs, writer, judge, request, table) for request in open_requests()}
     return dict(totals=totals, samples=samples, probes=probes)
 
 

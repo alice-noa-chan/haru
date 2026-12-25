@@ -17,7 +17,8 @@ correct pick for each direction. The opposite count records exact
 matches to the other direction. A paraphrase can miss both reference
 sets, so a low opposite count alone does not establish success.
 
-The document audit in `checks.story_overlap` includes all 32 requests.
+The document audit in `checks.story_overlap` includes all 32 paired
+requests and the five open requests used by both writing trials.
 Run it on both the pilot and the intended training data. A clean result
 only rules out complete normalized prompt matches.
 
