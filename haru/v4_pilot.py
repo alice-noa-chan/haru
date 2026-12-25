@@ -125,6 +125,9 @@ def rate_factor(update, warmup, updates, cosine_end=None):
 
 def run(args, config=None):
     change = rate_change(args)
+    check_only = getattr(args, "check_only", False)
+    if check_only and (args.resume or args.stop_after or args.mode != "dense"):
+        raise ValueError("Use --check-only with a fresh dense run and no early stop")
     if not math.isfinite(args.lr) or args.lr <= 0 or not math.isfinite(args.muon_lr) or args.muon_lr < 0:
         raise ValueError("Use a finite positive AdamW rate and a finite nonnegative Muon rate")
     if args.muon_lr and not hasattr(torch.optim, "Muon"):
@@ -142,6 +145,8 @@ def run(args, config=None):
         verify_profile_data(product, meta, hashes)
         config = product.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
+    if check_only and cfg.mode != "dense":
+        raise ValueError("The one-batch check needs a dense model")
     pad = meta.get("pad_id", -100)
     micro = getattr(args, "microbatch", 0)
     if micro and (args.story_microbatch or cfg.mode != "dense" or not 1 <= micro <= args.batch):
@@ -181,9 +186,12 @@ def run(args, config=None):
     first_check = min(n for n in (args.updates, args.checkpoint_every, args.stop_after) if n)
     if monitor < 0 or monitor > first_check * args.batch:
         raise ValueError("All monitored training rows must be seen by the first check")
-    if (args.output / "report.json").exists():
-        raise FileExistsError("This run is already complete")
-    args.output.mkdir(parents=True, exist_ok=args.resume)
+    if not check_only:
+        if (args.output / "report.json").exists():
+            raise FileExistsError("This run is already complete")
+        args.output.mkdir(parents=True, exist_ok=args.resume)
+    elif cuda:
+        torch.cuda.reset_peak_memory_stats(device)
     torch.manual_seed(args.seed)
     if product:
         model = product.build(checkpoint_blocks=checkpoint_blocks)
@@ -321,7 +329,9 @@ def run(args, config=None):
         return time.perf_counter()
 
     with sdpa_kernel(kernel):
-        if not args.resume:
+        if check_only:
+            initial = evaluate(sample=valid[: min(args.batch, args.eval_rows)])
+        elif not args.resume:
             initial = evaluate()
         if not math.isfinite(initial):
             raise RuntimeError("Non-finite initial validation loss")
@@ -347,7 +357,26 @@ def run(args, config=None):
             for optimizer, _ in optimizers:
                 scaler.unscale_(optimizer)
             # Both optimizers share this check. A bad gradient must stop the whole update.
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+            if check_only:
+                missing = [name for name, param in model.named_parameters() if param.grad is None]
+                if missing or not math.isfinite(float(value)) or float(norm) == 0:
+                    raise RuntimeError(f"Invalid loss, zero gradient norm or missing gradients: {missing}")
+                # Do not allocate optimizer state, change weights or write any run files.
+                return dict(
+                    status="checked",
+                    identity=identity,
+                    parameters=sum(p.numel() for p in model.parameters()),
+                    optimizer_steps=0,
+                    available_rows=len(train),
+                    planned_rows=args.batch * args.updates,
+                    checked_targets=int(target_counts(rows, pad).sum()),
+                    validation_rows=min(len(valid), args.batch, args.eval_rows),
+                    validation_nll=initial,
+                    train_nll=float(value.detach()),
+                    gradient_norm=float(norm),
+                    peak_allocated_bytes=torch.cuda.max_memory_allocated(device) if cuda else None,
+                )
             old_scale = scaler.get_scale()
             for optimizer, _ in optimizers:
                 scaler.step(optimizer)
@@ -462,6 +491,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--check-only", action="store_true", help="Check one dense batch without saving or updating weights")
     p.add_argument("--profile", choices=DENSE_PROFILES, help="Select the dense model and its matching data")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--backend", choices=["auto", "flash", "efficient", "math"], default="auto")

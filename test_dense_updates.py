@@ -93,6 +93,26 @@ class DenseUpdates(unittest.TestCase):
             weights = [torch.load(root / name / "model.pt", weights_only=True)["model"] for name in ("whole", "split")]
             torch.testing.assert_close(*weights, rtol=0, atol=0)
 
+    def test_check_only_stops_before_the_first_optimizer_step(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.make_args(Path(directory))
+            args.check_only = True
+            with patch.object(torch.optim.Muon, "step") as muon, patch.object(torch.optim.AdamW, "step") as adam:
+                result = run(args, self.cfg)
+                muon.assert_not_called()
+                adam.assert_not_called()
+            self.assertEqual(result["status"], "checked")
+            self.assertEqual(result["checked_targets"], 40)
+            self.assertEqual(result["planned_rows"], 15)
+            self.assertGreater(result["gradient_norm"], 0)
+            self.assertFalse(args.output.exists())
+            args.updates += 1
+            with self.assertRaisesRegex(ValueError, "shuffled pass"):
+                run(args, self.cfg)
+            args.resume = True
+            with self.assertRaisesRegex(ValueError, "fresh dense"):
+                run(args, self.cfg)
+
     def test_cosine_schedule_uses_the_full_run_length(self):
         rates = [rate_factor(i, 2, 6, 0.1) for i in range(1, 7)]
         self.assertEqual(rates[:2], [0.5, 1.0])

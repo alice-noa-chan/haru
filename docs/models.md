@@ -186,6 +186,26 @@ fraction of improved windows still counts each window once. Recompute
 old padded comparisons before using them. Unpadded pilots keep every
 target, including token ID zero.
 
+## Check a batch without updating the model
+
+Use `--check-only` with the same data and memory settings you plan to
+use in a pilot. It checks that the planned rows fit in one shuffled
+pass. It runs validation on at most one batch, computes gradients on
+the first shuffled training batch and stops before either optimizer
+steps. The output folder is only a name for the planned run. The check
+does not create it or write any weights.
+
+```sh
+python -m haru.v4_pilot --check-only --profile haru-100m --data runs/haru-100m-sample --output runs/haru-100m-plan --device cpu --batch 2 --microbatch 1 --loss-chunk 64 --checkpoint-blocks --muon-lr 0.01
+python -m haru.v4_pilot --check-only --profile sora-100m --data runs/sora-100m-sample --output runs/sora-100m-plan --device cpu --batch 2 --microbatch 1 --loss-chunk 64 --checkpoint-blocks --muon-lr 0.01
+```
+
+Check the reported target count, loss and gradient norm. A missing
+gradient, zero gradient norm or non-finite value stops the check.
+On CUDA the report includes peak allocated bytes through gradient
+clipping. This excludes optimizer state and later steps. Leave room
+for both and test recovery on the intended hardware before a large run.
+
 ## Choose a learning rate schedule
 
 By default, the pilot increases the learning rates during warmup and
