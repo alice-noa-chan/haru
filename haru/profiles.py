@@ -38,15 +38,16 @@ def verify_profile_data(profile, meta, hashes):
         key = "sora"
     if key != profile.key or meta.get("sha256") != hashes or set(hashes) != set(SORA_PILOT):
         raise ValueError("Use the verified training data and tokenizer for this model profile")
+    if key not in DENSE_PROFILES:
+        raise ValueError("The generic size estimate has no training data")
+    if meta.get("vocab") != profile.config.vocab or not 1 <= meta.get("length", 0) <= profile.config.context:
+        raise ValueError("Check the profile vocabulary and context length")
+    if key in STORY_PROFILES and meta.get("pad_id") != 0:
+        raise ValueError("Story data requires pad ID zero")
     if key in ENGLISH_PROFILES:
         padded = meta.get("keep_endings") is True
         if meta.get("pad_id", -100) != (0 if padded else -100) or (padded and not meta.get("balance_tails")):
             raise ValueError("Use pad ID zero only with Sora data prepared with --keep-endings")
-    if key in DENSE_PROFILES and key not in PILOTS:
-        if meta.get("vocab") != profile.config.vocab or not 1 <= meta.get("length", 0) <= profile.config.context:
-            raise ValueError("Check the large profile vocabulary and context length")
-        if key in STORY_PROFILES and meta.get("pad_id") != 0:
-            raise ValueError("Story data requires pad ID zero")
 
 
 @dataclass(frozen=True)

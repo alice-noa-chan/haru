@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from haru.profiles import DENSE_PROFILES, STORY_PROFILES, load_profile, verify_profile_data
+from haru.profiles import DENSE_PROFILES, load_profile, verify_profile_data
 from haru.v4_pilot import read_rows, target_counts, verify_sample
 
 
@@ -78,12 +78,10 @@ def check(profile, root):
     verify_profile_data(profile, meta, hashes)
     tokenizer = Tokenizer.from_file(str(root / "tokenizer.json"))
     vocab = tokenizer.get_vocab_size()
-    if vocab != meta["vocab"] or vocab != profile.config.vocab or not 1 <= meta["length"] <= profile.config.context:
-        raise ValueError("Check the vocabulary size and the context length")
+    if vocab != meta["vocab"]:
+        raise ValueError("The tokenizer size differs from the manifest")
     pad = meta.get("pad_id", -100)
     eos = tokenizer.token_to_id("<eos>")
-    if profile.key in STORY_PROFILES and pad != 0:
-        raise ValueError("The padding rule does not match the profile")
     if tokenizer.token_to_id("<pad>") != 0 or eos is None or eos == 0:
         raise ValueError("The tokenizer needs <pad> at zero and a separate <eos> token")
     report = dict(profile=profile.key, hashes=hashes, length=meta["length"], vocab=vocab)

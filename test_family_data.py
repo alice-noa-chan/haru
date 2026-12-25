@@ -42,11 +42,15 @@ class FamilyData(unittest.TestCase):
 
     def test_separate_data(self):
         hashes = {"train.bin": "a", "valid.bin": "b", "tokenizer.json": "c"}
-        meta = {"profile": "haru", "sha256": hashes}
+        meta = {"profile": "haru", "sha256": hashes, "vocab": 8192, "length": 128, "pad_id": 0}
         verify_profile_data(load_profile("haru"), meta, hashes)
-        for other in [dict(meta, profile="sora"), dict(meta, sha256={}), {}]:
+        for other in [dict(meta, profile="sora"), dict(meta, sha256={}), dict(meta, length=0), dict(meta, vocab=1), {}]:
             with self.assertRaises(ValueError):
                 verify_profile_data(load_profile("haru"), other, hashes)
+        without_pad = meta.copy()
+        del without_pad["pad_id"]
+        with self.assertRaisesRegex(ValueError, "pad ID"):
+            verify_profile_data(load_profile("haru"), without_pad, hashes)
         with self.assertRaises(ValueError):
             verify_profile_data(load_profile("sora"), meta, hashes)
         padded = dict(meta, profile="sora", pad_id=0, keep_endings=True, balance_tails=True)

@@ -136,7 +136,11 @@ python -m checks.pilot_data --profile sora --data runs/haru4-data/clean
 ```
 
 The check verifies file hashes, tokenizer size, token IDs, padding and
-target counts. It keeps one copy of each distinct validation row in
+target counts. It shares the profile checks used by the trainer.
+Both Haru sizes require an explicit pad ID of zero. A missing pad ID
+would cause the loss to count padding as text, even if every binary
+file still has its original hash. The vocabulary and row length must
+also fit the selected profile. The check keeps one copy of each distinct validation row in
 memory and scans training rows in groups of 4,096. The overlap count
 includes each matching validation row once, even when the same row
 appears many times in training. A short ending may occur in unrelated
