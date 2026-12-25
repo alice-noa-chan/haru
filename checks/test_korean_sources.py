@@ -39,3 +39,15 @@ class KoreanSourceTests(unittest.TestCase):
         path.write_bytes((self.root / "wiki.val.jsonl").read_bytes())
         with self.assertRaisesRegex(ValueError, "line 1"):
             audit(self.root, {"absent"}, ["wiki"])
+
+    def test_alternate_rules_must_still_pass_cross_source_checks(self):
+        self.write("story", "train", ["노래"])
+        self.write("story", "val", ["무지개"])
+        overlay = self.root / "overlay"
+        overlay.mkdir()
+        for split, text in (("val", "기차"), ("train", "무 지 개")):
+            record = dict(source="program_rules", split=split, text=text)
+            (overlay / f"rules.{split}.jsonl").write_text(json.dumps(record))
+        result = audit(self.root, {"없음"}, ("story", "rules"), rules=overlay)
+        self.assertEqual(result["train"]["rules"]["copies_of"], {"val/story": 1})
+        self.assertFalse(result["clean"])

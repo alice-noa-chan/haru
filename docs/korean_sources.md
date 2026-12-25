@@ -49,6 +49,7 @@ It does not measure language quality or prove a full-corpus token count.
 
 ```sh
 python -m haru.rule_candidates --output runs/rule-candidates
+python -m checks.korean_sources --rules runs/rule-candidates --workers 3 --output runs/korean-candidate-scan.json
 ```
 
 The original rule archive remains unchanged. The command checks that
@@ -59,3 +60,5 @@ different answers to the same normalized prompt stop publication.
 The report counts changed prompts before deduplication and the retained
 examples in each task. This is a separate development set. Do not
 compare its scores directly with the original validation scores.
+The second command reads both candidate splits alongside the four
+original sources. It repeats the full overlap scan across all five.

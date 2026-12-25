@@ -67,7 +67,7 @@ def compare(folder, names):
     return repeats
 
 
-def audit(source, prompts, sources=SOURCES, workers=1):
+def audit(source, prompts, sources=SOURCES, workers=1, rules=None):
     if not sources or len(set(sources)) != len(sources) or not set(sources) <= set(SOURCES) or workers < 1:
         raise ValueError("Use distinct Korean sources and at least one worker")
     prompts = sorted(set(prompts))
@@ -84,7 +84,8 @@ def audit(source, prompts, sources=SOURCES, workers=1):
         pool = stack.enter_context(ProcessPoolExecutor(max_workers=workers)) if workers > 1 else None
         jobs = {}
         for split, name in names:
-            args = (source / f"{name}.{split}.jsonl", folder, name, split, prompts)
+            root = rules if name == "rules" and rules is not None else source
+            args = (root / f"{name}.{split}.jsonl", folder, name, split, prompts)
             jobs[split, name] = pool.submit(inspect_file, *args) if pool else inspect_file(*args)
         for (split, name), job in jobs.items():
             report[split][name] = job.result() if pool else job
@@ -105,10 +106,11 @@ if __name__ == "__main__":
     p.add_argument("--source", type=Path, default=Path("packed/haru-v3"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--rules", type=Path, help="Read both rule files from a separate candidate folder")
     args = p.parse_args()
     if args.output.exists():
         p.error("Choose a fresh report path")
-    result = audit(args.source, {normalized(t) for t in evaluation_prompts()}, workers=args.workers)
+    result = audit(args.source, {normalized(t) for t in evaluation_prompts()}, workers=args.workers, rules=args.rules)
     atomic_json(args.output, result)
     for split in ("val", "train"):
         for source, info in result[split].items():
