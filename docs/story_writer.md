@@ -58,3 +58,21 @@ A learned penalty lowers the score for each intervening sentence.
 The number of model updates stays the same. This comparison tests
 whether access to a recent role helps as the number of events grows.
 The method can fail if a later mention is unrelated to ownership.
+
+## Generate and compare alternative endings
+
+`StoryWriter` uses the last decoder state, the previous token embedding,
+two context vectors and a learned plan embedding. Two plan IDs let the
+same prompt request different actions. A recurrent layer adds token
+scores to the decoder after the opening word. The initial correction
+is zero. The KV cache can return the same normalized hidden state used
+by the dense output layer, without running the decoder a second time.
+
+Only tokens observed in practice endings have learned corrections.
+Every other token still competes with them. For training with a frozen
+base, a single log-sum-exp stores the total weight of all unchanged
+tokens. The loss and gradients match a full vocabulary softmax.
+
+`EndingJudge` learns a separate score from the request, the proposed
+text and the probability of the proposed actor. It cannot see the
+plan ID or the position of an answer in the list.

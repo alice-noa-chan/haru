@@ -23,11 +23,12 @@ class DenseCache:
         return self.storage[index, :, :, :, :end]
 
     @torch.inference_mode()
-    def step(self, ids):
+    def step(self, ids, *, return_hidden=False):
         """Append one or more tokens and score the next token at the new right edge."""
         if self.model.training or ids.ndim != 2 or not len(ids):
             raise ValueError("Use an eval-mode model and a nonempty batch of token sequences")
         x = self.model.dense_states(ids, cache=self)
-        logits = F.linear(self.model.norm(x[:, -1]), self.model.embedding.weight)
+        hidden = self.model.norm(x[:, -1])
+        logits = F.linear(hidden, self.model.embedding.weight)
         self.length += ids.size(1)
-        return logits
+        return (logits, hidden) if return_hidden else logits
