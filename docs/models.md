@@ -392,6 +392,23 @@ and includes a door task outside the training set. The `no_query`
 control removes the question match from the reader while leaving the
 decoder input intact. Compare each task with its own frozen baseline.
 
+### Explore story ideas and compare goals
+
+`haru.story_ideas.propose` samples several continuations in parallel
+with a private random generator and a separate end point for each row.
+It keeps the original prompt intact. A temperature of 0.85 and a
+nucleus probability of 0.9 are starting settings for the experiment.
+The usual greedy generation command stays unchanged.
+
+`compare` keeps every attempt, including empty or broken text. It
+scores the same continuation tokens under two prompts that differ
+in their goal. One choice maximizes mean log probability. The other
+maximizes the difference between the intended and alternate goal.
+Both selectors skip empty text and Unicode replacement characters.
+Neither rule checks whether a sentence makes sense. A positive margin
+can reflect a repeated word. Judge usefulness, fact preservation and
+originality separately before reporting creative success.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds
