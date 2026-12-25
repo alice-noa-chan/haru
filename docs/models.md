@@ -409,6 +409,21 @@ Neither rule checks whether a sentence makes sense. A positive margin
 can reflect a repeated word. Judge usefulness, fact preservation and
 originality separately before reporting creative success.
 
+```sh
+python -m checks.story_ideas --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --reader runs/story-memory/reader-41.pt --output runs/story-ideas.json
+```
+
+The check swaps who receives a box. It asks the reader once per
+handoff, then puts the predicted name into both goal prompts. It never
+corrects a wrong guess. The name is supplied to the generator, so this
+part does not test spontaneous recall during writing. The story asks
+for a way to carry buttons or to hide a puppeteer's hands. Each goal
+gets four attempts of up to 32 tokens with no example, a familiar use,
+or several possible uses. The random seed is shared across example
+conditions for a given handoff and goal. The examples also change the
+prompt length. This small comparison cannot establish a causal effect
+of examples or measure human creativity.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds

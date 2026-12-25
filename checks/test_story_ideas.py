@@ -3,12 +3,24 @@ from unittest.mock import patch
 
 import torch
 
+from checks.story_ideas import EXAMPLES, GOALS, NAMES, handoff, prompts
 from haru.architecture import Config, Decoder
 from haru.story_ideas import compare, nucleus, propose
 from haru.v4_data import fit
 
 
 class Ideas(unittest.TestCase):
+    def test_prompt_pairs_only_change_the_goal_and_keep_the_predicted_owner(self):
+        texts = set()
+        for giver, recipient in (NAMES, NAMES[::-1]):
+            for example in EXAMPLES.values():
+                # A deliberately wrong prediction must stay visible in the prompt.
+                pair = prompts(handoff(giver, recipient), giver, example)
+                self.assertEqual(pair[0].replace(GOALS[0], GOALS[1]), pair[1])
+                self.assertTrue(pair[0].endswith(f"{giver}는 상자를"))
+                texts.update(pair)
+        self.assertEqual(len(texts), 12)
+
     def setUp(self):
         torch.manual_seed(7)
         self.model = Decoder(Config(vocab=258, width=16, ffn=32, heads=2, kv_heads=1, layers=4, context=32)).eval()
