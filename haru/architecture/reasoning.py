@@ -64,7 +64,7 @@ class ReasoningDecoder(nn.Module):
             anchor = block(anchor, rope)
         return anchor, self.base.blocks[-3](anchor, rope), rope
 
-    def refinements(self, anchor, state, rope, steps, path="hybrid", adaptive=False, limits=None):
+    def refinements(self, anchor, state, rope, steps, path="hybrid", adaptive=False, limits=None, caches=None):
         """Expose the same tied passes for fixed budgets and learned per-token limits."""
         shared = self.base.blocks[-3]
         evidence = self.hunsu.project(anchor) if path != "loop" else None
@@ -78,14 +78,15 @@ class ReasoningDecoder(nn.Module):
             phase = self.phase[index]
             before = state
             proposal = state
+            shared_cache, review_cache = (None, None) if caches is None else caches[index]
             if path != "hunsu":
-                proposal = shared(state + phase, rope)
+                proposal = shared(state + phase, rope, cache=shared_cache)
             if evidence is not None:
                 # The first review sees the same evidence as the dense block, never its answer.
                 source = evidence + self.hunsu.project(phase)
                 if opinion is not None:
                     source = 0.5 * (source + opinion)
-                next_opinion = self.hunsu.review(source, rope)
+                next_opinion = self.hunsu.review(source, rope, cache=review_cache)
                 if (adaptive or limits is not None) and opinion is not None:
                     next_opinion = torch.where(active.unsqueeze(-1), next_opinion, opinion)
                 opinion = next_opinion

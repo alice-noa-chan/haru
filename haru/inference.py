@@ -8,11 +8,12 @@ import torch
 from tokenizers import Tokenizer
 
 from haru.architecture import Decoder
-from haru.architecture.reasoning import EFFORTS, PATHS
+from haru.architecture.reasoning import EFFORTS, PATHS, ReasoningDecoder
 from haru.architecture.recurrence import ContextDecoder
 from haru.architecture.story_pointer import copy_distribution
 from haru.profiles import DENSE_PROFILES, PILOTS, STORY_PROFILES, load_profile
 from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_reader, load_review
+from haru.review_cache import ReviewCache
 
 
 def generation_precision(device):
@@ -44,6 +45,16 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, po
         sources = pointer.sources(prompt, tokenizer)
         scores = pointer(sources.events)
     cache = None
+    if (
+        use_cache
+        and isinstance(model, ReasoningDecoder)
+        and not model.training
+        and model.base.cacheable
+        and EFFORTS.get(options.get("effort"))
+        and not options.get("adaptive")
+        and len(ids) + max_new_tokens - 1 <= model.cfg.context
+    ):
+        cache = ReviewCache(model, options["effort"], len(ids) + max_new_tokens - 1, options.get("path", "hybrid"))
     if use_cache and not options and isinstance(model, Decoder) and model.cacheable and not model.training:
         if len(ids) < model.cfg.context and max_new_tokens > 1:
             # The last sampled token is returned without being fed back to the decoder.

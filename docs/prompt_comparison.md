@@ -19,3 +19,7 @@ runs/haru-student/best.pt and a distinct output folder. For Large, use
 the haru_large profile, runs/haru_large-main/best.pt and runs/haru-screened.
 The loader checks the base and tokenizer hashes before applying the
 review weights. A short review fit is experimental.
+
+For fixed efforts, the local generator caches the keys and values of
+each extra pass separately. Adaptive stopping still recomputes the
+prefix. Use `--no-cache` to check a prompt without incremental decoding.
