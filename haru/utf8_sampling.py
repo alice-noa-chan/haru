@@ -20,6 +20,24 @@ PREFIXES = (b"", b"\xc2", b"\xe1", b"\xf1", b"\xe0", b"\xed", b"\xf0", b"\xf4")
 BYTES_NEEDED = (0, 1, 2, 3, 2, 2, 3, 3)
 
 
+class ByteGuard:
+    """Keep one UTF-8 state for each sequence while sampling or decoding greedily."""
+
+    def __init__(self, transitions, count, device):
+        self.transitions = transitions.to(device)
+        self.byte_counts = torch.tensor(BYTES_NEEDED, device=device)
+        self.states = torch.zeros(count, dtype=torch.long, device=device)
+
+    def mask(self, logits, remaining, eos):
+        next_states = self.transitions[self.states]
+        needed = self.byte_counts[next_states.clamp_min(0)]
+        logits.masked_fill_((next_states < 0) | (needed > remaining), -torch.inf)
+        logits[self.states != 0, eos] = -torch.inf
+
+    def advance(self, tokens):
+        self.states = self.transitions[self.states, tokens]
+
+
 def transition(prefix, piece):
     try:
         _, used = codecs.utf_8_decode(prefix + piece, "strict", False)

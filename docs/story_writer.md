@@ -89,3 +89,19 @@ demonstration with the alternatives under that same request.
 The training helper caches a small practice set on the model device.
 Use it for bounded checks. Its feature cache grows with the number
 and length of demonstrations, so do not pass a full corpus to it.
+
+## Decode with both heads
+
+`haru.story_compose` reads a goal and a story. The last fragment of
+the story should mention the object to use. It generates the first
+word from the pointer and decoder, then runs the two plans in parallel.
+Both begin with the same generated actor. The KV cache includes the
+prompt and each generated token exactly once. If the opening fails,
+the result has no pick. The judge considers only nonempty endings that
+reached EOS. A shared byte guard ensures that each ending stops between
+complete UTF-8 characters. The output includes both attempts, their
+scores and the zero-based index of the selected ending.
+
+Because the plans share an actor, the judge cannot rescue a wrong
+opening. Test owner selection separately. The saved heads require the
+exact base, tokenizer and pointer used for training.

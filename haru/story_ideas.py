@@ -6,7 +6,7 @@ import torch
 
 from haru.answer_scores import score_answers
 from haru.context_generation import repeats
-from haru.utf8_sampling import BYTES_NEEDED
+from haru.utf8_sampling import ByteGuard
 
 
 def nucleus(logits, temperature, top_p, generator):
@@ -35,23 +35,16 @@ def propose(model, prefix, pad, eos, *, attempts, steps, seed, temperature=0.85,
     ids = torch.tensor([prefix] * attempts, device=device)
     ended = torch.zeros(attempts, dtype=torch.bool, device=device)
     if transitions is not None:
-        transitions = transitions.to(device)
-        byte_counts = torch.tensor(BYTES_NEEDED, device=device)
-        states = torch.zeros(attempts, dtype=torch.long, device=device)
+        guard = ByteGuard(transitions, attempts, device)
     columns = []
     for step in range(steps):
         logits = cache.step(ids)
         logits[:, pad] = -torch.inf
         if transitions is not None:
-            next_states = transitions[states]
-            # Reserve enough positions to finish with one fallback byte per step.
-            remaining = steps - step - 1
-            needed = byte_counts[next_states.clamp_min(0)]
-            logits.masked_fill_((next_states < 0) | (needed > remaining), -torch.inf)
-            logits[states != 0, eos] = -torch.inf
+            guard.mask(logits, steps - step - 1, eos)
         tokens = nucleus(logits, temperature, top_p, rng).masked_fill(ended, eos)
         if transitions is not None:
-            states = next_states.gather(1, tokens[:, None]).flatten()
+            guard.advance(tokens)
         columns.append(tokens)
         ended |= tokens == eos
         if ended.all():

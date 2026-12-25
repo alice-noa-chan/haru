@@ -1,4 +1,6 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import torch
 from torch.nn import functional as F
@@ -6,11 +8,44 @@ from torch.nn import functional as F
 from haru.architecture import Config, Decoder
 from haru.architecture.story_pointer import StoryPointer
 from haru.architecture.story_writer import EndingJudge, StoryWriter
+from haru.story_compose import compose, load_heads
+from haru.story_copy import train_pointer
 from haru.story_writing import Example, Request, StoryInputs, fit_judge, fit_writer, teacher_batch
+from haru.utf8_sampling import utf8_table
 from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def test_reload_and_generate_two_plans_without_reference_answers(self):
+        inputs, rows = self.tiny()
+        request = rows[0].request
+        inputs.pointer = train_pointer(inputs.tokenizer, [(request.story, "모아")], 30)
+        writer, _ = fit_writer(inputs, rows, steps=120)
+        judge, _ = fit_judge(inputs, rows, steps=10)
+        table = utf8_table(inputs.tokenizer)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "heads.pt"
+            torch.save(
+                dict(
+                    binding={"id": 0},
+                    tokens=writer.token_ids.tolist(),
+                    writer=writer.state_dict(),
+                    judge=judge.state_dict(),
+                ),
+                path,
+            )
+            with self.assertRaisesRegex(ValueError, "original"):
+                load_heads(path, inputs, {"id": 1})
+            writer, judge = load_heads(path, inputs, {"id": 0})
+        result = compose(inputs, writer, judge, request, table)
+        self.assertEqual(result["actor"], "모아")
+        self.assertEqual([r["text"] for r in result["endings"]], ["모아one", "모아two more"])
+        self.assertIn(result["pick"], (0, 1))
+        short = compose(inputs, writer, judge, request, table, budget=1)
+        self.assertIsNone(short["pick"])
+        with self.assertRaisesRegex(ValueError, "budget"):
+            compose(inputs, writer, judge, request, table, budget=256)
+
     def tiny(self):
         model = Decoder(Config(vocab=258, width=16, heads=2, kv_heads=1, layers=4, ffn=32, context=256))
         inputs = StoryInputs(model.eval().requires_grad_(False), fit(["abc"], 258), StoryPointer([]))
