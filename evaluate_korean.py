@@ -51,12 +51,14 @@ def build_harness_model(export_dir: Path, device: str, batch_size: int):
     does not do reliably.
     """
 
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, PreTrainedTokenizerFast
 
     from configuration_cfrd import CFRDConfig
     from configuration_haru_dense import HaruDenseConfig
+    from configuration_haru_v4 import HaruV4Config
     from modeling_cfrd import CFRDForCausalLM
     from modeling_haru_dense import HaruDenseForCausalLM
+    from modeling_haru_v4 import HaruV4ForCausalLM
     from tokenization_cfrd import CFRDTokenizer
 
     AutoConfig.register("cfrd", CFRDConfig, exist_ok=True)
@@ -65,10 +67,13 @@ def build_harness_model(export_dir: Path, device: str, batch_size: int):
     AutoConfig.register("haru_dense", HaruDenseConfig, exist_ok=True)
     AutoModelForCausalLM.register(HaruDenseConfig, HaruDenseForCausalLM, exist_ok=True)
     AutoTokenizer.register(HaruDenseConfig, slow_tokenizer_class=CFRDTokenizer, exist_ok=True)
+    AutoConfig.register("haru_v4", HaruV4Config, exist_ok=True)
+    AutoModelForCausalLM.register(HaruV4Config, HaruV4ForCausalLM, exist_ok=True)
 
     hf_config = AutoConfig.from_pretrained(export_dir, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(export_dir, config=hf_config, trust_remote_code=False).eval()
-    tokenizer = CFRDTokenizer.from_pretrained(export_dir)
+    tokenizer_class = PreTrainedTokenizerFast if isinstance(hf_config, HaruV4Config) else CFRDTokenizer
+    tokenizer = tokenizer_class.from_pretrained(export_dir, local_files_only=True)
 
     from lm_eval.models.huggingface import HFLM
 
