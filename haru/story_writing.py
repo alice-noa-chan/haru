@@ -39,6 +39,7 @@ class StoryInputs:
         self.model = model
         self.tokenizer = tokenizer
         self.pointer = pointer
+        self.goal_memory = None
         self.device = model.embedding.weight.device
         self.pad = tokenizer.token_to_id("<pad>")
         self.eos = tokenizer.token_to_id("<eos>")
@@ -57,7 +58,8 @@ class StoryInputs:
 
     def context(self, request):
         _, question = parts(request.story)
-        return torch.cat((self.vector(request.goal), self.vector(question)))
+        match = self.goal_memory.match(request.goal) if self.goal_memory else None
+        return torch.cat((self.vector(match or request.goal), self.vector(question)))
 
     def shared_word(self, request):
         """Offer a copy action only for an unambiguous word shared with the question."""

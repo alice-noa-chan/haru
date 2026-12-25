@@ -158,3 +158,15 @@ a copy. The dense decoder still sees the complete sequence and adds
 its usual vocabulary logits. The pointer and judge still see the story.
 The judge uses the writer seed plus one, so changes in writer size do
 not change its starting weights.
+
+`--goal-memory` is a separate retrieval experiment. It stores only
+the unique practice goal sentences. Two- and three-syllable fragments
+vote for a matching goal. Fragments common to all goals get zero
+weight. We strip common polite verb endings before matching because
+shared sentence endings can outweigh a short topic word.
+A tie or no overlap leaves the original representation in
+place. The dense prompt always retains the original text. When enabled,
+`matched_goal` shows what the writer and judge used. A shared noun
+can be misleading, especially if the desired action changes or the
+request includes a negation. Report this condition separately from
+unassisted paraphrases.

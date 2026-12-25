@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 
 from checks.writing_data import check_split, demonstration, practice, scenes
+from haru.goal_memory import GoalMemory
 from haru.runtime import atomic_json
 from haru.story_compose import compose, load_heads, load_inputs, parser
 from haru.story_writing import fit_judge, fit_writer
@@ -68,6 +69,8 @@ def run(args):
         raise FileExistsError(args.output)
     inputs, binding = load_inputs(args)
     examples = practice()
+    if args.goal_memory:
+        inputs.goal_memory = GoalMemory(row.request.goal for row in examples)
     sets = {name: list(scenes(name)) for name in ("familiar", "combination", "paraphrase")}
     for split in ("combination", "paraphrase"):
         check_split(inputs.tokenizer, examples, sets[split])
@@ -80,6 +83,7 @@ def run(args):
         seed=args.seed,
         copy_word=args.copy_word,
         goal_only=args.goal_only,
+        goal_memory=args.goal_memory,
         judge_seed=args.seed + 1,
         examples=len(examples),
         torch=str(torch.__version__),
@@ -96,6 +100,7 @@ def run(args):
         dict(
             binding=binding,
             goal_only=writer.goal_only,
+            goals=inputs.goal_memory.goals if inputs.goal_memory else [],
             tokens=writer.token_ids.tolist(),
             writer=writer.state_dict(),
             judge=judge.state_dict(),
@@ -120,4 +125,5 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=41)
     p.add_argument("--copy-word", action="store_true", help="Learn when to repeat a word from the story")
     p.add_argument("--goal-only", action="store_true", help="Hide actor and object identities from the plan")
+    p.add_argument("--goal-memory", action="store_true", help="Retrieve practice goals from shared Korean fragments")
     run(p.parse_args())
