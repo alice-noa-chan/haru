@@ -28,6 +28,15 @@ Both scores use real prediction targets including EOS, with padding
 ignored. The two vocabularies differ, so their per-token losses cannot
 be compared directly. These are internal validation results.
 
+Run `python -m checks.story_bytes` after both runs to compare the
+selected checkpoints. The command verifies that all 9,078 reserved
+stories have identical bytes in the same order. Each model reads the
+text before the first space. Score the first space and the remaining
+text, excluding EOS and padding. Divide the total negative log probability
+in bits by the number of UTF-8 bytes scored. A lower number means the
+model assigned more probability to those continuations. This measure
+does not test factual accuracy or creative writing.
+
 `haru.story_hub` keeps the original tokenizer bytes and saves one
 float32 safetensors file. The verifier checks every tensor, token IDs,
 full logits, left-padded batches and cached and uncached greedy generation.
