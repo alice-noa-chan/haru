@@ -1,0 +1,93 @@
+{
+  "torch": "2.12.1+cpu",
+  "weights": "random",
+  "model_seed": 1337,
+  "token_seed": 42,
+  "device": "cpu",
+  "results": {
+    "haru": {
+      "parameters": 19358528,
+      "prefix": 128,
+      "attempts": 4,
+      "suffix": 8,
+      "predictions": 36,
+      "top1_agreement": 36,
+      "max_absolute_error": 5.960464477539062e-07,
+      "independent": {
+        "prompt_positions": 512,
+        "before_branch_bytes": 23068672,
+        "final_cache_bytes": 23068672
+      },
+      "shared": {
+        "prompt_positions": 128,
+        "before_branch_bytes": 765952,
+        "final_cache_bytes": 3063808
+      }
+    },
+    "haru-100m": {
+      "parameters": 98752000,
+      "prefix": 128,
+      "attempts": 4,
+      "suffix": 8,
+      "predictions": 36,
+      "top1_agreement": 36,
+      "max_absolute_error": 8.344650268554688e-07,
+      "independent": {
+        "prompt_positions": 512,
+        "before_branch_bytes": 234881024,
+        "final_cache_bytes": 234881024
+      },
+      "shared": {
+        "prompt_positions": 128,
+        "before_branch_bytes": 3899392,
+        "final_cache_bytes": 15597568
+      }
+    }
+  },
+  "replay": {
+    "binding": {
+      "product": {
+        "profile": "haru",
+        "name": "Haru-20M-v4",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+      "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+      "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+    },
+    "seeds": [
+      {
+        "seed": 41,
+        "requests": 48,
+        "endings": 64,
+        "changed_text": 0,
+        "changed_picks": 0,
+        "changed_actors": 0,
+        "changed_declines": 0,
+        "max_score_delta": 2.2351741790771484e-08
+      },
+      {
+        "seed": 42,
+        "requests": 48,
+        "endings": 64,
+        "changed_text": 0,
+        "changed_picks": 0,
+        "changed_actors": 0,
+        "changed_declines": 0,
+        "max_score_delta": 2.2351741790771484e-08
+      },
+      {
+        "seed": 43,
+        "requests": 48,
+        "endings": 64,
+        "changed_text": 0,
+        "changed_picks": 0,
+        "changed_actors": 0,
+        "changed_declines": 0,
+        "max_score_delta": 3.725290298461914e-08
+      }
+    ]
+  }
+}

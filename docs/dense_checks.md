@@ -242,6 +242,38 @@ Trimming the two validation rows changed their mean loss by less than
 fresh weights. The longest real rows do not exercise the entire
 2,048-token model context.
 
+### Full context on real text
+
+The [full context check](../results/korean_context.json) used the same
+100M vocabulary on longer textbook records. Each 2,049-token prefix
+supplied 2,048 real prediction targets from a single document. The CPU
+flash attention run used one training row, one validation row, block
+recomputation and a loss chunk of 64. Every gradient was finite. The
+gradient norm was 73.37 before clipping. This run made no optimizer
+updates. It tests the maximum input size and leaves long-range recall
+unmeasured. See the [command](models.md#exercise-the-full-context).
+
+### Several endings from one prefix
+
+The [cache comparison](../results/cache_branches.json) replayed a
+128-token prompt and four different eight-token continuations on
+random CPU weights. The original path read 512 prompt positions.
+The new path read 128, copied the prefix and reserved only the needed
+136 positions per continuation.
+
+| Profile | Original final KV | New final KV | Matching top predictions |
+| --- | ---: | ---: | ---: |
+| Haru 20M | 22 MiB | 2.92 MiB | 36/36 |
+| Haru 100M | 224 MiB | 14.88 MiB | 36/36 |
+
+These numbers count just the final key and value tensors. During
+branching the single-prefix buffer briefly coexists with the new
+allocation. The full-logit maximum absolute error was below 0.000001
+on both profiles. On the [goal order study](goal_order.md) we also
+replayed all 48 learned-selector requests on three trained writing
+heads. All 192 endings, actor predictions, picks and declines matched
+the saved runs. No GPU memory or speedup was measured.
+
 ## Before committing a large compute budget
 
 1. Confirm source permissions and the intended mix and token budget.

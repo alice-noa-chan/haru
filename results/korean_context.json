@@ -1,0 +1,82 @@
+{
+  "source": "textbooks",
+  "records": {
+    "valid": {
+      "line": 4,
+      "record_sha256": "dee5c63f82d81ec782e1e97c7bcd8395049edee34317cac52cf639e6a98b24b4"
+    },
+    "train": {
+      "line": 6,
+      "record_sha256": "804a4acedb92acc0fff0305ec2b43280514bb909dfb984d51b2c4df222ecc6d6"
+    }
+  },
+  "check": {
+    "status": "checked",
+    "identity": {
+      "config": {
+        "vocab": 16384,
+        "width": 768,
+        "layers": 14,
+        "heads": 12,
+        "kv_heads": 4,
+        "ffn": 1984,
+        "context": 2048,
+        "mode": "dense",
+        "steps": 1,
+        "rank": 64,
+        "full_rope": false,
+        "head_gate": true,
+        "smear": false,
+        "taper": 0,
+        "value_residual": false,
+        "fixed_memory": false,
+        "shared_review": false,
+        "depth_mix": false
+      },
+      "hashes": {
+        "train.bin": "4035ef9eab2091b348c8253adc997787aac4ef0570498928761d384fa7f7afb1",
+        "valid.bin": "c0e1944a9c16a71a087e5d2136484d3e56771ba2da3ce27f128c4925bb88f0c5",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "order": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "batch": 1,
+      "updates": 1,
+      "lr": 0.0008,
+      "muon_lr": 0.01,
+      "review_every": 0,
+      "warmup": 20,
+      "seed": 1337,
+      "backend": "cpu-flash",
+      "eval_rows": 1,
+      "precision": "float32",
+      "torch": "2.12.1+cpu",
+      "product": {
+        "profile": "haru-100m",
+        "name": "Haru-100M-study",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "pad_id": 0,
+      "story_microbatch": 1,
+      "loss_chunk": 64,
+      "checkpoint_blocks": true
+    },
+    "parameters": 98752000,
+    "optimizer_steps": 0,
+    "available_rows": 1,
+    "planned_rows": 1,
+    "checked_targets": 2048,
+    "checked_indices": [
+      0
+    ],
+    "checked_lengths": [
+      2048
+    ],
+    "validation_rows": 1,
+    "validation_nll": 9.87957763671875,
+    "train_nll": 9.880021095275879,
+    "gradient_norm": 73.36625671386719,
+    "peak_allocated_bytes": null
+  }
+}
