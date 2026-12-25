@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from haru.architecture.story_pointer import copy_distribution
 from haru.architecture.story_writer import EndingJudge, StoryWriter
-from haru.goal_memory import GoalMemory
+from haru.goal_memory import GoalMemory, PairedGoals
 from haru.profiles import STORY_PROFILES, load_profile
 from haru.reasoning_io import digest, load_base
 from haru.story_copy import load_pointer
@@ -35,7 +35,10 @@ def load_heads(path, inputs, binding):
     judge = EndingJudge(inputs.model.cfg.width)
     writer.load_state_dict(state["writer"])
     judge.load_state_dict(state["judge"])
-    inputs.goal_memory = GoalMemory(state["goals"]) if state.get("goals") else None
+    if "goal_pairs" in state:
+        inputs.goal_memory = PairedGoals(state["goal_pairs"])
+    else:
+        inputs.goal_memory = GoalMemory(state["goals"]) if state.get("goals") else None
     return writer.eval().to(inputs.device), judge.eval().to(inputs.device)
 
 
@@ -72,6 +75,9 @@ def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0,
     result = dict(actor=actor, endings=[], pick=None)
     if inputs.goal_memory:
         result["matched_goal"] = inputs.goal_memory.match(request.goal)
+        if isinstance(inputs.goal_memory, PairedGoals) and result["matched_goal"] is None:
+            result["declined"] = True
+            return result
     if actor is None or prefix.size(1) >= budget:
         return result
     previous = prefix[:, -1:].expand(2, 1)

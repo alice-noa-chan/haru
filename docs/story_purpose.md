@@ -41,3 +41,22 @@ The experiment saves a separate writer and judge. It reloads the same
 weights for raw goal embeddings and for fragment retrieval. Both see
 the original story and goal in the decoder. Five earlier open requests
 are recorded separately for inspection.
+
+## Separate the task from the direction
+
+The saved purpose heads also include the 16 goals grouped into pairs.
+This adds supervision about which requests are related. For each task
+we count the words and two- or three-syllable fragments in its examples.
+For direction we subtract the counts for the second side from the first
+side across all pairs. Each side has the same number of examples. A
+shared topic contributes zero to this difference. A short word such
+as `안` can contribute even if it has only one syllable.
+
+At inference the task with the largest overlap wins. Only terms of
+at least two syllables vote for a task. The sign of the
+direction score selects one of its first two practice goals. The writer
+and judge use that goal vector. The decoder still reads the original
+request. A tie on either decision leaves the endings empty and sets
+`declined`. Such requests count as failures. Older heads keep their
+original behavior. This classifier has four possible outcomes and
+cannot detect every request outside that set.

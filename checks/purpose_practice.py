@@ -21,6 +21,13 @@ def goals():
         yield "hide", f"모두에게 {topic} 보이면 안 돼요."
 
 
+def goal_pairs():
+    by_key = {key: [] for key in SOLUTIONS}
+    for key, text in goals():
+        by_key[key].append(text)
+    return [list(zip(by_key[key], by_key[OPPOSITE[key]], strict=True)) for key in ("admit", "show")]
+
+
 def practice():
     rows = []
     for index, (key, goal) in enumerate(goals()):

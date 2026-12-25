@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 
 from checks.purpose_cases import held_out, measure
-from checks.purpose_practice import check_split, practice
+from checks.purpose_practice import check_split, goal_pairs, practice
 from checks.writing_transfer import NEW_GOALS
 from haru.goal_memory import GoalMemory
 from haru.reasoning_io import digest
@@ -21,6 +21,7 @@ def evaluate(inputs, writer, judge, table, pairs):
     for split, pair in pairs:
         outputs = [compose(inputs, writer, judge, case.request, table) for case in pair]
         scores = measure(pair, outputs)
+        scores["declined"] = sum(out.get("declined", False) for out in outputs)
         counts = totals.setdefault(split, {})
         for key, value in dict(pairs=1, **scores).items():
             counts[key] = counts.get(key, 0) + value
@@ -47,6 +48,7 @@ def run(args):
         path,
         dict(
             binding=binding,
+            goal_pairs=goal_pairs(),
             goal_only=True,
             tokens=writer.token_ids.tolist(),
             writer=writer.state_dict(),
@@ -68,7 +70,11 @@ def run(args):
         ranking_loss=ranks[-1],
     )
     results = {}
-    for name, memory in [("raw", None), ("fragments", GoalMemory(row.request.goal for row in rows))]:
+    for name, memory in [
+        ("raw", None),
+        ("fragments", GoalMemory(row.request.goal for row in rows)),
+        ("paired", inputs.goal_memory),
+    ]:
         inputs.goal_memory = memory
         results[name] = evaluate(inputs, writer, judge, table, pairs)
         print(name, results[name]["totals"], flush=True)

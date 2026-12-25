@@ -34,3 +34,46 @@ class GoalMemory:
         if best <= 0 or scores.count(best) > 1:
             return None
         return self.goals[scores.index(best)]
+
+
+def contrast_terms(text):
+    # Preserve short separate words such as 안. Shared words cancel in a balanced contrast.
+    return fragments(text) | set(re.findall(r"[가-힣]+", text))
+
+
+class PairedGoals:
+    """Estimate the task and the direction separately from a balanced set of goal pairs."""
+
+    def __init__(self, families):
+        if len(families) < 2 or not families[0] or any(len(group) != len(families[0]) for group in families):
+            raise ValueError("Give each task the same positive number of goal pairs")
+        self.families = families
+        self.tasks = []
+        self.direction = Counter()
+        seen = set()
+        for group in families:
+            task = Counter()
+            for pair in group:
+                if len(pair) != 2 or any(not isinstance(g, str) or not g.strip() for g in pair):
+                    raise ValueError("Each example needs two nonempty opposite goals")
+                positive, negative = pair
+                if positive == negative or seen.intersection(pair):
+                    raise ValueError("Each goal needs a single distinct label")
+                seen.update(pair)
+                a, b = contrast_terms(positive), contrast_terms(negative)
+                task.update(a)
+                task.update(b)
+                self.direction.update(a)
+                self.direction.subtract(b)
+            self.tasks.append(task)
+
+    def match(self, text):
+        terms = contrast_terms(text)
+        # A single short modifier is too little evidence to identify a task.
+        scores = [sum(task[t] for t in terms if len(t) >= 2) for task in self.tasks]
+        direction = sum(self.direction[t] for t in terms)
+        if not direction or scores.count(max(scores)) != 1:
+            return None
+        group = self.families[scores.index(max(scores))]
+        # Anchor both heads to a practiced goal. No action text is stored here.
+        return group[0][int(direction < 0)]
