@@ -60,7 +60,7 @@ class Transformer(nn.Module):
             for projection in (block.out, block.down):
                 nn.init.normal_(projection.weight, std=0.02 / math.sqrt(2 * cfg.layers))
 
-    def forward(self, ids, *, positions=None):
+    def forward(self, ids, *, positions=None, bypass=False):
         length = ids.size(1)
         if not 0 < length <= self.cfg.context:
             raise ValueError("Invalid input length")
@@ -79,6 +79,22 @@ def build(name):
     if name == "transformer":
         return Transformer(config)
     return Decoder(config, parameter_limit=100_000_000)
+
+
+class Study:
+    """Use a distinct checkpoint identity for every comparison shape."""
+
+    def __init__(self, name):
+        self.name = name
+        self.config = shapes()[name]
+
+    def identity(self):
+        return dict(profile="study-" + self.name, language="ko")
+
+    def build(self, *, checkpoint_blocks=False):
+        if checkpoint_blocks:
+            raise ValueError("The matched study does not recompute activations")
+        return build(self.name)
 
 
 def linear_weights(model):

@@ -40,3 +40,9 @@ answer the 48 reversal pairs and continue four new situations greedily.
 Review each completion for a coherent action, satisfaction of the
 constraints and a distinct useful idea. Count repeated four-grams
 separately. No overlap score can establish human creativity.
+
+For a longer GPU comparison use `checks.scale_gpu` with the screened
+Haru pilot and the same arguments as the 100M run. The training loop
+accepts an in-process study object only for fresh pilot data. Each
+comparison has its own checkpoint identity. The control accepts the
+dense bypass flag because it has no optional review path.

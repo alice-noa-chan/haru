@@ -2,12 +2,19 @@ import unittest
 
 import torch
 
-from checks.scale_models import Transformer, build, linear_weights, shapes
+from checks.scale_models import Study, Transformer, build, linear_weights, shapes
 from haru.architecture import Config
 from haru.profiles import load_profile
 
 
 class ScaleTests(unittest.TestCase):
+    def test_study_weights_cannot_claim_the_release_profile(self):
+        with torch.device("meta"):
+            for name in shapes():
+                study = Study(name)
+                self.assertEqual(study.build().cfg, study.config)
+                self.assertEqual(study.identity()["profile"], "study-" + name)
+
     def test_control_has_identical_linear_work_and_matching_parameter_count(self):
         with torch.device("meta"):
             models = {key: build(key) for key in shapes()}

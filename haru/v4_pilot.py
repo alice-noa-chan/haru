@@ -145,7 +145,7 @@ def rate_factor(update, warmup, updates, cosine_end=None):
     return cosine_end + (1 - cosine_end) * (1 + math.cos(math.pi * progress)) / 2
 
 
-def run(args, config=None):
+def run(args, config=None, *, study=None):
     change = rate_change(args)
     check_only = getattr(args, "check_only", False)
     longest = getattr(args, "check_longest", False)
@@ -169,6 +169,13 @@ def run(args, config=None):
         product = load_profile(args.profile)
         verify_profile_data(product, meta, hashes)
         config = product.config
+    if study is not None:
+        if args.profile != "haru-100m" or meta.get("pilot") is not True or args.resume or args.checkpoint_blocks:
+            raise ValueError("Comparison models require a fresh screened Haru pilot")
+        if study.config.vocab != config.vocab or study.config.context != config.context:
+            raise ValueError("Study dimensions must preserve the shared vocabulary and context")
+        product = study
+        config = study.config
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     if check_only and cfg.mode != "dense":
         raise ValueError("The one-batch check needs a dense model")
