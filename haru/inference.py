@@ -172,6 +172,7 @@ def main():
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--story-pointer", type=Path, help="Use a trained first-word pointer with dense Haru")
     parser.add_argument("--span-memory", type=Path, help="Use a trained phrase reader with Korean Haru")
+    parser.add_argument("--domain-adapter", type=Path, help="Apply the mixed Korean output adapter to plain Haru Large")
     parser.add_argument(
         "--short-answer", action="store_true", help="End after a confident span, otherwise generate normally"
     )
@@ -190,8 +191,14 @@ def main():
         parser.error("Use span memory with Korean Haru and no other pointer")
     if args.short_answer and not args.span_memory:
         parser.error("--short-answer requires --span-memory")
+    if args.domain_adapter and (args.profile != "haru_large" or options or args.story_pointer):
+        parser.error("Use the domain adapter with plain Haru Large and no review or story pointer")
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
+    if args.domain_adapter:
+        from haru.domain_adapter import attach_adapter
+
+        base = attach_adapter(base, args.domain_adapter, binding)
     model = base
     if args.peer:
         model = load_peer_decoder(base, binding, args.peer)
