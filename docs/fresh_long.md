@@ -118,3 +118,5 @@ weight. The interval uses the 2.5th and 97.5th percentiles of
 10,000 resamples. This measures sensitivity to the sampled windows
 conditional on two specific training seeds. It cannot quantify
 uncertainty over other training seeds, domains or training budgets.
+
+See the [longer comparison](long_mix_results.md) for the full results.
