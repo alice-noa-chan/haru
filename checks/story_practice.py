@@ -1,12 +1,15 @@
 """Compare two losses on short Korean practice stories without changing the source checkpoint."""
 
 import argparse
+import hashlib
 import random
 from itertools import permutations
 from pathlib import Path
 
+import numpy as np
 import torch
 from tokenizers import Tokenizer
+from torch.nn import functional as F
 
 from checks.story_quality import cases, summarize
 from checks.story_response import measure
@@ -72,14 +75,41 @@ def check_splits(tokenizer, practice, transfer):
         raise ValueError("Keep all evaluation prompts out of practice and separate from each other")
 
 
-def train(model, practice, weight):
+def replay_rows(rows, identity):
+    """Recover the first training rows in the exact order used by the original pilot."""
+    count = identity["batch"] * identity["updates"]
+    order = np.random.default_rng(identity["seed"]).permutation(len(rows))[:count]
+    if len(order) < STEPS or hashlib.sha256(order.astype("<i8").tobytes()).hexdigest() != identity["order"]:
+        raise ValueError("Need the original pilot order with at least 24 training rows")
+    return torch.tensor(rows[order[:STEPS]], dtype=torch.long)
+
+
+def story_loss(model, row):
+    targets = row[1:]
+    real = targets != 0
+    if not real.any():
+        raise ValueError("The story needs a real target")
+    logits = model(row[None, :-1], positions=real[None, :])
+    return F.cross_entropy(logits, targets[real])
+
+
+def train(model, practice, weight, *, replay=None):
+    if replay is not None and len(replay) != len(practice):
+        raise ValueError("Use one ordinary story row per practice step")
     model.train().requires_grad_(False)
     params = [block.qkv_gate.weight.requires_grad_(True) for block in model.blocks]
     optimizer = torch.optim.AdamW(params, lr=LR, betas=(0.9, 0.95), foreach=False)
-    for batch in practice:
+    for step, batch in enumerate(practice):
         optimizer.zero_grad(set_to_none=True)
-        nll, rank = fact_losses(fact_scores(model, batch))
-        (nll + weight * rank).backward()
+        if replay is None:
+            nll, rank = fact_losses(fact_scores(model, batch))
+            loss = nll + weight * rank
+        else:
+            loss = story_loss(model, replay[step])
+            if weight:
+                _, rank = fact_losses(fact_scores(model, batch))
+                loss = loss + weight * rank
+        loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
         optimizer.step()
     optimizer.zero_grad(set_to_none=True)
@@ -94,7 +124,8 @@ def evaluate(model, tokenizer, practice, transfer, valid, pad):
     for label, groups in (("practice", practice), ("transfer", transfer)):
         scores = torch.cat([fact_scores(model, group) for group in groups])
         nll, ranking = fact_losses(scores)
-        report[label] = dict(**summarize(scores), nll=nll.item(), ranking=ranking.item())
+        tasks = {task: summarize(scores[i::3]) for i, task in enumerate(("color", "holder", "state"))}
+        report[label] = dict(**summarize(scores), nll=nll.item(), ranking=ranking.item(), tasks=tasks)
     report["fixed"] = measure(model, tokenizer, 4)
     return report
 
@@ -113,6 +144,7 @@ def run(args):
     tokenizer = Tokenizer.from_file(str(path))
     practice, transfer = batches(tokenizer), batches(tokenizer, held_out=True)
     check_splits(tokenizer, practice, transfer)
+    replay = replay_rows(read_rows(args.data, meta, "train"), identity)
     settings = dict(
         binding=binding,
         torch=str(torch.__version__),
@@ -123,17 +155,32 @@ def run(args):
         valid_start=start,
         valid_rows=len(valid),
         hashes=identity["hashes"],
+        order=identity["order"],
+        replay_targets=int((replay[:, 1:] != 0).sum()),
     )
     results = {}
-    for name, weight in (("base", None), ("nll", 0.0), ("ranked", WEIGHT)):
+    plans = [
+        ("base", None, None),
+        ("nll", 0.0, None),
+        ("ranked", WEIGHT, None),
+        ("replay", 0.0, replay),
+        ("replay_ranked", WEIGHT, replay),
+    ]
+    for name, weight, rows in plans:
         if weight is not None:
             model, _, current = load_base(profile, args.base, path)
             if current != binding:
                 raise ValueError("The source checkpoint or tokenizer changed between runs")
-            settings["trainable"] = train(model, practice, weight)
+            settings["trainable"] = train(model, practice, weight, replay=rows)
         report = evaluate(model, tokenizer, practice, transfer, valid, meta["pad_id"])
         results[name] = report
-        print(name, report["valid_nll"], report["practice"], report["transfer"], report["fixed"]["all"], flush=True)
+        print(
+            name,
+            report["valid_nll"],
+            {k: report[k]["strict"] for k in ("practice", "transfer")},
+            report["fixed"]["all"],
+            flush=True,
+        )
     atomic_json(args.output, dict(settings=settings, results=results))
 
 

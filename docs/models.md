@@ -333,13 +333,20 @@ Use separate practice text and keep the evaluation cases out of training.
 python -m checks.story_practice --base runs/haru-dense-scale-check-48/model.pt --data runs/haru-v4-data --output runs/haru-dense-scale-check-48/practice.json
 ```
 
-This CPU check starts two copies from the same 20M Korean checkpoint.
-Both see 24 identical batches in the same order. Each batch contains a
+This CPU check starts four copies from the same 20M Korean checkpoint.
+The first two see 24 identical batches in the same order. Each batch contains a
 color swap, a handoff and a window that changes state or stays as it was.
 Only the attention projections for queries, keys, values and gates can
 change. One copy learns from correct answers alone. The other adds
-four times the ranking loss. Both use AdamW at 0.0003 with gradient
-clipping at 1. The check discards both copies after evaluation.
+four times the ranking loss.
+
+The next two copies predict ordinary story tokens instead of practicing
+answer text. They replay the first 24 training rows in the original
+shuffled order, one per step. The script checks the order against the
+pilot checkpoint and skips padding. Only `replay_ranked` adds the same
+ranking loss to this story loss. Compare it with `replay` to isolate
+the effect of the ranking task. All four runs use AdamW at 0.0003 with
+gradient clipping at 1. The check discards all copies after evaluation.
 
 Read practice scores separately from the 36 pairs with new names and
 objects using the same wording. The original 48 pairs test different
