@@ -145,7 +145,7 @@ def rate_factor(update, warmup, updates, cosine_end=None):
     return cosine_end + (1 - cosine_end) * (1 + math.cos(math.pi * progress)) / 2
 
 
-def run(args, config=None, *, study=None):
+def run(args, config=None, *, study=None, on_checkpoint=None):
     change = rate_change(args)
     check_only = getattr(args, "check_only", False)
     longest = getattr(args, "check_longest", False)
@@ -467,6 +467,8 @@ def run(args, config=None, *, study=None):
                     ),
                 )
                 atomic_json(args.output / "progress.json", history)
+                if on_checkpoint is not None:
+                    on_checkpoint(model, step + 1)
                 if stop:
                     return {"status": "interrupted", "updates": step + 1}
                 start = clock()
@@ -544,6 +546,8 @@ def run(args, config=None, *, study=None):
         ),
     )
     atomic_json(args.output / "report.json", report)
+    if on_checkpoint is not None:
+        on_checkpoint(model, args.updates)
     return report
 
 

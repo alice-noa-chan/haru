@@ -53,7 +53,10 @@ class PilotTest(unittest.TestCase):
                 ["--data", tmp, "--output", str(root / "out"), "--batch", "2", "--updates", "2", "--device", "cpu"]
             )
             cfg = Config(width=16, heads=2, kv_heads=1, ffn=24, vocab=32, layers=4, mode="hunsu", steps=2)
-            report = run(args, cfg)
+            args.checkpoint_every = 1
+            saved = []
+            report = run(args, cfg, on_checkpoint=lambda model, step: saved.append(step))
+            self.assertEqual(saved, [1, 2])
             self.assertEqual(report["tokens"], 32)
             state = torch.load(args.output / "model.pt", weights_only=True)
             Decoder(Config(**state["config"])).load_state_dict(state["model"])
