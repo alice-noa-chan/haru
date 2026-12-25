@@ -48,3 +48,10 @@ of each eligible validation host. Remove windows sharing any exact
 13-token span with any of the three full training files. Keep the
 same number per source, up to 32. Store the selected row numbers
 and their checksums before scoring any weights.
+
+## Protect evaluation documents
+
+The English pilot reader in `haru.v4_data.documents` skips any
+JSONL or Parquet record marked `split="eval_only"`. This also keeps
+these records out of pilot tokenizer fitting. Keep evaluation files
+in their own directory. Other tools may ignore this marker.

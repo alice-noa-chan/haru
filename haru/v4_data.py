@@ -14,13 +14,20 @@ def documents(path):
     if path.suffix == ".parquet":
         from pyarrow.parquet import ParquetFile
 
-        for batch in ParquetFile(path).iter_batches(batch_size=512, columns=["text"]):
-            yield from batch.column(0).to_pylist()
+        source = ParquetFile(path)
+        columns = ["text", "split"] if "split" in source.schema_arrow.names else ["text"]
+        for batch in source.iter_batches(batch_size=512, columns=columns):
+            if len(columns) == 1:
+                yield from batch.column(0).to_pylist()
+            else:
+                for row in batch.to_pylist():
+                    if row["split"] != "eval_only":
+                        yield row["text"]
     else:
         with path.open(encoding="utf-8") as stream:
             for line in stream:
                 row = json.loads(line)
-                if row.get("lang") == "en":
+                if row.get("lang") == "en" and row.get("split") != "eval_only":
                     yield row["text"]
 
 
