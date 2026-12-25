@@ -5,6 +5,14 @@ from torch import nn
 from torch.nn import functional as F
 
 
+def aligned_values(values):
+    """Keep each value row on a 16-byte boundary for CUDA Flash Attention."""
+    elements = 16 // values.element_size()
+    if values.storage_offset() % elements or any(s % elements for s in values.stride()[:-1]):
+        return values.contiguous()
+    return values
+
+
 def apply_rope(x, cos, sin):
     active, rest = x.split([2 * cos.size(-1), x.size(-1) - 2 * cos.size(-1)], -1)
     a, b = active.chunk(2, -1)
@@ -61,6 +69,9 @@ class Block(nn.Module):
         if q.is_cuda and torch.cuda.get_device_capability(q.device)[0] < 8:
             repeats = c.heads // c.kv_heads
             k, v = k.repeat_interleave(repeats, 1), v.repeat_interleave(repeats, 1)
+        if v.is_cuda:
+            # The 12 gate columns leave alternating BF16 rows only eight-byte aligned.
+            v = aligned_values(v)
         y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal, enable_gqa=q.size(1) != k.size(1))
         y = y.transpose(1, 2)
         if c.head_gate:
