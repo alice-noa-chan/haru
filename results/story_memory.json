@@ -1,0 +1,578 @@
+{
+  "settings": {
+    "binding": {
+      "product": {
+        "profile": "haru",
+        "name": "Haru-20M-v4",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+      "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+    },
+    "steps": 120,
+    "parameters": 9344,
+    "torch": "2.12.1+cpu"
+  },
+  "base": {
+    "practice": {
+      "all": {
+        "pairs": 96,
+        "correct": 100,
+        "strict": 5,
+        "ties": 0,
+        "unchanged": 90
+      },
+      "color": {
+        "pairs": 48,
+        "correct": 49,
+        "strict": 1,
+        "ties": 0,
+        "unchanged": 47
+      },
+      "holder": {
+        "pairs": 48,
+        "correct": 51,
+        "strict": 4,
+        "ties": 0,
+        "unchanged": 43
+      }
+    },
+    "transfer": {
+      "all": {
+        "pairs": 24,
+        "correct": 23,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 23
+      },
+      "color": {
+        "pairs": 12,
+        "correct": 12,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 12
+      },
+      "holder": {
+        "pairs": 12,
+        "correct": 11,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 11
+      }
+    },
+    "fixed": {
+      "all": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 47
+      },
+      "color": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 16
+      },
+      "holder": {
+        "pairs": 16,
+        "correct": 15,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 15
+      },
+      "state": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 16
+      }
+    }
+  },
+  "results": {
+    "41": {
+      "practice": {
+        "full": {
+          "all": {
+            "pairs": 96,
+            "correct": 192,
+            "strict": 96,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 96,
+            "correct": 163,
+            "strict": 80,
+            "ties": 0,
+            "unchanged": 3
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 67,
+            "strict": 32,
+            "ties": 0,
+            "unchanged": 3
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "transfer": {
+        "full": {
+          "all": {
+            "pairs": 24,
+            "correct": 48,
+            "strict": 24,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 24,
+            "correct": 34,
+            "strict": 17,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 10,
+            "strict": 5,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "fixed": {
+        "full": {
+          "all": {
+            "pairs": 48,
+            "correct": 72,
+            "strict": 24,
+            "ties": 0,
+            "unchanged": 24
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 30,
+            "strict": 14,
+            "ties": 0,
+            "unchanged": 2
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 26,
+            "strict": 10,
+            "ties": 0,
+            "unchanged": 6
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 48,
+            "correct": 53,
+            "strict": 9,
+            "ties": 0,
+            "unchanged": 35
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 17,
+            "strict": 5,
+            "ties": 0,
+            "unchanged": 7
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 20,
+            "strict": 4,
+            "ties": 0,
+            "unchanged": 12
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        }
+      }
+    },
+    "42": {
+      "practice": {
+        "full": {
+          "all": {
+            "pairs": 96,
+            "correct": 192,
+            "strict": 96,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 96,
+            "correct": 170,
+            "strict": 83,
+            "ties": 0,
+            "unchanged": 4
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 74,
+            "strict": 35,
+            "ties": 0,
+            "unchanged": 4
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "transfer": {
+        "full": {
+          "all": {
+            "pairs": 24,
+            "correct": 48,
+            "strict": 24,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 24,
+            "correct": 32,
+            "strict": 16,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 8,
+            "strict": 4,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "fixed": {
+        "full": {
+          "all": {
+            "pairs": 48,
+            "correct": 71,
+            "strict": 23,
+            "ties": 0,
+            "unchanged": 25
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 32,
+            "strict": 16,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 23,
+            "strict": 7,
+            "ties": 0,
+            "unchanged": 9
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 48,
+            "correct": 57,
+            "strict": 14,
+            "ties": 0,
+            "unchanged": 29
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 19,
+            "strict": 8,
+            "ties": 0,
+            "unchanged": 3
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 22,
+            "strict": 6,
+            "ties": 0,
+            "unchanged": 10
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        }
+      }
+    },
+    "43": {
+      "practice": {
+        "full": {
+          "all": {
+            "pairs": 96,
+            "correct": 192,
+            "strict": 96,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 96,
+            "correct": 170,
+            "strict": 83,
+            "ties": 0,
+            "unchanged": 4
+          },
+          "color": {
+            "pairs": 48,
+            "correct": 74,
+            "strict": 35,
+            "ties": 0,
+            "unchanged": 4
+          },
+          "holder": {
+            "pairs": 48,
+            "correct": 96,
+            "strict": 48,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "transfer": {
+        "full": {
+          "all": {
+            "pairs": 24,
+            "correct": 48,
+            "strict": 24,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 24,
+            "correct": 32,
+            "strict": 16,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "color": {
+            "pairs": 12,
+            "correct": 8,
+            "strict": 4,
+            "ties": 0,
+            "unchanged": 0
+          },
+          "holder": {
+            "pairs": 12,
+            "correct": 24,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 0
+          }
+        }
+      },
+      "fixed": {
+        "full": {
+          "all": {
+            "pairs": 48,
+            "correct": 65,
+            "strict": 18,
+            "ties": 0,
+            "unchanged": 29
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 27,
+            "strict": 12,
+            "ties": 0,
+            "unchanged": 3
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 22,
+            "strict": 6,
+            "ties": 0,
+            "unchanged": 10
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        },
+        "no_query": {
+          "all": {
+            "pairs": 48,
+            "correct": 44,
+            "strict": 5,
+            "ties": 0,
+            "unchanged": 34
+          },
+          "color": {
+            "pairs": 16,
+            "correct": 10,
+            "strict": 3,
+            "ties": 0,
+            "unchanged": 4
+          },
+          "holder": {
+            "pairs": 16,
+            "correct": 18,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 14
+          },
+          "state": {
+            "pairs": 16,
+            "correct": 16,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 16
+          }
+        }
+      }
+    }
+  }
+}

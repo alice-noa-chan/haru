@@ -109,6 +109,55 @@ whether a larger model would benefit. The report keeps the overall
 fixed scores and the task breakdown for practice and new names. The
 commands in the model guide also save the fixed wording and delay groups.
 
+## Can a separate reader follow who has what?
+
+We froze the same 48-update Korean decoder and trained a
+[sentence reader](models.md#read-korean-story-relations-one-sentence-at-a-time)
+with 9,344 parameters. It uses Korean word prefixes and possible
+particle endings. The three seeds change only the reader's starting
+weights. Each reader saw 48 practice pairs and another copy of those
+pairs with unrelated events. No reader practiced the door task.
+
+| Reader seed | New names and objects | Fixed colors | Fixed holders | Fixed doors | All fixed | Fixed without question matches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No reader | 0/24 | 0/16 | 0/16 | 0/16 | 0/48 | 0/48 |
+| 41 | 24/24 | 14/16 | 10/16 | 0/16 | 24/48 | 9/48 |
+| 42 | 24/24 | 16/16 | 7/16 | 0/16 | 23/48 | 14/48 |
+| 43 | 24/24 | 12/16 | 6/16 | 0/16 | 18/48 | 5/48 |
+
+The new names column covers just the 12 color and 12 handoff pairs
+from the earlier transfer check. The final column removes the reader's
+question overlap signal at inference. The decoder still sees the whole
+question. Scores fell in every run. The [reader results](../results/story_memory.json)
+show a gain on these two-choice tasks. The fixed prompts were already
+known during development. They cannot replace a fresh evaluation with
+unseen authors, multiple transfers and similar names.
+
+## Can the model invent a useful ending?
+
+The [research review](<../reports/아동의 창의성과 이야기 모델.md>) explains why
+we tested exploration and selection separately. In the
+[box experiment](models.md#explore-story-ideas-and-compare-goals), reader
+41 identified the recipient in both directions. We then supplied that
+name to the generator. The decoder had to propose how to carry loose
+buttons or hide a puppeteer's hands using the box.
+
+| Prompt condition | Attempts per run | Broken text before the UTF-8 check | Broken text after the check |
+| --- | ---: | ---: | ---: |
+| No example | 16 | 9 | 0 |
+| A familiar use | 16 | 8 | 0 |
+| Several uses | 16 | 10 | 0 |
+
+The [complete output](../results/story_ideas.json) includes every
+attempt and both selectors' choices. All 48 constrained strings were
+different. The two selectors picked different endings in 8 of 12
+groups. On inspection, none of the 48 constrained endings described
+a coherent use of the box that solved the stated problem. This is a
+single qualitative review. We did not obtain independent human ratings.
+The sample cannot tell us which example condition supports more
+creative writing. There was no useful solution for either selector
+to find. Check basic goal completion before optimizing for novelty.
+
 ## Before committing a large compute budget
 
 1. Check the actual corpus, its source permissions, split boundaries,
