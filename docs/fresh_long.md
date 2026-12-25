@@ -33,3 +33,18 @@ Report each model's change from the starting checkpoint separately.
 A relative win can still hide a loss on one source. Any additional
 web sample serves as an independent diagnostic and cannot change
 the rule. No public questions enter model selection.
+
+## Freeze the validation panels
+
+```sh
+python -m haru.long_panels --data runs/haru4-data/clean --education runs/education-extra --recent runs/recent-2026-25 --output runs/long-panels.json
+```
+
+Skip the original 1,024 monitoring rows, the first 8,000 rows of
+the development shuffle, and samples from the checkpoint, light
+auxiliary and short mix studies. Take up to 64 candidates per source
+in a fixed random order. Each extra source uses the first window
+of each eligible validation host. Remove windows sharing any exact
+13-token span with any of the three full training files. Keep the
+same number per source, up to 32. Store the selected row numbers
+and their checksums before scoring any weights.
