@@ -49,3 +49,21 @@ and the other object does not. Both swapped variants must pass for a
 pair to count. This is a literal mention check. It cannot detect
 negation or evaluate originality. Save the raw results with
 `--output runs/my-comparison.json`. Existing files are protected.
+
+## Reproduce the fixed panel
+
+After fitting each reviewer, run the following commands in a new
+output directory. Use the existing base releases for the older models.
+Each section in the Markdown report groups outputs only when their text
+matches. The JSON file keeps every individual result.
+
+```sh
+python -m checks.prompt_compare --models v2 v3_student v3_teacher haru haru_student haru_large --efforts none low medium high xhigh --probe --output runs/prompt-panel.json
+python -m checks.prompt_report runs/prompt-panel.json --output runs/prompt-panel-results
+```
+
+The repetition measure counts repeated 10-character spans within each
+of the four continuations. Remove whitespace and use at most the first
+80 characters per answer before counting. The ratio uses the total
+number of spans as the denominator. Interpret it alongside the text.
+A short or irrelevant answer can still have no repeats.

@@ -4,12 +4,24 @@ from types import SimpleNamespace
 import torch
 
 from checks.prompt_compare import complete, display, probes, score_probes
+from checks.prompt_report import metrics, repeats
 from haru.architecture import Decoder
 from haru.architecture.reasoning import ReasoningDecoder
 from test_reasoning import small_config
 
 
 class PromptTests(unittest.TestCase):
+    def test_literal_repetition_and_changed_outputs(self):
+        self.assertEqual(repeats("abcdefghij abcdefghij"), (1, 11))
+        answers = [dict(text=a) for _, a, _ in probes()]
+        row = dict(text="abc", stop="eos")
+        base = dict(answers=answers, stories=[row] * 4, recall=score_probes(answers))
+        changed = dict(base, stories=[row] * 3 + [dict(row, text="new")])
+        scores = metrics(changed, base)
+        self.assertEqual(scores["changed_stories"], 1)
+        self.assertEqual(scores["changed_probes"], 0)
+        self.assertEqual(scores["strict"], 12)
+
     def test_display_preserves_unfinished_text(self):
         row = dict(text=" 별빛이", tokens=2, stop="limit")
         text = display("haru", "none", ["밤에"], dict(passes=0, stories=[row]))
