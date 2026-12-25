@@ -57,3 +57,12 @@ token's weight split equally among its proposed changes. Clamp the two
 estimates to [0, 1]. These are regression estimates without a calibration
 guarantee. The live `PeerBlend` takes only draft and peer logits. It still
 needs two peer passes and evaluates six candidate distributions.
+
+## Evaluate the frozen rule
+
+Run `python -m haru.blend_eval runs/blend-1337` and repeat for 1338.
+The parameter count replaces the old gate with the two new predictors.
+The original gate is a control. Each report lists strengths in increasing
+order. A change from one wrong answer to another counts as a change only.
+The paired standard error uses window means. Read the training split as a
+fit diagnostic. Only development and May determine the result.
