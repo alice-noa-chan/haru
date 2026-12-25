@@ -72,6 +72,26 @@ match to any of 357 normalized evaluation prompts. No validation story
 repeated within validation or appeared in training under this comparison.
 The recorded SHA-256 digests identify the two exact input files.
 
+### Pack the full source with an existing tokenizer
+
+The following command keeps the 100M pilot vocabulary fixed. It reads
+the full local source in batches of 256 documents and checks the input
+hashes and record counts against the audit. It does not fit any weights.
+
+```sh
+python -m haru.pack_stories --profile haru-100m --pilot runs/haru-100m-sample --audit results/story_source.json --length 256 --output runs/haru-100m-stories
+python -m checks.pilot_data --profile haru-100m --data runs/haru-100m-stories
+```
+
+A temporary SQLite index stores document fingerprints on disk. As in
+the pilot, the writer collapses whitespace for deduplication and gives
+validation priority. It preserves original internal spacing in the
+encoded text. Each row contains one input token followed by up to 256
+targets. The writer balances short tails and includes EOS. It publishes
+the directory only after both files pass the source checks. Allow space
+for the index and both output files. Reusing a pilot vocabulary does
+not establish that it is the best vocabulary for this corpus.
+
 For the named studies, use the same profile key when preparing data,
 running `haru.v4_pilot`, generating with `haru.inference`, and checking
 Korean stories with `checks.story_quality`. The training and comparison
