@@ -13,7 +13,10 @@ The training loss shifts labels by one and ignores -100. Test the wrapper
 with `python -m unittest test_haru_v4_hf`. Tests compare native logits,
 incremental decoding, padding, labels and an offline AutoModel reload.
 The model folders need their own Python files. Review them before setting
-`trust_remote_code=True`. The export process has no upload step.
+`trust_remote_code=True`. Load the model first and pass `config=model.config`
+to AutoTokenizer. This lets Transformers reuse the custom configuration
+without trying to infer a built-in model type. The export process has no
+upload step.
 
 After each run, use `python -m checks.release_validation haru` or
 `python -m checks.release_validation haru_large` with the original

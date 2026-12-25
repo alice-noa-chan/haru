@@ -96,10 +96,10 @@ files before enabling custom code. Run this example from this folder.
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 path = "."
-tok = AutoTokenizer.from_pretrained(path, local_files_only=True)
 model = AutoModelForCausalLM.from_pretrained(
     path, trust_remote_code=True, local_files_only=True
 ).eval()
+tok = AutoTokenizer.from_pretrained(path, config=model.config, local_files_only=True)
 inputs = tok("어느 날, 작은 토끼가 숲속에서 반짝이는 열쇠를 발견했어요.", return_tensors="pt")
 ids = model.generate(**inputs, max_new_tokens=64, do_sample=True, temperature=0.8, top_p=0.92)
 print(tok.decode(ids[0], skip_special_tokens=True))

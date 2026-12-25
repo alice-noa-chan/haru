@@ -83,7 +83,6 @@ def greedy(model, prefix, steps):
 def verify_files(model, tokenizer_file, output):
     model.eval()
     original = Tokenizer.from_file(str(tokenizer_file))
-    tok = AutoTokenizer.from_pretrained(output, local_files_only=True, trust_remote_code=False)
     weights = load_file(output / "model.safetensors")
     native = model.state_dict()
     if set(weights) != set(native):
@@ -99,6 +98,7 @@ def verify_files(model, tokenizer_file, output):
             raise ValueError(f"Invalid tensor {name}")
     del weights
     loaded = AutoModelForCausalLM.from_pretrained(output, trust_remote_code=True, local_files_only=True).eval()
+    tok = AutoTokenizer.from_pretrained(output, config=loaded.config, local_files_only=True, trust_remote_code=False)
     if (
         loaded.config.vocab_size != len(tok)
         or tok.eos_token_id != 1
