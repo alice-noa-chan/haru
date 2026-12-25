@@ -2,7 +2,8 @@ import unittest
 
 import torch
 
-from checks.peri_scaling import planned_shapes, trial, widen
+from checks.peri_scaling import RATES, SEEDS, planned_shapes, trial, widen
+from checks.peri_summary import summarize
 from haru.architecture import Config, Decoder
 from haru.architecture.peri import PeriDecoder
 
@@ -21,6 +22,36 @@ class PeriScalingTests(unittest.TestCase):
         for factor in (0, -1, 1.25, True):
             with self.assertRaises(ValueError):
                 widen(self.cfg, factor)
+
+    def test_summary_requires_matched_streams_and_counts_failed_trials(self):
+        header = dict(tokenizer="fixed", targets_per_run=512, unit="nats", shapes_only=[])
+        first, follow = dict(header, runs=[]), dict(header, runs=[])
+        for width, rates in ((128, (*RATES, 0.0032, 0.0064)), (256, RATES), (384, RATES)):
+            for rate in rates:
+                for variant in ("Decoder", "PeriDecoder"):
+                    for seed in SEEDS:
+                        record = dict(
+                            width=width,
+                            rate=rate,
+                            variant=variant,
+                            seed=seed,
+                            stream=str(seed),
+                            parameters=3,
+                            clipped=1,
+                            max_gradient=2,
+                            curve=[dict(mean=1.0, step=4)],
+                        )
+                        group = first if rate in RATES and width < 384 else follow
+                        group["runs"].append(record)
+        first["runs"][0]["failure"] = "nonfinite"
+        result = summarize(first, follow)
+        self.assertEqual(result["runs"], 44)
+        self.assertEqual(result["results"][0]["Decoder"]["failed_seeds"], [SEEDS[0]])
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            summarize(first, dict(follow, runs=follow["runs"][:-1]))
+        follow["runs"][0]["stream"] = "unexpected"
+        with self.assertRaisesRegex(ValueError, "stream"):
+            summarize(first, follow)
 
     def test_counts_match_all_the_norms_and_limit(self):
         rows = planned_shapes()

@@ -104,6 +104,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--root", type=Path, default=Path("packed/haru-v3"))
     p.add_argument("--steps", type=int, default=32)
+    p.add_argument("--follow-up", action="store_true", help="Check higher rates at width 128 and transfer to width 384")
     args = p.parse_args()
     if args.output.exists():
         p.error("Choose a new output file")
@@ -118,12 +119,13 @@ def main():
         shapes_only=planned_shapes(),
         runs=[],
     )
+    grid = {1: (0.0032, 0.0064), 3: RATES} if args.follow_up else {1: RATES, 2: RATES}
     for seed in SEEDS:
         train, valid = data(args.root, tok, args.steps, seed)
         streams = hashlib.sha256(b"".join(t.numpy().tobytes() for t in (train, *valid.values()))).hexdigest()
-        for factor in (1, 2):
+        for factor, rates in grid.items():
             cfg = widen(PROXY, factor)
-            for rate in RATES:
+            for rate in rates:
                 for cls in (Decoder, PeriDecoder):
                     row = dict(seed=seed, stream=streams, width=cfg.width, variant=cls.__name__, rate=rate)
                     try:

@@ -15,6 +15,8 @@ parameter layout. Use the original decoder to open existing Haru checkpoints.
 
 ```powershell
 python -m checks.peri_scaling --output runs/peri-scaling/trial.json
+python -m checks.peri_scaling --follow-up --output runs/peri-scaling/follow.json
+python -m checks.peri_summary runs/peri-scaling/trial.json runs/peri-scaling/follow.json --output results/haru_peri_scaling.json
 ```
 
 The study fixes six layers, 32 channels per head, two query heads per
@@ -32,6 +34,15 @@ count and nonfinite runs. This is an early training check. It does not
 estimate quality after pretraining. The learning rates probe sensitivity
 and do not implement a full hyperparameter transfer recipe.
 
+The first sweep put the width 128 minimum at the top of the initial range.
+The follow-up tests two higher rates at width 128 and repeats the original
+grid at width 384. These are exploratory runs on the same splits.
+The summary checks that every seed kept its exact token stream, that each
+run reached the target budget or reported a failure, and that all 44
+scheduled runs appear exactly once. It keeps each seed's endpoint and
+flags failed settings instead of averaging only the successful seeds.
+Use fresh output paths when reproducing the experiment.
+
 ## Future shapes
 
 The shape check starts from the actual Large configuration. It keeps the
@@ -40,3 +51,10 @@ heads per key/value head while scaling width. Meta tensors verify counts
 without allocating the model weights. These are comparison shapes only.
 They do not establish GPU memory requirements, speed or a good depth for
 a production model.
+
+| Width | Query heads | KV heads | Original parameters | With extra norms |
+| ---: | ---: | ---: | ---: | ---: |
+| 768 | 12 | 4 | 98,752,000 | 98,774,272 |
+| 1,536 | 24 | 8 | 369,792,256 | 369,836,800 |
+| 3,072 | 48 | 16 | 1,428,742,912 | 1,428,832,000 |
+| 6,144 | 96 | 32 | 5,614,124,800 | 5,614,302,976 |
