@@ -287,6 +287,14 @@ target, including token ID zero.
 
 ## Check a batch without updating the model
 
+CPU pilots keep the math attention kernel by default. On a PyTorch
+build that supports fused CPU attention with grouped heads, use
+`--device cpu --backend cpu-flash` for a separate check. It selects
+PyTorch's CPU flash kernel explicitly and records the choice in the
+checkpoint identity. Do not change kernels when resuming. A build
+without this kernel will fail instead of silently using math attention.
+The CUDA option remains `--backend flash`.
+
 For padded data, also run a second check with `--check-longest`.
 Sorting microbatches by length can make a random check much cheaper
 than a batch of long stories. The second check picks the longest real

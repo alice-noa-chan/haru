@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from haru.v4_model import Config, Decoder
 from haru.v4_pilot import backend_for, parser, read_rows, run
@@ -14,6 +15,31 @@ class PilotTest(unittest.TestCase):
     def test_wrong_kernel(self):
         with self.assertRaises(ValueError):
             backend_for(torch.device("cpu"), "flash")
+        with self.assertRaises(ValueError):
+            backend_for(torch.device("cuda"), "cpu-flash")
+        self.assertEqual(backend_for(torch.device("cpu"), "auto"), "math")
+        self.assertEqual(backend_for(torch.device("cpu"), "cpu-flash"), "cpu-flash")
+
+    def test_cpu_flash_matches_math_with_grouped_heads_and_recomputation(self):
+        torch.manual_seed(1337)
+        config = Config(width=32, heads=4, kv_heads=2, ffn=64, vocab=64, layers=4)
+        model = Decoder(config, checkpoint_blocks=True).train()
+        ids = torch.randint(1, 64, (2, 34))
+        ids[0, 23:] = 0
+
+        def gradients(kernel):
+            model.zero_grad(set_to_none=True)
+            with sdpa_kernel(kernel):
+                losses = model.token_losses(ids[:, :-1], ids[:, 1:], chunk=11, pad=0)
+                loss = losses.sum() / (ids[:, 1:] != 0).sum()
+                loss.backward()
+            return losses.detach(), [p.grad for p in model.parameters()]
+
+        expected, reference = gradients(SDPBackend.MATH)
+        actual, measured = gradients(SDPBackend.FLASH_ATTENTION)
+        torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
+        for left, right in zip(measured, reference, strict=True):
+            torch.testing.assert_close(left, right, rtol=1e-4, atol=1e-6)
 
     def test_run(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -22,9 +22,13 @@ from haru.v4_model import Config, Decoder
 
 def backend_for(device, requested):
     if device.type == "cpu":
+        if requested == "cpu-flash":
+            return requested
         if requested not in ("auto", "math"):
-            raise ValueError("Flash and efficient attention require CUDA")
+            raise ValueError("Use math or cpu-flash for CPU attention")
         return "math"
+    if requested == "cpu-flash":
+        raise ValueError("Use cpu-flash only on CPU")
     if requested != "auto":
         return requested
     return "flash" if torch.cuda.get_device_capability(device)[0] >= 8 else "efficient"
@@ -203,6 +207,7 @@ def run(args, config=None):
     dtype = torch.bfloat16 if cuda and torch.cuda.get_device_capability(device)[0] >= 8 else torch.float16
     kernel = {
         "flash": SDPBackend.FLASH_ATTENTION,
+        "cpu-flash": SDPBackend.FLASH_ATTENTION,
         "efficient": SDPBackend.EFFICIENT_ATTENTION,
         "math": SDPBackend.MATH,
     }[backend]
@@ -543,7 +548,7 @@ def parser():
     p.add_argument("--check-longest", action="store_true", help="Use the longest padded training rows for the check")
     p.add_argument("--profile", choices=DENSE_PROFILES, help="Select the dense model and its matching data")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
-    p.add_argument("--backend", choices=["auto", "flash", "efficient", "math"], default="auto")
+    p.add_argument("--backend", choices=["auto", "flash", "cpu-flash", "efficient", "math"], default="auto")
     p.add_argument("--mode", choices=["dense", "control", "loop", "hunsu"], default="dense")
     p.add_argument("--review-every", type=int, default=0)
     p.add_argument("--muon-lr", type=float, default=0.0)
