@@ -287,6 +287,13 @@ per answer token. A strict success requires both answers in a pair to
 win. Ties fail. The report also counts pairs where the same choice won
 twice. The groups overlap, so read the overall count from `all`.
 
+Read the four greedy continuations too. The report counts repeated
+four-token sequences only within each new continuation. Check whether
+the story still refers to the original object. These examples are a
+small diagnostic. They cannot establish generalization to unseen text.
+
+### Measure how much a changed fact moves the scores
+
 To see if the scores moved even when the winner stayed the same, run
 the following check with the final model and an optional saved training
 state. It also builds a fresh model with the original seed. Use the
@@ -322,10 +329,24 @@ projects only positions that predict answer tokens. Training rejects
 cropped stories and tokenizations that merge the two choices.
 Use separate practice text and keep the evaluation cases out of training.
 
-Read the four greedy continuations too. The report counts repeated
-four-token sequences only within each new continuation. Check whether
-the story still refers to the original object. These examples are a
-small diagnostic. They cannot establish generalization to unseen text.
+```sh
+python -m checks.story_practice --base runs/haru-dense-scale-check-48/model.pt --data runs/haru-v4-data --output runs/haru-dense-scale-check-48/practice.json
+```
+
+This CPU check starts two copies from the same 20M Korean checkpoint.
+Both see 24 identical batches in the same order. Each batch contains a
+color swap, a handoff and a window that changes state or stays as it was.
+Only the attention projections for queries, keys, values and gates can
+change. One copy learns from correct answers alone. The other adds
+four times the ranking loss. Both use AdamW at 0.0003 with gradient
+clipping at 1. The check discards both copies after evaluation.
+
+Read practice scores separately from the 36 pairs with new names and
+objects using the same wording. The original 48 pairs test different
+wording and include delays. The script checks for shared tokenized
+prompts before training. It also measures loss on 16 ordinary validation
+rows starting at row 80 or after the pilot's validation rows, whichever
+comes later. A higher loss there is a warning about language quality.
 
 ## Optional reasoning
 
