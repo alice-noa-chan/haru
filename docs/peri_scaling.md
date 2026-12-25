@@ -11,6 +11,27 @@ matrix still supplies the output vocabulary weights.
 This is a from-scratch research path. It has extra state and uses a different
 parameter layout. Use the original decoder to open existing Haru checkpoints.
 
+## Results from 44 short runs
+
+The [paired summary](../results/haru_peri_scaling.json) covers 22 comparisons.
+PeriDecoder ended with lower validation loss in 21. Each row below shows
+the lowest two-seed average for each decoder among the rates tested at
+that width. Lower is better. Only width 128 received the two extra rates.
+
+| Width | Approximate parameters | Original loss | Original rate | Peri loss | Peri rate |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | 2.09M | 7.5846 | 0.0016 | 7.5722 | 0.0032 |
+| 256 | 6.24M | 7.5081 | 0.0008 | 7.4515 | 0.0008 |
+| 384 | 12.47M | 7.5875 | 0.0004 | 7.4349 | 0.0008 |
+
+The lowest original loss at width 384 was at the lower boundary. A smaller
+rate could help. The two seeds at 0.0008 also differed sharply for this
+baseline. Every one of the 1,408 updates triggered gradient clipping.
+The next stability trial should vary the clipping threshold and duration
+before attributing the difference to normalization. The same validation
+set guided the follow-up and the rate selection. There is no final test
+score or evidence of billion-scale performance here.
+
 ## Run the study
 
 ```powershell

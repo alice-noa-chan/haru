@@ -1,5 +1,21 @@
 # Test what scales before growing Haru
 
+## What the local experiments found
+
+The [matched attention trial](../docs/gate_scaling.md) tested both trained
+checkpoints with three samples. Channel corrections improved general Korean
+prediction more than head corrections at the same parameter budget. Large
+story loss rose by 0.063% against the frozen model. The strict fact score
+stayed at 2 of 48 pairs. Keep the correction optional.
+
+The [controlled width trial](../docs/peri_scaling.md) paired 44 short runs
+at 2.09M, 6.24M and 12.47M parameters. Extra normalization reduced loss in
+21 of 22 matched comparisons. Each run used only 4,096 targets and clipped
+every update. These results prioritize a longer normalization test with
+different clipping settings. Larger shapes up to 5.61B were counted only.
+
+## How to choose the next scale
+
 Use Haru and Haru Large to screen changes, then repeat the strongest comparison at an intermediate size before training a model with billions of parameters. **The first question is whether a change helps both sizes on the same Korean text.** The second is whether it still helps when only width changes. The existing models also differ in depth, vocabulary, context length and the amount of training per parameter, so they can answer only the first question ([Haru settings](../configs/architecture/20m.toml), [Large settings](../configs/architecture/100m.toml), [training record](../docs/main_story.md)). Test a small change to the attention gate on the existing checkpoints. For the next run from scratch, compare normalization around each residual branch and reserve enough training time to see if early gains last. Treat story quality, general Korean prediction and sensitivity to changed facts as separate outcomes.
 
 ## Haru already has the cheaper attention gate

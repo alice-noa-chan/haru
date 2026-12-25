@@ -1,0 +1,340 @@
+{
+  "targets_per_run": 4096,
+  "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+  "shapes_only": [
+    {
+      "width": 768,
+      "layers": 14,
+      "heads": 12,
+      "kv_heads": 4,
+      "ffn": 1984,
+      "Decoder": 98752000,
+      "PeriDecoder": 98774272
+    },
+    {
+      "width": 1536,
+      "layers": 14,
+      "heads": 24,
+      "kv_heads": 8,
+      "ffn": 3968,
+      "Decoder": 369792256,
+      "PeriDecoder": 369836800
+    },
+    {
+      "width": 3072,
+      "layers": 14,
+      "heads": 48,
+      "kv_heads": 16,
+      "ffn": 7936,
+      "Decoder": 1428742912,
+      "PeriDecoder": 1428832000
+    },
+    {
+      "width": 6144,
+      "layers": 14,
+      "heads": 96,
+      "kv_heads": 32,
+      "ffn": 15872,
+      "Decoder": 5614124800,
+      "PeriDecoder": 5614302976
+    }
+  ],
+  "unit": "nats per token",
+  "seeds": [
+    411,
+    412
+  ],
+  "streams": {
+    "411": "effed9cdf9e276b35843ea484ad86b88ef6cb6779bb6e8bf0b42591a5f343b7a",
+    "412": "228dbf8f7d6981fa385829066f9ffc84ef6af0fda95139c8eee69602763c5ad1"
+  },
+  "runs": 44,
+  "results": [
+    {
+      "width": 128,
+      "rate": 0.0004,
+      "Decoder": {
+        "parameters": 2085888,
+        "final": [
+          8.270753383636475,
+          8.324989557266235
+        ],
+        "mean": 8.297871470451355,
+        "midpoint": 8.767856240272522,
+        "clipped_steps": 64,
+        "max_grad_norm": 10.612937927246094
+      },
+      "PeriDecoder": {
+        "parameters": 2087552,
+        "final": [
+          8.228835582733154,
+          8.240746259689331
+        ],
+        "mean": 8.234790921211243,
+        "midpoint": 8.718307733535767,
+        "clipped_steps": 64,
+        "max_grad_norm": 12.447187423706055
+      }
+    },
+    {
+      "width": 128,
+      "rate": 0.0008,
+      "Decoder": {
+        "parameters": 2085888,
+        "final": [
+          7.743977427482605,
+          7.801216959953308
+        ],
+        "mean": 7.7725971937179565,
+        "midpoint": 8.49892544746399,
+        "clipped_steps": 64,
+        "max_grad_norm": 32.5589485168457
+      },
+      "PeriDecoder": {
+        "parameters": 2087552,
+        "final": [
+          7.702836036682129,
+          7.718944191932678
+        ],
+        "mean": 7.710890114307404,
+        "midpoint": 8.436837911605835,
+        "clipped_steps": 64,
+        "max_grad_norm": 9.691656112670898
+      }
+    },
+    {
+      "width": 128,
+      "rate": 0.0016,
+      "Decoder": {
+        "parameters": 2085888,
+        "final": [
+          7.515580773353577,
+          7.65369713306427
+        ],
+        "mean": 7.584638953208923,
+        "midpoint": 8.064996182918549,
+        "clipped_steps": 64,
+        "max_grad_norm": 8.778026580810547
+      },
+      "PeriDecoder": {
+        "parameters": 2087552,
+        "final": [
+          7.545356392860413,
+          7.62351930141449
+        ],
+        "mean": 7.584437847137451,
+        "midpoint": 7.999854147434235,
+        "clipped_steps": 64,
+        "max_grad_norm": 15.214705467224121
+      }
+    },
+    {
+      "width": 128,
+      "rate": 0.0032,
+      "Decoder": {
+        "parameters": 2085888,
+        "final": [
+          7.68681001663208,
+          7.627262711524963
+        ],
+        "mean": 7.657036364078522,
+        "midpoint": 7.875052452087402,
+        "clipped_steps": 64,
+        "max_grad_norm": 5.953648090362549
+      },
+      "PeriDecoder": {
+        "parameters": 2087552,
+        "final": [
+          7.569306015968323,
+          7.575109839439392
+        ],
+        "mean": 7.572207927703857,
+        "midpoint": 7.970095336437225,
+        "clipped_steps": 64,
+        "max_grad_norm": 13.2842435836792
+      }
+    },
+    {
+      "width": 128,
+      "rate": 0.0064,
+      "Decoder": {
+        "parameters": 2085888,
+        "final": [
+          7.6931763887405396,
+          7.783682346343994
+        ],
+        "mean": 7.738429367542267,
+        "midpoint": 7.917001664638519,
+        "clipped_steps": 64,
+        "max_grad_norm": 6.6139068603515625
+      },
+      "PeriDecoder": {
+        "parameters": 2087552,
+        "final": [
+          7.6465853452682495,
+          7.713497519493103
+        ],
+        "mean": 7.680041432380676,
+        "midpoint": 7.88478422164917,
+        "clipped_steps": 64,
+        "max_grad_norm": 9.691656112670898
+      }
+    },
+    {
+      "width": 256,
+      "rate": 0.0004,
+      "Decoder": {
+        "parameters": 6241920,
+        "final": [
+          7.763304114341736,
+          7.774177551269531
+        ],
+        "mean": 7.7687408328056335,
+        "midpoint": 8.482685208320618,
+        "clipped_steps": 64,
+        "max_grad_norm": 60.08205795288086
+      },
+      "PeriDecoder": {
+        "parameters": 6245248,
+        "final": [
+          7.743083715438843,
+          7.708300709724426
+        ],
+        "mean": 7.7256922125816345,
+        "midpoint": 8.423238515853882,
+        "clipped_steps": 64,
+        "max_grad_norm": 32.374855041503906
+      }
+    },
+    {
+      "width": 256,
+      "rate": 0.0008,
+      "Decoder": {
+        "parameters": 6241920,
+        "final": [
+          7.4844725131988525,
+          7.5317466259002686
+        ],
+        "mean": 7.5081095695495605,
+        "midpoint": 8.052154541015625,
+        "clipped_steps": 64,
+        "max_grad_norm": 24.503705978393555
+      },
+      "PeriDecoder": {
+        "parameters": 6245248,
+        "final": [
+          7.412259340286255,
+          7.4906909465789795
+        ],
+        "mean": 7.451475143432617,
+        "midpoint": 8.003810048103333,
+        "clipped_steps": 64,
+        "max_grad_norm": 22.96873664855957
+      }
+    },
+    {
+      "width": 256,
+      "rate": 0.0016,
+      "Decoder": {
+        "parameters": 6241920,
+        "final": [
+          7.522687077522278,
+          7.6770936250686646
+        ],
+        "mean": 7.599890351295471,
+        "midpoint": 7.861717700958252,
+        "clipped_steps": 64,
+        "max_grad_norm": 11.806953430175781
+      },
+      "PeriDecoder": {
+        "parameters": 6245248,
+        "final": [
+          7.480760335922241,
+          7.476412892341614
+        ],
+        "mean": 7.4785866141319275,
+        "midpoint": 7.818293511867523,
+        "clipped_steps": 64,
+        "max_grad_norm": 77.57854461669922
+      }
+    },
+    {
+      "width": 384,
+      "rate": 0.0004,
+      "Decoder": {
+        "parameters": 12468480,
+        "final": [
+          7.577946424484253,
+          7.597115874290466
+        ],
+        "mean": 7.58753114938736,
+        "midpoint": 8.263590574264526,
+        "clipped_steps": 64,
+        "max_grad_norm": 52.78237533569336
+      },
+      "PeriDecoder": {
+        "parameters": 12473472,
+        "final": [
+          7.449440121650696,
+          7.508093595504761
+        ],
+        "mean": 7.478766858577728,
+        "midpoint": 8.186709523200989,
+        "clipped_steps": 64,
+        "max_grad_norm": 24.499990463256836
+      }
+    },
+    {
+      "width": 384,
+      "rate": 0.0008,
+      "Decoder": {
+        "parameters": 12468480,
+        "final": [
+          7.477405548095703,
+          7.756414413452148
+        ],
+        "mean": 7.616909980773926,
+        "midpoint": 7.883326947689056,
+        "clipped_steps": 64,
+        "max_grad_norm": 121.1619644165039
+      },
+      "PeriDecoder": {
+        "parameters": 12473472,
+        "final": [
+          7.410401105880737,
+          7.459410786628723
+        ],
+        "mean": 7.43490594625473,
+        "midpoint": 7.808702647686005,
+        "clipped_steps": 64,
+        "max_grad_norm": 128.79315185546875
+      }
+    },
+    {
+      "width": 384,
+      "rate": 0.0016,
+      "Decoder": {
+        "parameters": 12468480,
+        "final": [
+          7.71317982673645,
+          7.817099928855896
+        ],
+        "mean": 7.765139877796173,
+        "midpoint": 7.926611959934235,
+        "clipped_steps": 64,
+        "max_grad_norm": 48.40184020996094
+      },
+      "PeriDecoder": {
+        "parameters": 12473472,
+        "final": [
+          7.496704459190369,
+          7.500924706459045
+        ],
+        "mean": 7.498814582824707,
+        "midpoint": 7.898054122924805,
+        "clipped_steps": 64,
+        "max_grad_norm": 81.77178955078125
+      }
+    }
+  ]
+}
