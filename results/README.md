@@ -10,6 +10,7 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 
 | File | Produced by | Reported in |
 |---|---|---|
+| `haru_100m_recovery.json` | `haru.pilot_restart --profile haru-100m --small` | [CPU recovery check](../docs/dense_checks.md#does-a-100m-checkpoint-restore-both-optimizers) |
 | `architecture_comparison_3seed.json` | `compare_architectures.py --scale small --steps 400 --seeds 3` | RESEARCH.md, "Direction test" |
 | `architecture_ablation_3seed.json` | `compare_architectures.py --scale small --steps 300 --seeds 3 --ablate` | RESEARCH.md, "The result: row two fired"; README, "Result at compact scale" |
 | `architecture_comparison_release.json` | `compare_architectures.py --scale release` (6,000 steps, 3 seeds) | RESEARCH.md, "Release-scale result"; README, "Result at release scale" |

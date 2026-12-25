@@ -305,6 +305,8 @@ dense gradient check on 198 targets. The pointer, writer and judge
 also received finite gradients in the two-example check. The largest
 absolute difference between cached and full hidden states was
 0.00000713 across 12 writing actions, including a two-token copy.
-There were zero optimizer updates on the large model. This leaves
+These gradient checks made zero optimizer updates. A later
+[two-update recovery test](dense_checks.md#does-a-100m-checkpoint-restore-both-optimizers)
+also passed on CPU. This leaves
 GPU memory, mixed precision, recovery on the intended hardware and
 the full corpus audit unverified. See the [remaining checks](dense_checks.md#before-committing-a-large-compute-budget).

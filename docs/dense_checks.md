@@ -1,8 +1,9 @@
 # Checks before a large training run
 
 The dense model completed the local CPU checks. No full training run
-started. Both 100M studies used random weights and made zero optimizer
-updates. Use the [commands in the model guide](models.md) to repeat the
+started. Both initial 100M gradient checks used random weights and made
+zero optimizer updates. A separate Korean recovery test made two updates
+per path. Use the [commands in the model guide](models.md) to repeat the
 checks. The [saved report](../results/dense_checks.json) includes the
 input hashes, settings, gradient norms and generated examples.
 
@@ -49,6 +50,17 @@ contained an exact validation row in training. The samples are too small
 for a large run. A separate [synthetic check](models.md#small-korean-pilot-and-synthetic-scale-check)
 tested the last position of the 2,048-token context during inference.
 The real batches above used shorter contexts.
+
+## Does a 100M checkpoint restore both optimizers?
+
+The [Korean recovery audit](../results/haru_100m_recovery.json) compares
+two consecutive updates with one update followed by a restart in a
+new process. Both paths used 392 prediction targets and the CPU settings
+above. The restart restored Muon and AdamW from an 840,541,361-byte file.
+All 114 final weight tensors matched exactly. The two validation rows
+gave the same loss of 9.662321 in both paths. The temporary model files
+were removed. This test covers the short CPU schedule. It cannot predict
+GPU throughput, memory use or recovery under mixed precision.
 
 ## What the Korean pilot still gets wrong
 
