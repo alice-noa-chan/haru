@@ -23,6 +23,22 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def expected_updates(profile, windows, identity, report):
+    steps = windows // 64
+    origin = identity.get("continuation")
+    if origin != report.get("continuation"):
+        raise ValueError("Continuation metadata differs from the report")
+    if origin is None:
+        return steps
+    from checks.continue_large import PARENT
+
+    if profile != "haru_large" or origin != dict(
+        parent_sha256=PARENT, previous_updates=steps, extra_passes=2, gate="channel"
+    ):
+        raise ValueError("Unexpected Large continuation origin")
+    return 2 * steps
+
+
 def selected(profile, root, folder):
     product = load_profile(profile)
     meta = json.loads((root / "manifest.json").read_bytes())
@@ -47,13 +63,17 @@ def selected(profile, root, folder):
         state["completed"] != report["monitor"]["best_update"]
         or state["validation_nll"] != report["monitor"]["best_nll"]
         or identity["updates"] != report["updates"]
-        or report["updates"] != meta["train"]["windows"] // 64
+        or report["updates"] != expected_updates(profile, meta["train"]["windows"], identity, report)
         or identity["order"] != report["order_sha256"]
         or identity.get("distillation") != report.get("distillation")
         or report["validation_rows"] != 1024
     ):
         raise ValueError("Run and selected checkpoint do not agree")
     model = product.build()
+    if "continuation" in identity:
+        from haru.story_continuation import restore_gate
+
+        restore_gate(model, identity)
     model.load_state_dict(state["model"], strict=True)
     if sum(p.numel() for p in model.parameters()) != report["parameters"]:
         raise ValueError("The parameter count changed")
@@ -123,8 +143,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("profile", choices=["haru", "haru_large"])
     p.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
+    p.add_argument("--continuation", action="store_true")
     args = p.parse_args()
+    if args.continuation and args.profile != "haru_large":
+        p.error("Only Large has a three-epoch run")
     folder = Path("runs") / (args.profile + "-main")
+    if args.continuation:
+        folder = Path("runs/haru_large-epoch3")
     root = Path("runs/haru-v4-screened" if args.profile == "haru" else "runs/haru-screened")
     result = evaluate(args.profile, folder, root, args.device)
     atomic_json(folder / "validation.json", result)

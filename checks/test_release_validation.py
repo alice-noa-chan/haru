@@ -5,12 +5,24 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from checks.release_validation import load_run, metric
+from checks.continue_large import PARENT
+from checks.release_validation import expected_updates, load_run, metric
 from checks.student_story import TEACHER_SHA
 from haru.architecture import Config, Decoder
 
 
 class ValidationTests(unittest.TestCase):
+    def test_continuation_is_bound_to_the_original_single_pass(self):
+        parent = dict(parent_sha256=PARENT, previous_updates=3, extra_passes=2, gate="channel")
+        record = dict(continuation=parent)
+        self.assertEqual(expected_updates("haru_large", 193, {}, {}), 3)
+        self.assertEqual(expected_updates("haru_large", 193, record, record), 6)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            expected_updates("haru_large", 193, {}, record)
+        for profile, rows in (("haru", 193), ("haru_large", 256)):
+            with self.assertRaisesRegex(ValueError, "origin"):
+                expected_updates(profile, rows, record, record)
+
     @patch("checks.release_validation.selected")
     def test_student_cannot_replace_the_ordinary_model(self, selected):
         selected.return_value = (None, {}, {})

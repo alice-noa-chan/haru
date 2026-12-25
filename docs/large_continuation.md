@@ -35,3 +35,8 @@ Every 2,000 steps and at the epoch boundary, check the same 1,024
 validation examples, 256 training examples, 48 paired facts and four
 story beginnings. The best weights use validation loss alone. The final
 weights are stored separately. The step numbers count only new updates.
+
+Use `python -m checks.release_validation haru_large --continuation` on the
+training GPU after the run. It checks the identity and gate layout before
+recomputing the selected loss and evaluating 9,078 reserved stories. The
+original validation file stays in its original folder.
