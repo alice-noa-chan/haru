@@ -1,13 +1,25 @@
 import unittest
 from collections import Counter
 
+from checks.focus_trial import LastSentence, examples
 from checks.goal_order import pairs
 from checks.purpose_practice import goal_pairs
 from checks.story_overlap import evaluation_prompts
+from haru.goal_focus import GoalFocus, sentences
 from haru.goal_memory import PairedGoals
 
 
 class OrderTests(unittest.TestCase):
+    def test_fit_never_sees_evaluation_sentences_or_action_words(self):
+        training = {s for pair in examples() for text in pair for s in sentences(text)}
+        study = {s for _, pair in pairs() for case in pair for s in sentences(case.request.goal)}
+        self.assertTrue(training.isdisjoint(study))
+        for current, past in examples():
+            self.assertEqual(current.split()[1:], past.split()[1:])
+        learned = GoalFocus.fit(examples())
+        self.assertTrue(all(value != 0 for value in learned.weights.values()))
+        self.assertEqual(LastSentence.select("첫째. 둘째."), "둘째")
+
     def test_equal_words_opposite_goals_and_balanced_order(self):
         prompts = set()
         starts = Counter()

@@ -29,3 +29,24 @@ pass through unchanged. The decoder always reads the complete prompt.
 
 This model needs punctuation or line breaks between sentences.
 It has no way to resolve two conflicting clauses in one sentence.
+
+## Repeat the comparison
+
+Use a saved adaptive writer from the [paired trial](story_purpose.md).
+Choose a new output folder for each writer.
+
+```sh
+python -m checks.focus_trial --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --heads runs/purpose-adaptive-41/heads.pt --output runs/focus-41
+```
+
+Nine pairs share the same activity on both sides. They cover reading,
+running and visiting a mountain. Only the time markers differ. The
+scorer uses 100 full-batch updates from zero weights. This experiment
+keeps the decoder, actor pointer, writer and judge frozen. It compares
+the whole request, its last sentence and a learned choice. Every method
+uses the same task prefixes. A declined request fails the strict pair.
+
+To generate with the saved scores, add `--task-prefixes --focus
+runs/focus-41/focus.json` to the corresponding `haru.story_compose`
+command. The comparison also checks that the scorer leaves the earlier
+32 paired requests and five open requests unchanged.
