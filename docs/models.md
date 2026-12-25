@@ -91,6 +91,9 @@ targets. The writer balances short tails and includes EOS. It publishes
 the directory only after both files pass the source checks. Allow space
 for the index and both output files. Reusing a pilot vocabulary does
 not establish that it is the best vocabulary for this corpus.
+Even a line ending change invalidates the recorded file hash. Repeat
+the source audit if either file changes. An existing output directory
+is never replaced.
 
 For the named studies, use the same profile key when preparing data,
 running `haru.v4_pilot`, generating with `haru.inference`, and checking
