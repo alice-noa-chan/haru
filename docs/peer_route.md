@@ -18,7 +18,8 @@ tokenizer. Do not change those weights.
 python -m haru.route_data --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --data runs/haru4-data/clean --peer runs/peer-lab/1337 --education runs/education-extra --recent runs/recent-2026-25 --output runs/route-1337
 ```
 
-Use four CPU threads. Repeat with 1338 in all paths. The stored
+Set both `OMP_NUM_THREADS` and `MKL_NUM_THREADS` to four.
+Repeat with 1338 in all paths. Use a new output folder. The stored
 features describe the draft confidence, probability gaps, entropy,
 current input token and hidden state change at the final block.
 The correct next token is used only to label outcomes. Record

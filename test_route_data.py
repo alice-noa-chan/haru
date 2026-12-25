@@ -7,11 +7,16 @@ from haru.architecture.peer import Peer
 from haru.architecture.peer_gate import PeerDecoder, PeerGate
 from haru.architecture.peer_route import FEATURES, DepthRouter
 from haru.architecture.reasoning import EFFORTS
-from haru.route_data import collect
+from haru.route_data import collect, options
 from test_reasoning import small_config
 
 
 class RouteDataTests(unittest.TestCase):
+    def test_command_paths(self):
+        args = options("Collect").parse_args("--base b --data d --peer p --education e --recent r --output o".split())
+        self.assertEqual(args.peer.name, "p")
+        self.assertEqual(args.output.name, "o")
+
     def test_causal_features_and_fixed_depth_outcomes(self):
         torch.manual_seed(19)
         base = Decoder(small_config())

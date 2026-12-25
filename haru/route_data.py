@@ -78,7 +78,8 @@ def setup(args):
 
 
 def options(description):
-    p = parser(description)
+    p = parser()
+    p.description = description
     for key in ("education", "recent", "peer"):
         p.add_argument("--" + key, type=Path, required=True)
     return p
