@@ -43,7 +43,8 @@ class StoryWriter(nn.Module):
         rest = logits.index_fill(-1, self.token_ids, -torch.inf).logsumexp(-1, keepdim=True)
         return torch.cat((selected, rest), -1)
 
-    def loss(self, compressed, delta, targets):
+    def loss(self, compressed, delta, targets, *, reduction="mean"):
+        """Use reduction='none' to inspect each action, including stop and copy decisions."""
         real = targets != -100
         labels = targets[real]
         indices = torch.searchsorted(self.token_ids, labels)
@@ -54,7 +55,7 @@ class StoryWriter(nn.Module):
         ):
             raise ValueError("Every real target must have an output correction")
         logits = compressed[real] + F.pad(delta[real], (0, 1))
-        return F.cross_entropy(logits, indices)
+        return F.cross_entropy(logits, indices, reduction=reduction)
 
 
 class EndingJudge(nn.Module):

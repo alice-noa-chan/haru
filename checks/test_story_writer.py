@@ -18,6 +18,26 @@ from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def test_check_all_actions_at_one_checkpoint_and_obey_the_cap(self):
+        inputs, rows = self.tiny()
+        for target in (0, 1, float("nan")):
+            with self.assertRaisesRegex(ValueError, "probability"):
+                fit_writer(inputs, rows, steps=2, min_probability=target)
+        _, losses = fit_writer(inputs, rows, steps=21, batch=1, min_probability=1e-12)
+        self.assertEqual(len(losses), 20)
+        _, losses = fit_writer(inputs, rows, steps=11, min_probability=0.9999999)
+        self.assertEqual(len(losses), 11)
+
+    def test_action_losses_keep_the_worst_token_and_skip_padding(self):
+        writer = StoryWriter(16, [2, 5])
+        compressed = torch.tensor([[[9.0, 0, 0], [0, -4.0, 0], [0, 0, 0]]])
+        delta = torch.zeros(1, 3, 2)
+        labels = torch.tensor([[2, 5, -100]])
+        values = writer.loss(compressed, delta, labels, reduction="none")
+        self.assertEqual(values.shape, (2,))
+        self.assertGreater(float(values.max()), 4)
+        torch.testing.assert_close(writer.loss(compressed, delta, labels), values.mean())
+
     def test_preflight_replays_copy_and_leaves_model_weights_unchanged(self):
         inputs, _ = self.tiny()
         model = Decoder(Config(vocab=258, width=16, heads=2, kv_heads=1, layers=4, ffn=32, context=512))

@@ -60,3 +60,15 @@ request. A tie on either decision leaves the endings empty and sets
 `declined`. Such requests count as failures. Older heads keep their
 original behavior. This classifier has four possible outcomes and
 cannot detect every request outside that set.
+
+## Check the weakest writing action
+
+A small batch average can hide a missing syllable or an early stop.
+Use `--adaptive` to check the probability of every demonstrated action
+at the same weights after each ten epochs. Stop when the lowest is at
+least 0.8 or after 960 updates. The normal comparison uses 480 updates.
+The report includes the final minimum even when the budget runs out.
+These probabilities use the correct prefix and include the full
+vocabulary mass. Free generation still needs a separate check. This
+rule is for tiny demonstrations and does not set the dense training
+schedule.

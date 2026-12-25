@@ -137,9 +137,23 @@ def teacher_batch(inputs, writer, examples):
     return hidden, previous, torch.stack(contexts), torch.tensor(plans, device=inputs.device), compressed, labels
 
 
-def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=False, stream=False):
+@torch.no_grad()
+def weakest_action(writer, blocks):
+    """Measure all demonstrations at the same weights, without reading evaluation requests."""
+    worst = []
+    for (hidden, previous, context, plan, compressed, labels), _ in blocks:
+        delta, _ = writer(hidden, previous, context, plan)
+        worst.append(writer.loss(compressed, delta, labels, reduction="none").max())
+    return float(torch.exp(-torch.stack(worst).max()))
+
+
+def fit_writer(
+    inputs, examples, *, steps, batch=8, copy_word=False, goal_only=False, stream=False, min_probability=None
+):
     if not examples or min(batch, steps) < 1:
         raise ValueError("Use a positive budget and training examples")
+    if min_probability is not None and not 0 < min_probability < 1:
+        raise ValueError("Choose a minimum action probability between zero and one")
     output_ids = {token for item in examples for token in inputs.ids(item.body)}
     output_ids.add(inputs.eos)
     if copy_word:
@@ -157,6 +171,9 @@ def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=F
         torch.nn.utils.clip_grad_norm_(writer.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         losses.append(float(loss.detach()))
+        if min_probability is not None and (step + 1) % (10 * len(blocks)) == 0:
+            if weakest_action(writer, blocks) >= min_probability:
+                break
     return writer.eval(), losses
 
 

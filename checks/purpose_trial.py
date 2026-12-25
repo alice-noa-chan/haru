@@ -8,10 +8,11 @@ from checks.purpose_cases import held_out, measure
 from checks.purpose_practice import check_split, goal_pairs, practice
 from checks.writing_transfer import NEW_GOALS
 from haru.goal_memory import GoalMemory
+from haru.practice_batches import PracticeBatches
 from haru.reasoning_io import digest
 from haru.runtime import atomic_json
 from haru.story_compose import compose, load_heads, load_inputs, parser
-from haru.story_writing import Request, fit_judge, fit_writer
+from haru.story_writing import Request, fit_judge, fit_writer, teacher_batch, weakest_action
 from haru.utf8_sampling import utf8_table
 from haru.v4_pilot import save_atomic
 
@@ -40,7 +41,11 @@ def run(args):
     pairs = list(held_out())
     check_split(inputs.tokenizer, rows, pairs)
     torch.manual_seed(args.seed)
-    writer, losses = fit_writer(inputs, rows, steps=480, copy_word=True, goal_only=True)
+    limit = 960 if args.adaptive else 480
+    target = 0.8 if args.adaptive else None
+    writer, losses = fit_writer(inputs, rows, steps=limit, copy_word=True, goal_only=True, min_probability=target)
+    batches = PracticeBatches(rows, 8, lambda batch: teacher_batch(inputs, writer, batch), stream=True)
+    minimum = weakest_action(writer, batches)
     torch.manual_seed(args.seed + 1)
     judge, ranks = fit_judge(inputs, rows, steps=100)
     path = args.output / "heads.pt"
@@ -65,6 +70,9 @@ def run(args):
         torch=str(torch.__version__),
         device=args.device,
         writer_steps=len(losses),
+        step_limit=limit,
+        target_probability=target,
+        minimum_probability=minimum,
         judge_steps=len(ranks),
         writer_loss=losses[-1],
         ranking_loss=ranks[-1],
@@ -85,4 +93,5 @@ if __name__ == "__main__":
     p = parser()
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--seed", type=int, default=41)
+    p.add_argument("--adaptive", action="store_true", help="Check the weakest practice action every ten epochs")
     run(p.parse_args())
