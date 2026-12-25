@@ -32,13 +32,16 @@ def propose(model, prefix, pad, eos, *, attempts, steps, seed, temperature=0.85,
     device = next(model.parameters()).device
     rng = torch.Generator(device=device).manual_seed(seed)
     cache = model.new_cache(capacity=len(prefix) + steps - 1)
-    ids = torch.tensor([prefix] * attempts, device=device)
+    ids = torch.tensor([prefix], device=device)
     ended = torch.zeros(attempts, dtype=torch.bool, device=device)
     if transitions is not None:
         guard = ByteGuard(transitions, attempts, device)
     columns = []
     for step in range(steps):
         logits = cache.step(ids)
+        if step == 0 and attempts > 1:
+            # Later sampling masks can differ across attempts. Give each row writable logits.
+            logits = logits.expand(attempts, -1).clone()
         logits[:, pad] = -torch.inf
         if transitions is not None:
             guard.mask(logits, steps - step - 1, eos)
@@ -49,6 +52,8 @@ def propose(model, prefix, pad, eos, *, attempts, steps, seed, temperature=0.85,
         ended |= tokens == eos
         if ended.all():
             break
+        if step == 0 and steps > 1:
+            cache.branch(attempts)
         ids = tokens[:, None]
     rows = torch.stack(columns, 1).tolist()
     return [row[: row.index(eos)] if eos in row else row for row in rows]

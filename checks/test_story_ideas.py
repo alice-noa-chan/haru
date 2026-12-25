@@ -51,6 +51,15 @@ class Ideas(unittest.TestCase):
         self.assertEqual(report["eligible"], 0)
         self.assertIsNone(report["picks"]["goal_margin"])
 
+    def test_prefix_runs_once_even_with_multiple_continuations(self):
+        calls = []
+        hook = self.model.embedding.register_forward_pre_hook(lambda m, args: calls.append(tuple(args[0].shape)))
+        self.addCleanup(hook.remove)
+        with patch("haru.story_ideas.nucleus", side_effect=[torch.tensor([2, 3, 4]), torch.tensor([1, 1, 1])]):
+            result = propose(self.model, [5, 6, 7, 8], 0, 1, attempts=3, steps=2, seed=7)
+        self.assertEqual(result, [[2], [3], [4]])
+        self.assertEqual(calls, [(1, 4), (3, 1)])
+
     def test_same_ending_reverses_margin_when_goals_swap(self):
         rows = [[], self.tok.encode(" apples").ids]
         a = compare(self.model, self.tok, ["a", "b"], rows)

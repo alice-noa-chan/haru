@@ -26,6 +26,21 @@ class DenseCache:
         return self.storage[index, :, :, :, :end]
 
     @torch.inference_mode()
+    def branch(self, count):
+        """Copy a single completed prefix into independent continuation slots."""
+        if self.storage is None or self.storage.size(2) != 1 or not self.length:
+            raise ValueError("Branch from a single populated prefix")
+        if type(count) is not int or count < 1:
+            raise ValueError("Use a positive branch count")
+        if count == 1:
+            return
+        shape = list(self.storage.shape)
+        shape[2] = count
+        branches = self.storage.new_empty(shape)
+        branches[..., : self.length, :].copy_(self.storage[..., : self.length, :])
+        self.storage = branches
+
+    @torch.inference_mode()
     def step(self, ids, *, return_hidden=False):
         """Append one or more tokens and score the next token at the new right edge."""
         if self.model.training or ids.ndim != 2 or not len(ids):

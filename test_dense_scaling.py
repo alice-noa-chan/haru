@@ -75,6 +75,24 @@ class DenseScaling(unittest.TestCase):
         self.assertEqual(cache.length, 3)
         torch.testing.assert_close(cache.step(self.ids[:, 3:5]), self.model(self.ids[:, :5])[:, -1])
 
+    def test_branches_share_the_prefix_and_keep_later_states_independent(self):
+        cache = self.model.new_cache(capacity=10)
+        with self.assertRaisesRegex(ValueError, "populated"):
+            cache.branch(2)
+        prefix = self.ids[:1, :5]
+        cache.step(prefix)
+        for bad in (0, -1, 1.2):
+            with self.assertRaisesRegex(ValueError, "count"):
+                cache.branch(bad)
+        cache.branch(2)
+        with self.assertRaisesRegex(ValueError, "single"):
+            cache.branch(3)
+        full = torch.cat((prefix.expand(2, -1), self.ids[:, 5:10]), dim=1)
+        expected = self.model(full)
+        for start, end in [(5, 6), (6, 9), (9, 10)]:
+            torch.testing.assert_close(cache.step(full[:, start:end]), expected[:, end - 1])
+        self.assertEqual(cache.length, 10)
+
     def test_original_block_order_and_precision_guard(self):
         model = self.model
         for bypass in (False, True):

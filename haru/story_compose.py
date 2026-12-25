@@ -48,10 +48,10 @@ def load_heads(path, inputs, binding, *, task_prefixes=False, focus=None):
 def opening(inputs, request, cache, budget, prefix):
     """Write an actor greedily from all story words. Give up if no complete word wins."""
     source, scores, _ = inputs.memory(request)
-    ids = torch.tensor([prefix] * 2, device=inputs.device)
+    ids = torch.tensor([prefix], device=inputs.device)
     history = ids[:1, :0]
     for step in range(min(budget, source.tokens.size(1))):
-        logits = cache.step(ids)[:1]
+        logits = cache.step(ids)
         logits[:, inputs.pad] = -torch.inf
         probs = copy_distribution(logits, source.tokens, history, scores)
         token = probs.argmax(1, keepdim=True)
@@ -62,7 +62,7 @@ def opening(inputs, request, cache, budget, prefix):
         best = scores.masked_fill(~match, -torch.inf).argmax()
         if step + 1 == source.tokens.size(1) or source.tokens[best, step + 1] < 0:
             return source.names[int(best)], history
-        ids = token.expand(2, 1)
+        ids = token
     return None, history
 
 
@@ -84,6 +84,7 @@ def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0,
             return result
     if actor is None or prefix.size(1) >= budget:
         return result
+    cache.branch(2)
     previous = prefix[:, -1:].expand(2, 1)
     context = inputs.context(request).expand(2, -1)
     plan = torch.tensor(plans, device=inputs.device)

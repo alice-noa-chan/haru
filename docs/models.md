@@ -355,6 +355,13 @@ output budget minus one, capped at the context length. The last
 generated token needs no further input position. A direct append past
 the reservation fails before any existing key or value can change.
 
+For several continuations from one prompt, first call `cache.step`
+with one row. Then call `cache.branch(count)` once before appending
+different tokens. The cache copies the populated prefix into separate
+slots. Subsequent calls take one row per continuation. The old and new
+buffers coexist during the copy. Both story generators use this path
+to avoid running the same prompt through every layer for each candidate.
+
 ## Small Korean pilot and synthetic scale check
 
 The CPU pilot below used 20,132 real training targets in one seed. The
