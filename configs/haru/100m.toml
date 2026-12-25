@@ -1,0 +1,5 @@
+name = "Haru-100M-study"
+architecture = "haru"
+size = "100m"
+domain = "korean_story"
+language = "ko"

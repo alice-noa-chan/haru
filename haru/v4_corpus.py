@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from haru.profiles import ENGLISH_PROFILES, load_profile
 from haru.runtime import atomic_json
 from haru.v4_data import documents, fit, windows
 
@@ -119,7 +120,14 @@ def write_windows(writer, tok, texts, length, keep_endings):
     return count, targets
 
 
-def prepare(paths, exclude, out, limit, goal, length, vocab, *, keep_endings=False):
+def prepare(paths, exclude, out, limit, goal, length, vocab, *, keep_endings=False, profile="sora"):
+    if profile not in ENGLISH_PROFILES:
+        raise ValueError("Choose an English profile")
+    config = load_profile(profile).config
+    if vocab is None:
+        vocab = config.vocab
+    if profile != "sora" and (vocab != config.vocab or length > config.context):
+        raise ValueError("Check the large profile vocabulary and context length")
     if min(limit, goal, length) < 1 or not 258 <= vocab <= 65536:
         raise ValueError("Invalid sample or vocabulary size")
     out.mkdir(parents=True, exist_ok=False)
@@ -134,7 +142,7 @@ def prepare(paths, exclude, out, limit, goal, length, vocab, *, keep_endings=Fal
     stream = chain(sample, stream)
     counts = Counter()
     meta = {
-        "profile": "sora",
+        "profile": profile,
         "length": length,
         "vocab": vocab,
         "sources": [p.name for p in paths],
@@ -184,7 +192,8 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=int, default=250000)
     p.add_argument("--tokens", type=int, default=105000000)
     p.add_argument("--length", type=int, default=256)
-    p.add_argument("--vocab", type=int, default=8192)
+    p.add_argument("--profile", choices=ENGLISH_PROFILES, default="sora")
+    p.add_argument("--vocab", type=int, help="Defaults to the selected profile vocabulary")
     p.add_argument(
         "--keep-endings", action="store_true", help="Keep short documents and the final EOS of every document"
     )
@@ -198,5 +207,6 @@ if __name__ == "__main__":
         args.length,
         args.vocab,
         keep_endings=args.keep_endings,
+        profile=args.profile,
     )
     print(json.dumps(report))

@@ -3,11 +3,28 @@ import unittest
 import torch
 
 from haru.architecture import Decoder
-from haru.profiles import load_profile
+from haru.profiles import DENSE_PROFILES, PILOTS, load_profile, verify_profile_data
 from haru.v4_trial import profile
 
 
 class Profiles(unittest.TestCase):
+    def test_larger_studies_share_dimensions_but_keep_separate_data(self):
+        shape = load_profile("scale-100m").config
+        self.assertNotIn("scale-100m", DENSE_PROFILES)
+        hashes = {"train.bin": "a", "valid.bin": "b", "tokenizer.json": "c"}
+        for key in PILOTS:
+            profile = load_profile(key + "-100m")
+            self.assertEqual(profile.config, shape)
+            self.assertEqual(profile.language, load_profile(key).language)
+            self.assertEqual(profile.parameter_limit, 100_000_000)
+            data = dict(profile=profile.key, vocab=16384, length=2048, sha256=hashes)
+            if key == "haru":
+                data["pad_id"] = 0
+            verify_profile_data(profile, data, hashes)
+            for other in (dict(data, profile=key), dict(data, vocab=8192), dict(data, length=2049)):
+                with self.assertRaises(ValueError):
+                    verify_profile_data(profile, other, hashes)
+
     def test_same_decoder_separate_products(self):
         a, b = load_profile("haru"), load_profile("sora")
         self.assertEqual(a.config, b.config)

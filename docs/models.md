@@ -6,6 +6,8 @@ The Haru decoder is shared by two independent projects in this repository.
 | --- | --- | --- | --- |
 | haru | Haru-20M-v4 | Korean children's stories | Haru-20M-v4 |
 | sora | Sora-20M-v1 | General English | Sora-20M-v1 |
+| haru-100m | Haru-100M-study | Korean story size study | None |
+| sora-100m | Sora-100M-study | English size study | None |
 | scale-100m | Unnamed size study | Undecided | None |
 
 Both small models use the same dimensions in `configs/architecture/20m.toml`.
@@ -24,9 +26,23 @@ Add `--reasoning` to include the optional reviewer in the estimate.
 The larger study uses 14 blocks of width 768, a feed-forward width of
 1,984 and a vocabulary of 16,384. The dense version has 98,752,000
 parameters. A 256-wide reviewer brings the total to 99,711,105.
-The larger profile is available for sizing and synthetic checks only. It has no dataset,
+The generic `scale-100m` profile is for sizing and synthetic checks only. It has no dataset,
 trained tokenizer or weights. Its vocabulary and widths require a new
 training run. Small checkpoint tensors cannot be loaded directly.
+
+The named `haru-100m` and `sora-100m` studies use the same larger dimensions
+and separate data identities. Each needs a fresh 16,384-entry tokenizer.
+The commands below only prepare and check small samples. They leave the
+8,192-entry pilot tokenizers and all existing weights untouched. The
+maximum context is 2,048 tokens. Choose the row length for the documents
+you actually have. A short-row check does not train long-context behavior.
+
+```sh
+python -m haru.prepare_stories --profile haru-100m --length 256 --balance-tails --output runs/haru-100m-sample
+python -m checks.pilot_data --profile haru-100m --data runs/haru-100m-sample
+python -m haru.v4_corpus fineweb.parquet --profile sora-100m --exclude runs/exclude --length 512 --keep-endings --limit 1024 --output runs/sora-100m-sample
+python -m checks.pilot_data --profile sora-100m --data runs/sora-100m-sample
+```
 
 ## Prepare independent pilot samples
 

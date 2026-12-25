@@ -11,8 +11,18 @@ from haru.architecture import Config, Decoder
 from haru.architecture.reasoning import ReasoningDecoder
 
 ROOT = Path(__file__).resolve().parents[1] / "configs"
-PROFILES = {"haru": "haru/v4.toml", "sora": "sora/v1.toml", "scale-100m": "scaling/100m.toml"}
+PROFILES = {
+    "haru": "haru/v4.toml",
+    "sora": "sora/v1.toml",
+    "haru-100m": "haru/100m.toml",
+    "sora-100m": "sora/100m.toml",
+    "scale-100m": "scaling/100m.toml",
+}
+# The historical review experiments only use the two original pilots.
 PILOTS = ("haru", "sora")
+STORY_PROFILES = ("haru", "haru-100m")
+ENGLISH_PROFILES = ("sora", "sora-100m")
+DENSE_PROFILES = STORY_PROFILES + ENGLISH_PROFILES
 
 # The filtered English pilot predates model names in the data manifest.
 SORA_PILOT = {
@@ -28,10 +38,15 @@ def verify_profile_data(profile, meta, hashes):
         key = "sora"
     if key != profile.key or meta.get("sha256") != hashes or set(hashes) != set(SORA_PILOT):
         raise ValueError("Use the verified training data and tokenizer for this model profile")
-    if key == "sora":
+    if key in ENGLISH_PROFILES:
         padded = meta.get("keep_endings") is True
         if meta.get("pad_id", -100) != (0 if padded else -100) or (padded and not meta.get("balance_tails")):
             raise ValueError("Use pad ID zero only with Sora data prepared with --keep-endings")
+    if key in DENSE_PROFILES and key not in PILOTS:
+        if meta.get("vocab") != profile.config.vocab or not 1 <= meta.get("length", 0) <= profile.config.context:
+            raise ValueError("Check the large profile vocabulary and context length")
+        if key in STORY_PROFILES and meta.get("pad_id") != 0:
+            raise ValueError("Story data requires pad ID zero")
 
 
 @dataclass(frozen=True)

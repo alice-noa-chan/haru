@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from haru.profiles import PILOTS, load_profile, verify_profile_data
+from haru.profiles import DENSE_PROFILES, STORY_PROFILES, load_profile, verify_profile_data
 from haru.v4_pilot import read_rows, target_counts, verify_sample
 
 
@@ -82,7 +82,7 @@ def check(profile, root):
         raise ValueError("Check the vocabulary size and the context length")
     pad = meta.get("pad_id", -100)
     eos = tokenizer.token_to_id("<eos>")
-    if profile.key == "haru" and pad != 0:
+    if profile.key in STORY_PROFILES and pad != 0:
         raise ValueError("The padding rule does not match the profile")
     if tokenizer.token_to_id("<pad>") != 0 or eos is None or eos == 0:
         raise ValueError("The tokenizer needs <pad> at zero and a separate <eos> token")
@@ -109,7 +109,7 @@ def check(profile, root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", required=True, choices=PILOTS)
+    parser.add_argument("--profile", required=True, choices=DENSE_PROFILES)
     parser.add_argument("--data", type=Path, required=True)
     args = parser.parse_args()
     report = check(load_profile(args.profile), args.data)

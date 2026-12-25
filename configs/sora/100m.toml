@@ -1,0 +1,5 @@
+name = "Sora-100M-study"
+architecture = "haru"
+size = "100m"
+domain = "general_english"
+language = "en"

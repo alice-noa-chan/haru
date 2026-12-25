@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from haru.profiles import load_profile
+from haru.profiles import STORY_PROFILES, load_profile
 from haru.runtime import atomic_json
 from haru.v4_data import fit
 from haru.v4_data import padded_rows as story_rows
@@ -24,8 +24,10 @@ def stories(path, limit, seen):
                 yield text
 
 
-def prepare(source, output, train_docs=8000, valid_docs=1000, length=128, balance_tails=False):
-    profile = load_profile("haru")
+def prepare(source, output, train_docs=8000, valid_docs=1000, length=128, balance_tails=False, profile="haru"):
+    if profile not in STORY_PROFILES:
+        raise ValueError("Choose a Korean story profile")
+    profile = load_profile(profile)
     if min(train_docs, valid_docs, length) < 1 or length > profile.config.context:
         raise ValueError("Check sample size and context length")
     seen = set()
@@ -63,6 +65,7 @@ def prepare(source, output, train_docs=8000, valid_docs=1000, length=128, balanc
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--profile", choices=STORY_PROFILES, default="haru")
     p.add_argument("--source", type=Path, default=Path("packed/haru-v3"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--train-docs", type=int, default=8000)
