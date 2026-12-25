@@ -13,11 +13,22 @@ import torch
 from haru.architecture.reasoning import ReviewOutput
 from haru.profiles import load_profile
 from haru.reasoning_io import digest, load_base, load_review
-from haru.train_reasoning import review_loss, train, unused_rows
+from haru.train_reasoning import review_loss, review_rows, train, unused_rows
 from test_reasoning import small_config
 
 
 class ReviewTrainingTests(unittest.TestCase):
+    def test_replay_only_uses_verified_training_indices(self):
+        seen = np.random.default_rng(7).permutation(10)[:8]
+        identity = dict(seed=7, batch=2, updates=4, order=hashlib.sha256(seen.astype("<i8").tobytes()).hexdigest())
+        rows = review_rows(identity, 10, 8, 42, True)
+        self.assertEqual(set(rows), set(seen))
+        np.testing.assert_array_equal(rows, review_rows(identity, 10, 8, 42, True))
+        with self.assertRaises(ValueError):
+            review_rows(identity, 10, 8, 42, False)
+        with self.assertRaises(ValueError):
+            review_rows(dict(identity, order="wrong"), 10, 8, 42, True)
+
     def test_gate_uses_benefit_and_ignores_padding(self):
         before = torch.zeros(1, 3, 2)
         candidate = torch.tensor([[[0.0, 1.0], [1.0, 0.0], [100.0, -100.0]]], requires_grad=True)

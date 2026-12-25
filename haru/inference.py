@@ -129,8 +129,8 @@ def main():
     parser.add_argument("--no-cache", action="store_true", help="Recompute the full dense prefix at each step")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
-    if args.profile not in PILOTS and args.review:
-        parser.error("The review experiments require the original 20M profiles")
+    if args.profile not in (*PILOTS, "haru_large") and args.review:
+        parser.error("Use a supported profile with matching review weights")
     options = review_options(parser, args)
     if args.story_pointer and (args.profile not in STORY_PROFILES or options):
         parser.error("Use the story pointer with a plain Korean decoder")

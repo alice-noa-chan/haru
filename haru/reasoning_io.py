@@ -11,7 +11,7 @@ from haru.architecture.peer import Peer
 from haru.architecture.peer_gate import PeerDecoder, PeerGate
 from haru.architecture.reasoning import ReasoningDecoder
 from haru.architecture.recurrence import ContextReview
-from haru.profiles import SORA_PILOT, verify_profile_data
+from haru.profiles import SORA_PILOT, load_profile, verify_profile_data
 from haru.v4_pilot import verify_sample
 
 
@@ -100,7 +100,8 @@ def load_review(base, binding, path):
     state = torch.load(path, map_location="cpu", weights_only=True)
     if state["binding"] != binding:
         raise ValueError("These review weights belong to a different dense checkpoint")
-    model = ReasoningDecoder(base)
+    profile = load_profile(binding["product"]["profile"])
+    model = ReasoningDecoder(base, parameter_limit=profile.parameter_limit)
     model.hunsu.load_state_dict(state["review"])
     if model.phase.shape != state["phase"].shape:
         raise ValueError("Unexpected number of reasoning phases")

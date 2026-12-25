@@ -600,6 +600,10 @@ when comparing completed candidates.
 
 ## Optional reasoning
 
+For a completed Korean run, see the [local prompt comparison](prompt_comparison.md).
+An ordinary export has no review weights. Positive effort requires a
+separate reviewer tied to that exact base checkpoint and tokenizer.
+
 Both 20M profiles keep all 11 dense blocks. The optional module adds
 241,985 weights for a total of 19,600,513. One set of weights supports
 all five budgets. The budget counts extra passes before the last two blocks.
