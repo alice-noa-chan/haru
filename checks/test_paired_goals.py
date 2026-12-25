@@ -23,6 +23,15 @@ class PairedGoalTests(unittest.TestCase):
         self.assertIsNone(memory.match("안"))
         self.assertIsNone(memory.match("고래"))
 
+    def test_verb_suffix_alone_cannot_choose_a_task_in_prefix_mode(self):
+        goals = PairedGoals(goal_pairs(), task_prefixes=True)
+        self.assertIsNone(goals.match("계단을 내려오지 못했어요."))
+        self.assertIsNone(goals.match("답장이 오지 않았어요."))
+        for group in goals.families:
+            for pair in group:
+                for side, goal in enumerate(pair):
+                    self.assertEqual(goals.match(goal), group[0][side])
+
     def test_reject_unbalanced_or_contradictory_labels(self):
         for data in ([], [[]], [[("가", "나")], []], [[("가", "나")], [("다", "가")]]):
             with self.assertRaises(ValueError):

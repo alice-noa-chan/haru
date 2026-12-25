@@ -61,6 +61,13 @@ request. A tie on either decision leaves the endings empty and sets
 original behavior. This classifier has four possible outcomes and
 cannot detect every request outside that set.
 
+The fourth comparison limits task evidence to the first two and three
+syllables of each word. Direction still uses the whole request. This
+keeps the shared ending of `내려오지` and `들어오지` from identifying a
+window task. Use `--task-prefixes` with `haru.story_compose` and a
+purpose checkpoint to try it. This option was added after inspecting
+the kitten example. Treat that example as a regression check.
+
 ## Check the weakest writing action
 
 A small batch average can hide a missing syllable or an early stop.

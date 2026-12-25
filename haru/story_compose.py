@@ -25,7 +25,7 @@ def load_inputs(args):
     return inputs, dict(**binding, pointer_sha256=digest(args.pointer))
 
 
-def load_heads(path, inputs, binding):
+def load_heads(path, inputs, binding, *, task_prefixes=False):
     state = torch.load(path, weights_only=True, map_location="cpu")
     if state["binding"] != binding:
         raise ValueError("The writer needs its original decoder, pointer and tokenizer")
@@ -36,7 +36,9 @@ def load_heads(path, inputs, binding):
     writer.load_state_dict(state["writer"])
     judge.load_state_dict(state["judge"])
     if "goal_pairs" in state:
-        inputs.goal_memory = PairedGoals(state["goal_pairs"])
+        inputs.goal_memory = PairedGoals(state["goal_pairs"], task_prefixes=task_prefixes)
+    elif task_prefixes:
+        raise ValueError("Task prefixes require heads trained with goal pairs")
     else:
         inputs.goal_memory = GoalMemory(state["goals"]) if state.get("goals") else None
     return writer.eval().to(inputs.device), judge.eval().to(inputs.device)
@@ -173,8 +175,9 @@ if __name__ == "__main__":
     p.add_argument("--heads", type=Path, required=True)
     p.add_argument("--story", required=True)
     p.add_argument("--goal", required=True)
+    p.add_argument("--task-prefixes", action="store_true", help="Match tasks only at Korean word starts")
     args = p.parse_args()
     inputs, binding = load_inputs(args)
-    writer, judge = load_heads(args.heads, inputs, binding)
+    writer, judge = load_heads(args.heads, inputs, binding, task_prefixes=args.task_prefixes)
     result = compose(inputs, writer, judge, Request(args.goal, args.story), utf8_table(inputs.tokenizer))
     print(json.dumps(result, ensure_ascii=False, indent=2))

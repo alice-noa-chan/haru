@@ -44,10 +44,11 @@ def contrast_terms(text):
 class PairedGoals:
     """Estimate the task and the direction separately from a balanced set of goal pairs."""
 
-    def __init__(self, families):
+    def __init__(self, families, *, task_prefixes=False):
         if len(families) < 2 or not families[0] or any(len(group) != len(families[0]) for group in families):
             raise ValueError("Give each task the same positive number of goal pairs")
         self.families = families
+        self.task_prefixes = task_prefixes
         self.tasks = []
         self.direction = Counter()
         seen = set()
@@ -61,17 +62,21 @@ class PairedGoals:
                     raise ValueError("Each goal needs a single distinct label")
                 seen.update(pair)
                 a, b = contrast_terms(positive), contrast_terms(negative)
-                task.update(a)
-                task.update(b)
+                task.update(self.task_terms(positive))
+                task.update(self.task_terms(negative))
                 self.direction.update(a)
                 self.direction.subtract(b)
             self.tasks.append(task)
 
+    def task_terms(self, text):
+        if self.task_prefixes:
+            return {word[:n] for word in re.findall(r"[가-힣]+", text) for n in (2, 3) if len(word) >= n}
+        return {term for term in contrast_terms(text) if len(term) >= 2}
+
     def match(self, text):
-        terms = contrast_terms(text)
-        # A single short modifier is too little evidence to identify a task.
-        scores = [sum(task[t] for t in terms if len(t) >= 2) for task in self.tasks]
-        direction = sum(self.direction[t] for t in terms)
+        terms = self.task_terms(text)
+        scores = [sum(task[t] for t in terms) for task in self.tasks]
+        direction = sum(self.direction[t] for t in contrast_terms(text))
         if not direction or scores.count(max(scores)) != 1:
             return None
         group = self.families[scores.index(max(scores))]

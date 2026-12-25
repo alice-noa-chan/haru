@@ -7,7 +7,7 @@ import torch
 from checks.purpose_cases import held_out, measure
 from checks.purpose_practice import check_split, goal_pairs, practice
 from checks.writing_transfer import NEW_GOALS
-from haru.goal_memory import GoalMemory
+from haru.goal_memory import GoalMemory, PairedGoals
 from haru.practice_batches import PracticeBatches
 from haru.reasoning_io import digest
 from haru.runtime import atomic_json
@@ -82,6 +82,7 @@ def run(args):
         ("raw", None),
         ("fragments", GoalMemory(row.request.goal for row in rows)),
         ("paired", inputs.goal_memory),
+        ("prefixes", PairedGoals(goal_pairs(), task_prefixes=True)),
     ]:
         inputs.goal_memory = memory
         results[name] = evaluate(inputs, writer, judge, table, pairs)
