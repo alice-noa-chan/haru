@@ -11,12 +11,20 @@ import torch
 from haru.architecture import Decoder
 from haru.profiles import load_profile
 from haru.story_batch_trial import count_positions
-from haru.story_batches import METHODS, backward, chunks
+from haru.story_batches import METHODS, backward, chunks, trim_right
 from haru.v4_pilot import parser, run, verify_sample
 from test_reasoning import small_config
 
 
 class StoryBatchTests(unittest.TestCase):
+    def test_trimming_keeps_order_and_final_target(self):
+        rows = np.asarray([[2] * n + [1] + [0] * (21 - n) for n in (9, 3, 10)])
+        result = trim_right(rows, [9, 3, 10])
+        self.assertEqual(result.shape, (3, 17))
+        np.testing.assert_array_equal(result, rows[:, :17])
+        with self.assertRaisesRegex(ValueError, "real prediction"):
+            trim_right(rows, [1, 1, 1])
+
     def test_resume_preserves_the_same_updates(self):
         for chunk in (0, 7):
             with self.subTest(loss_chunk=chunk):
@@ -62,6 +70,13 @@ class StoryBatchTests(unittest.TestCase):
             profile = replace(load_profile("haru"), config=small_config())
             args.checkpoint_blocks = bool(chunk)
             with patch("haru.profiles.load_profile", return_value=profile):
+                args.check_only = True
+                original = run(args)
+                args.trim_validation = True
+                trimmed = run(args)
+                self.assertAlmostEqual(original["validation_nll"], trimmed["validation_nll"], places=5)
+                self.assertEqual(original["train_nll"], trimmed["train_nll"])
+                args.check_only = False
                 whole = run(args)
                 self.assertEqual(whole["tokens"], 50)
                 args.output = root / "split"
@@ -69,6 +84,10 @@ class StoryBatchTests(unittest.TestCase):
                 self.assertEqual(run(args)["status"], "interrupted")
                 args.resume = True
                 args.stop_after = 0
+                args.trim_validation = False
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    run(args)
+                args.trim_validation = True
                 args.story_microbatch = 1
                 with self.assertRaisesRegex(ValueError, "changed"):
                     run(args)

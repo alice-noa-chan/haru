@@ -280,6 +280,13 @@ The option requires `--check-only` and cannot change a training run.
 It measures the longest rows present in the data, which can be shorter
 than the decoder context. It does not allocate optimizer moments.
 
+With right-padded inputs, `--trim-validation` removes padding shared by
+every row of a validation group. It keeps the original row order, rounds
+the width up to a multiple of eight where possible and keeps the loss
+weighted by real targets. It also applies to monitored training samples.
+The model sees the same real prefixes. Floating-point rounding can
+change with tensor shape, so keep this option fixed on resume.
+
 Use `--check-only` with the same data and memory settings you plan to
 use in a pilot. It checks that the planned rows fit in one shuffled
 pass. It runs validation on at most one batch, computes gradients on

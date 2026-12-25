@@ -185,6 +185,11 @@ def run(args, config=None):
         raise ValueError("Use a nonnegative loss chunk with the standard dense decoder")
     if "pad_id" in meta and (not product or pad != 0):
         raise ValueError("Padded samples require a matching named profile and pad ID zero")
+    trim_validation = getattr(args, "trim_validation", False)
+    if trim_validation:
+        if pad != 0:
+            raise ValueError("Use --trim-validation only with right-padded data")
+        from haru.story_batches import trim_right
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
         raise ValueError("Review supervision requires Hunsu and a positive interval")
     train = read_rows(args.data, meta, "train")
@@ -270,6 +275,8 @@ def run(args, config=None):
         identity["pad_id"] = pad
     if monitor:
         identity["monitor_train_rows"] = monitor
+    if trim_validation:
+        identity["trim_validation"] = True
     micro_key = "story_microbatch" if pad == 0 else "microbatch"
     if micro:
         identity[micro_key] = micro
@@ -331,7 +338,10 @@ def run(args, config=None):
         eval_batch = micro or args.batch
         for start in range(0, len(sample), eval_batch):
             rows = sample[start : start + eval_batch]
-            count = int(target_counts(rows, pad).sum())
+            counts = target_counts(rows, pad)
+            if trim_validation:
+                rows = trim_right(rows, counts)
+            count = int(counts.sum())
             total += float(loss(rows, bypass)) * count
             weight += count
         return total / weight
@@ -487,6 +497,8 @@ def run(args, config=None):
         bypass_nll=bypass,
     )
     report.update(change)
+    if trim_validation:
+        report["trim_validation"] = True
     if monitor:
         last = dict(updates=args.updates, nll=final, **final_metrics)
         report["monitor"] = dict(
@@ -545,6 +557,7 @@ def parser():
     )
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--eval-rows", type=int, default=128)
+    p.add_argument("--trim-validation", action="store_true", help="Remove shared right padding during evaluation")
     p.add_argument("--lr", type=float, default=0.0008)
     p.add_argument("--cosine-end", type=float, help="After warmup, decay both rates to this fraction of their peaks")
     p.add_argument("--switch-after", type=int, help="Number of updates before the AdamW rate changes")

@@ -9,6 +9,19 @@ from torch.nn import functional as F
 METHODS = ("fixed", "select", "sorted")
 
 
+def aligned_width(longest, limit):
+    """Round a batch to eight target positions without exceeding the stored width."""
+    return min(limit, 8 * ((int(longest) + 7) // 8))
+
+
+def trim_right(rows, lengths):
+    """Drop only shared right padding and preserve validation order."""
+    width = aligned_width(max(lengths), rows.shape[1] - 1)
+    if np.any(rows[:, width + 1 :]):
+        raise ValueError("Cannot trim a real prediction target")
+    return rows[:, : width + 1]
+
+
 def chunks(rows, micro, method):
     if method not in METHODS or micro < 1:
         raise ValueError("Unknown method or invalid microbatch size")
@@ -23,7 +36,7 @@ def chunks(rows, micro, method):
         stop = start + micro
         width = rows.shape[1] - 1
         if method == "sorted":
-            width = min(width, 8 * ((int(lengths[start:stop].max()) + 7) // 8))
+            width = aligned_width(lengths[start:stop].max(), width)
         yield rows[start:stop, : width + 1]
 
 
