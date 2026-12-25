@@ -63,3 +63,46 @@ cost 8.4% / 4.8% over dense. Hardware, prefix lengths and batching
 can change these measurements. See the timing records for
 [1337](../results/route/benchmark-1337.json) and
 [1338](../results/route/benchmark-1338.json).
+
+## Does training on errors fix the accuracy problem?
+
+Use a [third group of May hosts](../results/route/confirm-panel.json)
+disjoint from both earlier groups. We removed 25 of the 192
+candidates for training phrase overlap. The 128 selected windows
+contain 32,768 targets. Only the learning target changed. All
+three routing rules still see the same ten draft features and
+pay the same cost per pass.
+
+| Rule | Mean passes | Net correct vs dense | Loss change vs dense |
+| --- | ---: | ---: | ---: |
+| Fixed medium | 2 / 2 | +6 / 0 | +0.000316 / -0.000353 |
+| Loss reduction | 0.957 / 0.441 | +3 / -4 | +0.000113 / -0.000130 |
+| Error reduction | 0.303 / 1.469 | +2 / +7 | +0.000074 / +0.000083 |
+| Joint loss and error | 0.958 / 1.441 | 0 / +8 | +0.000117 / +0.000016 |
+
+The error rule fixed 19 / 61 mistakes and lost 17 / 54 correct
+predictions. The net accuracy changes are small. The corresponding
+loss increases are within one paired standard error of zero. No
+alternative met the requirement of more correct tokens with no
+loss increase on both seeds. These two new labels are research
+comparisons only. Generation uses the loss-based router.
+
+## Where the peer runs out of options
+
+After scoring, we used the correct labels to count opportunities.
+Only 165 / 518 positions had a different most likely token at any
+gated depth than the dense draft. Across all four depths, the
+existing peer and gate could have corrected at most 51 / 99
+errors, or 0.16 / 0.30 percentage points of accuracy with perfect
+selection and zero regressions. At 43 / 98 other positions, a bad
+choice could have replaced a correct draft. These counts describe
+the current gated proposals on this sample. They do not constrain
+other peer weights, gates or models.
+
+Keep plain dense as the default. In the next peer comparison,
+measure how often the raw peer offers the correct token and how
+often the gate rejects a useful change before investing in more
+depth. Neither word prediction nor CPU latency establishes a
+reasoning or leaderboard improvement. See the confirmation reports
+for [1337](../results/route/confirmation-1337.json) and
+[1338](../results/route/confirmation-1338.json).

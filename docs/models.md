@@ -105,6 +105,9 @@ can suggest a word that never appeared in the prefix. Use `--peer`
 with its training folder. The effort setting controls passes through
 the narrower block. The decision can keep the original draft at each
 position. See [the two-seed results](peer_results.md) before enabling it.
+For [optional depth routing](peer_route.md#generate-with-a-depth-ceiling),
+add `--peer-router` with a matching router directory. The selected
+effort becomes a ceiling and the model can skip the peer entirely.
 
 The [joint peer training experiment](peer_training.md) uses a fresh
 model and fits rules that decide whether to run another pass. Its

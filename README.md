@@ -40,6 +40,9 @@ The [optional peer](docs/peer.md#generate-with-the-peer) predicts
 over the full vocabulary and can decline a change. The
 [peer results](docs/peer_results.md) show small gains on tokens missing
 from the prefix and mixed results on English overall.
+The [optional depth router](docs/peer_route_results.md) can skip the
+peer entirely. It reduced CPU time compared with fixed peer passes
+but did not consistently improve quality over dense inference.
 The [candidate reviewer](docs/candidate_results.md) compares the
 16 leading guesses using recent tokens, distant tokens and three
 earlier layers. It adds 1,250 parameters. Keeping separate probability

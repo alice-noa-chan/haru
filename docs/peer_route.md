@@ -1,5 +1,8 @@
 # Decide how much peer computation to request before the first pass
 
+See the [routing results](peer_route_results.md) for accuracy, loss,
+real CPU timings and the comparison of three training targets.
+
 Use the original frozen [peer](peer.md) and its accept-or-keep gate.
 The [scratch experiment](peer_training.md) needed an initial pass to
 judge the advice. Here the dense draft alone can request zero, one,
