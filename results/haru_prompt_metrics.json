@@ -1,0 +1,260 @@
+{
+  "v2": {
+    "weights": "d49ad462b9d4621e7b14ffa4900edfe2b98f6eed0638fd10e000e58fb09d0be6",
+    "metrics": {
+      "none": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 43,
+        "total_spans": 277,
+        "reached_eos": 0
+      }
+    }
+  },
+  "v3_student": {
+    "weights": "07d6eb60fb49d76a8540ca25029ff23ab2e21a787b83845a068c8648e65ccfc7",
+    "metrics": {
+      "none": {
+        "correct": 1,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 14,
+        "total_spans": 235,
+        "reached_eos": 1
+      }
+    }
+  },
+  "v3_teacher": {
+    "weights": "981b30ef878f003966206e38903950e8a12e420babc7df60464145211a3f317b",
+    "metrics": {
+      "none": {
+        "correct": 2,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 1,
+        "total_spans": 279,
+        "reached_eos": 1
+      }
+    }
+  },
+  "haru": {
+    "weights": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+    "reviewer": "efd55da56f5619f2a494754e54ddf6b1b473eb2b761db8e49c37c7474d4072e5",
+    "training": {
+      "seed": 42,
+      "updates": 120,
+      "batch": 4,
+      "lr": 0.0005,
+      "tokens": 53303,
+      "source": "replayed_train",
+      "indices_sha256": "a9f6b11596208380998b9d28177fd757f6f4753577db23b7f7369aa1a96e23c6"
+    },
+    "metrics": {
+      "none": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "low": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "medium": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "high": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 1,
+        "repeated_spans": 0,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "xhigh": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 2,
+        "repeated_spans": 0,
+        "total_spans": 263,
+        "reached_eos": 0
+      }
+    }
+  },
+  "haru_student": {
+    "weights": "31c9cd1cd77dc67d8cc2d5320e6a11b1872ac1b1921f437bc765e18f653193bf",
+    "reviewer": "a4c1df3ccc01c2f0d213139aa262689532bbd80f08c3984f3a873ed84cfbe9ad",
+    "training": {
+      "seed": 42,
+      "updates": 120,
+      "batch": 4,
+      "lr": 0.0005,
+      "tokens": 53303,
+      "source": "replayed_train",
+      "indices_sha256": "a9f6b11596208380998b9d28177fd757f6f4753577db23b7f7369aa1a96e23c6"
+    },
+    "metrics": {
+      "none": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 5,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "low": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 2,
+        "repeated_spans": 5,
+        "total_spans": 263,
+        "reached_eos": 0
+      },
+      "medium": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 2,
+        "changed_probes": 9,
+        "repeated_spans": 5,
+        "total_spans": 253,
+        "reached_eos": 0
+      },
+      "high": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 4,
+        "changed_probes": 12,
+        "repeated_spans": 5,
+        "total_spans": 250,
+        "reached_eos": 0
+      },
+      "xhigh": {
+        "correct": 0,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 4,
+        "changed_probes": 17,
+        "repeated_spans": 4,
+        "total_spans": 259,
+        "reached_eos": 0
+      }
+    }
+  },
+  "haru_large": {
+    "weights": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+    "reviewer": "6e43ca66aae4ca8fe799929528d7c2345e0511ff5d91749224805f14e3225cc1",
+    "training": {
+      "seed": 42,
+      "updates": 120,
+      "batch": 4,
+      "lr": 0.0005,
+      "tokens": 48998,
+      "source": "replayed_train",
+      "indices_sha256": "39b4dab147764cafe588cf08fdc18e5b881c95ed9a72beb3c91ec106e9c6e7ef"
+    },
+    "metrics": {
+      "none": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 0,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 277,
+        "reached_eos": 0
+      },
+      "low": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 1,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 277,
+        "reached_eos": 0
+      },
+      "medium": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 2,
+        "changed_probes": 0,
+        "repeated_spans": 0,
+        "total_spans": 277,
+        "reached_eos": 0
+      },
+      "high": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 3,
+        "changed_probes": 3,
+        "repeated_spans": 0,
+        "total_spans": 277,
+        "reached_eos": 0
+      },
+      "xhigh": {
+        "correct": 3,
+        "total": 24,
+        "strict": 0,
+        "pairs": 12,
+        "changed_stories": 3,
+        "changed_probes": 4,
+        "repeated_spans": 0,
+        "total_spans": 277,
+        "reached_eos": 0
+      }
+    }
+  }
+}

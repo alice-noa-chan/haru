@@ -1,5 +1,31 @@
 # Local Haru prompt comparison
 
+## Observed outputs
+
+The [fixed panel results](../results/haru_prompt_metrics.json) cover
+504 continuations. Each v4 model used its own reviewer trained for 120
+updates with four replayed windows per update. The ordinary and student
+reviewers saw 53,303 targets each. The Large reviewer saw 48,998. These
+weights are local and separate from the original Transformers folders.
+
+| Model | Repeated spans with review off | Correct mentions out of 24 | Stories changed at xhigh | Probes changed at xhigh |
+| --- | ---: | ---: | ---: | ---: |
+| v2 | 43/277 | 3 | N/A | N/A |
+| v3 Student | 14/235 | 1 | N/A | N/A |
+| v3 Teacher | 1/279 | 2 | N/A | N/A |
+| Haru v4 | 0/263 | 0 | 0/4 | 2/24 |
+| v4 Student | 5/263 | 0 | 4/4 | 17/24 |
+| v4 Large | 0/277 | 3 | 3/4 | 4/24 |
+
+No model named both correct objects in any swapped pair. The number of
+correct mentions stayed flat at all five budgets for each v4 model.
+In the river scene, Large introduced a bridge despite the prompt ruling
+one out. Eight review passes still left a bridge in the story. In the
+strawberry scene, Large preserved the promise to wait. Four openings
+cannot establish a general improvement in creativity or reasoning.
+
+## Fit a local reviewer
+
 Use the original dense checkpoints under runs. A positive effort needs
 a separate review module. The released tokenizer and base tensors stay
 unchanged. The existing pilot reviewer belongs to a different checkpoint.
