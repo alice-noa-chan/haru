@@ -10,6 +10,7 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 
 | File | Produced by | Reported in |
 |---|---|---|
+| `haru_story_corpus.json` | `haru.pack_stories`, `checks.pilot_data`, `checks.story_positions` and `haru.v4_pilot --check-only` | [Full local story data](../docs/dense_checks.md#full-local-korean-story-data) |
 | `goal_order.json` | `checks.focus_trial` | [Current and former intentions](../docs/goal_order.md) |
 | `story_source.json` | `checks.story_source` | [Full local source scan](../docs/models.md#prepare-independent-pilot-samples) |
 | `story_purpose.json` | `checks.purpose_trial` and `checks.story_overlap` | [Opposite goals and reworded requests](../docs/story_purpose.md) |

@@ -189,11 +189,64 @@ seeds the adaptive writer with paired labels passed eight of eight
 direct pairs and four of eight reworded pairs. The prefix control
 declined all five open requests. The default decoder is unchanged.
 
+## Full local Korean story data
+
+The [source scan](../results/story_source.json) covered all training
+and validation stories in the local Korean story files. We kept the
+16,384-entry tokenizer from the 100M pilot and used a row width of
+256. The [packing commands](models.md#pack-the-full-source-with-an-existing-tokenizer)
+leave the test split closed. The [data and gradient report](../results/haru_story_corpus.json)
+records the source and packed hashes. The packed binary files stay
+under `runs/haru-100m-stories` on the local machine.
+
+| Split | Documents | Rows | Prediction targets | EOS targets |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 1,983,123 | 1,983,125 | 202,247,030 | 1,983,123 |
+| Validation | 10,103 | 10,103 | 1,031,763 | 10,103 |
+
+The disk index found no exact duplicates after collapsing whitespace.
+No validation row appeared in training. These checks cannot rule out
+near duplicates. One pass has about 2.05 training targets per parameter
+for the 98,752,000-parameter model. We have no evidence that this amount
+of data is sufficient for that model.
+
+### Padding cost
+
+With seed 1337 and updates of 16 rows split into groups of four, five
+rows with 524 targets fall outside the last complete update. The count
+below uses the same 202,246,506 training targets in both columns.
+Validation includes all rows. Training uses the existing length sort
+within each update. Validation removes shared right padding without
+changing order.
+
+| Pass | Fixed positions | Trimmed positions | Reduction |
+| --- | ---: | ---: | ---: |
+| Training | 507,678,720 | 219,598,880 | 56.7% |
+| Validation | 2,586,368 | 1,189,496 | 54.0% |
+
+These are counts from the row lengths. No full forward pass, runtime
+speedup or GPU memory saving was measured.
+
+### One-batch checks on the packed files
+
+```sh
+python -m haru.v4_pilot --profile haru-100m --data runs/haru-100m-stories --output runs/unused-100m-orders --check-only --device cpu --batch 2 --updates 2 --microbatch 1 --loss-chunk 64 --checkpoint-blocks --eval-rows 2 --warmup 2 --muon-lr 0.01
+```
+
+Repeat with `--check-longest` and separately with `--trim-validation`.
+Each command checks only one batch and makes zero optimizer updates.
+The random rows had 104 and 112 targets. The longest had 245 and 243.
+Both runs produced finite gradients with norms of 38.49 and 28.36.
+Trimming the two validation rows changed their mean loss by less than
+0.0000005 and left training loss unchanged. These CPU checks used
+fresh weights. The longest real rows do not exercise the entire
+2,048-token model context.
+
 ## Before committing a large compute budget
 
-1. Check the actual corpus, its source permissions, split boundaries,
-   benchmark overlaps and final token counts. The local samples only
-   exercise the data path.
+1. Confirm source permissions and the intended mix and token budget.
+   The full local story checks above cover one source and tokenizer.
+   Repeat them when adding data or replacing the tokenizer.
 2. Repeat the one-batch check on the intended GPU. Then run a small
    recovery pilot with the intended precision, optimizer and sequence
    length. Measure peak memory after both optimizers allocate state,

@@ -1,0 +1,319 @@
+{
+  "manifest": {
+    "profile": "haru-100m",
+    "length": 256,
+    "vocab": 16384,
+    "pad_id": 0,
+    "balance_tails": true,
+    "source": {
+      "prompts": 357,
+      "val": {
+        "documents": 10103,
+        "affected_documents": 0,
+        "matched_prompts": 0,
+        "repeated_validation": 0,
+        "reserved": 0,
+        "empty": 0,
+        "sha256": "8581f0037b5772584b59bd1e99513f3dc48b427859d2c5411f3b47f4277f9b5d"
+      },
+      "train": {
+        "documents": 1983123,
+        "affected_documents": 0,
+        "matched_prompts": 0,
+        "repeated_validation": 0,
+        "reserved": 0,
+        "empty": 0,
+        "sha256": "f16cffc07e1af58a39716721537c917941de44846f3362bbb0e1087c8f326cd3"
+      },
+      "clean": true
+    },
+    "valid": {
+      "documents": 10103,
+      "windows": 10103,
+      "tokens": 1031763,
+      "duplicates_removed": 0
+    },
+    "train": {
+      "documents": 1983123,
+      "windows": 1983125,
+      "tokens": 202247030,
+      "duplicates_removed": 0
+    },
+    "sha256": {
+      "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+      "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    }
+  },
+  "audit": {
+    "profile": "haru-100m",
+    "hashes": {
+      "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+      "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "length": 256,
+    "vocab": 16384,
+    "valid": {
+      "windows": 10103,
+      "targets": 1031763,
+      "shortest": 59,
+      "eos": 10103,
+      "repeated_rows": 0
+    },
+    "train": {
+      "windows": 1983125,
+      "targets": 202247030,
+      "shortest": 51,
+      "eos": 1983123,
+      "matched_validation_rows": 0,
+      "matched_validation_targets": 0,
+      "longest_match": 0
+    }
+  },
+  "threads": 2,
+  "checks": {
+    "random": {
+      "status": "checked",
+      "identity": {
+        "config": {
+          "vocab": 16384,
+          "width": 768,
+          "layers": 14,
+          "heads": 12,
+          "kv_heads": 4,
+          "ffn": 1984,
+          "context": 2048,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "hashes": {
+          "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+          "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+          "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+        },
+        "order": "962470fe59a85bdd0efc4d55cc1dd11e9324161bb7da96153bd5e9d3024d0937",
+        "batch": 2,
+        "updates": 2,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "review_every": 0,
+        "warmup": 2,
+        "seed": 1337,
+        "backend": "math",
+        "eval_rows": 2,
+        "precision": "float32",
+        "torch": "2.12.1+cpu",
+        "product": {
+          "profile": "haru-100m",
+          "name": "Haru-100M-study",
+          "architecture": "haru",
+          "domain": "korean_story",
+          "language": "ko"
+        },
+        "pad_id": 0,
+        "story_microbatch": 1,
+        "loss_chunk": 64,
+        "checkpoint_blocks": true
+      },
+      "parameters": 98752000,
+      "optimizer_steps": 0,
+      "available_rows": 1983125,
+      "planned_rows": 4,
+      "checked_targets": 216,
+      "checked_indices": [
+        1729755,
+        358510
+      ],
+      "checked_lengths": [
+        104,
+        112
+      ],
+      "validation_rows": 2,
+      "validation_nll": 9.879717936074682,
+      "train_nll": 9.807772636413574,
+      "gradient_norm": 38.494483947753906,
+      "peak_allocated_bytes": null
+    },
+    "longest": {
+      "status": "checked",
+      "identity": {
+        "config": {
+          "vocab": 16384,
+          "width": 768,
+          "layers": 14,
+          "heads": 12,
+          "kv_heads": 4,
+          "ffn": 1984,
+          "context": 2048,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "hashes": {
+          "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+          "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+          "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+        },
+        "order": "933861b5fd8228b5615b8a60be2d098be1836e4a317b01825021504dea04c682",
+        "batch": 2,
+        "updates": 2,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "review_every": 0,
+        "warmup": 2,
+        "seed": 1337,
+        "backend": "math",
+        "eval_rows": 2,
+        "precision": "float32",
+        "torch": "2.12.1+cpu",
+        "product": {
+          "profile": "haru-100m",
+          "name": "Haru-100M-study",
+          "architecture": "haru",
+          "domain": "korean_story",
+          "language": "ko"
+        },
+        "pad_id": 0,
+        "story_microbatch": 1,
+        "loss_chunk": 64,
+        "checkpoint_blocks": true,
+        "check_longest": true
+      },
+      "parameters": 98752000,
+      "optimizer_steps": 0,
+      "available_rows": 1983125,
+      "planned_rows": 4,
+      "checked_targets": 488,
+      "checked_indices": [
+        1783129,
+        964118
+      ],
+      "checked_lengths": [
+        245,
+        243
+      ],
+      "validation_rows": 2,
+      "validation_nll": 9.879717936074682,
+      "train_nll": 9.87054443359375,
+      "gradient_norm": 28.362733840942383,
+      "peak_allocated_bytes": null
+    },
+    "trimmed": {
+      "status": "checked",
+      "identity": {
+        "config": {
+          "vocab": 16384,
+          "width": 768,
+          "layers": 14,
+          "heads": 12,
+          "kv_heads": 4,
+          "ffn": 1984,
+          "context": 2048,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "hashes": {
+          "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+          "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+          "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+        },
+        "order": "962470fe59a85bdd0efc4d55cc1dd11e9324161bb7da96153bd5e9d3024d0937",
+        "batch": 2,
+        "updates": 2,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "review_every": 0,
+        "warmup": 2,
+        "seed": 1337,
+        "backend": "math",
+        "eval_rows": 2,
+        "precision": "float32",
+        "torch": "2.12.1+cpu",
+        "product": {
+          "profile": "haru-100m",
+          "name": "Haru-100M-study",
+          "architecture": "haru",
+          "domain": "korean_story",
+          "language": "ko"
+        },
+        "pad_id": 0,
+        "trim_validation": true,
+        "story_microbatch": 1,
+        "loss_chunk": 64,
+        "checkpoint_blocks": true
+      },
+      "parameters": 98752000,
+      "optimizer_steps": 0,
+      "available_rows": 1983125,
+      "planned_rows": 4,
+      "checked_targets": 216,
+      "checked_indices": [
+        1729755,
+        358510
+      ],
+      "checked_lengths": [
+        104,
+        112
+      ],
+      "validation_rows": 2,
+      "validation_nll": 9.879717448734501,
+      "train_nll": 9.807772636413574,
+      "gradient_norm": 38.494483947753906,
+      "peak_allocated_bytes": null
+    }
+  },
+  "positions": {
+    "profile": "haru-100m",
+    "hashes": {
+      "train.bin": "0b2d362d1d670fec5b3535481572c3326576ffdf6c52f9c1ef4bfa5b96b29498",
+      "valid.bin": "02c394fad9fc216aa8cebb529808141c72424c8a0cf0b42ee66615ad5ad7554d",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "batch": 16,
+    "micro": 4,
+    "seed": 1337,
+    "train": {
+      "used_rows": 1983120,
+      "unused_rows": 5,
+      "unused_targets": 524,
+      "targets": 202246506,
+      "fixed": 507678720,
+      "trimmed": 219598880
+    },
+    "valid": {
+      "used_rows": 10103,
+      "unused_rows": 0,
+      "unused_targets": 0,
+      "targets": 1031763,
+      "fixed": 2586368,
+      "trimmed": 1189496
+    }
+  }
+}
