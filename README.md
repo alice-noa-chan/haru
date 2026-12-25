@@ -10,6 +10,8 @@ the English experiments previously called v4. Both Korean base models
 finished their [first full runs](docs/main_story.md#completed-runs).
 Their [Transformers exports](docs/haru_v4_export.md) are local. See the
 [comparison with earlier Haru models](docs/haru_family.md).
+The [matched distillation run](docs/haru_student.md) kept the small
+model size fixed. Ordinary Haru had lower story perplexity than the student.
 See [model profiles and training data](docs/models.md) for the shared
 architecture, independent release names and the larger sizing study.
 The [checks before a large run](docs/dense_checks.md) cover the two

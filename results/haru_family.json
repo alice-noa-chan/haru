@@ -310,5 +310,46 @@
         "lower_loss": 19
       }
     }
+  },
+  "haru_student": {
+    "name": "haru_student",
+    "parameters": 19358528,
+    "weights_sha256": "31c9cd1cd77dc67d8cc2d5320e6a11b1872ac1b1921f437bc765e18f653193bf",
+    "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+    "questions": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "story": {
+      "bpc": 0.9515933392717171,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.02266953102756796,
+        "interval_95": [
+          -0.026031731702485822,
+          -0.01936322899523799
+        ],
+        "lower_loss": 374
+      }
+    },
+    "textbooks": {
+      "bpc": 5.816842005134384,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 0.1359861130918259,
+        "interval_95": [
+          0.10442431376526402,
+          0.16913463459890504
+        ],
+        "lower_loss": 28
+      }
+    }
   }
 }

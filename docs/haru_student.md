@@ -1,5 +1,45 @@
 # Haru v4 student comparison
 
+## Result
+
+Keep ordinary Haru as the default for Korean stories. Both runs used
+19,358,528 parameters and 217,614,029 prediction targets. Their initial
+validation loss was identical at 9.101953. Both selected the checkpoint
+at update 30,985. The student had lower validation loss at the first
+13 checks. The ordinary model had lower loss at all 18 later checks.
+
+![Validation loss differences across 31 checks](../results/haru_student_curve.svg)
+
+| Measure | Ordinary Haru | Distilled student |
+| --- | ---: | ---: |
+| Perplexity on 9,078 reserved stories | **6.3912** | 6.7157 |
+| Bits per character on 512 story excerpts | **0.9289** | 0.9516 |
+| Bits per character on 128 textbook excerpts | 5.9528 | **5.8168** |
+| Both facts correct out of 48 pairs | 0 | 0 |
+| Pairs with an unchanged answer | 47 | 48 |
+| Training loop time | 915.5 s | 1,629.8 s |
+| Wall time including checks | 15m 45s | 27m 45s |
+
+The student's held-out perplexity was 5.08% higher. Ordinary Haru
+assigned higher probability to the continuation in 374 of 512 test
+stories. The student's story BPC rose by 0.0227 with a paired 95%
+interval from 0.0194 to 0.0260. Textbook BPC fell by 2.28%. Both
+models still scored much worse on textbooks than v3 Student.
+
+The timing comparison uses two separate RTX 5090 rentals. It excludes
+the cost of training Large. Both models use the same architecture at
+inference. The comparison uses one seed and a fixed 50% teacher weight
+at shared boundaries. It does not establish whether reducing that weight
+later in training would help. A useful follow-up would keep the original
+labels alone after the early part of training.
+
+See the [matched runs](../results/haru_student_comparison.json) and
+[test results across versions](haru_family.md). The local student export
+passed the same offline checks as ordinary Haru on Transformers 4.57.1
+and 5.12.1.
+
+## Method
+
 The teacher is the selected Large checkpoint. The student starts from
 the same seed as the ordinary 19,358,528-parameter Haru run. It has the
 same model, 8,192-token vocabulary, schedule, training order and true

@@ -1,0 +1,295 @@
+{
+  "ordinary": {
+    "checkpoint_sha256": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+    "selected_update": 30985,
+    "reserved": {
+      "rows": 9078,
+      "targets": 999204,
+      "nll": 1.8549151600032827,
+      "perplexity": 6.391156001964811
+    },
+    "fact_pairs": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 47
+    },
+    "training_seconds": 915.5312554556876,
+    "targets_per_second": 237691.5345087666,
+    "peak_allocated_bytes": 4079591936
+  },
+  "student": {
+    "checkpoint_sha256": "31c9cd1cd77dc67d8cc2d5320e6a11b1872ac1b1921f437bc765e18f653193bf",
+    "selected_update": 30985,
+    "reserved": {
+      "rows": 9078,
+      "targets": 999204,
+      "nll": 1.9044494798031963,
+      "perplexity": 6.715709476072342
+    },
+    "fact_pairs": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "training_seconds": 1629.7582219491014,
+    "targets_per_second": 133525.34509060218,
+    "peak_allocated_bytes": 6129670656
+  },
+  "matched": {
+    "product": {
+      "profile": "haru",
+      "name": "Haru-20M-v4",
+      "architecture": "haru",
+      "domain": "korean_story",
+      "language": "ko"
+    },
+    "parameters": 19358528,
+    "config": {
+      "vocab": 8192,
+      "width": 384,
+      "layers": 11,
+      "heads": 12,
+      "kv_heads": 2,
+      "ffn": 976,
+      "context": 1024,
+      "mode": "dense",
+      "steps": 1,
+      "rank": 64,
+      "full_rope": false,
+      "head_gate": true,
+      "smear": false,
+      "taper": 0,
+      "value_residual": false,
+      "fixed_memory": false,
+      "shared_review": false,
+      "depth_mix": false
+    },
+    "sample_sha256": {
+      "train.bin": "dc49644661dfdfb6c5c20344533c73d061d4558f15b0b1278d5cce8b684b4d14",
+      "valid.bin": "c3f2fd6e0d95203d1cb6c83d981cfc9ef8b68f6966ef35c117659dc83cf73de4",
+      "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+    },
+    "order_sha256": "8893ad801b5f3d93467482483b0a26a820160776104ae2434b988bfd83acdb16",
+    "batch": 64,
+    "story_microbatch": 64,
+    "updates": 30985,
+    "tokens": 217614029,
+    "warmup": 620,
+    "lr": 0.0008,
+    "muon_lr": 0.01,
+    "cosine_end": 0.1,
+    "validation_rows": 1024,
+    "seed": 1337,
+    "torch": "2.12.1+cu130",
+    "precision": "torch.bfloat16",
+    "backend": "flash",
+    "trim_validation": true
+  },
+  "distillation": {
+    "teacher_sha256": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+    "teacher_tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "teacher_train": "73ddef369b860563c8b9a07e34ef67af03ddc70f0ee9b730c8c9487e91b923f9",
+    "teacher_update": 30984,
+    "projection": "nested-bpe-first-v1",
+    "temperature": 2.0,
+    "weight": 0.5,
+    "unpaired_windows": 26
+  },
+  "initial_nll": 9.101953214780139,
+  "checkpoints": [
+    {
+      "update": 1000,
+      "ordinary": 2.586736391189881,
+      "student": 2.5318256832256973,
+      "delta": -0.054910707964183736
+    },
+    {
+      "update": 2000,
+      "ordinary": 2.2901399013859693,
+      "student": 2.25106984868834,
+      "delta": -0.03907005269762953
+    },
+    {
+      "update": 3000,
+      "ordinary": 2.1784055102498865,
+      "student": 2.1447793623258127,
+      "delta": -0.03362614792407381
+    },
+    {
+      "update": 4000,
+      "ordinary": 2.119173372349456,
+      "student": 2.091576826118365,
+      "delta": -0.02759654623109098
+    },
+    {
+      "update": 5000,
+      "ordinary": 2.0748022321583828,
+      "student": 2.049533339194838,
+      "delta": -0.025268892963544953
+    },
+    {
+      "update": 6000,
+      "ordinary": 2.0387013235976217,
+      "student": 2.0186869419805196,
+      "delta": -0.020014381617102117
+    },
+    {
+      "update": 7000,
+      "ordinary": 2.0146575487929725,
+      "student": 1.9937096937842527,
+      "delta": -0.020947855008719873
+    },
+    {
+      "update": 8000,
+      "ordinary": 1.987827357235335,
+      "student": 1.9734475345953675,
+      "delta": -0.014379822639967621
+    },
+    {
+      "update": 9000,
+      "ordinary": 1.9675013734640778,
+      "student": 1.952660539824599,
+      "delta": -0.014840833639478745
+    },
+    {
+      "update": 10000,
+      "ordinary": 1.9461065916775682,
+      "student": 1.9346136306163773,
+      "delta": -0.01149296106119091
+    },
+    {
+      "update": 11000,
+      "ordinary": 1.9279316156056252,
+      "student": 1.9231752119947703,
+      "delta": -0.004756403610854942
+    },
+    {
+      "update": 12000,
+      "ordinary": 1.914965446822298,
+      "student": 1.910945756605889,
+      "delta": -0.004019690216409133
+    },
+    {
+      "update": 13000,
+      "ordinary": 1.8986137092406639,
+      "student": 1.89610819378841,
+      "delta": -0.00250551545225397
+    },
+    {
+      "update": 14000,
+      "ordinary": 1.8808143534288366,
+      "student": 1.8815308763500622,
+      "delta": 0.000716522921225593
+    },
+    {
+      "update": 15000,
+      "ordinary": 1.8624651003372201,
+      "student": 1.8668451768916907,
+      "delta": 0.004380076554470591
+    },
+    {
+      "update": 16000,
+      "ordinary": 1.8502792427182575,
+      "student": 1.857292999143807,
+      "delta": 0.007013756425549467
+    },
+    {
+      "update": 17000,
+      "ordinary": 1.834528409787665,
+      "student": 1.8445310605126062,
+      "delta": 0.010002650724941109
+    },
+    {
+      "update": 18000,
+      "ordinary": 1.8173859287909244,
+      "student": 1.828557926525952,
+      "delta": 0.011171997735027528
+    },
+    {
+      "update": 19000,
+      "ordinary": 1.8028594832171967,
+      "student": 1.8181884261848493,
+      "delta": 0.015328942967652637
+    },
+    {
+      "update": 20000,
+      "ordinary": 1.7854738609810745,
+      "student": 1.806952281794599,
+      "delta": 0.02147842081352458
+    },
+    {
+      "update": 21000,
+      "ordinary": 1.7769098321113912,
+      "student": 1.795827559897829,
+      "delta": 0.018917727786437855
+    },
+    {
+      "update": 22000,
+      "ordinary": 1.7606363436950736,
+      "student": 1.784462622562097,
+      "delta": 0.023826278867023376
+    },
+    {
+      "update": 23000,
+      "ordinary": 1.7490150565019391,
+      "student": 1.7763845881255689,
+      "delta": 0.02736953162362976
+    },
+    {
+      "update": 24000,
+      "ordinary": 1.7359092937946097,
+      "student": 1.7656954858432825,
+      "delta": 0.029786192048672833
+    },
+    {
+      "update": 25000,
+      "ordinary": 1.7243022098762852,
+      "student": 1.7553929076602255,
+      "delta": 0.031090697783940247
+    },
+    {
+      "update": 26000,
+      "ordinary": 1.7157119108200296,
+      "student": 1.7505434694967945,
+      "delta": 0.03483155867676491
+    },
+    {
+      "update": 27000,
+      "ordinary": 1.7081977412530416,
+      "student": 1.7431385538325201,
+      "delta": 0.034940812579478564
+    },
+    {
+      "update": 28000,
+      "ordinary": 1.6991608851032394,
+      "student": 1.73627480598127,
+      "delta": 0.03711392087803067
+    },
+    {
+      "update": 29000,
+      "ordinary": 1.6940927534540158,
+      "student": 1.7323847957038883,
+      "delta": 0.03829204224987248
+    },
+    {
+      "update": 30000,
+      "ordinary": 1.6879550799928575,
+      "student": 1.728750504494475,
+      "delta": 0.04079542450161755
+    },
+    {
+      "update": 30985,
+      "ordinary": 1.6835047109742605,
+      "student": 1.7281704042866475,
+      "delta": 0.04466569331238701
+    }
+  ],
+  "student_lower_nll": 13,
+  "student_minus_ordinary_nll": 0.04953431979991363,
+  "perplexity_change_percent": 5.078165421212599,
+  "training_time_ratio": 1.7801229747617098
+}

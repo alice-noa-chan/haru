@@ -15,6 +15,7 @@ stayed the same even though the correct answer changed.
 | v3 PairShare | 13,688,705 | 1.0616 | 1.4277 | 1 | 45 |
 | v3 Teacher | 30,997,377 | 0.9640 | **1.2817** | 2 | 43 |
 | Haru v4 | 19,358,528 | 0.9289 | 5.9528 | 0 | 47 |
+| Haru Student v4 | 19,358,528 | 0.9516 | 5.8168 | 0 | 48 |
 | Haru Large v4 | 98,752,000 | **0.8922** | 5.7462 | 2 | 46 |
 
 Haru v4 predicted the continuation better on 500 of 512 stories against
@@ -22,7 +23,9 @@ v3 Student and 383 against v3 Teacher. Its mean story BPC fell by 12.4%
 and 3.6% respectively. The paired difference against Teacher was -0.0350
 BPC with a 95% interval from -0.0397 to -0.0303. Large reduced story BPC
 by another 4.0% relative to Haru v4. On textbooks Haru v4 used 4.16 times
-as many bits per character as v3 Student. Both v4 runs used stories alone.
+as many bits per character as v3 Student. All v4 runs used stories alone.
+See the [matched student comparison](haru_student.md) for the cost and
+effect of using Large as the teacher.
 
 The [full results](../results/haru_family.json) include model and passage
 hashes. The 512 normalized story excerpts had no exact prefix matches in
@@ -40,8 +43,8 @@ outside this base model comparison.
 
 ```sh
 python -m checks.haru_family haru v3_student v2 v3_teacher v3_pairshare v1_1 v1
-python -m checks.haru_family haru_large
-python -m checks.haru_family haru v3_student v2 v3_teacher v3_pairshare v1_1 v1 haru_large --report results/haru_family.json
+python -m checks.haru_family haru_large haru_student
+python -m checks.haru_family haru v3_student v2 v3_teacher v3_pairshare v1_1 v1 haru_large haru_student --report results/haru_family.json
 ```
 
 Shuffle each file with seed 1337. Normalize to NFC, collapse whitespace
