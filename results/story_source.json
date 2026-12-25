@@ -1,0 +1,22 @@
+{
+  "prompts": 357,
+  "val": {
+    "documents": 10103,
+    "affected_documents": 0,
+    "matched_prompts": 0,
+    "repeated_validation": 0,
+    "reserved": 0,
+    "empty": 0,
+    "sha256": "8581f0037b5772584b59bd1e99513f3dc48b427859d2c5411f3b47f4277f9b5d"
+  },
+  "train": {
+    "documents": 1983123,
+    "affected_documents": 0,
+    "matched_prompts": 0,
+    "repeated_validation": 0,
+    "reserved": 0,
+    "empty": 0,
+    "sha256": "f16cffc07e1af58a39716721537c917941de44846f3362bbb0e1087c8f326cd3"
+  },
+  "clean": true
+}

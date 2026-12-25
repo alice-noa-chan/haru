@@ -51,6 +51,27 @@ python -m checks.pilot_data --profile sora-100m --data runs/sora-100m-sample
 
 ## Prepare independent pilot samples
 
+Before selecting a sample, inspect all local story training and validation
+records. This command reads the JSONL sources and leaves the test set
+closed. It does not fit a tokenizer or start a training run.
+
+```sh
+python -m checks.story_source --source packed/haru-v3 --output runs/story-source.json
+```
+
+The scan checks the source and split labels, reserved tokens, empty
+documents and complete evaluation prompts. It compares NFC text without
+whitespace. In validation, `repeated_validation` counts later copies of
+an earlier validation story. In training it counts records that match
+any validation story. Only validation fingerprints stay in memory.
+This check does not count duplicates within training or verify licenses.
+
+The [local source audit](../results/story_source.json) covered 1,983,123
+training records and 10,103 validation records. None contained a full
+match to any of 357 normalized evaluation prompts. No validation story
+repeated within validation or appeared in training under this comparison.
+The recorded SHA-256 digests identify the two exact input files.
+
 For the named studies, use the same profile key when preparing data,
 running `haru.v4_pilot`, generating with `haru.inference`, and checking
 Korean stories with `checks.story_quality`. The training and comparison
