@@ -71,3 +71,22 @@ Also score the same shared training row from the first 24 and
 last 24 updates. The last group is unseen until update 169.
 A recent training example can improve much more than a held-out
 one. Neither training group contributes to selection.
+
+## Independent May web check
+
+Keep the [May English HQ shard](https://huggingface.co/datasets/openbmb/Ultra-FineWeb/tree/b25e6334cba2092ddabd9e0ca108810dbe5a0b9f/data/ultrafineweb_l1_en_hq/CC-MAIN-2026-21)
+sample for evaluation only. Its 1,024 documents came from different
+hosts between May 8 and 21, 2026. These are collection dates.
+Quality estimates do not verify facts. Preserve the source attribution,
+[Common Crawl terms](https://commoncrawl.org/terms-of-use) and original page rights.
+
+```sh
+python -m haru.may_panel --data runs/haru4-data/clean --education runs/education-extra --recent runs/recent-2026-25 --output runs/may-panel.json --may D:/datasets/sora-pilot-public/ultra-fineweb-2026-21-hq-p0001-eval-only/english-eval-only.jsonl --june-docs D:/datasets/sora-pilot-public/ultra-fineweb-2026-25-hq-p0001/english.jsonl
+```
+
+Verify that no May hostname occurred in the June sample. Take the
+first 192 complete windows from different documents in the pinned
+file's UID hash order. After the same 13-token exclusion, reserve
+the first 128 survivors. Evaluate only the starting weights and
+the two final checkpoints per seed on these 32,768 targets.
+This source does not enter the three-way average.
