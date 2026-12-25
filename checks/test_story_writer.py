@@ -4,10 +4,37 @@ import torch
 from torch.nn import functional as F
 
 from haru.architecture import Config, Decoder
+from haru.architecture.story_pointer import StoryPointer
 from haru.architecture.story_writer import EndingJudge, StoryWriter
+from haru.story_writing import Example, Request, StoryInputs, fit_judge, fit_writer, teacher_batch
+from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def tiny(self):
+        model = Decoder(Config(vocab=258, width=16, heads=2, kv_heads=1, layers=4, ffn=32, context=256))
+        inputs = StoryInputs(model.eval().requires_grad_(False), fit(["abc"], 258), StoryPointer([]))
+        request = Request("A goal.", "모아가 수건을 들었어요. 수건을 쓰려고")
+        rows = [Example(request, i, "모아", body, (("모아", "wrong"),)) for i, body in enumerate(["one", "two more"])]
+        return inputs, rows
+
+    def test_teacher_forcing_includes_actor_boundary_and_eos(self):
+        inputs, rows = self.tiny()
+        before = inputs.model.embedding.weight.clone()
+        writer, losses = fit_writer(inputs, rows, steps=4)
+        hidden, _, _, _, _, labels = teacher_batch(inputs, writer, rows)
+        for i, item in enumerate(rows):
+            prefix = inputs.ids(item.request.prompt) + inputs.ids(" " + item.actor)
+            ids = torch.tensor([prefix + inputs.ids(item.body)])
+            direct = inputs.model.norm(inputs.model.dense_states(ids))[0, len(prefix) - 1 :]
+            torch.testing.assert_close(hidden[i, labels[i] != -100], direct)
+            self.assertEqual(labels[i, labels[i] != -100].tolist(), inputs.ids(item.body) + [inputs.eos])
+        self.assertLess(losses[-1], losses[0])
+        _, judge_losses = fit_judge(inputs, rows, steps=5)
+        self.assertLess(judge_losses[-1], judge_losses[0])
+        torch.testing.assert_close(before, inputs.model.embedding.weight)
+        self.assertTrue(all(p.grad is None for p in inputs.model.parameters()))
+
     def setUp(self):
         torch.manual_seed(11)
         self.writer = StoryWriter(16, [1, 4, 6], channels=12)

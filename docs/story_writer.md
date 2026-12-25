@@ -76,3 +76,16 @@ tokens. The loss and gradients match a full vocabulary softmax.
 `EndingJudge` learns a separate score from the request, the proposed
 text and the probability of the proposed actor. It cannot see the
 plan ID or the position of an answer in the list.
+
+Each practice example provides a goal, a story ending in a question
+fragment, an actor, a plan ID, a continuation after the actor and
+alternative endings. The goal and the final fragment each use the
+mean of their frozen token embeddings. The writer learns the suffix
+after the actor and the final EOS. The actor is supplied only during
+training. The first suffix prediction uses the state at the last
+actor token. Padding has no target loss. The judge compares the
+demonstration with the alternatives under that same request.
+
+The training helper caches a small practice set on the model device.
+Use it for bounded checks. Its feature cache grows with the number
+and length of demonstrations, so do not pass a full corpus to it.

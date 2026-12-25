@@ -1,0 +1,139 @@
+"""Shared inputs and supervised objectives for short Korean story continuations."""
+
+from dataclasses import dataclass
+
+import torch
+from torch.nn import functional as F
+from torch.nn.utils.rnn import pad_sequence
+
+from haru.architecture.story_memory import parts
+from haru.architecture.story_writer import EndingJudge, StoryWriter
+
+
+@dataclass(frozen=True)
+class Request:
+    goal: str
+    story: str
+
+    @property
+    def prompt(self):
+        return f"{self.goal} {self.story}"
+
+
+@dataclass(frozen=True)
+class Example:
+    request: Request
+    plan: int
+    actor: str
+    body: str
+    alternatives: tuple[tuple[str, str], ...]
+
+
+class StoryInputs:
+    """Use the same frozen features for teacher forcing and cached decoding."""
+
+    def __init__(self, model, tokenizer, pointer):
+        if model.training or not model.cacheable or any(p.requires_grad for p in model.parameters()):
+            raise ValueError("Use a frozen dense base in evaluation mode")
+        self.model = model
+        self.tokenizer = tokenizer
+        self.pointer = pointer
+        self.device = model.embedding.weight.device
+        self.pad = tokenizer.token_to_id("<pad>")
+        self.eos = tokenizer.token_to_id("<eos>")
+        if None in (self.pad, self.eos) or self.pad == self.eos or tokenizer.get_vocab_size() != model.cfg.vocab:
+            raise ValueError("Check tokenizer size, pad and EOS")
+
+    def ids(self, text):
+        ids = self.tokenizer.encode(text).ids
+        if not text.strip() or not ids or self.pad in ids or self.eos in ids:
+            raise ValueError("Use nonempty text without reserved tokens")
+        return ids
+
+    def vector(self, text):
+        ids = torch.tensor(self.ids(text), device=self.device)
+        return F.normalize(self.model.embedding(ids).mean(0), dim=0)
+
+    def context(self, request):
+        _, question = parts(request.story)
+        return torch.cat((self.vector(request.goal), self.vector(question)))
+
+    @torch.no_grad()
+    def memory(self, request):
+        source = self.pointer.sources(request.story, self.tokenizer)
+        scores = self.pointer(source.events)
+        weights = F.pad(scores, (0, 1)).softmax(0)
+        return source, scores, dict(zip(source.names, weights[:-1], strict=True))
+
+    def judge_inputs(self, request, proposals):
+        _, _, weights = self.memory(request)
+        actors, bodies = zip(*proposals, strict=True)
+        actor_probs = torch.stack([weights.get(a, self.model.embedding.weight.new_zeros(())) for a in actors])
+        return self.context(request), torch.stack([self.vector(b) for b in bodies]), actor_probs
+
+
+@torch.no_grad()
+def teacher_batch(inputs, writer, examples):
+    """Cache only the states that predict the ending, including the stop token."""
+    rows, targets, contexts, plans = [], [], [], []
+    for item in examples:
+        prefix = inputs.ids(item.request.prompt) + inputs.ids(" " + item.actor)
+        body = inputs.ids(item.body)
+        if len(prefix) + len(body) > inputs.model.cfg.context:
+            raise ValueError("Training requires the full prompt, actor and ending")
+        rows.append(torch.tensor(prefix + body, device=inputs.device))
+        targets.append(torch.tensor(body + [inputs.eos], device=inputs.device))
+        contexts.append(inputs.context(item.request))
+        plans.append(item.plan)
+    ids = pad_sequence(rows, batch_first=True, padding_value=inputs.pad)
+    labels = pad_sequence(targets, batch_first=True, padding_value=-100)
+    offsets = torch.tensor([len(x) - len(y) for x, y in zip(rows, targets, strict=True)], device=inputs.device)
+    positions = offsets[:, None] + torch.arange(labels.size(1), device=inputs.device)
+    positions = positions.masked_fill(labels == -100, 0)
+    index = torch.arange(len(rows), device=inputs.device)[:, None], positions
+    model = inputs.model
+    hidden = model.norm(model.dense_states(ids)[index])
+    previous = F.normalize(model.embedding(ids[index]), dim=-1)
+    compressed = writer.compress(F.linear(hidden, model.embedding.weight))
+    return hidden, previous, torch.stack(contexts), torch.tensor(plans, device=inputs.device), compressed, labels
+
+
+def fit_writer(inputs, examples, *, steps, batch=8):
+    if not examples or min(batch, steps) < 1:
+        raise ValueError("Use a positive budget and training examples")
+    output_ids = {token for item in examples for token in inputs.ids(item.body)}
+    output_ids.add(inputs.eos)
+    writer = StoryWriter(inputs.model.cfg.width, sorted(output_ids)).to(inputs.device)
+    optimizer = torch.optim.AdamW(writer.parameters(), lr=0.008)
+    blocks = [teacher_batch(inputs, writer, examples[i : i + batch]) for i in range(0, len(examples), batch)]
+    losses = []
+    for step in range(steps):
+        hidden, previous, context, plan, compressed, labels = blocks[step % len(blocks)]
+        optimizer.zero_grad(set_to_none=True)
+        delta, _ = writer(hidden, previous, context, plan)
+        loss = writer.loss(compressed, delta, labels)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(writer.parameters(), 1.0, error_if_nonfinite=True)
+        optimizer.step()
+        losses.append(float(loss.detach()))
+    return writer.eval(), losses
+
+
+def fit_judge(inputs, examples, *, steps):
+    """Rank the demonstrated ending above each wrong actor, goal or item."""
+    if not examples or steps < 1 or any(not item.alternatives for item in examples):
+        raise ValueError("Use at least one competing ending and a positive budget")
+    judge = EndingJudge(inputs.model.cfg.width).to(inputs.device)
+    optimizer = torch.optim.AdamW(judge.parameters(), lr=0.04)
+    rows = [inputs.judge_inputs(item.request, [(item.actor, item.body), *item.alternatives]) for item in examples]
+    batch = tuple(torch.stack(column) for column in zip(*rows, strict=True))
+    losses = []
+    for _ in range(steps):
+        optimizer.zero_grad(set_to_none=True)
+        scores = judge(*batch)
+        loss = F.softplus(scores[:, 1:] - scores[:, :1]).mean()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(judge.parameters(), 1.0, error_if_nonfinite=True)
+        optimizer.step()
+        losses.append(float(loss.detach()))
+    return judge.eval(), losses
