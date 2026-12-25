@@ -355,6 +355,23 @@ prompts before training. It also measures loss on 16 ordinary validation
 rows starting at row 80 or after the pilot's validation rows, whichever
 comes later. A higher loss there is a warning about language quality.
 
+### Read Korean story relations one sentence at a time
+
+`haru.architecture.story_memory.StoryMemory` is an experimental reader
+for two candidate answers. It reads only the sentences before the final
+question. Each sentence supplies character features and four signals.
+They record word overlap with the question and the candidate, plus
+possible recipient and subject endings on matching words. Two leading
+Korean syllables often survive a change of particle. They can also
+match unrelated words or miss a short name. This is a rough text
+feature, and the reader has no list of names or correct answers.
+
+A shared GRU updates one state per candidate. Its output adds a centered
+adjustment to the two language model scores. A new reader starts at
+zero. It also returns zero if either answer has no matching word in the
+story. The reader handles answer selection only. Free generation and
+the original decoder weights stay unchanged.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds
