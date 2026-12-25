@@ -222,6 +222,26 @@ throughput and peak memory on the intended training hardware. Before a
 larger training run, compare matched data and compute budgets across seeds,
 including unseen story entities, changed templates and free generation.
 
+## Check Korean story continuity
+
+Use the same fixed prompts when comparing dense Haru checkpoints.
+
+```sh
+python -m checks.story_quality --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/haru-dense-scale-check-48/story-quality.json
+```
+
+The check changes a color, who holds an object, or whether a door is
+open. It uses two wordings and repeats each test with a short unrelated
+event between the fact and the question. It compares mean log probability
+per answer token. A strict success requires both answers in a pair to
+win. Ties fail. The report also counts pairs where the same choice won
+twice. The groups overlap, so read the overall count from `all`.
+
+Read the four greedy continuations too. The report counts repeated
+four-token sequences only within each new continuation. Check whether
+the story still refers to the original object. These examples are a
+small diagnostic. They cannot establish generalization to unseen text.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds

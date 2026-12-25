@@ -22,8 +22,14 @@ def generation_precision(device):
     return torch.autocast("cuda", dtype=dtype)
 
 
-@torch.inference_mode()
 def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **options):
+    ids = generate_ids(model, tokenizer, prompt, max_new_tokens, use_cache=use_cache, **options)
+    return tokenizer.decode(ids)
+
+
+@torch.inference_mode()
+def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **options):
+    """Return prompt and generated IDs before decoding can merge token boundaries."""
     ids = tokenizer.encode(prompt).ids
     pad = tokenizer.token_to_id("<pad>")
     eos = tokenizer.token_to_id("<eos>")
@@ -49,7 +55,7 @@ def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **opti
             if token == eos:
                 break
             ids.append(token)
-    return tokenizer.decode(ids)
+    return ids
 
 
 def add_review_options(parser):
