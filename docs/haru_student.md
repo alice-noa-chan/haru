@@ -43,3 +43,10 @@ test panels. Use `python -m haru.export_story haru_student --dataset OWNER/NAME`
 with the original source credit for a separate haru_4_student folder.
 The checkpoint and report must agree about the teacher. Do not reuse
 the continuation report produced before the student existed.
+
+Run `python -m checks.student_comparison` after both runs. It checks the
+initial validation loss, model, data hashes, shuffled order, optimizer
+schedule, runtime and precision. The learning curve uses matched
+validation checkpoints. The final comparison uses the selected weights
+on 9,078 separate stories. A negative loss difference favors the student.
+The timing ratio includes teacher inference in the student training loop.
