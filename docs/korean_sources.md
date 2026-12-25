@@ -44,3 +44,18 @@ source, including generated rules that neither new tokenizer practiced.
 The report verifies exact decoding and records input hashes, token
 counts and rows at width 256. A prefix sample may reflect file order.
 It does not measure language quality or prove a full-corpus token count.
+
+## Prepare rule candidates separately
+
+```sh
+python -m haru.rule_candidates --output runs/rule-candidates
+```
+
+The original rule archive remains unchanged. The command checks that
+the text, chat messages and answer agree. It corrects Korean particles
+only on complete words from the known template vocabulary. It then
+deduplicates the corrected prompts, giving validation priority. Two
+different answers to the same normalized prompt stop publication.
+The report counts changed prompts before deduplication and the retained
+examples in each task. This is a separate development set. Do not
+compare its scores directly with the original validation scores.
