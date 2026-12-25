@@ -98,11 +98,28 @@ def review_loss(scores, draft, edit, targets):
 def rate_change(args):
     after = getattr(args, "switch_after", None)
     later = getattr(args, "later_lr", None)
+    end = getattr(args, "cosine_end", None)
+    if end is not None:
+        if after is not None or later is not None:
+            raise ValueError("Choose cosine decay or a single rate switch")
+        if not 0 < end < 1 or not 1 <= args.warmup < args.updates:
+            raise ValueError("Choose a final rate fraction between zero and one and leave steps after warmup")
+        return dict(cosine_end=end)
     if after is None and later is None:
         return {}
     if after is None or later is None or not args.warmup <= after < args.updates or not 0 < later < 1:
         raise ValueError("Set a switch after warmup and before the end, with a valid later AdamW rate")
     return dict(switch_after=after, later_lr=later)
+
+
+def rate_factor(update, warmup, updates, cosine_end=None):
+    """Use one-based update numbers so the last warmup update reaches the peak."""
+    if update <= warmup:
+        return update / min(warmup, updates)
+    if cosine_end is None:
+        return 1.0
+    progress = (update - warmup) / (updates - warmup)
+    return cosine_end + (1 - cosine_end) * (1 + math.cos(math.pi * progress)) / 2
 
 
 def run(args, config=None):
@@ -232,7 +249,7 @@ def run(args, config=None):
         state = torch.load(resume_file, map_location="cpu", weights_only=True)
         # An old constant-rate checkpoint can branch exactly at the first rate boundary.
         previous = state["identity"]
-        if change and state["completed"] == change["switch_after"] and "switch_after" not in previous:
+        if "switch_after" in change and state["completed"] == change["switch_after"] and "switch_after" not in previous:
             previous = {**previous, **change}
         if previous != identity:
             raise ValueError("Run settings or data changed since the checkpoint")
@@ -305,11 +322,12 @@ def run(args, config=None):
         start = clock()
         for step in range(completed, args.updates):
             pos = step * args.batch
+            factor = rate_factor(step + 1, args.warmup, args.updates, change.get("cosine_end"))
             for optimizer, lr in optimizers:
-                if change and optimizer is optimizers[-1][0] and step >= change["switch_after"]:
+                if "switch_after" in change and optimizer is optimizers[-1][0] and step >= change["switch_after"]:
                     lr = change["later_lr"]
                 for group in optimizer.param_groups:
-                    group["lr"] = lr * min(1.0, (step + 1) / min(args.warmup, args.updates))
+                    group["lr"] = lr * factor
                 optimizer.zero_grad(set_to_none=True)
             supervise = args.review_every and (step + 1) % args.review_every == 0
             rows = train[order[pos : pos + args.batch]]
@@ -455,6 +473,7 @@ def parser():
     p.add_argument("--updates", type=int, default=256)
     p.add_argument("--eval-rows", type=int, default=128)
     p.add_argument("--lr", type=float, default=0.0008)
+    p.add_argument("--cosine-end", type=float, help="After warmup, decay both rates to this fraction of their peaks")
     p.add_argument("--switch-after", type=int, help="Number of updates before the AdamW rate changes")
     p.add_argument("--later-lr", type=float, help="AdamW rate after the switch")
     p.add_argument("--seed", type=int, default=1337)

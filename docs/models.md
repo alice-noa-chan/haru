@@ -139,6 +139,21 @@ fraction of improved windows still counts each window once. Recompute
 old padded comparisons before using them. Unpadded pilots keep every
 target, including token ID zero.
 
+## Choose a learning rate schedule
+
+By default, the pilot increases the learning rates during warmup and
+then holds them constant. For an experiment with a longer schedule, add
+`--cosine-end 0.1`. Both rates reach their peak on the final warmup
+update and follow a cosine curve down to 10% of the peak on the last
+update. With peaks of 0.0008 for AdamW and 0.01 for Muon, the final
+rates are 0.00008 and 0.001. This example has no measured quality
+advantage. Compare it with a constant schedule at the same token budget.
+
+Set `--updates` to the total planned updates, including warmup. Use
+`--stop-after` for an early stop and keep the total, warmup and final
+fraction unchanged when resuming. A single AdamW rate switch and cosine
+decay cannot be combined.
+
 ## Dense generation
 
 Plain dense generation in `haru.inference` caches native GQA keys and values

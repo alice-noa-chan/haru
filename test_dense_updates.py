@@ -9,7 +9,7 @@ import torch
 from torch.nn import functional as F
 
 from haru.architecture import Config, Decoder
-from haru.v4_pilot import backward_fixed, parser, run
+from haru.v4_pilot import backward_fixed, parser, rate_change, rate_factor, run
 
 
 class DenseUpdates(unittest.TestCase):
@@ -69,13 +69,20 @@ class DenseUpdates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             args = self.make_args(root)
+            args.warmup = 1
+            args.cosine_end = 0.1
             whole = run(args, self.cfg)
             self.assertEqual(whole["tokens"], 120)
+            self.assertEqual(whole["cosine_end"], 0.1)
             args.output = root / "split"
             args.stop_after = 1
             run(args, self.cfg)
             args.resume = True
             args.stop_after = 0
+            args.cosine_end = 0.2
+            with self.assertRaisesRegex(ValueError, "changed"):
+                run(args, self.cfg)
+            args.cosine_end = 0.1
             args.microbatch = 3
             with self.assertRaisesRegex(ValueError, "changed"):
                 run(args, self.cfg)
@@ -85,6 +92,21 @@ class DenseUpdates(unittest.TestCase):
             self.assertEqual(whole["final_nll"], split["final_nll"])
             weights = [torch.load(root / name / "model.pt", weights_only=True)["model"] for name in ("whole", "split")]
             torch.testing.assert_close(*weights, rtol=0, atol=0)
+
+    def test_cosine_schedule_uses_the_full_run_length(self):
+        rates = [rate_factor(i, 2, 6, 0.1) for i in range(1, 7)]
+        self.assertEqual(rates[:2], [0.5, 1.0])
+        self.assertAlmostEqual(rates[3], 0.55)
+        self.assertAlmostEqual(rates[-1], 0.1)
+        self.assertEqual(rates[1:], sorted(rates[1:], reverse=True))
+        self.assertEqual([rate_factor(i, 2, 4) for i in range(1, 5)], [0.5, 1, 1, 1])
+        args = parser().parse_args("--data x --output y --updates 4 --warmup 1".split())
+        for args.cosine_end in (0, 1, -1, float("nan")):
+            with self.assertRaises(ValueError):
+                rate_change(args)
+        args.cosine_end, args.switch_after, args.later_lr = 0.1, 2, 0.0004
+        with self.assertRaisesRegex(ValueError, "single rate switch"):
+            rate_change(args)
 
     def test_invalid_microbatch_cannot_create_a_run(self):
         with tempfile.TemporaryDirectory() as directory:
