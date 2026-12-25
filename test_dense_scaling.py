@@ -1,11 +1,16 @@
+import tempfile
 import unittest
-from dataclasses import replace
+from dataclasses import asdict, replace
+from pathlib import Path
 from unittest.mock import Mock
 
+import numpy as np
 import torch
+from torch.nn import functional as F
 
 from haru.architecture import Config, Decoder
 from haru.inference import generate
+from haru.v4_compare import assess, signed_differences
 
 
 class DenseScaling(unittest.TestCase):
@@ -60,3 +65,40 @@ class DenseScaling(unittest.TestCase):
         with torch.autocast("cpu", dtype=torch.bfloat16), self.assertRaises(ValueError):
             cache.step(self.ids[:, 2:3])
         self.assertEqual(cache.length, 2)
+
+    def test_comparison_uses_real_targets(self):
+        rows = np.array([[2, 4, 3, 5, 1], [4, 1, 0, 0, 0]], dtype="<u2")
+        meta = dict(
+            config=asdict(self.cfg),
+            pad_id=0,
+            hashes={},
+            eval_rows=0,
+            seed=72,
+            order="a",
+            batch=2,
+            lr=0.001,
+            muon_lr=0,
+            warmup=1,
+            review_every=0,
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            torch.save(
+                dict(identity=meta, model=self.model.state_dict(), completed=1, elapsed=1, history=[]),
+                root / "resume.pt",
+            )
+            args = (root, {}, rows, torch.device("cpu"), 2, 0, 2)
+            losses, _ = assess(*args)
+            with self.assertRaises(ValueError):
+                assess(*args, expected_pad=-100)
+            batch = torch.tensor(rows.astype(np.int64))
+            logits = self.model(batch[:, :-1])
+            self.assertAlmostEqual(losses[1], F.cross_entropy(logits[1, :1], batch[1, 1:2]).item(), places=5)
+            target = F.cross_entropy(logits.flatten(0, 1), batch[:, 1:].flatten(), ignore_index=0)
+            summary = signed_differences({"base": losses, "other": [losses[0] - 1, losses[1] + 1]}, "base", [4, 1])
+            self.assertAlmostEqual(summary["base"]["nll"], target.item(), places=5)
+            self.assertAlmostEqual(summary["other"]["delta"], -0.6)
+            self.assertEqual(summary["other"]["fraction_better"], 0.5)
+            rows[1, 1] = 0
+            with self.assertRaises(ValueError):
+                assess(*args)

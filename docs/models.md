@@ -63,6 +63,14 @@ share one real-token denominator and one optimizer step. Keep the
 microbatch size unchanged when resuming. Omit the flag for the original
 fixed-width path. See the [batching study](pilot_trials.md#haru-story-padding).
 
+## Compare validation losses
+
+For padded stories, `haru.v4_compare` now excludes pad targets and weights
+window NLL and paired NLL differences by the real target count. The
+fraction of improved windows still counts each window once. Recompute
+old padded comparisons before using them. Unpadded pilots keep every
+target, including token ID zero.
+
 ## Dense generation
 
 Plain dense generation in `haru.inference` caches native GQA keys and values

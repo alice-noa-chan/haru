@@ -12,11 +12,15 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 from haru.runtime import atomic_json
 from haru.v4_audit import count_edits
 from haru.v4_model import Config, Decoder
-from haru.v4_pilot import backend_for, read_rows, verify_sample
+from haru.v4_pilot import backend_for, read_rows, target_counts, verify_sample
 
 
-def signed_differences(losses, baseline):
+def signed_differences(losses, baseline, counts=None):
     reference = np.asarray(losses[baseline], dtype=np.float64)
+    if counts is not None:
+        counts = np.asarray(counts, dtype=np.float64)
+        if counts.shape != reference.shape or not np.isfinite(counts).all() or np.any(counts <= 0):
+            raise ValueError("Need a positive target count for each window")
     result = {}
     for arm, rows in losses.items():
         values = np.asarray(rows, dtype=np.float64)
@@ -24,18 +28,23 @@ def signed_differences(losses, baseline):
             raise ValueError("Need finite scores on exactly the same windows")
         differences = values - reference
         result[arm] = dict(
-            nll=float(values.mean()), delta=float(differences.mean()), fraction_better=float(np.mean(differences < 0))
+            nll=float(np.average(values, weights=counts)),
+            delta=float(np.average(differences, weights=counts)),
+            fraction_better=float(np.mean(differences < 0)),
         )
     return result
 
 
 @torch.inference_mode()
-def assess(folder, hashes, valid, device, batch, offset, limit, final=False):
+def assess(folder, hashes, valid, device, batch, offset, limit, final=False, *, expected_pad=None):
     filename = "model.pt" if final else "resume.pt"
     checkpoint = torch.load(folder / filename, map_location="cpu", weights_only=True)
     if "identity" not in checkpoint:
         raise ValueError("This checkpoint predates the paired comparison metadata")
     meta = checkpoint["identity"]
+    pad = meta.get("pad_id", -100)
+    if expected_pad is not None and expected_pad != pad:
+        raise ValueError("Checkpoint and data disagree about padding")
     if final and checkpoint["completed"] != meta["updates"]:
         raise ValueError("Expected the last update of the pilot")
     if hashes != meta["hashes"] or meta["eval_rows"] > offset:
@@ -70,6 +79,8 @@ def assess(folder, hashes, valid, device, batch, offset, limit, final=False):
     sample = valid[offset : offset + limit]
     if len(sample) != limit or min(limit, batch) < 1:
         raise ValueError("Not enough held-out rows for this request")
+    counts = target_counts(sample, pad)
+    learning.update(pad_id=pad, targets=int(counts.sum()))
     with sdpa_kernel(kernel), torch.autocast("cuda", dtype=dtype, enabled=device.type == "cuda"):
         for start in range(0, len(sample), batch):
             row = torch.as_tensor(np.array(sample[start : start + batch], dtype=np.int64), device=device)
@@ -80,9 +91,12 @@ def assess(folder, hashes, valid, device, batch, offset, limit, final=False):
                 del draft, gate
             else:
                 scores = model(ids)
-            nll = F.cross_entropy(scores.flatten(0, 1), targets.reshape(-1), reduction="none")
-            losses.extend(nll.view_as(targets).mean(1).cpu().tolist())
+            nll = F.cross_entropy(
+                scores.flatten(0, 1), targets.reshape(-1), ignore_index=pad, reduction="none"
+            ).view_as(targets)
             del scores
+            totals = nll.sum(1).cpu().numpy()
+            losses.extend((totals / counts[start : start + len(row)]).tolist())
     hits, draft_hits, fixes, regressions, gate_sum, n = stats.tolist()
     if n:
         learning["review"] = dict(
@@ -110,15 +124,25 @@ def main():
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
     hashes = verify_sample(args.data, meta)
     valid = read_rows(args.data, meta, "valid")
+    pad = meta.get("pad_id", -100)
+    counts = target_counts(valid[args.offset : args.offset + args.limit], pad)
     losses, details = {}, {}
     for folder in args.folders:
         name = folder.name
         if name in losses:
             raise ValueError("Use distinct run names")
         losses[name], details[name] = assess(
-            folder, hashes, valid, torch.device(args.device), args.batch, args.offset, args.limit, args.final
+            folder,
+            hashes,
+            valid,
+            torch.device(args.device),
+            args.batch,
+            args.offset,
+            args.limit,
+            args.final,
+            expected_pad=pad,
         )
-        print(name, np.mean(losses[name]), flush=True)
+        print(name, np.average(losses[name], weights=counts), flush=True)
     for key in ("updates", "seed", "order", "batch"):
         if len({r[key] for r in details.values()}) != 1:
             raise ValueError(f"Cannot pair runs with different {key}")
@@ -130,7 +154,7 @@ def main():
             offset=args.offset,
             limit=args.limit,
             baseline=baseline,
-            summary=signed_differences(losses, baseline),
+            summary=signed_differences(losses, baseline, counts),
             runs=details,
         ),
     )

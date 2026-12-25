@@ -37,6 +37,16 @@ def read_rows(root, meta, split):
     return np.memmap(path, mode="r", dtype="<u2", shape=shape)
 
 
+def target_counts(rows, pad):
+    """Each row begins with one input-only token. EOS is a target, padding is not."""
+    if pad == -100:
+        return np.full(len(rows), rows.shape[1] - 1, dtype=np.int64)
+    counts = np.count_nonzero(rows[:, 1:] != pad, axis=1)
+    if not counts.all():
+        raise ValueError("Every window must contain a real prediction target")
+    return counts
+
+
 def verify_sample(root, meta):
     hashes = {}
     for name in ("train.bin", "valid.bin", "tokenizer.json"):
@@ -229,7 +239,7 @@ def run(args, config=None):
         eval_batch = micro or args.batch
         for start in range(0, len(sample), eval_batch):
             rows = sample[start : start + eval_batch]
-            count = int(np.count_nonzero(rows[:, 1:] != pad)) if pad != -100 else len(rows)
+            count = int(target_counts(rows, pad).sum())
             total += float(loss(rows, bypass)) * count
             weight += count
         return total / weight
