@@ -40,3 +40,11 @@ Use `python -m checks.release_validation haru_large --continuation` on the
 training GPU after the run. It checks the identity and gate layout before
 recomputing the selected loss and evaluating 9,078 reserved stories. The
 original validation file stays in its original folder.
+
+The boundary snapshot `epoch2.pt` stores only the model and its identity.
+When that file is present, validation also scores the exact second and
+third epoch endpoints on the same reserved rows, after checkpoint selection.
+The last check disables the final channel correction in the trained model.
+It measures sensitivity to that correction at inference. A separate run
+trained without the correction would be needed to isolate its effect
+during training.

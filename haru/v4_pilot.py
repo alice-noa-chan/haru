@@ -497,6 +497,18 @@ def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None,
                     raise RuntimeError("Non-finite validation loss")
                 metrics = measure_training(step + 1, elapsed, nll) if monitor else {}
                 history.append(dict(updates=step + 1, seconds=elapsed, nll=nll, **metrics))
+                if continuation is not None and step + 1 == pass_steps:
+                    save_atomic(
+                        args.output / "epoch2.pt",
+                        dict(
+                            model=model.state_dict(),
+                            config=asdict(cfg),
+                            identity=identity,
+                            tokenizer_sha256=hashes.get("tokenizer.json"),
+                            completed=pass_steps,
+                            validation_nll=nll,
+                        ),
+                    )
                 save_atomic(
                     resume_file,
                     dict(

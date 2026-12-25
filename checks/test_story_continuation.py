@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from checks.release_validation import compare_epochs, score_split
 from haru.architecture import Config
 from haru.story_continuation import StoryContinuation, continuation_order, restore_gate
 from haru.v4_pilot import parser, run
@@ -79,6 +80,22 @@ class ContinuationTests(unittest.TestCase):
             actual = torch.load(args.output / "model.pt", weights_only=True)
             restored = restore_gate(Decoder(cfg), actual["identity"])
             restored.load_state_dict(actual["model"])
+            boundary = torch.load(args.output / "epoch2.pt", weights_only=True)
+            self.assertEqual(boundary["completed"], 3)
+            self.assertNotIn("optimizers", boundary)
+            best = torch.load(args.output / "best.pt", weights_only=True)
+            restored.load_state_dict(best["model"])
+            rows = np.fromfile(root / "valid.bin", dtype="<u2").reshape(13, 9)
+            selection = score_split(restored.eval(), rows, 4, best["validation_nll"])
+            scores = compare_epochs(
+                restored, args.output, rows, full, dict(selected_update=best["completed"], **selection)
+            )
+            self.assertEqual(scores["epoch2"]["update"], 3)
+            self.assertEqual(scores["epoch3"]["update"], 6)
+            self.assertEqual(scores["epoch3_without_gate"]["reserved"]["rows"], 9)
+            torch.save(actual, args.output / "epoch2.pt")
+            with self.assertRaisesRegex(ValueError, "Mismatched epoch"):
+                compare_epochs(restored, args.output, rows, full, dict(selected_update=best["completed"], **selection))
             for k, v in expected["model"].items():
                 torch.testing.assert_close(actual["model"][k], v, rtol=0, atol=0)
             self.assertGreater(restored.blocks[-1].gate_update.project[1].weight.abs().sum(), 0)

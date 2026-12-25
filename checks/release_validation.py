@@ -123,25 +123,71 @@ def metric(model, rows, batch_size=64):
     return dict(rows=len(rows), targets=tokens, nll=nll / tokens, perplexity=math.exp(nll / tokens))
 
 
-def evaluate(profile, folder, root, device):
+def score_split(model, rows, split, expected):
+    selection = metric(model, rows[:split])
+    reserved = metric(model, rows[split:])
+    if not math.isclose(selection["nll"], expected, rel_tol=0.002, abs_tol=0.002):
+        raise ValueError("Could not reproduce the validation score")
+    return dict(selection=selection, reserved=reserved)
+
+
+def compare_epochs(model, folder, rows, report, result):
+    """Score fixed endpoints after selection and switch off only the final correction."""
+    steps = report["continuation"]["previous_updates"]
+    boundary = next(row for row in report["history"] if row["updates"] == steps)
+    split = report["validation_rows"]
+    best = torch.load(folder / "best.pt", map_location="cpu", weights_only=True, mmap=True)
+    identity = best["identity"]
+    scores = {}
+    for name, file, step, nll in (
+        ("epoch2", "epoch2.pt", steps, boundary["nll"]),
+        ("epoch3", "model.pt", 2 * steps, report["final_nll"]),
+    ):
+        path = folder / file
+        state = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+        if (
+            state["identity"] != identity
+            or state["completed"] != step
+            or state["config"] != identity["config"]
+            or state["tokenizer_sha256"] != identity["hashes"].get("tokenizer.json")
+        ):
+            raise ValueError("Mismatched epoch checkpoint")
+        model.load_state_dict(state["model"], strict=True)
+        if step == result["selected_update"]:
+            if any(not torch.equal(v, state["model"][k]) for k, v in best["model"].items()):
+                raise ValueError("Selected weights differ at the same step")
+            score = dict(selection=result["selection"], reserved=result["reserved"])
+        else:
+            score = score_split(model, rows, split, nll)
+        scores[name] = dict(checkpoint_sha256=sha256(path), update=step, **score)
+    last = model.blocks[-1]
+    gate = last.gate_update
+    if gate is None:
+        raise ValueError("Expected the trained channel gate")
+    try:
+        last.gate_update = None
+        scores["epoch3_without_gate"] = dict(reserved=metric(model, rows[split:]))
+    finally:
+        last.gate_update = gate
+    return scores
+
+
+def evaluate(profile, folder, root, device, *, epochs=False):
     model, meta, report = selected(profile, root, folder)
     rows = read_rows(root, meta, "valid")
     if len(rows) != meta["valid"]["documents"] or np.count_nonzero(rows[:, 1:]) != meta["valid"]["tokens"]:
         raise ValueError("Use one complete window per validation story")
     model.to(device)
-    split = report["validation_rows"]
-    selection = metric(model, rows[:split])
-    reserved = metric(model, rows[split:])
-    if not math.isclose(selection["nll"], report["monitor"]["best_nll"], rel_tol=0.002, abs_tol=0.002):
-        raise ValueError("Could not reproduce the selected validation score")
-    return dict(
+    result = dict(
         profile=profile,
         checkpoint_sha256=sha256(folder / "best.pt"),
         selected_update=report["monitor"]["best_update"],
-        selection=selection,
-        reserved=reserved,
+        **score_split(model, rows, report["validation_rows"], report["monitor"]["best_nll"]),
         precision="bf16" if device == "cuda" else "float32",
     )
+    if epochs:
+        result["epochs"] = compare_epochs(model, folder, rows, report, result)
+    return result
 
 
 if __name__ == "__main__":
@@ -156,6 +202,8 @@ if __name__ == "__main__":
     if args.continuation:
         folder = Path("runs/haru_large-epoch3")
     root = Path("runs/haru-v4-screened" if args.profile == "haru" else "runs/haru-screened")
-    result = evaluate(args.profile, folder, root, args.device)
+    result = evaluate(
+        args.profile, folder, root, args.device, epochs=args.continuation and (folder / "epoch2.pt").is_file()
+    )
     atomic_json(folder / "validation.json", result)
     print(result)
