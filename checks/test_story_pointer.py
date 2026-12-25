@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 
 from checks.story_copy import practice
-from checks.story_events import challenge, varied_practice
+from checks.story_events import challenge, handoffs, longer_chains, varied_practice
 from checks.story_memory import check_splits
 from haru.architecture import Config, Decoder
 from haru.architecture.story_pointer import StoryPointer, copy_distribution
@@ -15,6 +15,17 @@ from haru.v4_data import fit
 
 
 class StoryPointerTests(unittest.TestCase):
+    def test_chained_handoffs_track_actual_sender_and_hold_back_longer_stories(self):
+        tok = fit(["abc"], 258)
+        train = list(handoffs())
+        check_splits(tok, {"practice": [("", [p], []) for p, _ in train], "longer": list(longer_chains())})
+        for i in range(0, len(train), 4):
+            group = train[i : i + 4]
+            self.assertEqual(group[0][1], group[2][1])
+            self.assertNotEqual(group[1][1], group[3][1])
+            for prompt, answer in (group[1], group[3]):
+                self.assertTrue(prompt.split(". ")[1].startswith(answer + "는 "))
+
     def test_new_scenes_and_smaller_alphabet(self):
         tok = fit(["abc"], 258)
         train = list(varied_practice())

@@ -44,3 +44,10 @@ available. Both flags can be combined. The challenge split introduces
 three people. Half the pairs ask about two different people in the
 same story. The other half change a second handoff. These cases are
 separate from the familiar templates and the original fixed questions.
+
+Add `--handoffs` to practice two consecutive transfers. The second
+sender depends on whether the first transfer happened. All four
+combinations of giving and keeping appear in practice. The separate
+`longer` test changes a third event after a distraction. It has eight
+pairs with new names and a new object. The first two handoffs in this
+test always succeed.

@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
-from checks.story_events import challenge, varied_practice
+from checks.story_events import challenge, handoffs, longer_chains, varied_practice
 from checks.story_memory import check_splits, examples
 from checks.story_practice import stories
 from checks.story_quality import cases
@@ -63,8 +63,10 @@ def run(args):
     train = list(practice())
     if args.varied:
         train.extend(varied_practice())
+    if args.handoffs:
+        train.extend(handoffs())
     fixed = [(k, ps, cs) for _, _, k, ps, cs in cases() if k != "state"]
-    sets = dict(transfer=list(examples(True)), fixed=fixed, challenge=list(challenge()))
+    sets = dict(transfer=list(examples(True)), fixed=fixed, challenge=list(challenge()), longer=list(longer_chains()))
     check_splits(tok, dict(train=[("", [p], []) for p, _ in train], **sets))
     torch.manual_seed(args.seed)
     pointer = train_pointer(tok, train, 120, reduced=args.reduced)
@@ -77,6 +79,7 @@ def run(args):
         seed=args.seed,
         steps=120,
         varied=args.varied,
+        handoffs=args.handoffs,
         reduced=args.reduced,
         examples=len(train),
         parameters=sum(p.numel() for p in loaded.parameters()),
@@ -98,6 +101,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", choices=STORY_PROFILES, default="haru")
     parser.add_argument("--seed", type=int, default=41)
     parser.add_argument("--varied", action="store_true", help="Add practice with other word orders and distractors")
+    parser.add_argument("--handoffs", action="store_true", help="Practice two consecutive handoffs")
     parser.add_argument(
         "--reduced", action="store_true", help="Use only two negation characters with the role features"
     )

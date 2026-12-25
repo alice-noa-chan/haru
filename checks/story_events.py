@@ -1,6 +1,39 @@
 """Vary Korean sentence order, background events and changes of possession."""
 
+import random
 from itertools import permutations
+
+
+def handoffs():
+    """The next sender is always the person who really holds the object."""
+    rng = random.Random(713)
+    people = "나비 다래 소미 도리 주아 재호".split()
+    for i in range(24):
+        a, b, c, d = rng.sample(people, 4)
+        item = ("구슬", "수첩", "양말")[i % 3]
+        for first in (True, False):
+            one = "줬어요" if first else "주지 않았어요"
+            sender = b if first else a
+            for second in (True, False):
+                two = "전달했어요" if second else "전달하지 않았어요"
+                text = f"{a}가 {b}한테 {item}을 {one}. {sender}는 {c}에게 {item}을 {two}."
+                owner = c if second else sender
+                if i % 2:
+                    text += f" {d}가 손을 흔들었어요."
+                yield text + f" 마지막에 {item}을 들고 있는 아이는", owner
+
+
+def longer_chains():
+    """Keep the first two transfers fixed and change a third with an intervening sentence."""
+    rng = random.Random(98)
+    for _ in range(8):
+        a, b, c, d = rng.sample("유리 하진이 모아 채리 다비 지아".split(), 4)
+        story = f"{a}가 {b}에게 꽃병을 줬어요. {b}는 {c}에게 꽃병을 건넸어요. 음악이 멈췄어요."
+        prompts = [
+            f"{story} {c}가 {d}에게 꽃병을 {verb}. 현재 꽃병을 갖고 있는 사람은"
+            for verb in ("보내지 않았어요", "보냈어요")
+        ]
+        yield "holder", prompts, [c, d]
 
 
 def varied_practice():
