@@ -30,7 +30,7 @@ def load_heads(path, inputs, binding):
         raise ValueError("The writer needs its original decoder, pointer and tokenizer")
     if not state["tokens"] or max(state["tokens"]) > inputs.model.cfg.vocab:
         raise ValueError("Writer token outside the decoder vocabulary")
-    writer = StoryWriter(inputs.model.cfg.width, state["tokens"])
+    writer = StoryWriter(inputs.model.cfg.width, state["tokens"], goal_only=state.get("goal_only", False))
     judge = EndingJudge(inputs.model.cfg.width)
     writer.load_state_dict(state["writer"])
     judge.load_state_dict(state["judge"])
@@ -80,11 +80,15 @@ def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0,
     allow_copy = writer.token_ids[-1].item() == copy_id
     span = inputs.shared_word(request) if allow_copy else []
     pending = [[], []]
+    marker = torch.ones(2, dtype=torch.bool, device=inputs.device)
     columns = []
     logps = []
     for step in range(prefix.size(1), budget):
         logits, hidden = cache.step(previous, return_hidden=True)
         observed = F.normalize(inputs.model.embedding(previous), dim=-1)
+        if writer.goal_only:
+            observed[marker] = 0
+            marker.zero_()
         delta, updated = writer(hidden[:, None], observed, context, plan, state)
         if state is not None and any(pending):
             # Each remaining byte token advances the decoder but belongs to the same writing action.
@@ -106,9 +110,11 @@ def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0,
                 if pending[i]:
                     token[i] = pending[i].pop(0)
                     score[i] = 0
+                    marker[i] = not pending[i]
                 elif action == copy_id:
                     token[i] = span[0]
                     pending[i] = span[1:]
+                    marker[i] = not pending[i]
         token = token.masked_fill(ended, inputs.eos)
         guard.advance(token)
         columns.append(token)

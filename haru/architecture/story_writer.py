@@ -8,11 +8,12 @@ from torch.nn import functional as F
 class StoryWriter(nn.Module):
     """A recurrent residual on decoder logits, conditioned on the goal and writing plan."""
 
-    def __init__(self, width, token_ids, channels=96):
+    def __init__(self, width, token_ids, channels=96, *, goal_only=False):
         super().__init__()
         if not token_ids or min(token_ids) < 0 or sorted(set(token_ids)) != list(token_ids):
             raise ValueError("Use sorted, distinct output token IDs")
         self.register_buffer("token_ids", torch.tensor(token_ids), persistent=False)
+        self.goal_only = goal_only
         self.plan = nn.Embedding(2, 16)
         self.context = nn.Linear(2 * width, 48)
         self.input = nn.Linear(2 * width, 48)
@@ -22,6 +23,11 @@ class StoryWriter(nn.Module):
 
     def forward(self, hidden, previous, context, plan, state=None):
         """Use the last observed token and its decoder state to predict the next token."""
+        if self.goal_only:
+            # The dense logits still use the whole story. Keep that shortcut out of the plan.
+            goal, question = context.chunk(2, -1)
+            context = torch.cat((goal, torch.zeros_like(question)), -1)
+            hidden = torch.zeros_like(hidden)
         x = self.input(torch.cat((hidden, previous), -1)).tanh()
         condition = torch.cat((self.context(context).tanh(), self.plan(plan)), 1)
         inputs = torch.cat((x, condition[:, None, :].expand(-1, x.size(1), -1)), -1)

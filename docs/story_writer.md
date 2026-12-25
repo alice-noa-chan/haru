@@ -150,3 +150,11 @@ action is unavailable. The extra action ID is outside the vocabulary
 and never enters the decoder. Each copied token advances the KV cache.
 The writer takes just one step for that action. Its next training target
 uses the hidden state after the whole span, as in cached generation.
+
+Use `--copy-word --goal-only` to isolate the action from direct clues
+about the actor and object. The writing layer sees the goal, the plan
+and its previous tokens. A zero vector marks the start and the end of
+a copy. The dense decoder still sees the complete sequence and adds
+its usual vocabulary logits. The pointer and judge still see the story.
+The judge uses the writer seed plus one, so changes in writer size do
+not change its starting weights.

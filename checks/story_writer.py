@@ -72,12 +72,15 @@ def run(args):
     for split in ("combination", "paraphrase"):
         check_split(inputs.tokenizer, examples, sets[split])
     torch.manual_seed(args.seed)
-    writer, losses = fit_writer(inputs, examples, steps=360, copy_word=args.copy_word)
+    writer, losses = fit_writer(inputs, examples, steps=360, copy_word=args.copy_word, goal_only=args.goal_only)
+    torch.manual_seed(args.seed + 1)
     judge, ranks = fit_judge(inputs, examples, steps=100)
     settings = dict(
         binding=binding,
         seed=args.seed,
         copy_word=args.copy_word,
+        goal_only=args.goal_only,
+        judge_seed=args.seed + 1,
         examples=len(examples),
         torch=str(torch.__version__),
         device=args.device,
@@ -92,6 +95,7 @@ def run(args):
         path,
         dict(
             binding=binding,
+            goal_only=writer.goal_only,
             tokens=writer.token_ids.tolist(),
             writer=writer.state_dict(),
             judge=judge.state_dict(),
@@ -115,4 +119,5 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--seed", type=int, default=41)
     p.add_argument("--copy-word", action="store_true", help="Learn when to repeat a word from the story")
+    p.add_argument("--goal-only", action="store_true", help="Hide actor and object identities from the plan")
     run(p.parse_args())

@@ -16,6 +16,20 @@ from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def test_goal_control_ignores_dense_state_and_question_but_keeps_goal(self):
+        writer = StoryWriter(16, [1, 4, 6], goal_only=True)
+        torch.nn.init.normal_(writer.output.weight)
+        prev = torch.randn(2, 3, 16)
+        hidden = torch.randn_like(prev)
+        ctx = torch.randn(2, 32)
+        plan = torch.tensor([0, 1])
+        expected, _ = writer(hidden, prev, ctx, plan)
+        ctx[:, 16:] += 10
+        changed, _ = writer(hidden * 4, prev, ctx, plan)
+        torch.testing.assert_close(expected, changed)
+        ctx[:, :16] += 10
+        self.assertFalse(torch.allclose(expected, writer(hidden, prev, ctx, plan)[0]))
+
     def test_copy_action_preserves_offsets_and_handles_ambiguous_words(self):
         self.assertEqual(actions([3, 4, 5, 6, 4, 5], [4, 5], 20, 1), ([3, 20, 6, 20, 1], [0, 1, 3, 4, 6]))
         inputs, rows = self.tiny()

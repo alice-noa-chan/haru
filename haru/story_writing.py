@@ -120,19 +120,23 @@ def teacher_batch(inputs, writer, examples):
     model = inputs.model
     hidden = model.norm(model.dense_states(ids)[index])
     previous = F.normalize(model.embedding(ids[index]), dim=-1)
+    if writer.goal_only:
+        # Use the same start and copy markers for all actor names and object lengths.
+        previous[:, 0] = 0
+        previous[:, 1:].masked_fill_((labels[:, :-1] == copy_id).unsqueeze(-1), 0)
     logits = F.linear(hidden, model.embedding.weight)
     compressed = writer.compress(F.pad(logits, (0, 1)) if allow_copy else logits)
     return hidden, previous, torch.stack(contexts), torch.tensor(plans, device=inputs.device), compressed, labels
 
 
-def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False):
+def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False, goal_only=False):
     if not examples or min(batch, steps) < 1:
         raise ValueError("Use a positive budget and training examples")
     output_ids = {token for item in examples for token in inputs.ids(item.body)}
     output_ids.add(inputs.eos)
     if copy_word:
         output_ids.add(inputs.model.cfg.vocab)
-    writer = StoryWriter(inputs.model.cfg.width, sorted(output_ids)).to(inputs.device)
+    writer = StoryWriter(inputs.model.cfg.width, sorted(output_ids), goal_only=goal_only).to(inputs.device)
     optimizer = torch.optim.AdamW(writer.parameters(), lr=0.008)
     blocks = [teacher_batch(inputs, writer, examples[i : i + batch]) for i in range(0, len(examples), batch)]
     losses = []
