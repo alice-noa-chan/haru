@@ -76,19 +76,37 @@ def summarize(scores):
     )
 
 
-def evaluate(model, tokenizer, batch_size):
+def score_cases(model, tokenizer, batch_size, *, questions_only=False):
+    """Keep both candidate scores so small changes are visible even when the winner stays the same."""
     requests = []
     groups = defaultdict(list)
     for index, (gap, style, task, prompts, choices) in enumerate(cases()):
         for label in ("all", gap, style, task):
             groups[label].append(index)
+        if questions_only:
+            prompts = [question_only(prompt) for prompt in prompts]
+            if prompts[0] != prompts[1]:
+                raise ValueError("Both stories must end with the same question")
+            prompts = prompts[:1]
         for ids, start in encode_pair(tokenizer, prompts, choices):
             if len(ids) - 1 > min(512, model.cfg.context):
                 raise ValueError("The full story must fit without cropping the changed fact")
             requests.append((ids[:start], ids[start:]))
     raw = score_answers(model, requests, batch_size)
     means = [score / len(answer) for (score, _), (_, answer) in zip(raw, requests, strict=True)]
-    scores = torch.tensor(means, dtype=torch.float64).reshape(-1, 2, 2)
+    scores = torch.tensor(means, dtype=torch.float64).reshape(-1, 1 if questions_only else 2, 2)
+    return scores, groups
+
+
+def question_only(prompt):
+    story, _, question = prompt.rpartition(". ")
+    if not story or not question.strip():
+        raise ValueError("Expected a story followed by a question")
+    return question
+
+
+def evaluate(model, tokenizer, batch_size):
+    scores, groups = score_cases(model, tokenizer, batch_size)
     return {label: summarize(scores[indices]) for label, indices in groups.items()}
 
 

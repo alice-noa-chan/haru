@@ -287,6 +287,29 @@ per answer token. A strict success requires both answers in a pair to
 win. Ties fail. The report also counts pairs where the same choice won
 twice. The groups overlap, so read the overall count from `all`.
 
+To see if the scores moved even when the winner stayed the same, run
+the following check with the final model and an optional saved training
+state. It also builds a fresh model with the original seed. Use the
+original PyTorch version to reproduce the initial weights.
+
+```sh
+python -m checks.story_response --base runs/haru-dense-scale-check-48/model.pt --resume runs/haru-dense-scale-check-48/resume.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/haru-dense-scale-check-48/response.json
+```
+
+For each story, subtract the second answer score from the first.
+The midpoint of the two margins measures the preference shared by
+both stories. Half their difference measures the response to the fact.
+A positive response favors the correct direction. Both answers win
+only if the response exceeds the absolute midpoint. The units are
+nats per answer token. A small shift can also come from word order
+or different lengths. It does not establish understanding.
+
+The `minus_question` control subtracts each candidate's score with
+only the final question as context. Each prediction uses its own
+story and the question. It never uses the other story's scores.
+This changes the midpoint but cannot change the direction of the
+response. Keep the original `raw` results as the main measure.
+
 Read the four greedy continuations too. The report counts repeated
 four-token sequences only within each new continuation. Check whether
 the story still refers to the original object. These examples are a
