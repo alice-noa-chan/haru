@@ -12,7 +12,7 @@ import torch
 from tokenizers import Tokenizer
 from torch.nn import functional as F
 
-from checks.release_validation import selected, sha256
+from checks.release_validation import load_run, sha256
 from checks.story_quality import cases, summarize
 from data_utils import normalize_text
 from haru.runtime import atomic_json
@@ -26,7 +26,7 @@ LEGACY = {
     "v3_pairshare": "runs/haru-v3-students/final-releases/pairshare8-r48",
     "v3_teacher": "runs/haru-v3/releases/teacher-base",
 }
-CURRENT = {"haru": "runs/haru-v4-screened", "haru_large": "runs/haru-screened"}
+CURRENT = {"haru": "runs/haru-v4-screened", "haru_large": "runs/haru-screened", "haru_student": "runs/haru-v4-screened"}
 NAMES = [*LEGACY, *CURRENT]
 COUNTS = {"story": 512, "textbooks": 128}
 DATA = Path("packed/haru-v3")
@@ -85,8 +85,7 @@ def panel(domain):
 
 def load(name):
     if name in CURRENT:
-        folder = Path("runs") / (name + "-main")
-        model, _, _ = selected(name, Path(CURRENT[name]), folder)
+        model, _, _, _, folder = load_run(name)
         return model, folder / "best.pt"
     from modeling_cfrd import CFRDForCausalLM
     from modeling_haru_dense import HaruDenseForCausalLM

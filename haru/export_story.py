@@ -11,13 +11,13 @@ import numpy as np
 import torch
 from huggingface_hub import ModelCard
 
-from checks.release_validation import selected, sha256
+from checks.release_validation import load_run, sha256
 from checks.story_quality import summarize
 from haru.runtime import atomic_json
 from haru.story_hub import verify_files, write_files
 from haru.v4_pilot import read_rows
 
-FOLDERS = {"haru": "haru_4", "haru_large": "haru_4_large"}
+FOLDERS = {"haru": "haru_4", "haru_large": "haru_4_large", "haru_student": "haru_4_student"}
 FILES = {
     "config.json",
     "configuration_haru_v4.py",
@@ -82,6 +82,18 @@ def card(name, source, report, metrics):
     c = report["config"]
     evaluation = metrics["reserved"]
     title = "Haru v4" if name == "haru" else "Haru Large v4"
+    training = ""
+    if name == "haru_student":
+        title = "Haru Student v4"
+        kd = report["distillation"]
+        training = f"""
+This student was initialized from scratch. Its frozen teacher was Haru
+Large v4 at update {kd["teacher_update"]:,}. At shared token boundaries,
+the teacher contributed {kd["weight"]:.0%} of the loss through KL divergence
+at temperature {kd["temperature"]:g}. Each teacher token contributed its
+probability to the first token in its student expansion. Other positions
+used the original labels alone. Inference needs only this folder.
+"""
     comparison = ""
     if "continuations" in metrics:
         score = metrics["continuations"]
@@ -149,7 +161,7 @@ normalization, attention head gates, SwiGLU and tied embeddings.
 Weights are stored as float32 safetensors. The training run used BF16,
 Muon and AdamW, with {report["warmup"]:,} warmup updates followed by cosine decay.
 Use this model's own tokenizer. Padding is ID 0 and EOS is ID 1.
-Longer contexts than those used in training remain untested.
+Longer contexts than those used in training remain untested.{training}
 
 ## Data and evaluation
 
@@ -198,13 +210,15 @@ def check_contents(path):
 
 
 def export(name, source, destination, comparison=None):
-    folder = Path("runs") / (name + "-main")
-    data = Path("runs/haru-v4-screened" if name == "haru" else "runs/haru-screened")
     target = destination / FOLDERS[name]
     if target.exists():
         raise FileExistsError(target)
-    model, meta, report = selected(name, data, folder)
+    model, meta, report, data, folder = load_run(name)
     metrics = validation_metrics(folder, report)
+    if name == "haru_student":
+        metrics["distillation"] = report["distillation"]
+        if comparison is not None:
+            raise ValueError("The two-model comparison contains no student scores")
     if comparison is not None:
         metrics["continuations"] = matched_metric(comparison, metrics)
     metrics["selected_targets"] = selected_targets(data, meta, report)

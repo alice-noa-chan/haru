@@ -37,3 +37,9 @@ evaluates the selected student. The output is runs/haru-student. This
 keeps the original Haru run intact. A recovery run adds `--resume` and
 checks the teacher hash, projection, temperature and mix in the saved
 identity. The student needs no teacher for evaluation or inference.
+
+Run `python -m checks.haru_family haru_student` to score the same
+test panels. Use `python -m haru.export_story haru_student --dataset OWNER/NAME`
+with the original source credit for a separate haru_4_student folder.
+The checkpoint and report must agree about the teacher. Do not reuse
+the continuation report produced before the student existed.

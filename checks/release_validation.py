@@ -49,6 +49,7 @@ def selected(profile, root, folder):
         or identity["updates"] != report["updates"]
         or report["updates"] != meta["train"]["windows"] // 64
         or identity["order"] != report["order_sha256"]
+        or identity.get("distillation") != report.get("distillation")
         or report["validation_rows"] != 1024
     ):
         raise ValueError("Run and selected checkpoint do not agree")
@@ -57,6 +58,23 @@ def selected(profile, root, folder):
     if sum(p.numel() for p in model.parameters()) != report["parameters"]:
         raise ValueError("The parameter count changed")
     return model.eval(), meta, report
+
+
+def load_run(name):
+    """The student uses the small model profile but has separate weights and provenance."""
+    student = name == "haru_student"
+    profile = "haru" if student else name
+    folder = Path("runs/haru-student") if student else Path("runs") / (name + "-main")
+    data = Path("runs/haru-v4-screened" if profile == "haru" else "runs/haru-screened")
+    model, meta, report = selected(profile, data, folder)
+    if student != ("distillation" in report):
+        raise ValueError("Do not interchange the ordinary Haru and the distilled student")
+    if student:
+        from checks.student_story import TEACHER_SHA
+
+        if report["distillation"]["teacher_sha256"] != TEACHER_SHA:
+            raise ValueError("Unexpected student teacher")
+    return model, meta, report, data, folder
 
 
 @torch.inference_mode()
