@@ -23,3 +23,29 @@ review weights. A short review fit is experimental.
 For fixed efforts, the local generator caches the keys and values of
 each extra pass separately. Adaptive stopping still recomputes the
 prefix. Use `--no-cache` to check a prompt without incremental decoding.
+
+## Compare a prompt
+
+Use the evaluation environment with Transformers 4.57.1. Repeat
+`--prompt` to generate more than one story. The output contains the
+input and the exact new text, including incomplete endings. A limit
+stop means the generation budget ran out.
+The console prints the prompt, continuation, token count and stopping
+reason. Add `--json-lines` for machine-readable output.
+
+```sh
+python -m checks.prompt_compare --models v3_student haru haru_student haru_large --efforts none low medium high xhigh --prompt "달빛이 창문을 두드리자" --max-new-tokens 48
+```
+
+The v1 to v3 base models run once with their original configuration.
+For v4, none uses only the original model. Low, medium, high and xhigh
+run 1, 2, 4 and 8 fixed hybrid review passes. The code always chooses
+the most probable non-padding token. It never samples or reranks.
+
+Omit the prompt to use four fixed openings. Add `--probe` to also
+generate 12 tokens each for 24 object recall prompts. Count a hit
+when the correct object appears in the first 16 stripped characters
+and the other object does not. Both swapped variants must pass for a
+pair to count. This is a literal mention check. It cannot detect
+negation or evaluate originality. Save the raw results with
+`--output runs/my-comparison.json`. Existing files are protected.

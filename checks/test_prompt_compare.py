@@ -1,0 +1,35 @@
+import unittest
+from types import SimpleNamespace
+
+import torch
+
+from checks.prompt_compare import complete, display, probes, score_probes
+from haru.architecture import Decoder
+from haru.architecture.reasoning import ReasoningDecoder
+from test_reasoning import small_config
+
+
+class PromptTests(unittest.TestCase):
+    def test_display_preserves_unfinished_text(self):
+        row = dict(text=" 별빛이", tokens=2, stop="limit")
+        text = display("haru", "none", ["밤에"], dict(passes=0, stories=[row]))
+        self.assertIn("> 밤에\n 별빛이\n(2 tokens, limit)", text)
+
+    def test_swap_both_inputs_and_reject_ambiguous_text(self):
+        rows = [dict(text=target) for _, target, _ in probes()]
+        self.assertEqual(score_probes(rows), dict(total=24, correct=24, pairs=12, strict=12))
+        rows[0]["text"] = "연필과 단추"
+        self.assertEqual(score_probes(rows)["strict"], 11)
+
+    def test_unequal_prefixes_match_separate_generation(self):
+        torch.manual_seed(81)
+        base = Decoder(small_config()).eval()
+        tok = SimpleNamespace(decode=lambda ids: "".join(chr(i + 64) for i in ids))
+        codec = SimpleNamespace(tok=tok, encode=lambda text: [ord(c) - 64 for c in text])
+        models = base, ReasoningDecoder(base).eval(), codec, {}
+        for effort in ("none", "high"):
+            inputs = ["BC", "DEFGH"]
+            batch = complete("haru", models, inputs, effort, 4)
+            self.assertEqual(batch, [complete("haru", models, [p], effort, 4)[0] for p in inputs])
+        with self.assertRaises(ValueError):
+            complete("haru", (base, None, codec, {}), ["BC"], "low", 2)
