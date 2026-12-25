@@ -9,6 +9,7 @@ from pathlib import Path
 from tokenizers import Tokenizer
 
 from checks.pilot_data import check
+from checks.purpose_cases import held_out
 from checks.story_events import challenge, longer_chains
 from checks.story_memory import examples
 from checks.story_quality import cases
@@ -24,6 +25,9 @@ def normalized(text):
 
 
 def evaluation_prompts():
+    for _, pair in held_out():
+        for case in pair:
+            yield case.request.prompt
     for _, _, _, pair, _ in cases():
         yield from pair
     for group in (examples(True), challenge(), longer_chains()):
