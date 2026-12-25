@@ -1,3 +1,5 @@
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -5,14 +7,36 @@ from unittest.mock import patch
 
 import torch
 
-from checks.prompt_compare import complete, display, prepare, probes, score_probes
-from checks.prompt_report import metrics, repeats
+from checks.haru_family import NAMES
+from checks.prompt_compare import PROMPTS, complete, display, prepare, probes, score_probes
+from checks.prompt_report import combine, markdown, metrics, repeats
 from haru.architecture import Decoder
-from haru.architecture.reasoning import ReasoningDecoder
+from haru.architecture.reasoning import EFFORTS, ReasoningDecoder
 from test_reasoning import small_config
 
 
 class PromptTests(unittest.TestCase):
+    def test_extended_report_requires_all_models_and_all_review_depths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "panel.json"
+            answers = [dict(text=a) for _, a, _ in probes()]
+            stories = [dict(text="abc", stop="eos", tokens=3)] * len(PROMPTS)
+            entries = {
+                k: dict(passes=n, stories=stories, answers=answers, recall=score_probes(answers))
+                for k, n in EFFORTS.items()
+            }
+            models = {
+                name: dict(outputs=entries if name.startswith("haru") else {"none": entries["none"]}) for name in NAMES
+            }
+            report = dict(prompts=PROMPTS, probes=list(probes()), decoding="greedy", max_new_tokens=48, models=models)
+            path.write_text(json.dumps(report))
+            records, summary = combine([path])
+            self.assertIn("v4 Large (3 epochs)", markdown(records, summary))
+            del models["v1"]
+            path.write_text(json.dumps(report))
+            with self.assertRaises(ValueError):
+                combine([path])
+
     @patch("checks.prompt_compare.load_review", side_effect=ValueError("different dense checkpoint"))
     @patch("checks.prompt_compare.load_base")
     @patch("checks.prompt_compare.Codec")

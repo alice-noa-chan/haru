@@ -103,11 +103,8 @@ def load(name):
     return model.float().eval(), Path(LEGACY[name]) / "model.safetensors"
 
 
-@torch.inference_mode()
-def losses(forward, requests, batch_size=8):
-    """Return one total loss per continuation, without prefix, EOS or padding."""
+def continuation_batches(requests, batch_size):
     order = sorted(range(len(requests)), key=lambda i: len(requests[i][0]))
-    values = np.zeros(len(requests))
     for start in range(0, len(order), batch_size):
         indices = order[start : start + batch_size]
         group = [requests[i] for i in indices]
@@ -117,6 +114,14 @@ def losses(forward, requests, batch_size=8):
         keep = (positions >= torch.tensor([offset for _, offset in group])[:, None]) & (
             positions < torch.tensor([len(seq) for seq, _ in group])[:, None]
         )
+        yield indices, ids, keep
+
+
+@torch.inference_mode()
+def losses(forward, requests, batch_size=8):
+    """Return one total loss per continuation, without prefix, EOS or padding."""
+    values = np.zeros(len(requests))
+    for indices, ids, keep in continuation_batches(requests, batch_size):
         logits = forward(ids[:, :-1])
         loss = F.cross_entropy(logits[keep].float(), ids[:, 1:][keep], reduction="none")
         totals = torch.zeros_like(keep, dtype=torch.float32)

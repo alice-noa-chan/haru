@@ -1,5 +1,38 @@
 # Local Haru prompt comparison
 
+## Compare five depths with all earlier releases
+
+The extended comparison adds v1, v1.1, v3 PairShare and the continued
+Large model to the original six. Keep the older reports for the original
+six as separate inputs. Use the [matched continuation reviewer](large_continuation.md)
+to produce `epoch3.json`. Fit both Large reviewers with the same 480
+training windows. Each reviewer must match its own base checkpoint.
+
+```sh
+python -m checks.prompt_compare --models v3_pairshare v1 v1_1 --efforts none --probe --output runs/prompt-review/legacy-extra.json
+python -m checks.prompt_report runs/prompt-review/main.json runs/prompt-review/student.json runs/prompt-review/large.json runs/prompt-review/legacy-extra.json runs/prompt-review/epoch3.json --output runs/prompt-review/all-versions
+python -m checks.review_comparison --output runs/prompt-review/depths
+```
+
+The last command uses the [family comparison](haru_family.md) files.
+It takes a fixed subset of 64 of the 512 story passages without replacement
+with NumPy seed 2026. Every model predicts the same text after the first
+word. Divide the total bits by the number of continuation characters.
+For each effort, report the difference from the same model with review
+off and a 95% paired bootstrap interval over stories. This sample is
+smaller than the full family comparison and its absolute scores differ.
+
+For the other test, rank two possible answers for each of 96 prompts
+by mean log probability per answer token. A strict hit requires both
+versions of the same fact to be correct. The question set has 48 such
+pairs. Keep this score separate from the 24 generated object mentions.
+
+The scorer shares the draft and reads the state after 0, 1, 2, 4 and
+8 review passes. The model still runs both final decoder layers at
+every measured depth. Tests compare these scores with five independent
+forward passes. These results describe the fixed hybrid reviewer trained
+for 120 updates. They do not measure adaptive stopping or general intelligence.
+
 ## Observed outputs
 
 The [fixed panel results](../results/haru_prompt_metrics.json) cover

@@ -16,6 +16,25 @@ LABELS = {
     "haru_student": "v4 Student",
     "haru_large": "v4 Large",
 }
+ALL_LABELS = {
+    "v1": "Haru v1",
+    "v1_1": "Haru v1.1",
+    "v2": "Haru v2",
+    "v3_student": "v3 Student",
+    "v3_pairshare": "v3 PairShare",
+    "v3_teacher": "v3 Teacher",
+    "haru": "Haru v4",
+    "haru_student": "v4 Student",
+    "haru_large": "v4 Large (1 epoch)",
+    "haru_large_epoch3": "v4 Large (3 epochs)",
+}
+
+
+def labels_for(models):
+    for candidate in (LABELS, ALL_LABELS):
+        if models.keys() == candidate.keys():
+            return candidate
+    raise ValueError("Expected the original six models or the complete ten-model panel")
 
 
 def repeats(text):
@@ -54,10 +73,8 @@ def combine(paths):
         ):
             raise ValueError("Expected unique models and matching fixed prompts and generation settings")
         models.update(report["models"])
-    if set(models) != set(LABELS):
-        raise ValueError("Expected all six base models")
     summary = {}
-    for name in LABELS:
+    for name in labels_for(models):
         record = models[name]
         outputs = record["outputs"]
         expected = set(EFFORTS) if name.startswith("haru") else {"none"}
@@ -69,6 +86,7 @@ def combine(paths):
 
 
 def markdown(models, summary):
+    labels = labels_for(models)
     lines = [
         "# Korean story continuations",
         "",
@@ -78,7 +96,7 @@ def markdown(models, summary):
         "| Model | Effort | Changed stories / 4 | Changed probes / 24 | Correct mentions / 24 | Both swaps / 12 | Repeated spans |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for name, label in LABELS.items():
+    for name, label in labels.items():
         for effort, m in summary[name]["metrics"].items():
             lines.append(
                 f"| {label} | {effort} | {m['changed_stories']} | {m['changed_probes']} | {m['correct']} | "
@@ -93,7 +111,7 @@ def markdown(models, summary):
     )
     for index, prompt in enumerate(PROMPTS):
         lines.extend(["", f"## Opening {index + 1}", "", "> " + prompt])
-        for name, label in LABELS.items():
+        for name, label in labels.items():
             groups = {}
             for effort, output in models[name]["outputs"].items():
                 row = output["stories"][index]
@@ -111,7 +129,7 @@ def markdown(models, summary):
     )
     for index, (prompt, expected, other) in enumerate(probes()):
         lines.extend(["", f"### Probe {index + 1} · {expected} / {other}", "", "> " + prompt, ""])
-        for name, label in LABELS.items():
+        for name, label in labels.items():
             groups = {}
             for effort, output in models[name]["outputs"].items():
                 groups.setdefault(output["answers"][index]["text"], []).append(effort)
