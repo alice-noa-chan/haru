@@ -1,5 +1,25 @@
 # Korean span memory for Haru
 
+## Local Large results
+
+The [comparison](../results/haru_large_span.json) uses the original Large checkpoint.
+The same counts held with zero and one extra review pass.
+
+| Check | Base | Reader with continued generation | Reader with short answers |
+| --- | ---: | ---: | ---: |
+| Original prompts mentioning the right object | 3/24 | 24/24 | 24/24 |
+| Both orders mentioning the right object | 0/12 | 12/12 | 12/12 |
+| Exact answers on development diagnostics | 0/64 | 0/64 | 64/64 |
+| Exact answers on fresh questions | 0/12 | 0/12 | 6/12 |
+| Changed control continuations | 0/12 | 0/12 | 0/12 |
+
+The 64 diagnostics include the original 24 prompts, 24 variations and 16 cases
+that exposed problems in the first reader. They guided development. The fresh
+questions include missing subjects, transfers and coordinated verbs. The reader
+can still confidently select the wrong object. The exact metric rewards stopping
+after one answer, so it penalizes even correct full sentences. The control sample
+checks the first 12 tokens only. These results do not measure general reasoning.
+
 The experimental reader learns which noun phrase to copy from a short Korean passage.
 It has 481 trainable parameters. Fitting it leaves the decoder and the review weights unchanged.
 Its checkpoint records the identity of the decoder and the tokenizer used for the experiment.

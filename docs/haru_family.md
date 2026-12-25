@@ -1,5 +1,8 @@
 # Korean base model comparison
 
+For a separate experiment using the frozen Large model, see the
+[Korean extractive reader and its limits](span_memory.md).
+
 ## Results on shared passages
 
 Lower BPC means better prediction. A fact pair counts only if both

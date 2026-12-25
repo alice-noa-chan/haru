@@ -1,0 +1,288 @@
+{
+  "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+  "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+  "memory": "775f92bc79753df53bf900a13ad84a9047d92058d2fa8656f86d1254a0b67897",
+  "parameters": 481,
+  "limit": 12,
+  "scores": {
+    "none": {
+      "base": {
+        "original": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 1,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 0,
+          "total": 64,
+          "fresh": 0,
+          "fresh_total": 12
+        }
+      },
+      "memory": {
+        "original": {
+          "correct": 24,
+          "total": 24,
+          "strict": 12,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 7,
+          "total": 8,
+          "strict": 3,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 5,
+          "total": 8,
+          "strict": 1,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 0,
+          "total": 64,
+          "fresh": 0,
+          "fresh_total": 12
+        }
+      },
+      "short": {
+        "original": {
+          "correct": 24,
+          "total": 24,
+          "strict": 12,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 64,
+          "total": 64,
+          "fresh": 6,
+          "fresh_total": 12
+        }
+      },
+      "controls": {
+        "total": 12,
+        "memory_changed": 0,
+        "short_changed": 0
+      }
+    },
+    "low": {
+      "base": {
+        "original": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 0,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 1,
+          "total": 8,
+          "strict": 0,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 0,
+          "total": 64,
+          "fresh": 0,
+          "fresh_total": 12
+        }
+      },
+      "memory": {
+        "original": {
+          "correct": 24,
+          "total": 24,
+          "strict": 12,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 7,
+          "total": 8,
+          "strict": 3,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 5,
+          "total": 8,
+          "strict": 1,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 0,
+          "total": 64,
+          "fresh": 0,
+          "fresh_total": 12
+        }
+      },
+      "short": {
+        "original": {
+          "correct": 24,
+          "total": 24,
+          "strict": 12,
+          "pairs": 12
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "indirect": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "revision": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "two_relations": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "reversed": {
+          "correct": 8,
+          "total": 8,
+          "strict": 4,
+          "pairs": 4
+        },
+        "exact": {
+          "diagnostics": 64,
+          "total": 64,
+          "fresh": 6,
+          "fresh_total": 12
+        }
+      },
+      "controls": {
+        "total": 12,
+        "memory_changed": 0,
+        "short_changed": 0
+      }
+    }
+  },
+  "review": "6e43ca66aae4ca8fe799929528d7c2345e0511ff5d91749224805f14e3225cc1"
+}
