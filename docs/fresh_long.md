@@ -90,3 +90,18 @@ file's UID hash order. After the same 13-token exclusion, reserve
 the first 128 survivors. Evaluate only the starting weights and
 the two final checkpoints per seed on these 32,768 targets.
 This source does not enter the three-way average.
+
+Use the training command with `haru.may_eval` as the module and add
+the following arguments. Change the peer directory to 1338 for
+the other seed.
+
+```sh
+--may D:/datasets/sora-pilot-public/ultra-fineweb-2026-21-hq-p0001-eval-only/english-eval-only.jsonl --peer runs/peer-lab/1337
+```
+
+The [May panel](../results/long-mix/may-panel.json) excludes 28 of
+192 candidates for shared phrases. We also test the original
+[peer](peer.md) at all five effort settings on this panel.
+Verify the original weights and gate hashes against the earlier
+peer report. The reviewer stays attached to its own frozen pilot.
+The two final continuations use plain dense inference.
