@@ -31,3 +31,11 @@ full logits, left-padded batches and cached and uncached greedy generation.
 Test the round trip with `python -m unittest test_story_hub`. The
 included LICENSE-CODE covers the implementation. No weight license
 is selected on the user's behalf.
+
+Run `python -m haru.export_story haru --dataset OWNER/NAME` with
+the actual dataset credit from the local data record. Repeat for
+`haru_large`. The command reads the original training outputs and
+validation reports and creates runs/huggingface/haru_4 and haru_4_large.
+The JSON checksum records stay beside the folders. Do not include
+training logs, optimizer states, credentials or raw stories in either
+model directory. A new export refuses to overwrite an existing folder.

@@ -1,0 +1,212 @@
+"""Build a checked Hugging Face folder locally for one completed Haru v4 run."""
+
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import numpy as np
+import torch
+from huggingface_hub import ModelCard
+
+from checks.release_validation import selected, sha256
+from checks.story_quality import summarize
+from haru.runtime import atomic_json
+from haru.story_hub import verify_files, write_files
+from haru.v4_pilot import read_rows
+
+FOLDERS = {"haru": "haru_4", "haru_large": "haru_4_large"}
+FILES = {
+    "config.json",
+    "configuration_haru_v4.py",
+    "generation_config.json",
+    "LICENSE-CODE",
+    "model.safetensors",
+    "modeling_haru_v4.py",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "README.md",
+    "evaluation.json",
+    "requirements.txt",
+}
+
+
+def selected_targets(data, meta, report):
+    steps = report["monitor"]["best_update"]
+    if not 0 < steps <= report["updates"]:
+        raise ValueError("Invalid selected update")
+    rows = read_rows(data, meta, "train")
+    order = np.random.default_rng(report["seed"]).permutation(len(rows))
+    selected_rows = order[: steps * report["batch"]]
+    return sum(int(np.count_nonzero(rows[selected_rows[i : i + 4096], 1:])) for i in range(0, len(selected_rows), 4096))
+
+
+def validation_metrics(folder, report):
+    metrics = json.loads((folder / "validation.json").read_bytes())
+    step = report["monitor"]["best_update"]
+    if (
+        metrics["checkpoint_sha256"] != sha256(folder / "best.pt")
+        or metrics["selected_update"] != step
+        or metrics["profile"] != report["product"]["profile"]
+        or metrics["selection"]["rows"] != 1024
+        or metrics["reserved"]["rows"] != 9078
+        or not math.isclose(metrics["selection"]["nll"], report["monitor"]["best_nll"], abs_tol=0.002, rel_tol=0.002)
+    ):
+        raise ValueError("Wrong validation report for the selected weights")
+    entry = json.loads((folder / f"questions-{step}.json").read_bytes())[str(step)]
+    if entry["vocab"] != report["sample_sha256"]["tokenizer.json"] or len(entry["means"]) != 192:
+        raise ValueError("Question report does not use the selected vocabulary or all pairs")
+    metrics["fact_reversals"] = summarize(torch.tensor(entry["means"], dtype=torch.float64).reshape(-1, 2, 2))
+    return metrics
+
+
+def card(name, source, report, metrics):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", source):
+        raise ValueError("Use a dataset ID in owner/name form")
+    c = report["config"]
+    evaluation = metrics["reserved"]
+    title = "Haru v4" if name == "haru" else "Haru Large v4"
+    return f"""---
+language:
+- ko
+library_name: transformers
+pipeline_tag: text-generation
+datasets:
+- {source}
+tags:
+- custom_code
+- causal-lm
+- story-generation
+---
+
+# {title}
+
+This Korean base model continues short stories. Give it the beginning of
+a scene in Korean. It was trained to predict the next token and has no
+chat or instruction tuning.
+
+## Run locally
+
+Install the packages in `requirements.txt`. Review the included Python
+files before enabling custom code. Run this example from this folder.
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+path = "."
+tok = AutoTokenizer.from_pretrained(path, local_files_only=True)
+model = AutoModelForCausalLM.from_pretrained(
+    path, trust_remote_code=True, local_files_only=True
+).eval()
+inputs = tok("어느 날, 작은 토끼가 숲속에서 반짝이는 열쇠를 발견했어요.", return_tensors="pt")
+ids = model.generate(**inputs, max_new_tokens=64, do_sample=True, temperature=0.8, top_p=0.92)
+print(tok.decode(ids[0], skip_special_tokens=True))
+```
+
+## Model and training
+
+| Property | Value |
+| --- | ---: |
+| Trainable parameters | {report["parameters"]:,} |
+| Decoder layers | {c["layers"]} |
+| Hidden width | {c["width"]} |
+| Query heads / key-value heads | {c["heads"]} / {c["kv_heads"]} |
+| Feed-forward width | {c["ffn"]:,} |
+| Vocabulary | {c["vocab"]:,} |
+| Configured context | {c["context"]:,} |
+| Maximum training window | 256 targets |
+| Selected update / total | {metrics["selected_update"]:,} / {report["updates"]:,} |
+| Prediction targets through selected update | {metrics["selected_targets"]:,} |
+| Training batch | {report["batch"]} windows |
+
+The dense decoder uses partial rotary positions, query and key
+normalization, attention head gates, SwiGLU and tied embeddings.
+Weights are stored as float32 safetensors. The training run used BF16,
+Muon and AdamW, with {report["warmup"]:,} warmup updates followed by cosine decay.
+Use this model's own tokenizer. Padding is ID 0 and EOS is ID 1.
+Longer contexts than those used in training remain untested.
+
+## Data and evaluation
+
+Training used a screened Korean story split derived from
+[{source}](https://huggingface.co/datasets/{source}), distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preparation
+removed duplicates and flagged records, separated validation stories and
+encoded each document in independent windows. No corpus files are included.
+
+The selected checkpoint minimized loss on 1,024 validation stories.
+On another {evaluation["rows"]:,} validation stories withheld from checkpoint
+selection, the mean negative log likelihood was **{evaluation["nll"]:.4f}**
+nats per non-padding target and perplexity was **{evaluation["perplexity"]:.2f}**.
+Per-token scores depend on the vocabulary. They do not directly compare
+models with different tokenizers.
+
+In an internal diagnostic the model answered both variants of
+**{metrics["fact_reversals"]["strict"]} out of 48** paired questions correctly.
+Each pair changes one story fact. Scoring ranks the two candidate answers by
+mean log probability per answer token. These development checks do not
+establish general reasoning, creativity or public benchmark performance.
+
+## Limitations and terms
+
+The model can repeat text, invent details, contradict earlier facts and
+produce inappropriate material. Review outputs before sharing them with
+children. The data screen cannot guarantee safety or privacy.
+
+The included implementation is covered by LICENSE-CODE. The dataset
+license above applies to the source data. A separate license for the
+model weights has not been specified.
+"""
+
+
+def check_contents(path):
+    names = {p.name for p in path.iterdir()}
+    if (
+        names - FILES - {"special_tokens_map.json"}
+        or FILES - names
+        or any(not p.is_file() or p.is_symlink() for p in path.iterdir())
+    ):
+        raise ValueError("Missing or unexpected file in the model folder")
+    ModelCard.load(str(path / "README.md"))
+    return {key: sha256(path / key) for key in sorted(names)}
+
+
+def export(name, source, destination):
+    folder = Path("runs") / (name + "-main")
+    data = Path("runs/haru-v4-screened" if name == "haru" else "runs/haru-screened")
+    target = destination / FOLDERS[name]
+    if target.exists():
+        raise FileExistsError(target)
+    model, meta, report = selected(name, data, folder)
+    metrics = validation_metrics(folder, report)
+    metrics["selected_targets"] = selected_targets(data, meta, report)
+    if metrics["selected_update"] == report["updates"] and metrics["selected_targets"] != report["tokens"]:
+        raise ValueError("Final target count changed")
+    destination.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination) as stage:
+        bundle = Path(stage) / FOLDERS[name]
+        tokenizer = data / "tokenizer.json"
+        write_files(model, tokenizer, bundle)
+        metrics["export_checks"] = verify_files(model, tokenizer, bundle)
+        atomic_json(bundle / "evaluation.json", metrics)
+        (bundle / "README.md").write_text(card(name, source, report, metrics), encoding="utf-8")
+        (bundle / "requirements.txt").write_text(
+            "torch==2.12.1\ntransformers==5.12.1\nsafetensors==0.8.0\ntokenizers==0.22.2\n", encoding="utf-8"
+        )
+        sums = check_contents(bundle)
+        if sums["tokenizer.json"] != report["sample_sha256"]["tokenizer.json"]:
+            raise ValueError("Tokenizer bytes changed")
+        bundle.rename(target)
+    atomic_json(destination / (FOLDERS[name] + "-sha256.json"), sums)
+    print(target, report["parameters"], metrics["selected_update"], metrics["export_checks"])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("profile", choices=FOLDERS)
+    p.add_argument("--dataset", required=True)
+    p.add_argument("--destination", type=Path, default=Path("runs/huggingface"))
+    args = p.parse_args()
+    export(args.profile, args.dataset, args.destination)
