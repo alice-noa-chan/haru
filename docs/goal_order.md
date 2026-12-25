@@ -50,3 +50,29 @@ To generate with the saved scores, add `--task-prefixes --focus
 runs/focus-41/focus.json` to the corresponding `haru.story_compose`
 command. The comparison also checks that the scorer leaves the earlier
 32 paired requests and five open requests unchanged.
+
+## Results and limitations
+
+The [saved comparison](../results/goal_order.json) contains all counts,
+checkpoint hashes and examples. All three adaptive writers gave the
+same strict pair counts. The sentence model was deterministic and had
+the same 23 learned scores in all runs. Each cell below counts pairs
+with four exact, complete endings out of eight.
+
+| Goal input | Familiar | Changed phrase | Unseen markers |
+| --- | ---: | ---: | ---: |
+| Whole request | 0 | 0 | 0 |
+| Last sentence | 4 | 4 | 4 |
+| Learned sentence choice | 8 | 8 | 0 |
+
+The whole-request model found the correct owner on all 48 requests
+but generated 48 opposite actions among its 96 endings. Choosing the
+last sentence helped only when that position carried the current goal.
+The learned scorer generated no opposite actions. It declined all 16
+requests with unseen markers. In that split it answered fewer requests
+correctly than the last-sentence control.
+
+The changed phrases retain fragments from the practice markers.
+Selecting a sentence by those fragments cannot establish general
+understanding of time, changes of mind or original problem solving.
+The dense decoder and its default generation behavior are unchanged.

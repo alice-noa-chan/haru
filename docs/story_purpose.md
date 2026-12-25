@@ -127,3 +127,7 @@ The 20M and 100M sample audits found zero complete matches for the
 309 normalized prompts in 8,000 training and 1,000 validation stories
 per tokenizer. Both tokenizers used the same source stories. The
 exercise does not rule out partial overlaps or repeated ideas.
+
+The [sentence order study](goal_order.md) next swapped the current
+and former intentions while holding all words fixed. It added 48
+prompts to the [full source audit](../results/story_source.json).

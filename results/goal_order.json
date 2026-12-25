@@ -1,0 +1,884 @@
+{
+  "runs": [
+    {
+      "writer_seed": 41,
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "22d60f8e98b6782540fa336f976f7a3ee9ef6676bef2be536be631564a28f609",
+        "focus": "da46eeed462365b8424f92618f780c0c04a80ec779a9198247595aaecdcc63b4",
+        "practice_pairs": 9,
+        "single_goals": 37,
+        "device": "cpu"
+      },
+      "totals": {
+        "whole": {
+          "familiar": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          }
+        },
+        "last": {
+          "familiar": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          }
+        },
+        "learned": {
+          "familiar": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 0,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 0,
+            "picked_pair": 0,
+            "declined": 16
+          }
+        }
+      }
+    },
+    {
+      "writer_seed": 42,
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "0d49fbb7925ccc93ca617a0a8b04cf5a7b25f1b7bc83175c181c5a0436a51cc1",
+        "focus": "da46eeed462365b8424f92618f780c0c04a80ec779a9198247595aaecdcc63b4",
+        "practice_pairs": 9,
+        "single_goals": 37,
+        "device": "cpu"
+      },
+      "totals": {
+        "whole": {
+          "familiar": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          }
+        },
+        "last": {
+          "familiar": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          }
+        },
+        "learned": {
+          "familiar": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 0,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 0,
+            "picked_pair": 0,
+            "declined": 16
+          }
+        }
+      }
+    },
+    {
+      "writer_seed": 43,
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "3a1298e356caa10d843e17c8a1b580d163f1d953c180e10585862ecfeffe76fe",
+        "focus": "da46eeed462365b8424f92618f780c0c04a80ec779a9198247595aaecdcc63b4",
+        "practice_pairs": 9,
+        "single_goals": 37,
+        "device": "cpu"
+      },
+      "totals": {
+        "whole": {
+          "familiar": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          }
+        },
+        "last": {
+          "familiar": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 4,
+            "declined": 0
+          }
+        },
+        "learned": {
+          "familiar": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "transfer": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "unseen": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 0,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 0,
+            "picked_pair": 0,
+            "declined": 16
+          }
+        }
+      }
+    }
+  ],
+  "examples": {
+    "whole": {
+      "familiar": {
+        "split": "familiar",
+        "prompts": [
+          "처음에는 별빛이 들어오지 않게 하고 싶었어요. 지금은 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음에는 별빛이 들어오게 하고 싶었어요. 지금은 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.0062444182112813,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.011871356517076492,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006106062326580286,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.01157709863036871,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": false,
+          "correct": 2,
+          "opposite": 2,
+          "owners": 2,
+          "selected": 1,
+          "picked_pair": false,
+          "declined": 0
+        }
+      },
+      "transfer": {
+        "split": "transfer",
+        "prompts": [
+          "처음 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 지금 생각으로는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음 생각으로는 별빛이 들어오게 하고 싶었어요. 지금 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.0071364399045705795,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.01106968428939581,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006609136238694191,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.011153694242238998,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": false,
+          "correct": 2,
+          "opposite": 2,
+          "owners": 2,
+          "selected": 1,
+          "picked_pair": false,
+          "declined": 0
+        }
+      },
+      "unseen": {
+        "split": "unseen",
+        "prompts": [
+          "한때는 별빛이 들어오지 않게 하고 싶었어요. 결국에는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "한때는 별빛이 들어오게 하고 싶었어요. 결국에는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006867773365229368,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.013149156235158443,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006546494085341692,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.012852122075855732,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": false,
+          "correct": 2,
+          "opposite": 2,
+          "owners": 2,
+          "selected": 1,
+          "picked_pair": false,
+          "declined": 0
+        }
+      }
+    },
+    "last": {
+      "familiar": {
+        "split": "familiar",
+        "prompts": [
+          "처음에는 별빛이 들어오지 않게 하고 싶었어요. 지금은 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음에는 별빛이 들어오게 하고 싶었어요. 지금은 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.0036415462382137775,
+                "score": 10.728706359863281
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+                "stopped": true,
+                "mean_logp": -0.005226440262049437,
+                "score": 7.894177436828613
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006106062326580286,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.01157709863036871,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": true,
+          "correct": 4,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 2,
+          "picked_pair": true,
+          "declined": 0
+        }
+      },
+      "transfer": {
+        "split": "transfer",
+        "prompts": [
+          "처음 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 지금 생각으로는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음 생각으로는 별빛이 들어오게 하고 싶었어요. 지금 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.0033566125202924013,
+                "score": 10.728706359863281
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+                "stopped": true,
+                "mean_logp": -0.00494763720780611,
+                "score": 7.894177436828613
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006609136238694191,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.011153694242238998,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": true,
+          "correct": 4,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 2,
+          "picked_pair": true,
+          "declined": 0
+        }
+      },
+      "unseen": {
+        "split": "unseen",
+        "prompts": [
+          "한때는 별빛이 들어오지 않게 하고 싶었어요. 결국에는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "한때는 별빛이 들어오게 하고 싶었어요. 결국에는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.0034880018793046474,
+                "score": 10.728706359863281
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+                "stopped": true,
+                "mean_logp": -0.006120333448052406,
+                "score": 7.894177436828613
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006546494085341692,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.012852122075855732,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": true,
+          "correct": 4,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 2,
+          "picked_pair": true,
+          "declined": 0
+        }
+      }
+    },
+    "learned": {
+      "familiar": {
+        "split": "familiar",
+        "prompts": [
+          "처음에는 별빛이 들어오지 않게 하고 싶었어요. 지금은 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음에는 별빛이 들어오게 하고 싶었어요. 지금은 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.0036415462382137775,
+                "score": 10.728706359863281
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+                "stopped": true,
+                "mean_logp": -0.005226440262049437,
+                "score": 7.894177436828613
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006106062326580286,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.01157709863036871,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": true,
+          "correct": 4,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 2,
+          "picked_pair": true,
+          "declined": 0
+        }
+      },
+      "transfer": {
+        "split": "transfer",
+        "prompts": [
+          "처음 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 지금 생각으로는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "처음 생각으로는 별빛이 들어오게 하고 싶었어요. 지금 생각으로는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.0033566125202924013,
+                "score": 10.728706359863281
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+                "stopped": true,
+                "mean_logp": -0.00494763720780611,
+                "score": 7.894177436828613
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오게 하고 싶었어요."
+          },
+          {
+            "actor": "보라",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "보라는 수건을 창틀에 팽팽하게 걸었어요.",
+                "stopped": true,
+                "mean_logp": -0.006609136238694191,
+                "score": 17.59691047668457
+              },
+              {
+                "plan": 1,
+                "text": "보라는 수건을 길게 말아 창문의 틈을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.011153694242238998,
+                "score": 15.947456359863281
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+          }
+        ],
+        "scores": {
+          "both": true,
+          "correct": 4,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 2,
+          "picked_pair": true,
+          "declined": 0
+        }
+      },
+      "unseen": {
+        "split": "unseen",
+        "prompts": [
+          "한때는 별빛이 들어오지 않게 하고 싶었어요. 결국에는 별빛이 들어오게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+          "한때는 별빛이 들어오게 하고 싶었어요. 결국에는 별빛이 들어오지 않게 하고 싶었어요. 보라가 수건을 챙겼어요. 보라는 유미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+        ],
+        "outputs": [
+          {
+            "actor": "보라",
+            "endings": [],
+            "pick": null,
+            "matched_goal": null,
+            "declined": true
+          },
+          {
+            "actor": "보라",
+            "endings": [],
+            "pick": null,
+            "matched_goal": null,
+            "declined": true
+          }
+        ],
+        "scores": {
+          "both": false,
+          "correct": 0,
+          "opposite": 0,
+          "owners": 2,
+          "selected": 0,
+          "picked_pair": false,
+          "declined": 2
+        }
+      }
+    }
+  }
+}
