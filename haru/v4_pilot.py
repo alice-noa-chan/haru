@@ -14,6 +14,7 @@ import torch
 from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
+from haru.pilot_state import check_dense_optimizers, check_progress
 from haru.profiles import DENSE_PROFILES, STORY_PROFILES
 from haru.runtime import atomic_json
 from haru.v4_model import Config, Decoder
@@ -261,12 +262,15 @@ def run(args, config=None):
     best_snapshot = None
     if args.resume:
         state = torch.load(resume_file, map_location="cpu", weights_only=True)
+        check_progress(state, args.updates)
         # An old constant-rate checkpoint can branch exactly at the first rate boundary.
         previous = state["identity"]
         if "switch_after" in change and state["completed"] == change["switch_after"] and "switch_after" not in previous:
             previous = {**previous, **change}
         if previous != identity:
             raise ValueError("Run settings or data changed since the checkpoint")
+        if cfg.mode == "dense":
+            check_dense_optimizers(state, optimizers)
         model.load_state_dict(state["model"])
         for (optimizer, _), saved in zip(optimizers, state["optimizers"], strict=True):
             optimizer.load_state_dict(saved)

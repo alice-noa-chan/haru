@@ -87,3 +87,33 @@ class MonitorTests(unittest.TestCase):
         self.args.monitor_train_rows = 1
         with self.assertRaisesRegex(ValueError, "changed"):
             run(self.args, self.config)
+
+    def test_resume_rejects_a_bad_cursor_or_partial_optimizer_before_writing(self):
+        args = self.args
+        args.stop_after = 2
+        args.muon_lr = 0.01
+        run(args, self.config)
+        args.resume, args.stop_after = True, 0
+        path = args.output / "resume.pt"
+        original = path.read_bytes()
+        for damage, message in [
+            (lambda s: s.update(completed=0), "intermediate"),
+            (lambda s: s.update(completed=3), "position"),
+            (lambda s: s["history"][0].update(updates=2), "order"),
+            (lambda s: s["history"][0].update(nll=float("nan")), "loss"),
+            (lambda s: s.update(elapsed=0), "position"),
+            (lambda s: s["optimizers"][0]["state"].pop(0), "missing"),
+            (lambda s: s["optimizers"][0]["state"][0].pop("momentum_buffer"), "buffer"),
+            (lambda s: s["optimizers"][1]["state"][0].update(step=torch.tensor(1)), "step"),
+            (lambda s: s["optimizers"][1]["state"][0].update(exp_avg=torch.zeros(1)), "buffer"),
+        ]:
+            with self.subTest(message=message):
+                path.write_bytes(original)
+                state = torch.load(path, weights_only=True)
+                damage(state)
+                torch.save(state, path)
+                damaged = path.read_bytes()
+                with self.assertRaisesRegex(ValueError, message):
+                    run(args, self.config)
+                self.assertEqual(path.read_bytes(), damaged)
+                self.assertFalse((args.output / "model.pt").exists())

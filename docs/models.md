@@ -180,6 +180,13 @@ check rejects a change in either setting.
 Activation checkpointing controls memory use inside one training step.
 Use `--checkpoint-every` separately to write recovery files to disk.
 
+Before resuming, the trainer checks that the saved update and elapsed
+time match the last validation entry. Earlier entries must be in order
+and their losses must be finite. A dense run also checks parameter
+order, buffer shapes and types, and every Adam step. Missing moments
+can otherwise reset part of the optimizer without a warning. If a check
+fails, keep the file for inspection and use an intact recovery copy.
+
 The trainer checks both learning rates before creating the output folder.
 It stops if the initial validation loss or the combined gradient norm is
 not finite. The gradient check runs after unscaling and before either
