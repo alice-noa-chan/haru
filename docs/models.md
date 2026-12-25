@@ -3,6 +3,9 @@
 The Haru decoder is shared by two independent projects in this repository.
 See [the latest local checks](dense_checks.md) for measured results and
 the checks that still need the intended training hardware.
+The [Korean writing guide](story_writer.md) covers the optional word
+pointer, two writing plans, an ending judge and the limits of the
+controlled experiments. The default dense model does not load these heads.
 
 | Profile | Model | Data | Planned release folder |
 | --- | --- | --- | --- |

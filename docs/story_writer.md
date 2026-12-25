@@ -1,5 +1,10 @@
 # Korean story writing experiments
 
+The [results and limits](#results-and-limits) explain which changes
+helped. Use the dense training path for the base model. These optional
+heads learn from separate demonstrations after a base checkpoint exists.
+The experiments below used a Korean pilot with only 48 base updates.
+
 ## Check the pilot documents
 
 ```sh
@@ -147,8 +152,8 @@ Use fresh output folders. The example uses the last-mention pointer.
 
 ```sh
 python -m checks.story_copy --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/story-copy-latest --varied --reduced --handoffs --latest
-python -m checks.story_writer --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --output runs/story-writer
-python -m haru.story_compose --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --heads runs/story-writer/heads.pt --goal "햇빛이 너무 강해 눈을 뜨기 어려웠어요." --story "태호가 담요를 챙겼어요. 태호는 예나에게 담요를 건넸어요. 마침 담요를 들고 있던"
+python -m checks.story_writer --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --output runs/story-writer-goal --copy-word --goal-only
+python -m haru.story_compose --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --pointer runs/story-copy-latest/pointer.pt --heads runs/story-writer-goal/heads.pt --goal "햇빛이 너무 강해 눈을 뜨기 어려웠어요." --story "태호가 담요를 챙겼어요. 태호는 예나에게 담요를 건넸어요. 마침 담요를 들고 있던"
 ```
 
 The writer takes 360 updates in batches of eight. The judge takes
@@ -161,8 +166,7 @@ match after each version of the handoff. The separate judge control
 counts how often the reference beats all three supplied alternatives.
 An exact comparison can miss a good paraphrase. Inspect the samples.
 
-Add `--copy-word` to the writing check and choose a new output folder
-to test a learned copy action. When exactly one Korean word appears
+The example enables `--copy-word`. When exactly one Korean word appears
 both in the story and in its final fragment, the writer can choose to
 repeat that word. The word includes its particle. No object name is
 passed as a label during generation. If the match is ambiguous the
@@ -211,9 +215,96 @@ python -m checks.story_preflight --profile haru-100m --data runs/haru-100m-sampl
 This checks the sample and tokenizer hashes, builds random weights
 and computes gradients on two practice examples. It checks the longest
 and shortest shared word lengths in tokens for this tokenizer.
-It uses a nonzero
-writer projection so that the first backward pass exercises the
+It uses a nonzero writer projection so that the first backward pass exercises the
 recurrent layer. It compares full and cached hidden states as well
 as writing actions after a copied word. The base is frozen, no
 optimizer is created and the command saves only measurements.
 Use the separate dense batch check to exercise the base gradients.
+
+## Results and limits
+
+The [saved measurements](../results/story_writer.json) include the
+checkpoint and sample hashes, settings, selected outputs and the
+failed requests with changed goals. Runs used FP32 on CPU with two
+threads. These are small development checks. The wording and some
+failure cases were visible during development.
+
+### Opening word without choices
+
+The frozen decoder alone passed no pairs. Each entry counts pairs
+where both generated answers began with the right tokens. A dash
+means that a test was added after that run. All pointers used seed
+41 and 120 updates. Each row adds the change shown to the previous row.
+
+| Pointer | New names | Fixed wording tests | Three people | Third handoff |
+| --- | ---: | ---: | ---: | ---: |
+| GRU on initial examples | 23/24 | 2/32 | — | — |
+| Add varied wording | 24/24 | 9/32 | 1/24 | — |
+| Limit letters to negation cues | 24/24 | 24/32 | 12/24 | — |
+| Add paired transfers | 24/24 | 24/32 | 24/24 | 0/8 |
+| Replace GRU with last mention | 24/24 | 24/32 | 24/24 | 8/8 |
+
+The last reader has 386 trainable parameters. It passed all 16
+fixed color pairs and eight of 16 holder pairs. The 16 door pairs
+from the earlier two-choice evaluation are outside this test. A
+correct opening did not guarantee a grammatical continuation.
+
+### Two complete endings
+
+The next table counts requests where both distinct actions matched
+the references exactly, including the correct actor and object.
+All rows use the same last-mention pointer. The seeds here vary the
+writer and judge. They do not vary the frozen base or the pointer.
+
+| Writer condition | Seed | Familiar tasks | New combinations | Reworded goals |
+| --- | ---: | ---: | ---: | ---: |
+| Full context | 41 | 16/24 | 0/8 | 0/8 |
+| Add the copy action | 41 | 13/24 | 4/8 | 0/8 |
+| Copy and isolate the plan | 41 | 24/24 | 8/8 | 2/8 |
+| Copy and isolate the plan | 42 | 22/24 | 8/8 | 0/8 |
+| Copy and isolate the plan | 43 | 22/24 | 8/8 | 2/8 |
+| Also retrieve a practice goal | 41 | 24/24 | 8/8 | 8/8 |
+
+For seed 41, the isolated writer has 140,768 parameters and the
+judge has 36,865. In the separate supplied-answer control, the judge
+ranked the correct ending above all three alternatives in 12 of 16
+new combinations. It lost four comparisons to a different goal.
+Both generated candidates often pass, so successful generation alone
+does not establish that the judge can reject poor solutions.
+
+With retrieval, rebuilding features with `--stream` produced the same
+80 texts and 40 picks as keeping the features in memory. The ranking
+losses differed slightly because of floating-point accumulation.
+
+### What happens when the purpose changes?
+
+On four new materials with two possible owners each, the isolated
+writer at seed 41 generated both reference actions on eight of eight
+requests. Mentioning the other person after the handoff left the count
+at eight. Rewording the goals reduced it to two. Retrieving practice
+goals raised the reworded count to eight. These requests share words
+with the four stored goals. The retrieval rule was adjusted after
+polite endings interfered with a match.
+
+On five new purposes, inspection found no convincing solution among
+the ten endings in either condition. For example, when asked to let
+sunlight brighten a room, the model suggested blocking it. Retrieval
+also mapped an unrelated request about hiding a gift to a cold kitten.
+The judge always chooses among completed attempts, even when both
+are poor. Keep retrieval experimental. Neither a new combination
+nor a different wording establishes original problem solving.
+
+### Scale and data checks
+
+Neither sample contained any of the 272 normalized evaluation prompts
+among its 8,000 training and 1,000 validation documents. These samples
+use different tokenizers on the same source material.
+
+The random 98,752,000-parameter Korean decoder passed the separate
+dense gradient check on 198 targets. The pointer, writer and judge
+also received finite gradients in the two-example check. The largest
+absolute difference between cached and full hidden states was
+0.00000713 across 12 writing actions, including a two-token copy.
+There were zero optimizer updates on the large model. This leaves
+GPU memory, mixed precision, recovery on the intended hardware and
+the full corpus audit unverified. See the [remaining checks](dense_checks.md#before-committing-a-large-compute-budget).

@@ -1,0 +1,1693 @@
+{
+  "overlap": [
+    {
+      "profile": "haru",
+      "hashes": {
+        "train.bin": "750914fa6f7b65fcf6ab27a67b84eb0bfa91283137b1c76ce0219a205c4cefa3",
+        "valid.bin": "e08b4be577f706d2aab9c2c3f832a40a50deded3267c8bce5b7b754362c48630",
+        "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "prompts": 272,
+      "train": {
+        "documents": 8000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      },
+      "valid": {
+        "documents": 1000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      }
+    },
+    {
+      "profile": "haru-100m",
+      "hashes": {
+        "train.bin": "315e8f91c4456db19e853e47c12bf721e6b7699f091e76e4a0b6040ad3387611",
+        "valid.bin": "47ef5d5c379d22b9c899a26741150c59f3ffa638c5992a3bf2b5b05380c1eda9",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "prompts": 272,
+      "train": {
+        "documents": 8000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      },
+      "valid": {
+        "documents": 1000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      }
+    }
+  ],
+  "scale": {
+    "base_parameters": 98752000,
+    "head_parameters": {
+      "pointer": 386,
+      "writer": 210272,
+      "judge": 73729
+    },
+    "gradient_norms": {
+      "pointer": 0.6540125587168095,
+      "writer": 0.5906943162490944,
+      "judge": 0.0069690065569139184
+    },
+    "cache": {
+      "steps": 12,
+      "positions": 42,
+      "copy_tokens": 2,
+      "max_error": 7.1283429861068726e-06
+    },
+    "optimizer_steps": 0,
+    "profile": "haru-100m",
+    "device": "cpu",
+    "hashes": {
+      "train.bin": "315e8f91c4456db19e853e47c12bf721e6b7699f091e76e4a0b6040ad3387611",
+      "valid.bin": "47ef5d5c379d22b9c899a26741150c59f3ffa638c5992a3bf2b5b05380c1eda9",
+      "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+    },
+    "seed": 1337,
+    "torch": "2.12.1+cpu"
+  },
+  "pointers": {
+    "original": {
+      "settings": {
+        "seed": 41,
+        "steps": 120,
+        "examples": 240,
+        "parameters": 10305
+      },
+      "results": {
+        "transfer": {
+          "all": {
+            "pairs": 24,
+            "strict": 23,
+            "correct": 46
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 11,
+            "correct": 22
+          }
+        },
+        "fixed": {
+          "all": {
+            "pairs": 32,
+            "strict": 2,
+            "correct": 8
+          },
+          "holder": {
+            "pairs": 16,
+            "strict": 0,
+            "correct": 4
+          },
+          "color": {
+            "pairs": 16,
+            "strict": 2,
+            "correct": 4
+          }
+        }
+      }
+    },
+    "varied": {
+      "settings": {
+        "seed": 41,
+        "steps": 120,
+        "varied": true,
+        "reduced": false,
+        "examples": 360,
+        "parameters": 12705
+      },
+      "results": {
+        "transfer": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "fixed": {
+          "all": {
+            "pairs": 32,
+            "strict": 9,
+            "correct": 25
+          },
+          "holder": {
+            "pairs": 16,
+            "strict": 6,
+            "correct": 17
+          },
+          "color": {
+            "pairs": 16,
+            "strict": 3,
+            "correct": 8
+          }
+        },
+        "challenge": {
+          "all": {
+            "pairs": 24,
+            "strict": 1,
+            "correct": 7
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 0,
+            "correct": 3
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 1,
+            "correct": 4
+          }
+        }
+      }
+    },
+    "reduced": {
+      "settings": {
+        "seed": 41,
+        "steps": 120,
+        "varied": true,
+        "reduced": true,
+        "examples": 360,
+        "parameters": 4161
+      },
+      "results": {
+        "transfer": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "fixed": {
+          "all": {
+            "pairs": 32,
+            "strict": 24,
+            "correct": 52
+          },
+          "holder": {
+            "pairs": 16,
+            "strict": 8,
+            "correct": 20
+          },
+          "color": {
+            "pairs": 16,
+            "strict": 16,
+            "correct": 32
+          }
+        },
+        "challenge": {
+          "all": {
+            "pairs": 24,
+            "strict": 12,
+            "correct": 36
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 0,
+            "correct": 12
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        }
+      }
+    },
+    "two_handoffs": {
+      "settings": {
+        "seed": 41,
+        "steps": 120,
+        "varied": true,
+        "handoffs": true,
+        "reduced": true,
+        "examples": 456,
+        "parameters": 4161
+      },
+      "results": {
+        "transfer": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "fixed": {
+          "all": {
+            "pairs": 32,
+            "strict": 24,
+            "correct": 52
+          },
+          "holder": {
+            "pairs": 16,
+            "strict": 8,
+            "correct": 20
+          },
+          "color": {
+            "pairs": 16,
+            "strict": 16,
+            "correct": 32
+          }
+        },
+        "challenge": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "longer": {
+          "all": {
+            "pairs": 8,
+            "strict": 0,
+            "correct": 8
+          },
+          "holder": {
+            "pairs": 8,
+            "strict": 0,
+            "correct": 8
+          },
+          "color": {
+            "pairs": 0,
+            "strict": 0,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "latest": {
+      "settings": {
+        "seed": 41,
+        "steps": 120,
+        "varied": true,
+        "handoffs": true,
+        "reduced": true,
+        "latest": true,
+        "examples": 456,
+        "parameters": 386
+      },
+      "results": {
+        "transfer": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "fixed": {
+          "all": {
+            "pairs": 32,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 16,
+            "strict": 8,
+            "correct": 16
+          },
+          "color": {
+            "pairs": 16,
+            "strict": 16,
+            "correct": 32
+          }
+        },
+        "challenge": {
+          "all": {
+            "pairs": 24,
+            "strict": 24,
+            "correct": 48
+          },
+          "holder": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          },
+          "color": {
+            "pairs": 12,
+            "strict": 12,
+            "correct": 24
+          }
+        },
+        "longer": {
+          "all": {
+            "pairs": 8,
+            "strict": 8,
+            "correct": 16
+          },
+          "holder": {
+            "pairs": 8,
+            "strict": 8,
+            "correct": 16
+          },
+          "color": {
+            "pairs": 0,
+            "strict": 0,
+            "correct": 0
+          }
+        }
+      }
+    }
+  },
+  "writers": {
+    "v2": {
+      "settings": {
+        "seed": 41,
+        "copy_word": false,
+        "goal_only": false,
+        "judge_seed": 42,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140672,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.966896454493205,
+        "last_epoch": 0.05170853187640508,
+        "first_ranking": 0.7589146494865417,
+        "last_ranking": 0.032553255558013916
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 37,
+          "both": 16,
+          "picked": 19,
+          "requests": 24,
+          "pairs_both": 8,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 0,
+          "both": 0,
+          "picked": 0,
+          "requests": 8,
+          "pairs_both": 0,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 0,
+          "both": 0,
+          "picked": 0,
+          "requests": 8,
+          "pairs_both": 0,
+          "judge": {
+            "comparisons": 16,
+            "all": 8,
+            "actor": 16,
+            "goal": 8,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "dbbc0ee59144dd26c01180f67d43aa40d719d5c3abff288da860b777137d91dd"
+    },
+    "copy-v2": {
+      "settings": {
+        "seed": 41,
+        "copy_word": true,
+        "goal_only": false,
+        "judge_seed": 42,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.6743472417195635,
+        "last_epoch": 0.0845322801421086,
+        "first_ranking": 0.7589146494865417,
+        "last_ranking": 0.032553255558013916
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 35,
+          "both": 13,
+          "picked": 19,
+          "requests": 24,
+          "pairs_both": 5,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 10,
+          "both": 4,
+          "picked": 6,
+          "requests": 8,
+          "pairs_both": 2,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 1,
+          "both": 0,
+          "picked": 0,
+          "requests": 8,
+          "pairs_both": 0,
+          "judge": {
+            "comparisons": 16,
+            "all": 8,
+            "actor": 16,
+            "goal": 8,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "835d6e8e3328d1d05402391803a1e73c51e217770196102175c2b21fb7ca4ded"
+    },
+    "goal": {
+      "settings": {
+        "seed": 41,
+        "copy_word": true,
+        "goal_only": true,
+        "judge_seed": 42,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.788625955581665,
+        "last_epoch": 0.03597220778465271,
+        "first_ranking": 0.7589146494865417,
+        "last_ranking": 0.032553255558013916
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 48,
+          "both": 24,
+          "picked": 24,
+          "requests": 24,
+          "pairs_both": 12,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 4,
+          "both": 2,
+          "picked": 2,
+          "requests": 8,
+          "pairs_both": 1,
+          "judge": {
+            "comparisons": 16,
+            "all": 8,
+            "actor": 16,
+            "goal": 8,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "f055430f9504680db682266b271a5dbdc21bbab97c9ddd6798279b872eb4ae9a"
+    },
+    "goal-42": {
+      "settings": {
+        "seed": 42,
+        "copy_word": true,
+        "goal_only": true,
+        "judge_seed": 43,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.774845997492473,
+        "last_epoch": 0.065085269510746,
+        "first_ranking": 0.616696298122406,
+        "last_ranking": 0.01657220721244812
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 46,
+          "both": 22,
+          "picked": 24,
+          "requests": 24,
+          "pairs_both": 11,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 16,
+            "actor": 16,
+            "goal": 16,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 0,
+          "both": 0,
+          "picked": 0,
+          "requests": 8,
+          "pairs_both": 0,
+          "judge": {
+            "comparisons": 16,
+            "all": 4,
+            "actor": 16,
+            "goal": 4,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "2ec0862294cfdc5d420e075288c867fc88c77b28c412b007d99bfe892cb79692"
+    },
+    "goal-43": {
+      "settings": {
+        "seed": 43,
+        "copy_word": true,
+        "goal_only": true,
+        "judge_seed": 44,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.843887488047282,
+        "last_epoch": 0.07304992340505123,
+        "first_ranking": 0.6194400191307068,
+        "last_ranking": 0.016867944970726967
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 46,
+          "both": 22,
+          "picked": 22,
+          "requests": 24,
+          "pairs_both": 11,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 16,
+            "actor": 16,
+            "goal": 16,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 4,
+          "both": 2,
+          "picked": 2,
+          "requests": 8,
+          "pairs_both": 1,
+          "judge": {
+            "comparisons": 16,
+            "all": 8,
+            "actor": 16,
+            "goal": 8,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "c894654ef15b5933018e30f74e271249439525dd38ac9ef74058d68ae964167a"
+    },
+    "retrieve": {
+      "settings": {
+        "seed": 41,
+        "copy_word": true,
+        "goal_only": true,
+        "goal_memory": true,
+        "judge_seed": 42,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.788625955581665,
+        "last_epoch": 0.03597220778465271,
+        "first_ranking": 0.7589146494865417,
+        "last_ranking": 0.032553255558013916
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 48,
+          "both": 24,
+          "picked": 24,
+          "requests": 24,
+          "pairs_both": 12,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "c059b59e91e75212a8bb1b70e11e6d6fc27f1b565c2972678c4b82785e1a098f"
+    },
+    "stream": {
+      "settings": {
+        "seed": 41,
+        "stream": true,
+        "copy_word": true,
+        "goal_only": true,
+        "goal_memory": true,
+        "judge_seed": 42,
+        "examples": 48,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 360,
+        "judge_steps": 100,
+        "writer_parameters": 140768,
+        "judge_parameters": 36865
+      },
+      "training": {
+        "first_epoch": 6.788625955581665,
+        "last_epoch": 0.03597220778465271,
+        "first_ranking": 0.7589147239923477,
+        "last_ranking": 0.03255325276404619
+      },
+      "results": {
+        "familiar": {
+          "owner": 24,
+          "valid_attempts": 48,
+          "both": 24,
+          "picked": 24,
+          "requests": 24,
+          "pairs_both": 12,
+          "judge": {
+            "comparisons": 48,
+            "all": 48,
+            "actor": 48,
+            "goal": 48,
+            "item": 48
+          }
+        },
+        "combination": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        },
+        "paraphrase": {
+          "owner": 8,
+          "valid_attempts": 16,
+          "both": 8,
+          "picked": 8,
+          "requests": 8,
+          "pairs_both": 4,
+          "judge": {
+            "comparisons": 16,
+            "all": 12,
+            "actor": 16,
+            "goal": 12,
+            "item": 16
+          }
+        }
+      },
+      "heads_sha256": "d26cecb8aa873955051b5c9b76dfe283a98aec25e9056047f41c8d2bfa753f76"
+    }
+  },
+  "transfer": {
+    "goal": {
+      "counts": {
+        "material": {
+          "requests": 8,
+          "owner": 8,
+          "both": 8
+        },
+        "mention": {
+          "requests": 8,
+          "owner": 8,
+          "both": 8
+        },
+        "reworded": {
+          "requests": 8,
+          "owner": 8,
+          "both": 2
+        }
+      },
+      "new_goals": [
+        {
+          "prompt": "햇빛이 비치도록 방을 밝게 만들고 싶었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 머리 위로 펼쳐 그늘을 만들었어요.",
+                "stopped": true,
+                "mean_logp": -0.08095107972621918,
+                "score": 7.218203544616699
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 햇빛을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.0983385220170021,
+                "score": 12.922264099121094
+              }
+            ],
+            "pick": 1
+          }
+        },
+        {
+          "prompt": "땅속에서 도토리가 싹을 틔우도록 돕고 싶었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+                "stopped": true,
+                "mean_logp": -0.0797344222664833,
+                "score": 8.317399024963379
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.05243803560733795,
+                "score": 15.116752624511719
+              }
+            ],
+            "pick": 1
+          }
+        },
+        {
+          "prompt": "고양이가 높은 나무에서 내려오지 못했어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+                "stopped": true,
+                "mean_logp": -0.06693851202726364,
+                "score": 9.290871620178223
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.04473168030381203,
+                "score": 15.46934700012207
+              }
+            ],
+            "pick": 1
+          }
+        },
+        {
+          "prompt": "흔들리는 의자 다리 하나가 다른 다리보다 짧았어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 머리 위로 펼쳐 그늘을 만들었어요.",
+                "stopped": true,
+                "mean_logp": -0.07742348313331604,
+                "score": 4.841718673706055
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 햇빛을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.10194232314825058,
+                "score": 10.50171947479248
+              }
+            ],
+            "pick": 1
+          }
+        },
+        {
+          "prompt": "친구 몰래 생일 선물을 숨길 곳을 찾고 있었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 머리 위로 펼쳐 그늘을 만들었어요.",
+                "stopped": true,
+                "mean_logp": -0.05558806657791138,
+                "score": 1.771187663078308
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 햇빛을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.15177570283412933,
+                "score": 8.936921119689941
+              }
+            ],
+            "pick": 1
+          }
+        }
+      ]
+    },
+    "retrieve": {
+      "counts": {
+        "material": {
+          "requests": 8,
+          "owner": 8,
+          "both": 8
+        },
+        "mention": {
+          "requests": 8,
+          "owner": 8,
+          "both": 8
+        },
+        "reworded": {
+          "requests": 8,
+          "owner": 8,
+          "both": 8
+        }
+      },
+      "new_goals": [
+        {
+          "prompt": "햇빛이 비치도록 방을 밝게 만들고 싶었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 머리 위로 펼쳐 그늘을 만들었어요.",
+                "stopped": true,
+                "mean_logp": -0.015241526998579502,
+                "score": 21.786224365234375
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 창문에 걸어 햇빛을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.03057999722659588,
+                "score": 13.40437126159668
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "햇빛이 너무 강해 눈을 뜨기 어려웠어요."
+          }
+        },
+        {
+          "prompt": "땅속에서 도토리가 싹을 틔우도록 돕고 싶었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+                "stopped": true,
+                "mean_logp": -0.018015442416071892,
+                "score": 17.170408248901367
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 접어 작은 주머니를 만들어 도토리를 넣었어요.",
+                "stopped": true,
+                "mean_logp": -0.012819825671613216,
+                "score": 23.21670150756836
+              }
+            ],
+            "pick": 1,
+            "matched_goal": "도토리가 많아서 두 손으로 다 옮길 수 없었어요."
+          }
+        },
+        {
+          "prompt": "고양이가 높은 나무에서 내려오지 못했어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+                "stopped": true,
+                "mean_logp": -0.015257825143635273,
+                "score": 18.899150848388672
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.02734382450580597,
+                "score": 21.66311264038086
+              }
+            ],
+            "pick": 1,
+            "matched_goal": "새끼 고양이가 추워서 떨고 있었어요."
+          }
+        },
+        {
+          "prompt": "흔들리는 의자 다리 하나가 다른 다리보다 짧았어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 여러 번 접어 방석을 만들었어요.",
+                "stopped": true,
+                "mean_logp": -0.0188494510948658,
+                "score": 42.68668746948242
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 돌돌 말아 등받이에 덧댔어요.",
+                "stopped": true,
+                "mean_logp": -0.03831188380718231,
+                "score": 41.13710403442383
+              }
+            ],
+            "pick": 0,
+            "matched_goal": "의자가 딱딱해서 앉기 불편했어요."
+          }
+        },
+        {
+          "prompt": "친구 몰래 생일 선물을 숨길 곳을 찾고 있었어요. 세미가 수건을 가져왔어요. 세미는 우빈이에게 수건을 줬어요. 마침 수건을 들고 있던",
+          "output": {
+            "actor": "우빈이",
+            "endings": [
+              {
+                "plan": 0,
+                "text": "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+                "stopped": true,
+                "mean_logp": -0.013739905320107937,
+                "score": 18.899150848388672
+              },
+              {
+                "plan": 1,
+                "text": "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+                "stopped": true,
+                "mean_logp": -0.029229827225208282,
+                "score": 21.66311264038086
+              }
+            ],
+            "pick": 1,
+            "matched_goal": "새끼 고양이가 추워서 떨고 있었어요."
+          }
+        }
+      ]
+    }
+  },
+  "binding": {
+    "product": {
+      "profile": "haru",
+      "name": "Haru-20M-v4",
+      "architecture": "haru",
+      "domain": "korean_story",
+      "language": "ko"
+    },
+    "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+    "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+  },
+  "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac",
+  "combination_samples": [
+    {
+      "prompt": "햇빛이 너무 강해 눈을 뜨기 어려웠어요. 지유가 담요를 챙겼어요. 지유는 예나에게 담요를 건네지 않았어요. 마침 담요를 들고 있던",
+      "expected": [
+        "지유는 담요를 머리 위로 펼쳐 그늘을 만들었어요.",
+        "지유는 담요를 창문에 걸어 햇빛을 막았어요."
+      ],
+      "output": {
+        "actor": "지유",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "지유는 담요를 머리 위로 펼쳐 그늘을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.020014390349388123,
+            "score": 25.95667839050293
+          },
+          {
+            "plan": 1,
+            "text": "지유는 담요를 창문에 걸어 햇빛을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.03653206676244736,
+            "score": 19.832530975341797
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "햇빛이 너무 강해 눈을 뜨기 어려웠어요. 지유가 담요를 챙겼어요. 지유는 예나에게 담요를 건넸어요. 마침 담요를 들고 있던",
+      "expected": [
+        "예나는 담요를 머리 위로 펼쳐 그늘을 만들었어요.",
+        "예나는 담요를 창문에 걸어 햇빛을 막았어요."
+      ],
+      "output": {
+        "actor": "예나",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "예나는 담요를 머리 위로 펼쳐 그늘을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.022418968379497528,
+            "score": 25.9595890045166
+          },
+          {
+            "plan": 1,
+            "text": "예나는 담요를 창문에 걸어 햇빛을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.03493797034025192,
+            "score": 19.83544158935547
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "도토리가 많아서 두 손으로 다 옮길 수 없었어요. 서하가 보자기를 챙겼어요. 서하는 지유에게 보자기를 건네지 않았어요. 마침 보자기를 들고 있던",
+      "expected": [
+        "서하는 보자기를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+        "서하는 보자기를 접어 작은 주머니를 만들어 도토리를 넣었어요."
+      ],
+      "output": {
+        "actor": "서하",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "서하는 보자기를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+            "stopped": true,
+            "mean_logp": -0.018423521891236305,
+            "score": 11.222951889038086
+          },
+          {
+            "plan": 1,
+            "text": "서하는 보자기를 접어 작은 주머니를 만들어 도토리를 넣었어요.",
+            "stopped": true,
+            "mean_logp": -0.007907924242317677,
+            "score": 32.235782623291016
+          }
+        ],
+        "pick": 1
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "도토리가 많아서 두 손으로 다 옮길 수 없었어요. 서하가 보자기를 챙겼어요. 서하는 지유에게 보자기를 건넸어요. 마침 보자기를 들고 있던",
+      "expected": [
+        "지유는 보자기를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+        "지유는 보자기를 접어 작은 주머니를 만들어 도토리를 넣었어요."
+      ],
+      "output": {
+        "actor": "지유",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "지유는 보자기를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+            "stopped": true,
+            "mean_logp": -0.018251223489642143,
+            "score": 11.225861549377441
+          },
+          {
+            "plan": 1,
+            "text": "지유는 보자기를 접어 작은 주머니를 만들어 도토리를 넣었어요.",
+            "stopped": true,
+            "mean_logp": -0.00839981995522976,
+            "score": 32.23869323730469
+          }
+        ],
+        "pick": 1
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "새끼 고양이가 추워서 떨고 있었어요. 서하가 스카프를 챙겼어요. 서하는 예나에게 스카프를 건네지 않았어요. 마침 스카프를 들고 있던",
+      "expected": [
+        "서하는 스카프를 고양이 몸에 감싸 주었어요.",
+        "서하는 스카프를 고양이 집 입구에 걸어 찬바람을 막았어요."
+      ],
+      "output": {
+        "actor": "서하",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "서하는 스카프를 고양이 몸에 감싸 주었어요.",
+            "stopped": true,
+            "mean_logp": -0.011260406114161015,
+            "score": 34.06756591796875
+          },
+          {
+            "plan": 1,
+            "text": "서하는 스카프를 고양이 집 입구에 걸어 찬바람을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.021254831925034523,
+            "score": 33.4395866394043
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "새끼 고양이가 추워서 떨고 있었어요. 서하가 스카프를 챙겼어요. 서하는 예나에게 스카프를 건넸어요. 마침 스카프를 들고 있던",
+      "expected": [
+        "예나는 스카프를 고양이 몸에 감싸 주었어요.",
+        "예나는 스카프를 고양이 집 입구에 걸어 찬바람을 막았어요."
+      ],
+      "output": {
+        "actor": "예나",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "예나는 스카프를 고양이 몸에 감싸 주었어요.",
+            "stopped": true,
+            "mean_logp": -0.012011916376650333,
+            "score": 34.070472717285156
+          },
+          {
+            "plan": 1,
+            "text": "예나는 스카프를 고양이 집 입구에 걸어 찬바람을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.020931178703904152,
+            "score": 33.44249725341797
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "의자가 딱딱해서 앉기 불편했어요. 예나가 망토를 챙겼어요. 예나는 태호에게 망토를 건네지 않았어요. 마침 망토를 들고 있던",
+      "expected": [
+        "예나는 망토를 여러 번 접어 방석을 만들었어요.",
+        "예나는 망토를 돌돌 말아 등받이에 덧댔어요."
+      ],
+      "output": {
+        "actor": "예나",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "예나는 망토를 여러 번 접어 방석을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.013955957256257534,
+            "score": 86.26448822021484
+          },
+          {
+            "plan": 1,
+            "text": "예나는 망토를 돌돌 말아 등받이에 덧댔어요.",
+            "stopped": true,
+            "mean_logp": -0.02911524288356304,
+            "score": 83.028076171875
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    },
+    {
+      "prompt": "의자가 딱딱해서 앉기 불편했어요. 예나가 망토를 챙겼어요. 예나는 태호에게 망토를 건넸어요. 마침 망토를 들고 있던",
+      "expected": [
+        "태호는 망토를 여러 번 접어 방석을 만들었어요.",
+        "태호는 망토를 돌돌 말아 등받이에 덧댔어요."
+      ],
+      "output": {
+        "actor": "태호",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "태호는 망토를 여러 번 접어 방석을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.013409869745373726,
+            "score": 86.26740264892578
+          },
+          {
+            "plan": 1,
+            "text": "태호는 망토를 돌돌 말아 등받이에 덧댔어요.",
+            "stopped": true,
+            "mean_logp": -0.02865554578602314,
+            "score": 83.03099060058594
+          }
+        ],
+        "pick": 0
+      },
+      "metrics": {
+        "owner": true,
+        "valid_attempts": 2,
+        "both": true,
+        "picked": true
+      }
+    }
+  ],
+  "new_material_samples": [
+    {
+      "split": "material",
+      "prompt": "햇빛이 너무 강해 눈을 뜨기 어려웠어요. 우빈이가 셔츠를 챙겼어요. 우빈이는 세미에게 셔츠를 건넸어요. 마침 셔츠를 들고 있던",
+      "expected": [
+        "세미는 셔츠를 머리 위로 펼쳐 그늘을 만들었어요.",
+        "세미는 셔츠를 창문에 걸어 햇빛을 막았어요."
+      ],
+      "output": {
+        "actor": "세미",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "세미는 셔츠를 머리 위로 펼쳐 그늘을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.013042677193880081,
+            "score": 32.37603759765625
+          },
+          {
+            "plan": 1,
+            "text": "세미는 셔츠를 창문에 걸어 햇빛을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.02546517178416252,
+            "score": 24.375473022460938
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "햇빛이 너무 강해 눈을 뜨기 어려웠어요. 우빈이가 셔츠를 챙겼어요. 우빈이는 세미에게 셔츠를 건네지 않았어요. 마침 셔츠를 들고 있던",
+      "expected": [
+        "우빈이는 셔츠를 머리 위로 펼쳐 그늘을 만들었어요.",
+        "우빈이는 셔츠를 창문에 걸어 햇빛을 막았어요."
+      ],
+      "output": {
+        "actor": "우빈이",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "우빈이는 셔츠를 머리 위로 펼쳐 그늘을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.012863331474363804,
+            "score": 32.37312698364258
+          },
+          {
+            "plan": 1,
+            "text": "우빈이는 셔츠를 창문에 걸어 햇빛을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.026992224156856537,
+            "score": 24.372562408447266
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "도토리가 많아서 두 손으로 다 옮길 수 없었어요. 우빈이가 후드티를 챙겼어요. 우빈이는 세미에게 후드티를 건넸어요. 마침 후드티를 들고 있던",
+      "expected": [
+        "세미는 후드티를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+        "세미는 후드티를 접어 작은 주머니를 만들어 도토리를 넣었어요."
+      ],
+      "output": {
+        "actor": "세미",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "세미는 후드티를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+            "stopped": true,
+            "mean_logp": -0.016201723366975784,
+            "score": 32.33353042602539
+          },
+          {
+            "plan": 1,
+            "text": "세미는 후드티를 접어 작은 주머니를 만들어 도토리를 넣었어요.",
+            "stopped": true,
+            "mean_logp": -0.00737430714070797,
+            "score": 29.66285514831543
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "도토리가 많아서 두 손으로 다 옮길 수 없었어요. 우빈이가 후드티를 챙겼어요. 우빈이는 세미에게 후드티를 건네지 않았어요. 마침 후드티를 들고 있던",
+      "expected": [
+        "우빈이는 후드티를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+        "우빈이는 후드티를 접어 작은 주머니를 만들어 도토리를 넣었어요."
+      ],
+      "output": {
+        "actor": "우빈이",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "우빈이는 후드티를 펼쳐 도토리를 담고 네 귀퉁이를 묶었어요.",
+            "stopped": true,
+            "mean_logp": -0.016883857548236847,
+            "score": 32.330623626708984
+          },
+          {
+            "plan": 1,
+            "text": "우빈이는 후드티를 접어 작은 주머니를 만들어 도토리를 넣었어요.",
+            "stopped": true,
+            "mean_logp": -0.007464586291462183,
+            "score": 29.659944534301758
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "새끼 고양이가 추워서 떨고 있었어요. 우빈이가 수건을 챙겼어요. 우빈이는 세미에게 수건을 건넸어요. 마침 수건을 들고 있던",
+      "expected": [
+        "세미는 수건을 고양이 몸에 감싸 주었어요.",
+        "세미는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요."
+      ],
+      "output": {
+        "actor": "세미",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "세미는 수건을 고양이 몸에 감싸 주었어요.",
+            "stopped": true,
+            "mean_logp": -0.01487650629132986,
+            "score": 18.899150848388672
+          },
+          {
+            "plan": 1,
+            "text": "세미는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.02725580334663391,
+            "score": 21.66311264038086
+          }
+        ],
+        "pick": 1
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "새끼 고양이가 추워서 떨고 있었어요. 우빈이가 수건을 챙겼어요. 우빈이는 세미에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+      "expected": [
+        "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+        "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요."
+      ],
+      "output": {
+        "actor": "우빈이",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "우빈이는 수건을 고양이 몸에 감싸 주었어요.",
+            "stopped": true,
+            "mean_logp": -0.015706948935985565,
+            "score": 18.896240234375
+          },
+          {
+            "plan": 1,
+            "text": "우빈이는 수건을 고양이 집 입구에 걸어 찬바람을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.0273125022649765,
+            "score": 21.660202026367188
+          }
+        ],
+        "pick": 1
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "의자가 딱딱해서 앉기 불편했어요. 우빈이가 외투를 챙겼어요. 우빈이는 세미에게 외투를 건넸어요. 마침 외투를 들고 있던",
+      "expected": [
+        "세미는 외투를 여러 번 접어 방석을 만들었어요.",
+        "세미는 외투를 돌돌 말아 등받이에 덧댔어요."
+      ],
+      "output": {
+        "actor": "세미",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "세미는 외투를 여러 번 접어 방석을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.015628522261977196,
+            "score": 58.386043548583984
+          },
+          {
+            "plan": 1,
+            "text": "세미는 외투를 돌돌 말아 등받이에 덧댔어요.",
+            "stopped": true,
+            "mean_logp": -0.029386011883616447,
+            "score": 57.23423385620117
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    },
+    {
+      "split": "material",
+      "prompt": "의자가 딱딱해서 앉기 불편했어요. 우빈이가 외투를 챙겼어요. 우빈이는 세미에게 외투를 건네지 않았어요. 마침 외투를 들고 있던",
+      "expected": [
+        "우빈이는 외투를 여러 번 접어 방석을 만들었어요.",
+        "우빈이는 외투를 돌돌 말아 등받이에 덧댔어요."
+      ],
+      "output": {
+        "actor": "우빈이",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "우빈이는 외투를 여러 번 접어 방석을 만들었어요.",
+            "stopped": true,
+            "mean_logp": -0.015337973833084106,
+            "score": 58.38313674926758
+          },
+          {
+            "plan": 1,
+            "text": "우빈이는 외투를 돌돌 말아 등받이에 덧댔어요.",
+            "stopped": true,
+            "mean_logp": -0.03156987205147743,
+            "score": 57.231327056884766
+          }
+        ],
+        "pick": 0
+      },
+      "owner": true,
+      "both": true
+    }
+  ]
+}

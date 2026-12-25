@@ -158,6 +158,19 @@ The sample cannot tell us which example condition supports more
 creative writing. There was no useful solution for either selector
 to find. Check basic goal completion before optimizing for novelty.
 
+## Can a learned writing layer keep the actor and object?
+
+The later [writing experiments](story_writer.md#results-and-limits)
+generate the actor without an answer list. The strongest pointer on
+the short transfer tests also passed 24 of 32 fixed color and handoff
+pairs. The writing check then used 48 demonstrations of eight actions.
+All three writer seeds reproduced both actions on eight requests with
+new combinations of known objects and goals. Rephrasing the goals
+reduced that count to zero or two without retrieval. Changing the
+purpose itself exposed a more serious failure. Both systems reused
+actions that no longer solved the problem. Treat the results as
+evidence about controlled recombination only.
+
 ## Before committing a large compute budget
 
 1. Check the actual corpus, its source permissions, split boundaries,
