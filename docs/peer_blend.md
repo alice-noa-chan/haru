@@ -35,3 +35,25 @@ the evaluation-only file. The 13-token overlap screen removed 33 of 192
 candidates. Take the first 128 survivors. Their hosts are distinct and
 absent from the three earlier May panels. This is another slice of the same
 crawl. It cannot establish generalization to another time period.
+
+## Learn from training rows only
+
+Run `python -m haru.blend_fit runs/blend-1337` and repeat for 1338.
+The command reads only the training tensors and their manifest. Two linear
+models use 44 parameters in total. Both use ridge regression with penalty
+0.05 on standardized features clipped to five standard deviations.
+
+The first model predicts how much loss the full edit would save.
+Let p and q be draft and peer probabilities. Add KL(p || q) to the observed
+saving and divide by the square root of the sum of both KL directions
+(floor the divisor at 0.01). Reverse this transformation at prediction time.
+For weight w, multiply the predicted saving by w and subtract the difference
+between the mixed log normalizer and the interpolated endpoint log normalizers.
+That difference is known exactly from the logits. Ties favor less editing.
+
+The second model uses only training examples where the winner changes.
+It estimates how often the new and old winners are correct, with each
+token's weight split equally among its proposed changes. Clamp the two
+estimates to [0, 1]. These are regression estimates without a calibration
+guarantee. The live `PeerBlend` takes only draft and peer logits. It still
+needs two peer passes and evaluates six candidate distributions.
