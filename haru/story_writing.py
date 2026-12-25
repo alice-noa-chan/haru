@@ -20,6 +20,13 @@ class Request:
     def prompt(self):
         return f"{self.goal} {self.story}"
 
+    @property
+    def shared_word(self):
+        sentences, question = parts(self.story)
+        earlier = set(re.findall(r"[가-힣]{2,}", " ".join(sentences)))
+        common = earlier.intersection(re.findall(r"[가-힣]{2,}", question))
+        return common.pop() if len(common) == 1 else None
+
 
 @dataclass(frozen=True)
 class Example:
@@ -63,10 +70,8 @@ class StoryInputs:
 
     def shared_word(self, request):
         """Offer a copy action only for an unambiguous word shared with the question."""
-        sentences, question = parts(request.story)
-        earlier = set(re.findall(r"[가-힣]{2,}", " ".join(sentences)))
-        common = earlier.intersection(re.findall(r"[가-힣]{2,}", question))
-        return self.ids(" " + common.pop()) if len(common) == 1 else []
+        word = request.shared_word
+        return self.ids(" " + word) if word else []
 
     @torch.no_grad()
     def memory(self, request):

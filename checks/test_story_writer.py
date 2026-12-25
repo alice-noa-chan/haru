@@ -5,6 +5,8 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
+from checks.story_preflight import check, gradient_norm
+from checks.writing_data import practice
 from haru.architecture import Config, Decoder
 from haru.architecture.story_pointer import StoryPointer
 from haru.architecture.story_writer import EndingJudge, StoryWriter
@@ -16,6 +18,19 @@ from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def test_preflight_replays_copy_and_leaves_model_weights_unchanged(self):
+        inputs, _ = self.tiny()
+        model = Decoder(Config(vocab=258, width=16, heads=2, kv_heads=1, layers=4, ffn=32, context=512))
+        before = {k: p.detach().clone() for k, p in model.named_parameters()}
+        result = check(model, inputs.tokenizer, practice()[:2])
+        self.assertEqual(result["optimizer_steps"], 0)
+        self.assertGreater(result["cache"]["copy_tokens"], 1)
+        self.assertEqual(set(result["gradient_norms"]), {"pointer", "writer", "judge"})
+        for k, p in model.named_parameters():
+            torch.testing.assert_close(p, before[k])
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            gradient_norm(model)
+
     def test_goal_control_ignores_dense_state_and_question_but_keeps_goal(self):
         writer = StoryWriter(16, [1, 4, 6], goal_only=True)
         torch.nn.init.normal_(writer.output.weight)

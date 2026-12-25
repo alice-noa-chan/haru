@@ -181,3 +181,19 @@ handoff without moving the object. Another rephrases the goal.
 The final five prompts ask for a genuinely different use. Four share
 a topic word with a practice goal. Read the proposed endings directly.
 The old references cannot grade a new purpose.
+
+## Check a larger profile without training
+
+```sh
+python -m checks.story_preflight --profile haru-100m --data runs/haru-100m-sample --output runs/story-preflight-100m.json
+```
+
+This checks the sample and tokenizer hashes, builds random weights
+and computes gradients on two practice examples. It checks the longest
+and shortest shared word lengths in tokens for this tokenizer.
+It uses a nonzero
+writer projection so that the first backward pass exercises the
+recurrent layer. It compares full and cached hidden states as well
+as writing actions after a copied word. The base is frozen, no
+optimizer is created and the command saves only measurements.
+Use the separate dense batch check to exercise the base gradients.
