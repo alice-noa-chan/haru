@@ -7,6 +7,12 @@ head gates and SwiGLU. All projections use their native tensor names.
 Only the dense decoder is included. The optional reviewer has separate
 weights and is outside these runs.
 
+The three-epoch Large candidate has two extra projection matrices in
+its final attention block. The saved configuration enables this path
+with `final_channel_gate`. Original exports use the default disabled
+setting. The offline round trip checks every tensor and compares greedy
+outputs with and without caching.
+
 The custom model supports a dynamic key and value cache and left-padded
 generation. Attention masks cover the full sequence including any cache.
 The training loss shifts labels by one and ignores -100. Test the wrapper

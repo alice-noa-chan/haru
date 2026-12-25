@@ -16,6 +16,7 @@ class HaruV4Config(PretrainedConfig):
         num_key_value_heads=2,
         max_position_embeddings=1024,
         use_cache=True,
+        final_channel_gate=False,
         **kwargs,
     ):
         kwargs.setdefault("pad_token_id", 0)
@@ -48,6 +49,9 @@ class HaruV4Config(PretrainedConfig):
         self.head_dim = hidden_size // num_attention_heads
         self.max_position_embeddings = max_position_embeddings
         self.use_cache = use_cache
+        if type(final_channel_gate) is not bool or (final_channel_gate and num_attention_heads % 2):
+            raise ValueError("The final channel gate requires an even number of query heads")
+        self.final_channel_gate = final_channel_gate
 
 
 HaruV4Config.register_for_auto_class()

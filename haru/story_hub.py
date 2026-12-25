@@ -34,6 +34,7 @@ def write_files(model, tokenizer_file, output):
         num_attention_heads=c.heads,
         num_key_value_heads=c.kv_heads,
         max_position_embeddings=c.context,
+        final_channel_gate=model.blocks[-1].gate_update is not None,
     )
     with torch.device("meta"):
         wrapper = HaruV4ForCausalLM(cfg)
