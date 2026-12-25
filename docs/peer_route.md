@@ -125,3 +125,14 @@ fewer than two average passes on both seeds. Do not tune the rules
 on these answers. Report separately how many errors any allowed
 depth could have fixed and how many correct answers any depth
 could have lost. These counts use the answers after evaluation.
+
+## Identify where suggestions disappear
+
+Use `haru.route_audit` with the confirmation arguments. Keep the
+same peer, data and four depths. Count how often the raw peer,
+the 25% blend and the gated output could fix a dense error or
+spoil a correct prediction. For each stage count a target once
+across depths. The blend can make a third token win even when
+neither individual prediction favored it most. Report raw-only
+and blend-only corrections separately. This reuses the confirmation
+data for diagnosis and makes no new model selection.

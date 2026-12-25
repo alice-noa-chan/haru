@@ -20,7 +20,7 @@ from haru.v4_pilot import read_rows, save_atomic
 
 
 @torch.inference_mode()
-def collect(model, windows):
+def collect(model, windows, *, trace_proposals=False):
     batches = []
     for rows in windows.split(4):
         ids, gold = rows[:, :-1], rows[:, 1:]
@@ -30,6 +30,7 @@ def collect(model, windows):
         draft = project(base, base.norm, final)
         x = features(ids, anchor, final, draft)
         loss, top, actions = [], [], []
+        raw, blended = [], []
 
         def record(scores, accepted):
             nll = F.cross_entropy(scores.flatten(0, 1), gold.flatten(), reduction="none")
@@ -40,6 +41,9 @@ def collect(model, windows):
         record(draft, torch.zeros_like(ids, dtype=torch.bool))
         for depth, state in model.peer.passes(anchor, rope, DEPTHS[-1]):
             advice = project(base, model.peer.norm, state)
+            if trace_proposals:
+                raw.append(advice.argmax(-1))
+                blended.append(torch.lerp(draft, advice, 0.25).argmax(-1))
             amount = choices(model.gate(statistics(draft, advice, depth)))
             record(revise(draft, advice, amount), amount > 0)
         batches.append(
@@ -47,6 +51,8 @@ def collect(model, windows):
                 x=x, gold=gold, loss=torch.stack(loss, -1), top=torch.stack(top, -1), accepted=torch.stack(actions, -1)
             )
         )
+        if trace_proposals:
+            batches[-1].update(raw=torch.stack(raw, -1), blended=torch.stack(blended, -1))
     result = {k: torch.cat([b[k] for b in batches]) for k in batches[0]}
     if not all(torch.isfinite(result[k]).all() for k in ("x", "loss")):
         raise ValueError("Non-finite peer data")
