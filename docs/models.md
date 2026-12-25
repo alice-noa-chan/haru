@@ -95,6 +95,19 @@ Even a line ending change invalidates the recorded file hash. Repeat
 the source audit if either file changes. An existing output directory
 is never replaced.
 
+To estimate padding work, use the same update size, microbatch and
+seed as the proposed run. This example counts all complete training
+updates and all validation rows. It leaves the packed files untouched.
+
+```sh
+python -m checks.story_positions --profile haru-100m --data runs/haru-100m-stories --batch 16 --micro 4 --seed 1337 --output runs/story-positions.json
+```
+
+The report compares fixed row width with sorting within each training
+update and trimming validation in its original order. It includes
+unused rows at the end of the shuffled training order. These are
+decoder positions, not measured time, memory or floating-point operations.
+
 For the named studies, use the same profile key when preparing data,
 running `haru.v4_pilot`, generating with `haru.inference`, and checking
 Korean stories with `checks.story_quality`. The training and comparison
