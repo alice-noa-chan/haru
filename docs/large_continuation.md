@@ -13,3 +13,25 @@ Each new pass uses a separate shuffle. Drop the incomplete batch in each pass
 and validate at the boundary. The continuation has its own output directory.
 Its recovery checkpoints include optimizer states, the parent digest and a
 hash of both shuffled orders. The original one-pass pilot keeps its limit.
+
+## Check the budget and start the run
+
+Run `python -m checks.continue_large` from the repository root to check the
+screened pack, questions, parent weights and exact target counts. This is
+read-only. The default output is `runs/haru_large-epoch3`. Use a new output
+path for a new experiment. Add `--execute` on a BF16 CUDA machine to test
+the longest batch and start training. Use `--execute --resume` only for
+an interrupted continuation with its own recovery checkpoint.
+
+The two added passes use seeds 1338 and 1339, 30,984 updates each and 64
+windows per update. The continuation predicts 404,460,612 additional targets.
+The cumulative count of 606,690,916 includes repeated text. These examples
+do not add any new domains to the original story pack.
+
+Warm up for 620 updates to 0.00024 for AdamW and 0.003 for Muon. Decay
+both rates to one tenth of the peak by the end of the third epoch.
+The smaller peaks are a conservative starting point for warm starting.
+Every 2,000 steps and at the epoch boundary, check the same 1,024
+validation examples, 256 training examples, 48 paired facts and four
+story beginnings. The best weights use validation loss alone. The final
+weights are stored separately. The step numbers count only new updates.
