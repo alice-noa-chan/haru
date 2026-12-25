@@ -1,0 +1,17 @@
+{
+  "info": {
+    "seed": 1337,
+    "binding": {
+      "product": {"profile": "sora", "name": "Sora-20M-v1", "architecture": "haru", "domain": "general_english", "language": "en"},
+      "base_sha256": "44bf1cdc36373ef36d5a1c408343e7da081ef3c6353cf1885a9be58f3465d985",
+      "tokenizer_sha256": "cf1e6cf8c93284b31efee9c601eb27970aeae42da21c284cf6b6f6923fc30239"
+    },
+    "files": {"once": "ce8aeac1ff07e6966de5be86a0ccacedea31c614b6bfad1cdca709b2729b4456", "repeat": "6f72b0bad05dc0e983d90599c542cad88139eb2c8db968b8e7868b654adf153e", "decision": "a9d767a9663e0fe6a17500da2825d697575c74d16d18e02b62b74dfe7ee84665"},
+    "sources": ["9c380a30235c15584541fdf2644bd41a8dc0844fe978ea510537a455093d8464", "cca6375f21543d9d7760050736ff9b145f1e9ac836e1a47165a467afdac966bb"],
+    "orders": {"pilot": "1662f57e6dfc8f7fc85ab4e8fd3bb4690219d54b9a6e44b46a6e622a79b72cca", "education": "eff71e525c597c7c5aac72e173883560446f3d503c647af1c1e2a640e8cc0aee", "june": "86de0dd9ec70f52c2a598f861bc2215aca603331140034acafb74a95d555f443"}
+  },
+  "sha256": "f55c43b831e21b4bef6856b795cf983124ff332961015b8f8ef70e5ad8f27128",
+  "targets": 32768,
+  "losses": [3.5022648212704635, 3.5017639097908084, 3.5015756659296917, 3.5017140547608205, 3.5024204484122388],
+  "accepted": [0, 2047, 3359, 7971, 16332]
+}
