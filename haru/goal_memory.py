@@ -44,11 +44,12 @@ def contrast_terms(text):
 class PairedGoals:
     """Estimate the task and the direction separately from a balanced set of goal pairs."""
 
-    def __init__(self, families, *, task_prefixes=False):
+    def __init__(self, families, *, task_prefixes=False, focus=None):
         if len(families) < 2 or not families[0] or any(len(group) != len(families[0]) for group in families):
             raise ValueError("Give each task the same positive number of goal pairs")
         self.families = families
         self.task_prefixes = task_prefixes
+        self.focus = focus
         self.tasks = []
         self.direction = Counter()
         seen = set()
@@ -74,6 +75,10 @@ class PairedGoals:
         return {term for term in contrast_terms(text) if len(term) >= 2}
 
     def match(self, text):
+        if self.focus is not None:
+            text = self.focus.select(text)
+            if text is None:
+                return None
         terms = self.task_terms(text)
         scores = [sum(task[t] for t in terms) for task in self.tasks]
         direction = sum(self.direction[t] for t in contrast_terms(text))

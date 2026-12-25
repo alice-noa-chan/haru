@@ -10,6 +10,7 @@ from torch.nn import functional as F
 
 from haru.architecture.story_pointer import copy_distribution
 from haru.architecture.story_writer import EndingJudge, StoryWriter
+from haru.goal_focus import GoalFocus
 from haru.goal_memory import GoalMemory, PairedGoals
 from haru.profiles import STORY_PROFILES, load_profile
 from haru.reasoning_io import digest, load_base
@@ -25,7 +26,7 @@ def load_inputs(args):
     return inputs, dict(**binding, pointer_sha256=digest(args.pointer))
 
 
-def load_heads(path, inputs, binding, *, task_prefixes=False):
+def load_heads(path, inputs, binding, *, task_prefixes=False, focus=None):
     state = torch.load(path, weights_only=True, map_location="cpu")
     if state["binding"] != binding:
         raise ValueError("The writer needs its original decoder, pointer and tokenizer")
@@ -36,9 +37,9 @@ def load_heads(path, inputs, binding, *, task_prefixes=False):
     writer.load_state_dict(state["writer"])
     judge.load_state_dict(state["judge"])
     if "goal_pairs" in state:
-        inputs.goal_memory = PairedGoals(state["goal_pairs"], task_prefixes=task_prefixes)
-    elif task_prefixes:
-        raise ValueError("Task prefixes require heads trained with goal pairs")
+        inputs.goal_memory = PairedGoals(state["goal_pairs"], task_prefixes=task_prefixes, focus=focus)
+    elif task_prefixes or focus is not None:
+        raise ValueError("Task prefixes and sentence focus require heads trained with goal pairs")
     else:
         inputs.goal_memory = GoalMemory(state["goals"]) if state.get("goals") else None
     return writer.eval().to(inputs.device), judge.eval().to(inputs.device)
@@ -176,8 +177,10 @@ if __name__ == "__main__":
     p.add_argument("--story", required=True)
     p.add_argument("--goal", required=True)
     p.add_argument("--task-prefixes", action="store_true", help="Match tasks only at Korean word starts")
+    p.add_argument("--focus", type=Path, help="Read sentence scores from an optional JSON file")
     args = p.parse_args()
     inputs, binding = load_inputs(args)
-    writer, judge = load_heads(args.heads, inputs, binding, task_prefixes=args.task_prefixes)
+    focus = GoalFocus(json.loads(args.focus.read_bytes())) if args.focus else None
+    writer, judge = load_heads(args.heads, inputs, binding, task_prefixes=args.task_prefixes, focus=focus)
     result = compose(inputs, writer, judge, Request(args.goal, args.story), utf8_table(inputs.tokenizer))
     print(json.dumps(result, ensure_ascii=False, indent=2))
