@@ -170,3 +170,14 @@ place. The dense prompt always retains the original text. When enabled,
 can be misleading, especially if the desired action changes or the
 request includes a negation. Report this condition separately from
 unassisted paraphrases.
+
+## Try new materials and unrelated goals
+
+Run `python -m checks.writing_transfer` with the same `--base`,
+`--tokenizer`, `--pointer` and `--heads` as the compose command and
+a fresh `--output` JSON path. No weights change. Four materials are
+absent from practice. One control mentions the other child after the
+handoff without moving the object. Another rephrases the goal.
+The final five prompts ask for a genuinely different use. Four share
+a topic word with a practice goal. Read the proposed endings directly.
+The old references cannot grade a new purpose.

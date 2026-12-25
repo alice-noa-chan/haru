@@ -3,10 +3,21 @@ from dataclasses import replace
 
 from checks.story_writer import assess
 from checks.writing_data import check_split, practice, scenes
+from checks.writing_transfer import NEW_GOALS, probes
 from haru.v4_data import fit
 
 
 class WritingDataTests(unittest.TestCase):
+    def test_probes_use_new_objects_and_keep_distractor_labels_fixed(self):
+        rows = list(probes())
+        self.assertEqual(len({request.prompt for _, request, _, _ in rows}), 24)
+        self.assertTrue(set(NEW_GOALS).isdisjoint(row.request.goal for row in practice()))
+        for i in range(0, len(rows), 3):
+            base, mention, reworded = rows[i : i + 3]
+            self.assertEqual(base[2:], mention[2:])
+            self.assertEqual(base[2:], reworded[2:])
+            self.assertTrue(all(not answer.endswith(row.body) for answer in base[3] for row in practice()))
+
     def test_identical_or_truncated_plans_cannot_count_as_two_endings(self):
         scene = next(scenes("combination"))
         a, b = [dict(text=text, stopped=True) for text in scene.answers()]
