@@ -83,3 +83,13 @@ edits helps. The shuffled control does not enforce the protection rule.
 Report uncertainty across windows. Overlapping training folds make those
 standard errors descriptive. This diagnostic cannot change the original
 [decision](peer_blend_results.md).
+
+## Separate source and context effects
+
+Run `python -m haru.blend_transfer runs/blend-1337` and repeat for 1338.
+Fit the protected rule on 128 pilot windows and separately on 115 education
+plus 13 June windows. Compare both with the original 256-window fit. Keep
+the base and peer frozen. Each validation source uses the same rows for all
+three fits. Score the first 128 targets separately because that matches the
+training length. The second half keeps its full prefix. These are exploratory
+checks on already scored rows. Do not use them to pick a new default.
