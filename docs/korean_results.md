@@ -58,3 +58,35 @@ costs more tokens on the primary story task. Keep it as a separate
 candidate for a broader corpus. Equal vocabulary size does not make
 token IDs interchangeable. A different tokenizer needs its own
 weights, packed files and evaluation on identical raw text.
+
+## How much data is available?
+
+The [training volume estimates](../results/korean_budget.json) use
+2,048 randomly selected training documents from each candidate source.
+Each row shows millions of tokens for one pass. These figures include
+the revised rules. Unlike the validation comparison above, this study
+uses the existing pilot and the mixed tokenizer over a random sample
+of the entire training split.
+
+| Source | Pilot | Mixed | Share with mixed vocabulary |
+| --- | ---: | ---: | ---: |
+| Stories | 201.9 | 213.9 | 7.6% |
+| Textbooks | 284.4 | 164.9 | 5.8% |
+| Wiki | 664.3 | 468.2 | 16.6% |
+| Web | 2,688.1 | 1,970.6 | 69.8% |
+| Rules | 6.4 | 5.8 | 0.2% |
+| Total | 3,845.0 | 2,823.3 | 100% |
+
+The estimated standard errors are 202.7 million tokens for the pilot
+and 158.4 million for the mixed vocabulary. The paired difference
+is a reduction of 1,021.7 million with a standard error of 44.8 million.
+Long web documents account for most of the uncertainty. For comparison,
+the [exact pilot story count](dense_checks.md#full-local-korean-story-data)
+was 202.25 million. Sampling can miss rare long documents, so use
+actual packed row counts for a final schedule.
+
+Feeding every document once would make web text dominate by token
+count. For example, a hypothetical 50% story share would allow about
+428 million total tokens with the mixed vocabulary before repeating
+stories. The 50% character share used to fit the vocabulary does not
+set training weights. No five-source training mix has been selected.

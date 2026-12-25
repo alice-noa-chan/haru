@@ -62,3 +62,23 @@ examples in each task. This is a separate development set. Do not
 compare its scores directly with the original validation scores.
 The second command reads both candidate splits alongside the four
 original sources. It repeats the full overlap scan across all five.
+
+## Estimate the token budget
+
+```sh
+python -m checks.korean_budget --rules runs/rule-candidates --audit runs/korean-candidate-scan.json --pilot runs/haru-100m-sample/tokenizer.json --mixed runs/korean-vocab-study/mixed.json --output runs/korean-budget.json
+```
+
+The estimate uses a uniform sample of 2,048 training documents per
+source without replacement. It checks every file against the audit.
+Each tokenizer sees the same sampled documents. The total is the
+sample mean length times the number of documents in that source.
+The reported standard error includes the finite population correction.
+For differences it uses the paired document lengths. These are estimates
+of token volume only. They do not measure validation performance or
+account for filtering that might still be necessary before use.
+The report also estimates the number of 256-target rows when documents
+stay separate. It counts sampled documents longer than 2,048 tokens.
+It adds source totals and combines independent sampling errors in
+quadrature. The totals assume one pass over each source, with no
+oversampling or source weights.

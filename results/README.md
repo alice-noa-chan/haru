@@ -10,6 +10,7 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 
 | File | Produced by | Reported in |
 |---|---|---|
+| `korean_budget.json` | `checks.korean_budget` | [Training token estimates](../docs/korean_results.md#how-much-data-is-available) |
 | `korean_original.json` and `korean_candidates.json` | `checks.korean_sources` | [Original and corrected sources](../docs/korean_results.md) |
 | `rule_candidates.json` | `haru.rule_candidates` | [Korean particle and duplicate checks](../docs/korean_results.md) |
 | `korean_tokenizers.json` | `checks.korean_tokenizers` | [Same-size vocabulary comparison](../docs/korean_results.md#does-a-broader-vocabulary-help) |

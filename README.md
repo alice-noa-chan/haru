@@ -12,6 +12,10 @@ The [checks before a large run](docs/dense_checks.md) cover the two
 The [full local story audit](docs/dense_checks.md#full-local-korean-story-data)
 counts 202 million training targets. The [goal order experiment](docs/goal_order.md)
 tests whether a former intention can override the current request.
+The [Korean data comparison](docs/korean_results.md) covers the original
+and corrected rule files, vocabulary costs and estimated source shares.
+The [full context check](docs/dense_checks.md#full-context-on-real-text)
+uses 2,048 real prediction targets without updating any weights.
 The [optional reasoning module](docs/models.md#optional-reasoning) supports
 five effort levels. The [two-seed check](V4.md#optional-review-on-a-frozen-dense-model)
 found no gain on paired questions. The default remains dense.

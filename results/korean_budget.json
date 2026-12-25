@@ -1,0 +1,165 @@
+{
+  "audit_sha256": "c69401c7fa4c137ff06c0977ae760b55bd5fba537718fe504d280c4e79e6a041",
+  "seed": 1337,
+  "size": 2048,
+  "tokenizers": {
+    "pilot": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "mixed": "bb99329522cfd68c208c443b2c372c1db857fb0fc976b59adf0f20629cc73221"
+  },
+  "sources": {
+    "story": {
+      "documents": 1983123,
+      "sample": 2048,
+      "estimates": {
+        "pilot": {
+          "total": 201864104,
+          "standard_error": 537080,
+          "rows_256": {
+            "total": 1983123,
+            "standard_error": 0
+          },
+          "sample_over_2048": 0
+        },
+        "mixed": {
+          "total": 213870326,
+          "standard_error": 564259,
+          "rows_256": {
+            "total": 1983123,
+            "standard_error": 0
+          },
+          "sample_over_2048": 0
+        },
+        "mixed_minus_pilot": {
+          "total": 12006222,
+          "standard_error": 166588
+        }
+      }
+    },
+    "textbooks": {
+      "documents": 236473,
+      "sample": 2048,
+      "estimates": {
+        "pilot": {
+          "total": 284370906,
+          "standard_error": 2786936,
+          "rows_256": {
+            "total": 1229244,
+            "standard_error": 11049
+          },
+          "sample_over_2048": 81
+        },
+        "mixed": {
+          "total": 164877682,
+          "standard_error": 1653651,
+          "rows_256": {
+            "total": 761147,
+            "standard_error": 6729
+          },
+          "sample_over_2048": 11
+        },
+        "mixed_minus_pilot": {
+          "total": -119493225,
+          "standard_error": 1256818
+        }
+      }
+    },
+    "wiki": {
+      "documents": 508487,
+      "sample": 2048,
+      "estimates": {
+        "pilot": {
+          "total": 664273711,
+          "standard_error": 28226547,
+          "rows_256": {
+            "total": 2850060,
+            "standard_error": 110383
+          },
+          "sample_over_2048": 287
+        },
+        "mixed": {
+          "total": 468203309,
+          "standard_error": 20159323,
+          "rows_256": {
+            "total": 2069453,
+            "standard_error": 78953
+          },
+          "sample_over_2048": 205
+        },
+        "mixed_minus_pilot": {
+          "total": -196070402,
+          "standard_error": 8284859
+        }
+      }
+    },
+    "web": {
+      "documents": 1271458,
+      "sample": 2048,
+      "estimates": {
+        "pilot": {
+          "total": 2688067706,
+          "standard_error": 200683677,
+          "rows_256": {
+            "total": 11125878,
+            "standard_error": 783639
+          },
+          "sample_over_2048": 553
+        },
+        "mixed": {
+          "total": 1970626422,
+          "standard_error": 157100248,
+          "rows_256": {
+            "total": 8337735,
+            "standard_error": 613623
+          },
+          "sample_over_2048": 260
+        },
+        "mixed_minus_pilot": {
+          "total": -717441285,
+          "standard_error": 43995242
+        }
+      }
+    },
+    "rules": {
+      "documents": 96838,
+      "sample": 2048,
+      "estimates": {
+        "pilot": {
+          "total": 6443793,
+          "standard_error": 34677,
+          "rows_256": {
+            "total": 96838,
+            "standard_error": 0
+          },
+          "sample_over_2048": 0
+        },
+        "mixed": {
+          "total": 5770136,
+          "standard_error": 28223,
+          "rows_256": {
+            "total": 96838,
+            "standard_error": 0
+          },
+          "sample_over_2048": 0
+        },
+        "mixed_minus_pilot": {
+          "total": -673658,
+          "standard_error": 11190
+        }
+      }
+    }
+  },
+  "totals": {
+    "pilot": {
+      "total": 3845020220,
+      "standard_error": 202678891
+    },
+    "mixed": {
+      "total": 2823347875,
+      "standard_error": 158398043
+    },
+    "mixed_minus_pilot": {
+      "total": -1021672348,
+      "standard_error": 44786468
+    }
+  }
+}
