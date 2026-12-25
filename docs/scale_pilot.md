@@ -1,7 +1,7 @@
 # Matched Korean decoder pilots
 
 All arms use the same 16,384-entry Korean story vocabulary and a
-2,048-token context. The 100M arm is the named Haru study. The
+2,048-token context. The 100M arm is haru_large. The
 20M and 50M arms are comparison shapes. In particular, the small
 arm differs from the historical 8,192-entry release candidate.
 

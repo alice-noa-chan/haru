@@ -11,9 +11,13 @@ to 10 percent. Within each seed the order hashes match. Each run saw
 | Model | Parameters | NLL 1337 | NLL 1338 | Strict pairs 1337 / 1338 |
 | --- | ---: | ---: | ---: | ---: |
 | Transformer | 19,270,720 | 4.9794 | 4.9775 | 0 / 0 |
-| Haru 20M | 19,271,552 | 4.8353 | 4.8379 | 0 / 0 |
-| Haru 50M | 49,653,760 | 4.3772 | 4.3918 | 2 / 2 |
-| Haru 100M | 98,752,000 | 4.2477 | 4.2475 | 0 / 0 |
+| 20M study | 19,271,552 | 4.8353 | 4.8379 | 0 / 0 |
+| 50M study | 49,653,760 | 4.3772 | 4.3918 | 2 / 2 |
+| haru_large | 98,752,000 | 4.2477 | 4.2475 | 0 / 0 |
+
+All four arms used the large vocabulary. Haru v4 has 19,358,528
+parameters and its own 8,192-entry vocabulary. None of these GPU
+measurements were taken on the Haru v4 release configuration.
 
 Lower loss is better. All eight comparisons reached their lowest
 observed validation loss at the last update. At 100M the gap between
@@ -44,7 +48,7 @@ This does not prove bitwise recovery under every kernel and batch size.
 
 The private rental was destroyed after the reports were downloaded.
 The recorded compute and disk charges were $0.092 and $0.004. The
-[verified full plan](../results/korean_main_plan.json) uses 202,230,304
+[historical haru_large plan](../results/korean_main_plan.json) uses 202,230,304
 targets after screening and dropping one partial batch. At the measured
 rate this is about 1.49 hours of updates. Plan for 3 to 5 hours including
 setup, validation, quality probes, saving, downloads and slower batches.
@@ -54,7 +58,7 @@ Recheck current offers before renting. See the [launch instructions](main_story.
 ## Korean data choice
 
 The [short CPU studies](../results/scale_cpu.json) used 8,192 targets per
-run and AdamW. Here are two-seed mean validation losses for the 20M Haru.
+run and AdamW. Here are two-seed mean validation losses for the 20M study.
 
 | Training mix | Stories | Textbooks | Rules |
 | --- | ---: | ---: | ---: |

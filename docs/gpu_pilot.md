@@ -1,4 +1,7 @@
-# Korean GPU pilot
+# Korean GPU pilot for haru_large
+
+This historical GPU study uses the large vocabulary. For the smaller
+Haru model use the [Haru v4 plan](main_story.md).
 
 Build the private archive with `python -m checks.gpu_package runs/scale/gpu.tar.gz`.
 Only the training modules, two profile files, a frozen tokenizer and the
