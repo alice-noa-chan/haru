@@ -19,3 +19,10 @@ Add the observed first and final overhead once, plus average intermediate
 overhead for the remaining checks every 1,000 steps. The estimate excludes
 machine provisioning, transfers and recovery after an interruption.
 Use the hourly quote including disk and keep bandwidth charges separate.
+
+Run `python -m checks.gpu_cost runs/speed results/gpu_speed.json`
+after collecting timings and checking cleanup. The summary omits host
+addresses and account details. It verifies the target counts after the
+trainer's second shuffle and compares the hashes of the generated rows.
+The timed batch maximum refers to the final 192 updates. The selected
+maximum describes the original sample before reshuffling.
