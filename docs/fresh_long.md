@@ -1,0 +1,35 @@
+# Check whether the half mix keeps helping after 48 updates
+
+The [short comparisons](fresh_results.md) found small gains on two
+training draws. Run a new 192-update comparison from each original
+100M-token Sora checkpoint. Keep the optimizer state live throughout.
+Save weights after updates 48, 96 and 192. Compare the last step
+even if an earlier snapshot looks better.
+
+Use the original unused pilot shuffle after the two shorter draws.
+Take 384 distinct windows for dense. The half run retains the first
+window of each pair and replaces the second. Each 48-step group
+contains 48 pilot, 43 education and five June windows. Exclude the
+extra windows sampled in both earlier draws. Each arm uses 98,304
+targets. Keep AdamW at 0.00005 after eight warmup steps with weight
+decay 0.01, no dropout and a gradient norm limit of one.
+
+Set both `OMP_NUM_THREADS` and `MKL_NUM_THREADS` to four. Repeat the
+command with 1338 in all paths. The control directory verifies the
+starting checkpoint and original data order. Both arms train anew.
+
+```sh
+python -m haru.fresh_long --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --control runs/joint-continue-1337 --data runs/haru4-data/clean --education runs/education-extra --recent runs/recent-2026-25 --output runs/long-mix-1337
+```
+
+## Decision before scoring
+
+Use separate pilot, education and June validation panels. Exclude
+the earlier mix panels and any shared 13-token span with the training
+files. Weight the three sources equally. Keep the previous screen.
+At update 192 require a mean loss reduction of at least 0.001 per
+seed against dense, with no source regression larger than 0.002.
+Report each model's change from the starting checkpoint separately.
+A relative win can still hide a loss on one source. Any additional
+web sample serves as an independent diagnostic and cannot change
+the rule. No public questions enter model selection.

@@ -42,7 +42,7 @@ def rate_scale(step, steps, decay_after=None):
     return min(1, step / 8)
 
 
-def fit(model, rows, order, lr, *, weight_decay=0.01, decay_after=None):
+def fit(model, rows, order, lr, *, weight_decay=0.01, decay_after=None, after_update=None):
     base = model.base if isinstance(model, JointReview) else model
     groups = [dict(params=base.parameters(), peak=lr)]
     if isinstance(model, JointReview):
@@ -61,6 +61,8 @@ def fit(model, rows, order, lr, *, weight_decay=0.01, decay_after=None):
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         losses.append(loss.item())
+        if after_update is not None:
+            after_update(i + 1, model)
         if (i + 1) % 24 == 0:
             print(i + 1, round(sum(losses[-24:]) / 24, 5), flush=True)
     return losses
