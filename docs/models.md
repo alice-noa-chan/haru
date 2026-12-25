@@ -310,6 +310,18 @@ story and the question. It never uses the other story's scores.
 This changes the midpoint but cannot change the direction of the
 response. Keep the original `raw` results as the main measure.
 
+### Train on separate practice pairs
+
+`haru.fact_loss` scores two stories against the same two answers.
+The correct choices are on the diagonal. The first loss is the mean
+negative log probability of the two correct answers. The second is
+the mean of `softplus(wrong - correct)` across the two stories.
+It pushes down the competing answer when it beats the correct one.
+Each answer score is a mean over its own tokens. The shared scorer
+projects only positions that predict answer tokens. Training rejects
+cropped stories and tokenizations that merge the two choices.
+Use separate practice text and keep the evaluation cases out of training.
+
 Read the four greedy continuations too. The report counts repeated
 four-token sequences only within each new continuation. Check whether
 the story still refers to the original object. These examples are a
