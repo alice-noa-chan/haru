@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
+from checks.cache_branches import measure as measure_branches
 from checks.dense_scale import measure
 from haru.architecture import Config, Decoder
 from haru.inference import generate
@@ -92,6 +93,14 @@ class DenseScaling(unittest.TestCase):
         for start, end in [(5, 6), (6, 9), (9, 10)]:
             torch.testing.assert_close(cache.step(full[:, start:end]), expected[:, end - 1])
         self.assertEqual(cache.length, 10)
+
+    def test_branch_measurement_counts_cache_storage_and_predictions(self):
+        result = measure_branches(self.model, self.ids[:1, :4], self.ids[:, 4:6])
+        self.assertEqual(result["predictions"], 6)
+        self.assertEqual(result["top1_agreement"], 6)
+        self.assertEqual(result["shared"]["prompt_positions"], 4)
+        self.assertEqual(result["independent"]["prompt_positions"], 8)
+        self.assertEqual(result["independent"]["final_cache_bytes"], result["shared"]["final_cache_bytes"] * 2)
 
     def test_original_block_order_and_precision_guard(self):
         model = self.model

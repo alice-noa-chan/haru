@@ -362,6 +362,13 @@ slots. Subsequent calls take one row per continuation. The old and new
 buffers coexist during the copy. Both story generators use this path
 to avoid running the same prompt through every layer for each candidate.
 
+Run `python -m checks.cache_branches --output runs/cache-branches.json`
+to compare the two paths on both Korean sizes. The replay feeds the
+same four fixed continuations to both paths. It checks the complete
+logit vector at the prompt boundary and after every appended token.
+It reports tensor storage in bytes, excluding weights, activations and
+temporary buffers. This is a correctness and allocation check.
+
 ## Small Korean pilot and synthetic scale check
 
 The CPU pilot below used 20,132 real training targets in one seed. The
