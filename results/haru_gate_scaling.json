@@ -1,0 +1,481 @@
+{
+  "facts": {
+    "haru": {
+      "base": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 47
+      },
+      "updates": [
+        {
+          "seed": 916,
+          "head": {
+            "pairs": 48,
+            "correct": 46,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          }
+        },
+        {
+          "seed": 917,
+          "head": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          }
+        },
+        {
+          "seed": 918,
+          "head": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          }
+        }
+      ]
+    },
+    "haru_large": {
+      "base": {
+        "pairs": 48,
+        "correct": 50,
+        "strict": 2,
+        "ties": 0,
+        "unchanged": 46
+      },
+      "updates": [
+        {
+          "seed": 916,
+          "head": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 49,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 45
+          }
+        },
+        {
+          "seed": 917,
+          "head": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          }
+        },
+        {
+          "seed": 918,
+          "head": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "channel": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          }
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "seed": 916,
+      "epochs": 2,
+      "per_domain": {
+        "train": 32,
+        "val": 12,
+        "test": 20
+      },
+      "unit": "bits per character",
+      "panel_sha256": "47267ac019a481a6a017dadf41dea431c3d5b0623c1ed1532876880208890fcd",
+      "models": {
+        "haru": {
+          "base": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+          "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "base_parameters": 19358528,
+          "train_targets": 5897,
+          "base_scores": {
+            "val": {
+              "story": 1.077017445439869,
+              "textbooks": 6.78168753533161,
+              "wiki": 9.948605190714913,
+              "web": 7.578550115357738
+            },
+            "test": {
+              "story": 1.1092370364160744,
+              "textbooks": 7.09965295852019,
+              "wiki": 9.924677817775875,
+              "web": 7.115351672477068
+            }
+          },
+          "head_scores": {
+            "added_parameters": 4608,
+            "sha256": "4b585a7b7e06245832bcbb8f010edae0dd011263b2d3ab67b282885cb413c3c4",
+            "val": {
+              "story": 1.0782483252720942,
+              "textbooks": 6.653257083042695,
+              "wiki": 9.847724524612612,
+              "web": 7.531436270739576
+            },
+            "test": {
+              "story": 1.112009568730634,
+              "textbooks": 6.985994164906943,
+              "wiki": 9.747584392873906,
+              "web": 7.064554463959867
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 4608,
+            "sha256": "621d9c8404ebf5a01aba35996cafef50c55eb9227f38ea5d87c94d0186c29f23",
+            "val": {
+              "story": 1.0786944482684324,
+              "textbooks": 6.516972068433776,
+              "wiki": 9.500434683590717,
+              "web": 7.445905400192081
+            },
+            "test": {
+              "story": 1.1095457452743733,
+              "textbooks": 6.794363872044265,
+              "wiki": 9.39793279436628,
+              "web": 6.95765919766057
+            }
+          }
+        },
+        "haru_large": {
+          "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+          "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+          "base_parameters": 98752000,
+          "train_targets": 5557,
+          "base_scores": {
+            "val": {
+              "story": 1.119340312025396,
+              "textbooks": 6.523120562857222,
+              "wiki": 9.34546134620844,
+              "web": 7.282122882122412
+            },
+            "test": {
+              "story": 1.1045960501860115,
+              "textbooks": 6.7953249798903474,
+              "wiki": 9.445650687916315,
+              "web": 6.9696803721975185
+            }
+          },
+          "head_scores": {
+            "added_parameters": 9216,
+            "sha256": "708c2b3487e0df1407bb1a866d58a80eb42c54ee9b585324532a92b268a1ceee",
+            "val": {
+              "story": 1.1203471844548722,
+              "textbooks": 6.411848246369387,
+              "wiki": 9.21558027758705,
+              "web": 7.235173452918474
+            },
+            "test": {
+              "story": 1.107667178778999,
+              "textbooks": 6.679245014518253,
+              "wiki": 9.345286978731485,
+              "web": 6.941558250679854
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 9216,
+            "sha256": "330a78a6f43d7c486a1bb07dc1d01e3600f651eb9d305df6cb9a4ff2635d3ff9",
+            "val": {
+              "story": 1.1163057928060225,
+              "textbooks": 6.2742175248450165,
+              "wiki": 8.92337854342832,
+              "web": 7.157364374084518
+            },
+            "test": {
+              "story": 1.1051898718829105,
+              "textbooks": 6.550711922983304,
+              "wiki": 9.029919777708061,
+              "web": 6.854672340291723
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 917,
+      "epochs": 2,
+      "per_domain": {
+        "train": 32,
+        "val": 12,
+        "test": 20
+      },
+      "unit": "bits per character",
+      "panel_sha256": "23aa0a796a9f0471965f5a7e4513346c3ca45ab36e42716fb40060cdc8a5465b",
+      "models": {
+        "haru": {
+          "base": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+          "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "base_parameters": 19358528,
+          "train_targets": 6101,
+          "base_scores": {
+            "val": {
+              "story": 1.1439528638454732,
+              "textbooks": 6.504907829441051,
+              "wiki": 9.265905611572324,
+              "web": 7.166385896018178
+            },
+            "test": {
+              "story": 1.1289592500933576,
+              "textbooks": 6.622841653134346,
+              "wiki": 9.06552981746511,
+              "web": 7.135630559598664
+            }
+          },
+          "head_scores": {
+            "added_parameters": 4608,
+            "sha256": "247063d2d244f6803a695e0736e345fbe7a8e28daf9928a56f416e87cb70f8af",
+            "val": {
+              "story": 1.1473851216087423,
+              "textbooks": 6.407055892475544,
+              "wiki": 9.17516252015268,
+              "web": 7.160111510294301
+            },
+            "test": {
+              "story": 1.128845294388896,
+              "textbooks": 6.547912045427256,
+              "wiki": 8.984379459690192,
+              "web": 7.106506191984832
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 4608,
+            "sha256": "f6922311d62e22233b2668633505c8f8ff14b9275ecfb4458ea3ab4742b35516",
+            "val": {
+              "story": 1.146633012812744,
+              "textbooks": 6.277362858219096,
+              "wiki": 8.884343526506889,
+              "web": 7.146960455603224
+            },
+            "test": {
+              "story": 1.1285472312566855,
+              "textbooks": 6.434420350157588,
+              "wiki": 8.65196217383247,
+              "web": 7.04966138553269
+            }
+          }
+        },
+        "haru_large": {
+          "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+          "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+          "base_parameters": 98752000,
+          "train_targets": 5743,
+          "base_scores": {
+            "val": {
+              "story": 1.1489451762347187,
+              "textbooks": 6.246670375725717,
+              "wiki": 8.715483851273548,
+              "web": 7.221048403148011
+            },
+            "test": {
+              "story": 1.1003532725857563,
+              "textbooks": 6.340342813240976,
+              "wiki": 8.545604800472011,
+              "web": 6.8924221193977475
+            }
+          },
+          "head_scores": {
+            "added_parameters": 9216,
+            "sha256": "4b1dac73254badbe5a22b5a6d50ff07a8f57d848c3a2af37fb4eabc146213c11",
+            "val": {
+              "story": 1.1504643563173402,
+              "textbooks": 6.157010775006509,
+              "wiki": 8.611272913119938,
+              "web": 7.189928715749889
+            },
+            "test": {
+              "story": 1.1018457036334135,
+              "textbooks": 6.271647714213784,
+              "wiki": 8.472368809117558,
+              "web": 6.883177363983267
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 9216,
+            "sha256": "d8e815ff879ed2a92020cb486b2b4b0011a82636c7e034f3f64fccc36067a1fc",
+            "val": {
+              "story": 1.1513228363828971,
+              "textbooks": 6.0354783175335,
+              "wiki": 8.406579391373224,
+              "web": 7.1337083897685405
+            },
+            "test": {
+              "story": 1.100652797570499,
+              "textbooks": 6.16720450775743,
+              "wiki": 8.240586827446908,
+              "web": 6.8066723951942745
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 918,
+      "epochs": 2,
+      "per_domain": {
+        "train": 32,
+        "val": 12,
+        "test": 20
+      },
+      "unit": "bits per character",
+      "panel_sha256": "8ddaf8c6c98e4fd4dde64007b97d509991c651053cf7b0c3c00c67c32bfd5cee",
+      "models": {
+        "haru": {
+          "base": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+          "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "base_parameters": 19358528,
+          "train_targets": 6271,
+          "base_scores": {
+            "val": {
+              "story": 1.0245670078292088,
+              "textbooks": 6.736337544780696,
+              "wiki": 9.106651282044771,
+              "web": 7.201291036216891
+            },
+            "test": {
+              "story": 1.0558057244199934,
+              "textbooks": 6.701933172199256,
+              "wiki": 10.195729354841696,
+              "web": 7.479930264390619
+            }
+          },
+          "head_scores": {
+            "added_parameters": 4608,
+            "sha256": "4a196da100782104bd7dd0c3abd394ef0e5ba78a4da6e7355257ea3442009d76",
+            "val": {
+              "story": 1.0223296281965844,
+              "textbooks": 6.617986422383349,
+              "wiki": 8.99494144169314,
+              "web": 7.1472167097530095
+            },
+            "test": {
+              "story": 1.0621457444561953,
+              "textbooks": 6.604272479941507,
+              "wiki": 10.053380690583754,
+              "web": 7.399608312648377
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 4608,
+            "sha256": "943c13a69f6ee2b711c533c135e18e14d21d0222214d0cded3d3675db6263bdf",
+            "val": {
+              "story": 1.024186897507027,
+              "textbooks": 6.540107174627841,
+              "wiki": 8.675079623141047,
+              "web": 7.133535145911572
+            },
+            "test": {
+              "story": 1.0556905476387106,
+              "textbooks": 6.574729644141596,
+              "wiki": 9.804944872106393,
+              "web": 7.378435322121474
+            }
+          }
+        },
+        "haru_large": {
+          "base": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+          "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+          "base_parameters": 98752000,
+          "train_targets": 5886,
+          "base_scores": {
+            "val": {
+              "story": 1.016855563738497,
+              "textbooks": 6.393697426707527,
+              "wiki": 8.390725113375886,
+              "web": 7.130741459730956
+            },
+            "test": {
+              "story": 1.0634625640190565,
+              "textbooks": 6.358058333347992,
+              "wiki": 9.606774079031403,
+              "web": 7.40061571822407
+            }
+          },
+          "head_scores": {
+            "added_parameters": 9216,
+            "sha256": "01c56d6bde20b37e1b724c1491a2b1187c32f19d2ec605480b9c7cdbb7d5fdfa",
+            "val": {
+              "story": 1.0134522850518983,
+              "textbooks": 6.297396085322199,
+              "wiki": 8.313342092895669,
+              "web": 7.092164833901624
+            },
+            "test": {
+              "story": 1.06587013195022,
+              "textbooks": 6.290908326456151,
+              "wiki": 9.50493613456338,
+              "web": 7.36718628089384
+            }
+          },
+          "channel_scores": {
+            "added_parameters": 9216,
+            "sha256": "73cdf238a7cff0fc04282343fd12beeddc3571a68b2323d14f7c6a24507bd683",
+            "val": {
+              "story": 1.0150352706979897,
+              "textbooks": 6.189036925629779,
+              "wiki": 8.099603200954375,
+              "web": 7.034160130590023
+            },
+            "test": {
+              "story": 1.0646234469123805,
+              "textbooks": 6.207988404789975,
+              "wiki": 9.26821948908805,
+              "web": 7.296813731883193
+            }
+          }
+        }
+      }
+    }
+  ]
+}

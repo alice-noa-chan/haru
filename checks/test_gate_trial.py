@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
+from checks.gate_retention import SharedPrefix
 from checks.gate_scaling import encode, fit, loss
 from haru.architecture import Config, Decoder
 from haru.architecture.gate_update import load_gate_update
@@ -32,6 +33,21 @@ class GateTrialTests(unittest.TestCase):
             logits = self.base(seq[:, :-1])[0, start - 1 :]
             total += F.cross_entropy(logits, seq[0, start:], reduction="sum")
         torch.testing.assert_close(sum(loss(self.base, batch) for batch in self.data), total)
+
+    def test_reuse_only_matching_prefixes_across_gate_changes(self):
+        cached = SharedPrefix(self.base)
+        ids = torch.tensor([[3, 5, 7], [5, 7, 9]])
+        at = (torch.tensor([0, 1]), torch.tensor([2, 1]))
+        before = cached(ids, positions=at)
+        torch.testing.assert_close(before, self.base(ids, positions=at))
+        fit(self.base, {"text": self.data}, "head", 39, 1)
+        after = cached(ids, positions=at)
+        torch.testing.assert_close(after, self.base(ids, positions=at))
+        self.assertFalse(torch.equal(before, after))
+        self.assertEqual(len(cached.batches), 1)
+        other = ids.flip(1)
+        torch.testing.assert_close(cached(other, positions=at), self.base(other, positions=at))
+        self.assertEqual(len(cached.batches), 2)
 
     def test_update_reloads_and_never_changes_the_frozen_base(self):
         ids = torch.tensor([[5, 2, 7, 9]])
