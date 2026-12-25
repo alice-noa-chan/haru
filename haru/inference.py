@@ -51,6 +51,8 @@ def add_review_options(parser):
 
 
 def review_options(parser, args):
+    if getattr(args, "peer_router", None) and not getattr(args, "peer", None):
+        parser.error("--peer-router requires the matching --peer folder")
     if getattr(args, "peer", None):
         if (
             args.profile != "sora"
@@ -92,6 +94,7 @@ def main():
     parser.add_argument("--tokenizer", type=Path, required=True)
     add_review_options(parser)
     parser.add_argument("--peer", type=Path, help="Folder containing the recurrent peer and its decision weights")
+    parser.add_argument("--peer-router", type=Path, help="Choose zero or more passes up to the peer effort limit")
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
@@ -104,6 +107,11 @@ def main():
     model = base
     if args.peer:
         model = load_peer_decoder(base, binding, args.peer)
+        if args.peer_router:
+            from haru.architecture.peer_route import RoutedPeer
+            from haru.route_fit import load_router
+
+            model = RoutedPeer(model, load_router(args.peer_router, binding, args.peer))
     if args.review:
         model = load_review(base, binding, args.review)
     if args.links:

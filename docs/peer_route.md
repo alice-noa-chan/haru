@@ -76,3 +76,17 @@ reassigning the same depth counts to the same tokens. It controls
 for average requested passes. It is an offline comparison only.
 Causal attention can make the actual cost of processing a batch
 different from the sum of token requests.
+
+## Generate with a depth ceiling
+
+```sh
+python -m haru.inference --profile sora --base runs/haru4-data/checkpoints/eleven-muon-1337/model.pt --tokenizer runs/haru4-data/clean/tokenizer.json --peer runs/peer-lab/1337 --peer-router runs/route-1337 --effort xhigh --max-new-tokens 12 --prompt "The scientists brought a telescope to"
+```
+
+This opt-in path predicts only the final position of each prefix.
+The dense trunk always runs. A zero decision skips the entire peer.
+Group prefixes with the same positive request and run their peer
+block exactly that many times. A selected pass still reads the
+full prefix. The original acceptance gate can keep the draft.
+Omit `--peer-router` for fixed-depth peer generation. Effort
+`none` skips both the router and the peer.
