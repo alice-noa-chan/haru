@@ -59,3 +59,20 @@ the ten inputs and the five losses are needed for the regression.
 The intercept has no penalty. The layer adds 44 parameters. Store
 the hashes of the original pilot, tokenizer, recurrent peer, gate
 and training examples with its weights.
+
+## Replay decisions
+
+Run the collection command with `haru.route_eval` as the module and add
+`--may D:/datasets/sora-pilot-public/ultra-fineweb-2026-21-hq-p0001-eval-only/english-eval-only.jsonl`.
+The [additional panel](../results/route/may-panel.json) uses 128
+distinct May hosts outside the previous sample. Of 192 candidate
+windows, 19 shared a 13-token sequence with the training files.
+
+The development result pools 32 windows from each of three sources.
+The separate May check has 128 windows. Each window has 256 targets.
+A paired error uses the mean loss difference in each window.
+The shuffled comparison uses the exact expected loss of randomly
+reassigning the same depth counts to the same tokens. It controls
+for average requested passes. It is an offline comparison only.
+Causal attention can make the actual cost of processing a batch
+different from the sum of token requests.
