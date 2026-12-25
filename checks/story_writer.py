@@ -72,11 +72,12 @@ def run(args):
     for split in ("combination", "paraphrase"):
         check_split(inputs.tokenizer, examples, sets[split])
     torch.manual_seed(args.seed)
-    writer, losses = fit_writer(inputs, examples, steps=360)
+    writer, losses = fit_writer(inputs, examples, steps=360, copy_word=args.copy_word)
     judge, ranks = fit_judge(inputs, examples, steps=100)
     settings = dict(
         binding=binding,
         seed=args.seed,
+        copy_word=args.copy_word,
         examples=len(examples),
         torch=str(torch.__version__),
         device=args.device,
@@ -113,4 +114,5 @@ if __name__ == "__main__":
     p = parser()
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--seed", type=int, default=41)
+    p.add_argument("--copy-word", action="store_true", help="Learn when to repeat a word from the story")
     run(p.parse_args())

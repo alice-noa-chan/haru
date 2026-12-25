@@ -28,7 +28,7 @@ def load_heads(path, inputs, binding):
     state = torch.load(path, weights_only=True, map_location="cpu")
     if state["binding"] != binding:
         raise ValueError("The writer needs its original decoder, pointer and tokenizer")
-    if max(state["tokens"]) >= inputs.model.cfg.vocab:
+    if not state["tokens"] or max(state["tokens"]) > inputs.model.cfg.vocab:
         raise ValueError("Writer token outside the decoder vocabulary")
     writer = StoryWriter(inputs.model.cfg.width, state["tokens"])
     judge = EndingJudge(inputs.model.cfg.width)
@@ -76,16 +76,39 @@ def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0,
     guard = ByteGuard(transitions, 2, inputs.device)
     ended = torch.zeros(2, dtype=torch.bool, device=inputs.device)
     state = None
+    copy_id = inputs.model.cfg.vocab
+    allow_copy = writer.token_ids[-1].item() == copy_id
+    span = inputs.shared_word(request) if allow_copy else []
+    pending = [[], []]
     columns = []
     logps = []
     for step in range(prefix.size(1), budget):
         logits, hidden = cache.step(previous, return_hidden=True)
         observed = F.normalize(inputs.model.embedding(previous), dim=-1)
-        delta, state = writer(hidden[:, None], observed, context, plan, state)
+        delta, updated = writer(hidden[:, None], observed, context, plan, state)
+        if state is not None and any(pending):
+            # Each remaining byte token advances the decoder but belongs to the same writing action.
+            busy = torch.tensor([bool(q) for q in pending], device=inputs.device)
+            updated = torch.where(busy[None, :, None], state, updated)
+        state = updated
+        if allow_copy:
+            logits = F.pad(logits, (0, 1))
         logits = writer.combine(logits, delta[:, 0])
         logits[:, inputs.pad] = -torch.inf
-        guard.mask(logits, budget - step - 1, inputs.eos)
+        guard.mask(logits[:, :copy_id], budget - step - 1, inputs.eos)
+        if allow_copy:
+            if not span or len(span) > budget - step:
+                logits[:, copy_id] = -torch.inf
+            logits[guard.states != 0, copy_id] = -torch.inf
         score, token = logits.log_softmax(-1).max(1)
+        if span:
+            for i, action in enumerate(token.tolist()):
+                if pending[i]:
+                    token[i] = pending[i].pop(0)
+                    score[i] = 0
+                elif action == copy_id:
+                    token[i] = span[0]
+                    pending[i] = span[1:]
         token = token.masked_fill(ended, inputs.eos)
         guard.advance(token)
         columns.append(token)

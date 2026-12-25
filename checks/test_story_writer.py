@@ -10,12 +10,28 @@ from haru.architecture.story_pointer import StoryPointer
 from haru.architecture.story_writer import EndingJudge, StoryWriter
 from haru.story_compose import compose, load_heads
 from haru.story_copy import train_pointer
-from haru.story_writing import Example, Request, StoryInputs, fit_judge, fit_writer, teacher_batch
+from haru.story_writing import Example, Request, StoryInputs, actions, fit_judge, fit_writer, teacher_batch
 from haru.utf8_sampling import utf8_table
 from haru.v4_data import fit
 
 
 class WriterTests(unittest.TestCase):
+    def test_copy_action_preserves_offsets_and_handles_ambiguous_words(self):
+        self.assertEqual(actions([3, 4, 5, 6, 4, 5], [4, 5], 20, 1), ([3, 20, 6, 20, 1], [0, 1, 3, 4, 6]))
+        inputs, rows = self.tiny()
+        self.assertEqual(inputs.shared_word(rows[0].request), inputs.ids(" 수건을"))
+        many = Request("goal", "모아가 수건을 들었어요. 모아가 수건을 들고")
+        self.assertEqual(inputs.shared_word(many), [])
+
+    def test_plans_can_copy_at_different_positions_without_losing_cache_alignment(self):
+        inputs, rows = self.tiny()
+        request = rows[0].request
+        inputs.pointer = train_pointer(inputs.tokenizer, [(request.story, "모아")], 30)
+        rows = [Example(request, i, "모아", body, ()) for i, body in enumerate(["A 수건을!", "BB 수건을?"])]
+        writer, _ = fit_writer(inputs, rows, steps=120, copy_word=True)
+        result = compose(inputs, writer, EndingJudge(16), request, utf8_table(inputs.tokenizer))
+        self.assertEqual([r["text"] for r in result["endings"]], ["모아A 수건을!", "모아BB 수건을?"])
+
     def test_reload_and_generate_two_plans_without_reference_answers(self):
         inputs, rows = self.tiny()
         request = rows[0].request

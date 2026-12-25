@@ -1,5 +1,6 @@
 """Shared inputs and supervised objectives for short Korean story continuations."""
 
+import re
 from dataclasses import dataclass
 
 import torch
@@ -58,6 +59,13 @@ class StoryInputs:
         _, question = parts(request.story)
         return torch.cat((self.vector(request.goal), self.vector(question)))
 
+    def shared_word(self, request):
+        """Offer a copy action only for an unambiguous word shared with the question."""
+        sentences, question = parts(request.story)
+        earlier = set(re.findall(r"[가-힣]{2,}", " ".join(sentences)))
+        common = earlier.intersection(re.findall(r"[가-힣]{2,}", question))
+        return self.ids(" " + common.pop()) if len(common) == 1 else []
+
     @torch.no_grad()
     def memory(self, request):
         source = self.pointer.sources(request.story, self.tokenizer)
@@ -72,37 +80,58 @@ class StoryInputs:
         return self.context(request), torch.stack([self.vector(b) for b in bodies]), actor_probs
 
 
+def actions(tokens, span, copy_id, eos):
+    """Map a copied span to one output action while retaining its true decoder positions."""
+    labels, offsets = [], []
+    i = 0
+    while i < len(tokens):
+        offsets.append(i)
+        if span and tokens[i : i + len(span)] == span:
+            labels.append(copy_id)
+            i += len(span)
+        else:
+            labels.append(tokens[i])
+            i += 1
+    return labels + [eos], offsets + [len(tokens)]
+
+
 @torch.no_grad()
 def teacher_batch(inputs, writer, examples):
     """Cache only the states that predict the ending, including the stop token."""
-    rows, targets, contexts, plans = [], [], [], []
+    rows, targets, contexts, plans, columns = [], [], [], [], []
+    copy_id = inputs.model.cfg.vocab
+    allow_copy = writer.token_ids[-1].item() == copy_id
     for item in examples:
         prefix = inputs.ids(item.request.prompt) + inputs.ids(" " + item.actor)
         body = inputs.ids(item.body)
         if len(prefix) + len(body) > inputs.model.cfg.context:
             raise ValueError("Training requires the full prompt, actor and ending")
         rows.append(torch.tensor(prefix + body, device=inputs.device))
-        targets.append(torch.tensor(body + [inputs.eos], device=inputs.device))
+        span = inputs.shared_word(item.request) if allow_copy else []
+        labels, offsets = actions(body, span, copy_id, inputs.eos)
+        targets.append(torch.tensor(labels, device=inputs.device))
+        columns.append(torch.tensor(offsets, device=inputs.device) + len(prefix) - 1)
         contexts.append(inputs.context(item.request))
         plans.append(item.plan)
     ids = pad_sequence(rows, batch_first=True, padding_value=inputs.pad)
     labels = pad_sequence(targets, batch_first=True, padding_value=-100)
-    offsets = torch.tensor([len(x) - len(y) for x, y in zip(rows, targets, strict=True)], device=inputs.device)
-    positions = offsets[:, None] + torch.arange(labels.size(1), device=inputs.device)
-    positions = positions.masked_fill(labels == -100, 0)
+    positions = pad_sequence(columns, batch_first=True)
     index = torch.arange(len(rows), device=inputs.device)[:, None], positions
     model = inputs.model
     hidden = model.norm(model.dense_states(ids)[index])
     previous = F.normalize(model.embedding(ids[index]), dim=-1)
-    compressed = writer.compress(F.linear(hidden, model.embedding.weight))
+    logits = F.linear(hidden, model.embedding.weight)
+    compressed = writer.compress(F.pad(logits, (0, 1)) if allow_copy else logits)
     return hidden, previous, torch.stack(contexts), torch.tensor(plans, device=inputs.device), compressed, labels
 
 
-def fit_writer(inputs, examples, *, steps, batch=8):
+def fit_writer(inputs, examples, *, steps, batch=8, copy_word=False):
     if not examples or min(batch, steps) < 1:
         raise ValueError("Use a positive budget and training examples")
     output_ids = {token for item in examples for token in inputs.ids(item.body)}
     output_ids.add(inputs.eos)
+    if copy_word:
+        output_ids.add(inputs.model.cfg.vocab)
     writer = StoryWriter(inputs.model.cfg.width, sorted(output_ids)).to(inputs.device)
     optimizer = torch.optim.AdamW(writer.parameters(), lr=0.008)
     blocks = [teacher_batch(inputs, writer, examples[i : i + batch]) for i in range(0, len(examples), batch)]

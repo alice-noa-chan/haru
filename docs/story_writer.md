@@ -140,3 +140,13 @@ complete references only once each. A pair passes if both actions
 match after each version of the handoff. The separate judge control
 counts how often the reference beats all three supplied alternatives.
 An exact comparison can miss a good paraphrase. Inspect the samples.
+
+Add `--copy-word` to the writing check and choose a new output folder
+to test a learned copy action. When exactly one Korean word appears
+both in the story and in its final fragment, the writer can choose to
+repeat that word. The word includes its particle. No object name is
+passed as a label during generation. If the match is ambiguous the
+action is unavailable. The extra action ID is outside the vocabulary
+and never enters the decoder. Each copied token advances the KV cache.
+The writer takes just one step for that action. Its next training target
+uses the hidden state after the whole span, as in cached generation.
