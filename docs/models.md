@@ -424,6 +424,14 @@ conditions for a given handoff and goal. The examples also change the
 prompt length. This small comparison cannot establish a causal effect
 of examples or measure human creativity.
 
+The idea check tracks incomplete UTF-8 characters for each candidate.
+It keeps multi-token Korean characters available, rejects illegal next
+bytes and reserves enough steps to finish the last character. EOS is
+available only between characters. This uses the pilot's byte-level
+tokenizer and all 256 fallback bytes. Add `--unrestricted-bytes` to
+repeat the original control. Both runs use the original decoder scores
+when comparing completed candidates.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds

@@ -10,6 +10,7 @@ from haru.reasoning_io import digest, load_base
 from haru.runtime import atomic_json
 from haru.story_ideas import compare, propose
 from haru.story_reader import load_reader, rank
+from haru.utf8_sampling import utf8_table
 
 NAMES = ("가희", "준호")
 GOALS = (
@@ -38,6 +39,7 @@ def run(args):
     model.eval()
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     reader = load_reader(args.reader, binding)
+    transitions = None if args.unrestricted_bytes else utf8_table(tokenizer)
     pad, eos = (tokenizer.token_to_id(t) for t in ("<pad>", "<eos>"))
     trials = []
     for index, (giver, recipient) in enumerate((NAMES, NAMES[::-1])):
@@ -60,6 +62,7 @@ def run(args):
                     attempts=4,
                     steps=32,
                     seed=seed,
+                    transitions=transitions,
                 )
                 report = compare(model, tokenizer, [pair[goal], pair[1 - goal]], endings)
                 trials.append(
@@ -74,11 +77,13 @@ def run(args):
                     )
                 )
     settings = dict(binding=binding, reader=digest(args.reader), steps=32, attempts=4, temperature=0.85, top_p=0.9)
+    settings["valid_utf8"] = transitions is not None
     atomic_json(args.output, dict(settings=settings, trials=trials))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--unrestricted-bytes", action="store_true", help="Run the original byte sampling control")
     for name in ("base", "tokenizer", "reader", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     run(parser.parse_args())
