@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 from haru.architecture import Decoder
 from haru.architecture.reasoning import EFFORTS, PATHS
 from haru.architecture.recurrence import ContextDecoder
-from haru.profiles import PILOTS, load_profile
+from haru.profiles import DENSE_PROFILES, PILOTS, load_profile
 from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_reader, load_review
 
 
@@ -104,7 +104,7 @@ def review_options(parser, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=PILOTS, required=True)
+    parser.add_argument("--profile", choices=DENSE_PROFILES, required=True)
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
     add_review_options(parser)
@@ -117,6 +117,8 @@ def main():
     parser.add_argument("--no-cache", action="store_true", help="Recompute the full dense prefix at each step")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
+    if args.profile not in PILOTS and args.review:
+        parser.error("The review experiments require the original 20M profiles")
     options = review_options(parser, args)
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)

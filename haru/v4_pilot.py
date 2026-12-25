@@ -14,6 +14,7 @@ import torch
 from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
+from haru.profiles import DENSE_PROFILES, STORY_PROFILES
 from haru.runtime import atomic_json
 from haru.v4_model import Config, Decoder
 
@@ -145,7 +146,9 @@ def run(args, config=None):
     micro = getattr(args, "microbatch", 0)
     if micro and (args.story_microbatch or cfg.mode != "dense" or not 1 <= micro <= args.batch):
         raise ValueError("Choose one dense microbatch size between one and the batch size")
-    if args.story_microbatch and (args.profile != "haru" or pad != 0 or not 1 <= args.story_microbatch <= args.batch):
+    if args.story_microbatch and (
+        args.profile not in STORY_PROFILES or pad != 0 or not 1 <= args.story_microbatch <= args.batch
+    ):
         raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
     micro = args.story_microbatch or micro
     chunk = getattr(args, "loss_chunk", 0)
@@ -182,7 +185,10 @@ def run(args, config=None):
         raise FileExistsError("This run is already complete")
     args.output.mkdir(parents=True, exist_ok=args.resume)
     torch.manual_seed(args.seed)
-    model = Decoder(cfg, checkpoint_blocks=checkpoint_blocks)
+    if product:
+        model = product.build(checkpoint_blocks=checkpoint_blocks)
+    else:
+        model = Decoder(cfg, checkpoint_blocks=checkpoint_blocks)
     # The extra edit projection must not change the initial weights of the common blocks.
     if cfg.mode == "hunsu":
         torch.manual_seed(args.seed)
@@ -456,7 +462,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--profile", choices=["haru", "sora"], help="Select the named 11-block dense pilot")
+    p.add_argument("--profile", choices=DENSE_PROFILES, help="Select the dense model and its matching data")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--backend", choices=["auto", "flash", "efficient", "math"], default="auto")
     p.add_argument("--mode", choices=["dense", "control", "loop", "hunsu"], default="dense")

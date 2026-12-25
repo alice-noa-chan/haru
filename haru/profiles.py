@@ -2,7 +2,7 @@
 
 import argparse
 import tomllib
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import torch
@@ -64,8 +64,8 @@ class Profile:
             profile=self.key, name=self.name, architecture=self.architecture, domain=self.domain, language=self.language
         )
 
-    def build(self, *, reasoning=False):
-        base = Decoder(self.config, parameter_limit=self.parameter_limit)
+    def build(self, *, reasoning=False, checkpoint_blocks=False):
+        base = Decoder(self.config, parameter_limit=self.parameter_limit, checkpoint_blocks=checkpoint_blocks)
         if reasoning:
             return ReasoningDecoder(base, parameter_limit=self.parameter_limit)
         return base
@@ -82,6 +82,20 @@ def load_profile(key):
     with (ROOT / "architecture" / f"{size}.toml").open("rb") as f:
         shape = tomllib.load(f)
     return Profile(key=key, **model, config=Config(**shape["decoder"]), parameter_limit=shape["parameter_limit"])
+
+
+def checkpoint_decoder(identity):
+    """Only a matching named profile can raise the historical 20M limit."""
+    product = identity.get("product")
+    if product is None:
+        return Decoder(Config(**identity["config"]))
+    key = product.get("profile")
+    if key not in DENSE_PROFILES:
+        raise ValueError("Unknown dense checkpoint profile")
+    profile = load_profile(key)
+    if product != profile.identity() or identity["config"] != asdict(profile.config):
+        raise ValueError("Checkpoint dimensions or model name differ from the profile")
+    return profile.build()
 
 
 def main():

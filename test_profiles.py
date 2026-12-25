@@ -1,13 +1,27 @@
 import unittest
+from dataclasses import asdict
 
 import torch
 
 from haru.architecture import Decoder
-from haru.profiles import DENSE_PROFILES, PILOTS, load_profile, verify_profile_data
+from haru.profiles import DENSE_PROFILES, PILOTS, checkpoint_decoder, load_profile, verify_profile_data
 from haru.v4_trial import profile
 
 
 class Profiles(unittest.TestCase):
+    def test_only_matching_named_weights_can_use_the_larger_limit(self):
+        large = load_profile("haru-100m")
+        identity = dict(product=large.identity(), config=asdict(large.config))
+        with torch.device("meta"):
+            model = checkpoint_decoder(identity)
+            self.assertEqual(sum(p.numel() for p in model.parameters()), 98_752_000)
+            with self.assertRaisesRegex(ValueError, "20,000,000"):
+                checkpoint_decoder(dict(config=identity["config"]))
+            with self.assertRaisesRegex(ValueError, "dimensions"):
+                checkpoint_decoder(dict(identity, config=asdict(load_profile("haru").config)))
+            with self.assertRaisesRegex(ValueError, "Unknown"):
+                checkpoint_decoder(dict(identity, product=load_profile("scale-100m").identity()))
+
     def test_larger_studies_share_dimensions_but_keep_separate_data(self):
         shape = load_profile("scale-100m").config
         self.assertNotIn("scale-100m", DENSE_PROFILES)

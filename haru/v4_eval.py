@@ -10,10 +10,9 @@ from tokenizers import Tokenizer
 
 from haru.answer_scores import score_answers
 from haru.inference import add_review_options, review_options
-from haru.profiles import load_profile
+from haru.profiles import checkpoint_decoder, load_profile
 from haru.reasoning_io import digest, load_base, load_review
 from haru.runtime import atomic_json
-from haru.v4_model import Config, Decoder
 
 TASKS = ("hellaswag", "arc_easy", "arc_challenge", "piqa")
 
@@ -66,7 +65,10 @@ def main():
         state = torch.load(args.model, map_location="cpu", weights_only=True)
         if state.get("tokenizer_sha256") and digest(args.tokenizer) != state["tokenizer_sha256"]:
             raise ValueError("The supplied tokenizer does not match the training checkpoint")
-        model = Decoder(Config(**state["config"]))
+        identity = state.get("identity", {"config": state["config"]})
+        if identity["config"] != state["config"]:
+            raise ValueError("Checkpoint configuration differs from its training identity")
+        model = checkpoint_decoder(identity)
         model.load_state_dict(state["model"])
     lm = PilotLM(model.to(args.device), Tokenizer.from_file(str(args.tokenizer)), args.batch_size, reasoning=options)
     report = simple_evaluate(model=lm, tasks=args.tasks, num_fewshot=0, limit=args.limit, log_samples=False)

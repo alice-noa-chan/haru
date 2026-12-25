@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 from haru.answer_scores import score_answers
 from haru.context_generation import repeats
 from haru.inference import generate_ids
-from haru.profiles import load_profile
+from haru.profiles import STORY_PROFILES, load_profile
 from haru.reasoning_io import load_base
 from haru.runtime import atomic_json
 from haru.v4_relations import encode_pair
@@ -116,10 +116,11 @@ def main():
     for name in ("base", "tokenizer", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--batch", type=int, default=4)
+    parser.add_argument("--profile", choices=STORY_PROFILES, default="haru")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new report path")
-    model, _, binding = load_base(load_profile("haru"), args.base, args.tokenizer)
+    model, _, binding = load_base(load_profile(args.profile), args.base, args.tokenizer)
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     scores = evaluate(model.eval(), tokenizer, args.batch)
     samples = generate_samples(model, tokenizer)

@@ -46,6 +46,14 @@ python -m checks.pilot_data --profile sora-100m --data runs/sora-100m-sample
 
 ## Prepare independent pilot samples
 
+For the named studies, use the same profile key when preparing data,
+running `haru.v4_pilot`, generating with `haru.inference`, and checking
+Korean stories with `checks.story_quality`. The training and comparison
+commands read the parameter limit from that profile. An unnamed model
+still has the original 20M limit. The larger profiles use only the dense
+path. The optional review weights are tied to specific smaller models.
+No study weights are released.
+
 Run these commands from the repository root. Use fresh output folders.
 The story command reads only story.train.jsonl and story.val.jsonl from
 packed/haru-v3. It keeps validation examples out of tokenizer fitting and

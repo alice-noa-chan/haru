@@ -9,9 +9,9 @@ import torch
 from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
+from haru.profiles import checkpoint_decoder
 from haru.runtime import atomic_json
 from haru.v4_audit import count_edits
-from haru.v4_model import Config, Decoder
 from haru.v4_pilot import backend_for, read_rows, target_counts, verify_sample
 
 
@@ -49,7 +49,7 @@ def assess(folder, hashes, valid, device, batch, offset, limit, final=False, *, 
         raise ValueError("Expected the last update of the pilot")
     if hashes != meta["hashes"] or meta["eval_rows"] > offset:
         raise ValueError("Wrong sample or a validation window used for progress checks")
-    model = Decoder(Config(**meta["config"]))
+    model = checkpoint_decoder(meta)
     model.load_state_dict(checkpoint["model"])
     model.eval().to(device)
     learning = dict(
