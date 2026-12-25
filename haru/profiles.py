@@ -14,13 +14,15 @@ ROOT = Path(__file__).resolve().parents[1] / "configs"
 PROFILES = {
     "haru": "haru/v4.toml",
     "sora": "sora/v1.toml",
+    "haru_large": "haru/100m.toml",
     "haru-100m": "haru/100m.toml",
     "sora-100m": "sora/100m.toml",
     "scale-100m": "scaling/100m.toml",
 }
 # The historical review experiments only use the two original pilots.
 PILOTS = ("haru", "sora")
-STORY_PROFILES = ("haru", "haru-100m")
+LARGE_STORY_PROFILES = ("haru_large", "haru-100m")
+STORY_PROFILES = ("haru", *LARGE_STORY_PROFILES)
 ENGLISH_PROFILES = ("sora", "sora-100m")
 DENSE_PROFILES = STORY_PROFILES + ENGLISH_PROFILES
 
@@ -32,8 +34,12 @@ SORA_PILOT = {
 }
 
 
+def canonical_key(key):
+    return "haru_large" if key == "haru-100m" else key
+
+
 def verify_profile_data(profile, meta, hashes):
-    key = meta.get("profile")
+    key = canonical_key(meta.get("profile"))
     if key is None and hashes == SORA_PILOT:
         key = "sora"
     if key != profile.key or meta.get("sha256") != hashes or set(hashes) != set(SORA_PILOT):
@@ -65,6 +71,12 @@ class Profile:
             profile=self.key, name=self.name, architecture=self.architecture, domain=self.domain, language=self.language
         )
 
+    def matches_identity(self, product):
+        current = self.identity()
+        if product == current:
+            return True
+        return self.key == "haru_large" and product == dict(current, profile="haru-100m", name="Haru-100M-study")
+
     def build(self, *, reasoning=False, checkpoint_blocks=False):
         base = Decoder(self.config, parameter_limit=self.parameter_limit, checkpoint_blocks=checkpoint_blocks)
         if reasoning:
@@ -73,6 +85,7 @@ class Profile:
 
 
 def load_profile(key):
+    key = canonical_key(key)
     if key not in PROFILES:
         raise ValueError(f"Unknown model profile: {key}")
     with (ROOT / PROFILES[key]).open("rb") as f:
@@ -82,6 +95,8 @@ def load_profile(key):
         raise ValueError("Unknown architecture or scale")
     with (ROOT / "architecture" / f"{size}.toml").open("rb") as f:
         shape = tomllib.load(f)
+    if key == "haru" and (size != "20m" or shape["parameter_limit"] != 20_000_000):
+        raise ValueError("Haru must stay below 20 million parameters")
     return Profile(key=key, **model, config=Config(**shape["decoder"]), parameter_limit=shape["parameter_limit"])
 
 
@@ -94,7 +109,7 @@ def checkpoint_decoder(identity):
     if key not in DENSE_PROFILES:
         raise ValueError("Unknown dense checkpoint profile")
     profile = load_profile(key)
-    if product != profile.identity() or identity["config"] != asdict(profile.config):
+    if not profile.matches_identity(product) or identity["config"] != asdict(profile.config):
         raise ValueError("Checkpoint dimensions or model name differ from the profile")
     return profile.build()
 

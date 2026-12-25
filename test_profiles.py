@@ -9,6 +9,26 @@ from haru.v4_trial import profile
 
 
 class Profiles(unittest.TestCase):
+    def test_haru_stays_small_and_old_large_checkpoints_keep_their_meaning(self):
+        small = load_profile("haru")
+        large = load_profile("haru_large")
+        self.assertEqual(large, load_profile("haru-100m"))
+        self.assertEqual(large.identity()["profile"], "haru_large")
+        legacy = dict(large.identity(), profile="haru-100m", name="Haru-100M-study")
+        self.assertTrue(large.matches_identity(legacy))
+        self.assertFalse(large.matches_identity(dict(legacy, language="en")))
+        self.assertFalse(small.matches_identity(legacy))
+        with torch.device("meta"):
+            self.assertEqual(sum(p.numel() for p in small.build().parameters()), 19_358_528)
+            self.assertLess(sum(p.numel() for p in small.build(reasoning=True).parameters()), 20_000_000)
+            restored = checkpoint_decoder(dict(product=legacy, config=asdict(large.config)))
+            self.assertEqual(restored.cfg, large.config)
+        hashes = {"train.bin": "a", "valid.bin": "b", "tokenizer.json": "c"}
+        data = dict(profile="haru-100m", vocab=16384, length=256, sha256=hashes, pad_id=0)
+        verify_profile_data(large, data, hashes)
+        with self.assertRaises(ValueError):
+            verify_profile_data(small, data, hashes)
+
     def test_only_matching_named_weights_can_use_the_larger_limit(self):
         large = load_profile("haru-100m")
         identity = dict(product=large.identity(), config=asdict(large.config))

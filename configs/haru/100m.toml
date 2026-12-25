@@ -1,4 +1,4 @@
-name = "Haru-100M-study"
+name = "haru_large"
 architecture = "haru"
 size = "100m"
 domain = "korean_story"

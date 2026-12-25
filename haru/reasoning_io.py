@@ -27,7 +27,7 @@ def load_base(profile, path, tokenizer):
     if product is None and profile.key == "sora" and identity["hashes"] == SORA_PILOT:
         product = profile.identity()
     if (
-        product != profile.identity()
+        not profile.matches_identity(product)
         or state["config"] != asdict(profile.config)
         or identity["config"] != state["config"]
     ):

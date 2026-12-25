@@ -2,7 +2,9 @@
 
 Haru is the shared decoder architecture and the name of our Korean story
 model. **Haru v4** targets children's stories. **Sora v1** targets general
-English. Both use the same architecture. They have independent tokenizers,
+English. **Haru** stays below 20 million parameters. The separate
+**haru_large** model has 98,752,000 parameters. The [training command](docs/main_story.md)
+defaults to Haru. The models have independent tokenizers,
 training runs and release weights. The [Sora research log](V4.md) covers
 the English experiments previously called v4. Neither new model is released.
 See [model profiles and training data](docs/models.md) for the shared

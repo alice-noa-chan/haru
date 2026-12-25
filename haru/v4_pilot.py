@@ -15,7 +15,7 @@ from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from haru.pilot_state import check_dense_optimizers, check_progress
-from haru.profiles import DENSE_PROFILES, STORY_PROFILES
+from haru.profiles import DENSE_PROFILES, LARGE_STORY_PROFILES, STORY_PROFILES
 from haru.runtime import atomic_json
 from haru.v4_model import Config, Decoder
 
@@ -170,7 +170,12 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
         verify_profile_data(product, meta, hashes)
         config = product.config
     if study is not None:
-        if args.profile != "haru-100m" or meta.get("pilot") is not True or args.resume or args.checkpoint_blocks:
+        if (
+            args.profile not in LARGE_STORY_PROFILES
+            or meta.get("pilot") is not True
+            or args.resume
+            or args.checkpoint_blocks
+        ):
             raise ValueError("Comparison models require a fresh screened Haru pilot")
         if study.config.vocab != config.vocab or study.config.context != config.context:
             raise ValueError("Study dimensions must preserve the shared vocabulary and context")
@@ -309,6 +314,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
         check_progress(state, args.updates)
         # An old constant-rate checkpoint can branch exactly at the first rate boundary.
         previous = state["identity"]
+        if product and product.matches_identity(previous.get("product")):
+            previous = dict(previous, product=product.identity())
         if "switch_after" in change and state["completed"] == change["switch_after"] and "switch_after" not in previous:
             previous = {**previous, **change}
         if previous != identity:

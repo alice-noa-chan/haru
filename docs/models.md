@@ -11,10 +11,14 @@ controlled experiments. The default dense model does not load these heads.
 | --- | --- | --- | --- |
 | haru | Haru-20M-v4 | Korean children's stories | Haru-20M-v4 |
 | sora | Sora-20M-v1 | General English | Sora-20M-v1 |
-| haru-100m | Haru-100M-study | Korean story size study | None |
+| haru_large | haru_large | Korean story size study | None |
 | sora-100m | Sora-100M-study | English size study | None |
 | scale-100m | Unnamed size study | Undecided | None |
 
+Haru has 19,358,528 dense parameters and must stay below 20 million,
+including the optional reviewer. Use `haru_large` for the 100M study.
+The historical `haru-100m` key remains readable. Older checkpoints
+still require their original product name and matching dimensions.
 Both small models use the same dimensions in `configs/architecture/20m.toml`.
 Keep separate tokenizer files, weights, data manifests, evaluation results
 and model cards. The original Korean releases and the English pilot stay
@@ -35,7 +39,7 @@ The generic `scale-100m` profile is for sizing and synthetic checks only. It has
 trained tokenizer or weights. Its vocabulary and widths require a new
 training run. Small checkpoint tensors cannot be loaded directly.
 
-The named `haru-100m` and `sora-100m` studies use the same larger dimensions
+The named `haru_large` and `sora-100m` studies use the same larger dimensions
 and separate data identities. Each needs a fresh 16,384-entry tokenizer.
 The commands below only prepare and check small samples. They leave the
 8,192-entry pilot tokenizers and all existing weights untouched. The

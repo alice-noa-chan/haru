@@ -13,7 +13,7 @@ from haru.profiles import load_profile
 
 
 def shapes():
-    large = load_profile("haru-100m").config
+    large = load_profile("haru_large").config
     small = replace(large, width=320, layers=13, heads=10, kv_heads=2, ffn=864)
     medium = replace(large, width=576, layers=11, heads=9, kv_heads=3, ffn=1600)
     control = replace(small, kv_heads=small.heads, ffn=1045, full_rope=True, head_gate=False)

@@ -70,7 +70,7 @@ def pack(source, pilot, audit, output, profile, length):
     sample = json.loads((pilot / "manifest.json").read_bytes())
     verify_profile_data(product, sample, verify_sample(pilot, sample))
     vocab = product.config.vocab
-    meta = dict(profile=profile, length=length, vocab=vocab, pad_id=0, balance_tails=True, source=report)
+    meta = dict(profile=product.key, length=length, vocab=vocab, pad_id=0, balance_tails=True, source=report)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
         root = Path(temporary)

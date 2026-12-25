@@ -34,7 +34,7 @@ EXPECTED = {
 def validate(meta):
     if (
         meta.get("pilot") is not True
-        or meta.get("profile") != "haru-100m"
+        or meta.get("profile") not in ("haru_large", "haru-100m")
         or meta["sha256"] != EXPECTED
         or meta["train"]["windows"] != 8192
         or meta["valid"]["windows"] != 512

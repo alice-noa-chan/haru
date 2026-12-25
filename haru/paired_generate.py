@@ -17,7 +17,7 @@ from haru.reasoning_io import digest
 def load_calibrated(folder, tokenizer):
     profile = load_profile("sora")
     report = json.loads((folder / "evaluation.json").read_bytes())
-    if report["product"] != profile.identity() or report["tokenizer"] != digest(tokenizer):
+    if not profile.matches_identity(report["product"]) or report["tokenizer"] != digest(tokenizer):
         raise ValueError("Use the original tokenizer and Sora profile")
     path = folder / "rules.pt"
     if report["rules"] != digest(path):
