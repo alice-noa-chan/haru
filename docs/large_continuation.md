@@ -1,5 +1,50 @@
 # Continue Haru Large to three story epochs
 
+## Results
+
+The last step won selection on the 1,024 development stories. The
+[epoch results](../results/haru_large_epochs.json) also cover 9,078
+reserved stories with 927,485 prediction targets. Each row uses the
+same tokenizer and split. Lower loss and perplexity are better.
+
+| Completed passes | Cumulative targets | Selection NLL | Reserved NLL | Reserved perplexity | Correct fact pairs | Object mentions |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 202,230,304 | 1.7204 | 1.9024 | 6.7021 | 2/48 | 3/24 |
+| 2 | 404,460,612 | 1.7434 | 1.9257 | 6.8602 | 0/48 | 1/24 |
+| 3 | 606,690,916 | 1.6372 | 1.8116 | 6.1200 | 2/48 | 1/24 |
+
+The final model reduced reserved perplexity by 8.7% from the parent.
+The second epoch ended halfway through the new learning rate schedule.
+Its score cannot tell us how a run scheduled to stop at two epochs
+would have performed.
+
+On the [shared family passages](haru_family.md), story bits per character
+went from 0.8922 to 0.9046 to 0.8556. The final checkpoint improved
+429 of 512 passages over the original. Its paired mean difference was
+−0.0366 bits per character, with a 95% bootstrap interval of −0.0400
+to −0.0331. Textbook loss rose from 5.7462 to 5.8470 across 128 passages.
+These checks support the story use case. They give little reason to
+expect a general language model from repeating the same story data.
+
+The model has 98,761,216 parameters, including 9,216 in the new gate.
+Disabling just the trained correction at inference raised reserved NLL
+from 1.811556 to 1.811579. This small change gives little evidence
+that the correction explains the overall improvement. Both the training
+budget and the optimizer schedule changed alongside the architecture.
+
+The fact check ranks two possible answers after each of two versions
+of a story. The object check generates free text with greedy decoding
+and no reviewer. No checkpoint gave both correct objects in any of the
+12 swapped pairs. In the river prompt the final model described a bird
+and a gift but never explained how the gift crossed the river. Better
+next-token prediction leaves room for work on plot consistency.
+
+One RTX 5090 ran 61,968 additional updates in 4,462 training seconds,
+averaging 90,654 non-padding targets per second. These figures exclude
+evaluation, checkpoint writes and transfers.
+
+## Training setup
+
 The first Large run completed one pass with 202,230,304 targets. Its 2.05
 targets per parameter describe the training budget. They do not count passes.
 

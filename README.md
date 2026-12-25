@@ -10,6 +10,9 @@ the English experiments previously called v4. Both Korean base models
 finished their [first full runs](docs/main_story.md#completed-runs).
 Their [Transformers exports](docs/haru_v4_export.md) are local. See the
 [comparison with earlier Haru models](docs/haru_family.md).
+The [three-epoch Large candidate](docs/large_continuation.md) has
+98,761,216 parameters. Its reserved story perplexity fell from 6.70 to
+6.12. It still solved both variants in only 2 of 48 fact pairs.
 Two local Large experiments add a [mixed-domain output layer](docs/domain_adapter.md)
 and a [Korean phrase reader](docs/span_memory.md). Both are optional. The
 existing base checkpoints and Transformers exports do not include them.
