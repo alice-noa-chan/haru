@@ -81,20 +81,24 @@ def assess(folder, hashes, valid, device, batch, offset, limit, final=False, *, 
         raise ValueError("Not enough held-out rows for this request")
     counts = target_counts(sample, pad)
     learning.update(pad_id=pad, targets=int(counts.sum()))
+    chunk = meta.get("loss_chunk", 0)
     with sdpa_kernel(kernel), torch.autocast("cuda", dtype=dtype, enabled=device.type == "cuda"):
         for start in range(0, len(sample), batch):
             row = torch.as_tensor(np.array(sample[start : start + batch], dtype=np.int64), device=device)
             ids, targets = row[:, :-1], row[:, 1:]
-            if model.cfg.mode == "hunsu":
-                scores, draft, gate = model(ids, compare=True)
-                stats += count_edits(scores, draft, gate, targets)
-                del draft, gate
+            if chunk:
+                nll = model.token_losses(ids, targets, pad=pad, chunk=chunk)
             else:
-                scores = model(ids)
-            nll = F.cross_entropy(
-                scores.flatten(0, 1), targets.reshape(-1), ignore_index=pad, reduction="none"
-            ).view_as(targets)
-            del scores
+                if model.cfg.mode == "hunsu":
+                    scores, draft, gate = model(ids, compare=True)
+                    stats += count_edits(scores, draft, gate, targets)
+                    del draft, gate
+                else:
+                    scores = model(ids)
+                nll = F.cross_entropy(
+                    scores.flatten(0, 1), targets.reshape(-1), ignore_index=pad, reduction="none"
+                ).view_as(targets)
+                del scores
             totals = nll.sum(1).cpu().numpy()
             losses.extend((totals / counts[start : start + len(row)]).tolist())
     hits, draft_hits, fixes, regressions, gate_sum, n = stats.tolist()

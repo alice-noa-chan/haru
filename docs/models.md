@@ -63,6 +63,16 @@ share one real-token denominator and one optimizer step. Keep the
 microbatch size unchanged when resuming. Omit the flag for the original
 fixed-width path. See the [batching study](pilot_trials.md#haru-story-padding).
 
+## Reduce memory use during dense training
+
+Use `--loss-chunk 128` with a dense pilot to project at most 128 real
+targets at a time. During backward, PyTorch recomputes each projection
+and its cross-entropy. The tied embedding still receives input and output
+gradients. This trades compute for smaller vocabulary tensors. It does
+not cap the memory of attention, optimizer state or gradients. The default
+of zero keeps the original loss path. Keep the setting fixed on resume.
+It works with sorted story microbatches.
+
 ## Compare validation losses
 
 For padded stories, `haru.v4_compare` now excludes pad targets and weights

@@ -18,6 +18,11 @@ from test_reasoning import small_config
 
 class StoryBatchTests(unittest.TestCase):
     def test_resume_preserves_the_same_updates(self):
+        for chunk in (0, 7):
+            with self.subTest(loss_chunk=chunk):
+                self.check_resume(chunk)
+
+    def check_resume(self, chunk):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             rows = np.asarray([[2] * n + [1] + [0] * (16 - n) for n in (15, 5, 2, 9, 12, 7)], dtype="<u2")
@@ -46,6 +51,8 @@ class StoryBatchTests(unittest.TestCase):
                     "3",
                     "--story-microbatch",
                     "2",
+                    "--loss-chunk",
+                    str(chunk),
                     "--device",
                     "cpu",
                     "--updates",
@@ -65,6 +72,10 @@ class StoryBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "changed"):
                     run(args)
                 args.story_microbatch = 2
+                args.loss_chunk = chunk + 1
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    run(args)
+                args.loss_chunk = chunk
                 self.assertEqual(run(args)["final_nll"], whole["final_nll"])
                 weights = [
                     torch.load(root / name / "model.pt", weights_only=True)["model"] for name in ("first", "split")

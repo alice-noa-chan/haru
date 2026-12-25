@@ -110,6 +110,9 @@ def run(args, config=None):
     cfg = config or Config(vocab=meta["vocab"], mode=args.mode, steps=args.steps)
     pad = meta.get("pad_id", -100)
     micro = args.story_microbatch
+    chunk = getattr(args, "loss_chunk", 0)
+    if chunk < 0 or (chunk and (cfg.mode != "dense" or cfg.value_residual)):
+        raise ValueError("Use a nonnegative loss chunk with the standard dense decoder")
     if micro and (args.profile != "haru" or pad != 0 or not 1 <= micro <= args.batch):
         raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
     if "pad_id" in meta and (args.profile != "haru" or pad != 0):
@@ -195,6 +198,8 @@ def run(args, config=None):
     if micro:
         identity["story_microbatch"] = micro
         from haru.story_batches import backward as story_backward
+    if chunk:
+        identity["loss_chunk"] = chunk
     identity.update(change)
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
@@ -227,6 +232,9 @@ def run(args, config=None):
         with torch.autocast("cuda", dtype=dtype) if cuda else nullcontext():
             if supervise:
                 return review_loss(*model(batch[:, :-1], compare=True), batch[:, 1:])
+            if chunk:
+                losses = model.token_losses(batch[:, :-1], batch[:, 1:], pad=pad, chunk=chunk, bypass=bypass)
+                return losses.sum() / int(target_counts(rows, pad).sum())
             scores = model(batch[:, :-1], bypass=bypass)
             return F.cross_entropy(scores.flatten(0, 1), batch[:, 1:].reshape(-1), ignore_index=pad)
 
@@ -280,7 +288,7 @@ def run(args, config=None):
             supervise = args.review_every and (step + 1) % args.review_every == 0
             rows = train[order[pos : pos + args.batch]]
             if micro:
-                value = story_backward(model, rows, micro, "sorted", scaler=scaler, dtype=dtype)
+                value = story_backward(model, rows, micro, "sorted", scaler=scaler, dtype=dtype, loss_chunk=chunk)
             else:
                 value = loss(rows, supervise=supervise)
                 scaler.scale(value).backward()
@@ -377,6 +385,8 @@ def run(args, config=None):
         report["product"] = product.identity()
     if micro:
         report["story_microbatch"] = micro
+    if chunk:
+        report["loss_chunk"] = chunk
     save_atomic(
         args.output / "model.pt",
         dict(
@@ -405,6 +415,7 @@ def parser():
     p.add_argument("--muon-lr", type=float, default=0.0)
     p.add_argument("--steps", type=int, default=1)
     p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--loss-chunk", type=int, default=0, help="Recompute dense vocabulary logits in chunks of N tokens")
     p.add_argument(
         "--story-microbatch", type=int, default=0, help="Group padded Haru rows by length inside each update"
     )

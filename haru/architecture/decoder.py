@@ -122,6 +122,35 @@ class Decoder(nn.Module):
             x = block(x, rope, cache=kv)
         return x
 
+    def token_losses(self, ids, targets, *, pad=-100, chunk, bypass=False):
+        """Bound the output projection and recompute each chunk during backward."""
+        from torch.utils.checkpoint import checkpoint
+
+        if chunk < 1 or ids.shape != targets.shape:
+            raise ValueError("Use a positive token chunk and matching inputs and targets")
+        hidden = self.norm(self.dense_states(ids, bypass=bypass)).flatten(0, 1)
+        labels = targets.flatten()
+        if pad != -100:
+            real = labels != pad
+            hidden, labels = hidden[real], labels[real]
+
+        def project_loss(x, y, weight):
+            return F.cross_entropy(F.linear(x, weight), y, reduction="none")
+
+        parts = []
+        for x, y in zip(hidden.split(chunk), labels.split(chunk), strict=True):
+            if torch.is_grad_enabled():
+                loss = checkpoint(
+                    project_loss, x, y, self.embedding.weight, use_reentrant=False, preserve_rng_state=False
+                )
+            else:
+                loss = project_loss(x, y, self.embedding.weight)
+            parts.append(loss)
+        losses = torch.cat(parts)
+        if pad != -100:
+            losses = losses.new_zeros(targets.numel()).masked_scatter(real, losses)
+        return losses.view_as(targets)
+
     def forward(self, ids, *, bypass=False, compare=False, positions=None):
         if compare and (bypass or self.cfg.mode != "hunsu"):
             raise ValueError("Only an active Hunsu path can return a comparison")

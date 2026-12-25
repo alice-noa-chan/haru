@@ -27,7 +27,7 @@ def chunks(rows, micro, method):
         yield rows[start:stop, : width + 1]
 
 
-def backward(model, rows, micro, method, *, scaler=None, dtype=None):
+def backward(model, rows, micro, method, *, scaler=None, dtype=None, loss_chunk=0):
     model.zero_grad(set_to_none=True)
     total = int(np.count_nonzero(rows[:, 1:]))
     device = next(model.parameters()).device
@@ -36,14 +36,17 @@ def backward(model, rows, micro, method, *, scaler=None, dtype=None):
         batch = torch.as_tensor(chunk.astype(np.int64), device=device)
         labels = batch[:, 1:]
         with torch.autocast("cuda", dtype=dtype) if device.type == "cuda" else nullcontext():
-            if method == "fixed":
-                logits = model(batch[:, :-1]).flatten(0, 1)
-                targets = labels.flatten()
+            if loss_chunk:
+                value = model.token_losses(batch[:, :-1], labels, pad=0, chunk=loss_chunk).sum() / total
             else:
-                mask = labels != 0
-                logits = model(batch[:, :-1], positions=mask)
-                targets = labels[mask]
-            value = F.cross_entropy(logits, targets, ignore_index=0, reduction="sum") / total
+                if method == "fixed":
+                    logits = model(batch[:, :-1]).flatten(0, 1)
+                    targets = labels.flatten()
+                else:
+                    mask = labels != 0
+                    logits = model(batch[:, :-1], positions=mask)
+                    targets = labels[mask]
+                value = F.cross_entropy(logits, targets, ignore_index=0, reduction="sum") / total
         if scaler is None:
             value.backward()
         else:

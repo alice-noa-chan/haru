@@ -10,6 +10,7 @@ from torch.nn import functional as F
 
 from haru.architecture import Config, Decoder
 from haru.inference import generate
+from haru.story_batches import backward
 from haru.v4_compare import assess, signed_differences
 
 
@@ -102,3 +103,46 @@ class DenseScaling(unittest.TestCase):
             rows[1, 1] = 0
             with self.assertRaises(ValueError):
                 assess(*args)
+
+    def test_chunked_loss_and_gradients(self):
+        model = self.model.train()
+        targets = self.ids[:, 1:].clone()
+        targets[1, 3:] = 0
+        for bypass in (False, True):
+            logits = model(self.ids[:, :-1], bypass=bypass)
+            ref = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=0, reduction="none")
+            model.zero_grad()
+            ref.sum().backward()
+            expected = [p.grad for p in model.parameters()]
+            model.zero_grad()
+            actual = model.token_losses(self.ids[:, :-1], targets, pad=0, chunk=4, bypass=bypass)
+            torch.testing.assert_close(actual, ref.view_as(targets))
+            actual.sum().backward()
+            for param, grad in zip(model.parameters(), expected, strict=True):
+                torch.testing.assert_close(param.grad, grad, atol=2e-5, rtol=2e-5)
+
+    def test_chunked_story_uses_global_token_denominator(self):
+        rows = np.array([[2] * n + [1] + [0] * (10 - n) for n in (10, 3, 7)])
+        model = self.model.train()
+        reference = backward(model, rows, 3, "fixed")
+        grads = [p.grad for p in model.parameters()]
+        actual = backward(model, rows, 2, "sorted", loss_chunk=4)
+        torch.testing.assert_close(actual, reference)
+        for param, grad in zip(model.parameters(), grads, strict=True):
+            torch.testing.assert_close(param.grad, grad)
+
+    def test_unpadded_chunk_keeps_zero_and_recomputes_logits(self):
+        model = Decoder(replace(self.cfg, vocab=53))
+        labels = self.ids.clone()
+        labels[:, 5] = 0
+        actual = []
+
+        def capture(tensor):
+            actual.append(tensor.shape)
+            return tensor
+
+        with torch.autograd.graph.saved_tensors_hooks(capture, lambda t: t):
+            losses = model.token_losses(self.ids, labels, chunk=5)
+        self.assertFalse(any(len(shape) >= 2 and shape[-1] == model.cfg.vocab for shape in actual))
+        ref = F.cross_entropy(model(self.ids).transpose(1, 2), labels, reduction="none")
+        torch.testing.assert_close(losses, ref)
