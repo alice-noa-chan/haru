@@ -1,0 +1,104 @@
+{
+  "haru": {
+    "sha256": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "vocab": 16384,
+    "scores": {
+      "ko": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 61,
+        "lengths": [
+          7,
+          7,
+          8,
+          7,
+          8,
+          8,
+          9,
+          7
+        ]
+      },
+      "en": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 342,
+        "lengths": [
+          48,
+          29,
+          56,
+          44,
+          54,
+          29,
+          49,
+          33
+        ]
+      },
+      "ja": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 463,
+        "lengths": [
+          56,
+          43,
+          58,
+          64,
+          65,
+          65,
+          59,
+          53
+        ]
+      }
+    }
+  },
+  "sora": {
+    "sha256": "de28311bf15461e3606815dec3c9cf795291d91ed85f971f79a42b8a2cfc5692",
+    "vocab": 16384,
+    "scores": {
+      "ko": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 421,
+        "lengths": [
+          53,
+          40,
+          60,
+          53,
+          54,
+          61,
+          54,
+          46
+        ]
+      },
+      "en": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 82,
+        "lengths": [
+          9,
+          9,
+          12,
+          12,
+          13,
+          8,
+          11,
+          8
+        ]
+      },
+      "ja": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 474,
+        "lengths": [
+          57,
+          45,
+          60,
+          66,
+          66,
+          66,
+          60,
+          54
+        ]
+      }
+    }
+  }
+}
