@@ -135,3 +135,6 @@ Keep plain dense as the default. The next useful experiment is to
 learn the strength of a specific edit at a fixed depth and measure
 how many correct drafts it damages. Increasing the maximum depth
 alone does not address the proposals lost during blending.
+
+The [two-pass strength experiment](peer_blend_results.md) tests this idea
+on a separate set of May hosts.

@@ -41,3 +41,47 @@ and input hashes, source breakdown and strength counts. The old gate and
 dense control reproduced the previous development top counts exactly.
 Mean NLL differed by at most 0.0000011 with the separate log normalizer
 and target logit calculation. Their paired difference agreed within 0.0000001.
+
+## Does the rule memorize its training rows?
+
+For each training size we fit four times, leaving out a different quarter of
+the training windows each time. The table pools predictions for windows
+excluded from that fit. Each size covers the same 32,768 targets per seed.
+
+| Windows per fit | Protected NLL change | Protected net correct | Free net correct |
+| ---: | ---: | ---: | ---: |
+| 48 | -0.000873 / -0.000419 | +8 / -3 | +7 / +27 |
+| 96 | -0.001117 / -0.000852 | +9 / -13 | +12 / +11 |
+| 192 | -0.001148 / -0.001020 | 0 / -4 | +12 / +16 |
+
+The probability gain grew with more data even on held-out training windows.
+It stayed close to the full fit's training gain at 192 windows. The number
+of correct answers did not follow that trend. This weakens the case for
+simple memorization of the fitting rows. It leaves open sensitivity to the
+source mix, sample noise and the choice of target for the protection rule.
+
+On May, the protected model beat random placement of the same strengths
+by 0.002099 / 0.000061 NLL. The paired standard errors were 0.000231 /
+0.000099. It also produced about 17 / 8 fewer correct answers than that
+random placement. Avoiding costly probability mistakes and predicting
+which edit will correct the winner are separate tasks. See the checks for
+[1337](../results/blend/check-1337.json) and [1338](../results/blend/check-1338.json).
+
+## Does changing the source or matching the context solve it?
+
+With 16,384 fitting targets per source group, the pilot-only rule gained
+9 / 4 correct answers on May, but its NLL changed by +0.000182 / -0.000024.
+The education and June rule gained 5 / lost 2, with NLL changes of
++0.000111 / +0.000407. Neither training source gave consistent gains on
+both measures. These exploratory comparisons reuse the May rows.
+
+With both sources combined, the first 128 targets per May window match the
+training context range. NLL changed by -0.000046 / +0.000099 and net correct
+by -8 / +3. Longer contexts alone do not explain the difference. See the
+[1337](../results/blend/transfer-1337.json) and
+[1338](../results/blend/transfer-1338.json) source comparisons.
+
+Keep the blend experimental. A useful next test is to train the peer itself
+to correct uncertain drafts, using a separate set of sites for the next
+decision. Repeatedly adjusting the rejection threshold on May would make
+that sample less useful for judging transfer.
