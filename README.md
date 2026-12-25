@@ -13,6 +13,9 @@ Their [Transformers exports](docs/haru_v4_export.md) are local. See the
 Two local Large experiments add a [mixed-domain output layer](docs/domain_adapter.md)
 and a [Korean phrase reader](docs/span_memory.md). Both are optional. The
 existing base checkpoints and Transformers exports do not include them.
+The [scaling review](reports/Haru%20언어모델%20확장%20연구.md) explains the
+evidence behind the [matched gate trial](docs/gate_scaling.md) and the
+[width-controlled normalization study](docs/peri_scaling.md).
 The [matched distillation run](docs/haru_student.md) kept the small
 model size fixed. Ordinary Haru had lower story perplexity than the student.
 See [model profiles and training data](docs/models.md) for the shared
