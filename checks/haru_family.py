@@ -123,6 +123,10 @@ def losses(forward, requests, batch_size=8):
 
 def evaluate(name, panels):
     model, weights = load(name)
+    return evaluate_loaded(name, panels, model, weights)
+
+
+def evaluate_loaded(name, panels, model, weights):
     codec = Codec(name)
 
     def predict(ids):

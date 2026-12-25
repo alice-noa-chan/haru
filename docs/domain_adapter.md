@@ -47,3 +47,16 @@ It installs the adapter once for both cached and full decoding. Omit
 `--domain-adapter` for unchanged Large logits. The optional span reader can
 be used separately or with the output layer. The experimental review head
 uses its original projection and remains a separate configuration.
+
+For a paired evaluation, first keep the original `haru_large.json` from
+the [family comparison](haru_family.md) in `runs/family-comparison`.
+
+```powershell
+python -m checks.domain_comparison --adapter runs/domain-adapter/large-gated/adapter.pt --output runs/domain-adapter/shared
+```
+
+This check verifies the base and tokenizer hashes and the ordered test texts.
+It uses the same 512 story passages, 128 textbook passages and 48 fact pairs
+as the family comparison. Lower bits per character means better prediction.
+The interval resamples matched documents 4,000 times. The span reader does
+not participate in this test.
