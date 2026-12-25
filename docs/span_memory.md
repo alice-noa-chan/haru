@@ -27,3 +27,20 @@ and unrelated facts about the same person can confuse it. A later mention may re
 earlier one even if they describe different relations. A maximum source probability below
 0.90 leaves the decoder in charge. That threshold is a heuristic. It has no calibration guarantee.
 The reader does not learn new world knowledge or check the rest of the answer.
+
+## Generate and compare
+
+Add `--span-memory runs/span-memory/large.pt` to `python -m haru.inference` with
+the same profile, base and tokenizer. This works with or without the matching
+`--review` file. Effort controls review passes independently of the reader.
+Omit the memory flag to reproduce the original decoder. The reader mixes source
+tokens into the next-token distribution while the generated prefix still matches.
+
+```powershell
+python -m checks.span_trial --memory runs/span-memory/large.pt --review runs/prompt-review/haru_large/review.pt --output runs/span-memory/eval
+```
+
+The comparison saves raw local outputs and aggregate scores. Each prompt gets 12 greedy
+tokens or stops at the end token. A mention hit requires the expected noun and excludes
+the other noun in the first 16 stripped characters. A strict pair requires two hits.
+A hit can still deny the answer. Read the text before interpreting a change in this score.

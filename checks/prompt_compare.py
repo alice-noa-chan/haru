@@ -9,6 +9,7 @@ import torch
 
 from checks.haru_family import LEGACY, NAMES, Codec, load
 from haru.architecture.reasoning import EFFORTS
+from haru.inference import copy_plan, copy_scores
 from haru.profiles import load_profile
 from haru.reasoning_io import digest, load_base, load_review
 from haru.review_cache import ReviewCache
@@ -72,7 +73,7 @@ def prepare(name, reviewed):
 
 
 @torch.inference_mode()
-def complete(name, models, prompts, effort, limit):
+def complete(name, models, prompts, effort, limit, *, memory=None):
     """Prefill the shared length and feed remaining prompt tokens before starting each answer."""
     model, review, codec, _ = models
     if not prompts or limit < 1 or effort not in EFFORTS:
@@ -81,6 +82,8 @@ def complete(name, models, prompts, effort, limit):
         raise ValueError("Positive effort needs a matching v4 reviewer")
     prefixes = [codec.encode(p) for p in prompts]
     legacy = name in LEGACY
+    if memory is not None and legacy:
+        raise ValueError("Span memory requires a current Haru decoder")
     eos = codec.tok.eos_id if legacy else 1
     if any(not p.strip() or not seq or 0 in seq or eos in seq for p, seq in zip(prompts, prefixes, strict=True)):
         raise ValueError("Use a nonempty prompt without pad or end tokens")
@@ -89,6 +92,7 @@ def complete(name, models, prompts, effort, limit):
     context = model.config.max_position_embeddings if legacy else model.cfg.context
     if capacity > context:
         raise ValueError("Shorten the prompt or output to fit the smallest context")
+    plans = [copy_plan(memory, codec.tok, p) for p in prompts]
     cache = None
     if not legacy:
         cache = model.new_cache(capacity=capacity) if effort == "none" else ReviewCache(review, effort, capacity)
@@ -110,6 +114,9 @@ def complete(name, models, prompts, effort, limit):
             if i < len(prefixes[j]):
                 next_ids[j] = prefixes[j][i]
             elif not done[j] and len(tails[j]) < limit:
+                if plans[j] is not None and len(tails[j]) < plans[j][0].size(1):
+                    token = int(copy_scores(scores[j : j + 1], plans[j], tails[j]).argmax())
+                    next_ids[j] = token
                 if token == eos:
                     done[j] = True
                 else:

@@ -16,6 +16,23 @@ from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_read
 from haru.review_cache import ReviewCache
 
 
+def copy_plan(pointer, tokenizer, prompt):
+    if pointer is None:
+        return None
+    sources = pointer.sources(prompt, tokenizer)
+    if sources is None:
+        return None
+    return sources.tokens, pointer(sources.events)
+
+
+def copy_scores(logits, plan, generated):
+    if plan is None or len(generated) >= plan[0].size(1):
+        return logits
+    tokens, scores = plan
+    history = torch.tensor([generated], device=logits.device, dtype=torch.long)
+    return copy_distribution(logits, tokens, history, scores)
+
+
 def generation_precision(device):
     if device.type != "cuda":
         return nullcontext()
@@ -30,7 +47,7 @@ def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **opti
 
 
 @torch.inference_mode()
-def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, pointer=None, **options):
+def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, pointer=None, memory=None, **options):
     """Return prompt and generated IDs before decoding can merge token boundaries."""
     ids = tokenizer.encode(prompt).ids
     pad = tokenizer.token_to_id("<pad>")
@@ -39,11 +56,13 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, po
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
     start = len(ids)
-    if pointer is not None:
-        if options or not isinstance(model, Decoder) or start + max_new_tokens - 1 > model.cfg.context:
-            raise ValueError("Use a complete prompt and output budget with a plain decoder")
-        sources = pointer.sources(prompt, tokenizer)
-        scores = pointer(sources.events)
+    if pointer is not None and (memory is not None or options or not isinstance(model, Decoder)):
+        raise ValueError("Use only one pointer with a plain decoder")
+    if memory is not None and not isinstance(model, (Decoder, ReasoningDecoder)):
+        raise ValueError("Use span memory with a dense decoder or its reviewer")
+    if (pointer is not None or memory is not None) and start + max_new_tokens - 1 > model.cfg.context:
+        raise ValueError("Use a complete prompt and output budget within the decoder context")
+    plan = copy_plan(memory if memory is not None else pointer, tokenizer, prompt)
     cache = None
     if (
         use_cache
@@ -70,9 +89,8 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, po
                 options["generated"] = step
             logits = cache.step(window) if cache is not None else model(window, positions=(slice(None), -1), **options)
             logits[0, pad] = -torch.inf
-            if pointer is not None and step < sources.tokens.size(1):
-                history = torch.tensor([ids[start:]], device=device, dtype=torch.long)
-                logits = copy_distribution(logits, sources.tokens, history, scores)
+            if plan is not None:
+                logits = copy_scores(logits, plan, ids[start:])
             token = int(logits[0].argmax())
             if token == eos:
                 break
@@ -134,6 +152,7 @@ def main():
     parser.add_argument("--peer-router", type=Path, help="Choose zero or more passes up to the peer effort limit")
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--story-pointer", type=Path, help="Use a trained first-word pointer with dense Haru")
+    parser.add_argument("--span-memory", type=Path, help="Use a trained phrase reader with Korean Haru")
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
@@ -145,6 +164,8 @@ def main():
     options = review_options(parser, args)
     if args.story_pointer and (args.profile not in STORY_PROFILES or options):
         parser.error("Use the story pointer with a plain Korean decoder")
+    if args.span_memory and (args.profile not in STORY_PROFILES or args.story_pointer):
+        parser.error("Use span memory with Korean Haru and no other pointer")
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
     model = base
@@ -165,6 +186,10 @@ def main():
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")
     model.to(args.device).eval()
+    if args.span_memory:
+        from haru.span_fit import load_memory
+
+        options["memory"] = load_memory(args.span_memory, binding).to(args.device)
     if args.story_pointer:
         from haru.story_copy import load_pointer
 
