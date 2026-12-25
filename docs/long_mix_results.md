@@ -61,6 +61,57 @@ the starting weights. That large gap persisted. The validation
 measurements do not show a sustained deterioration for half.
 Training examples alone would overstate the transferable gain.
 
-See the full schedules, checkpoint hashes, per-window changes and
+See the schedule and checkpoint hashes, per-window changes and
 training curves for [1337](../results/long-mix/long-1337.json) and
 [1338](../results/long-mix/long-1338.json).
+
+## Separate May documents
+
+The [source record](../results/long-mix/may-source.json) describes the
+1,024 evaluation-only documents. All came from hosts absent from the
+June sample. We used the [reserved subset](../results/long-mix/may-panel.json)
+of 128 hosts once at the endpoint. The sample supplies 32,768 targets.
+Each comparison below uses the same rows. The starting pilots had
+never trained on this May file.
+
+| Seed | Starting NLL | Original-source NLL | Half NLL | Half minus control | Net correct vs control |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1337 | 3.399749 | 3.399302 | 3.390701 | -0.008600 | -7 |
+| 1338 | 3.419418 | 3.423694 | 3.407936 | -0.015758 | +47 |
+
+Across seeds the mean loss change was -0.012179. The paired
+window interval was -0.014116 to -0.010339. Half assigned more
+probability to the correct token on average in log space. Its
+most likely token did not improve consistently. It fixed 325 / 374
+errors while losing 332 / 327 correct predictions.
+
+## Can the original peer help on these hosts?
+
+We scored all five effort levels on the same May targets with
+the original frozen pilots and their matching peer weights. Each
+pair of numbers gives seed 1337 followed by seed 1338. The reference
+is the starting pilot at effort none. The final continuations were
+evaluated without the peer.
+
+| Effort | Peer passes | Loss change | Net correct | Suggestions accepted |
+| --- | ---: | ---: | ---: | ---: |
+| none | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| low | 1 | -0.000258 / +0.000300 | -1 / +18 | 2,325 / 9,207 |
+| medium | 2 | -0.000081 / +0.000068 | +3 / +22 | 3,734 / 9,725 |
+| high | 4 | -0.000052 / +0.000179 | +1 / +18 | 8,382 / 9,321 |
+| xhigh | 8 | +0.000647 / +0.000008 | +4 / +17 | 16,535 / 9,752 |
+
+Medium gained a few correct predictions on both seeds. Its loss
+change was smaller than one paired standard error on each. More
+passes did not reliably improve either metric. These are English
+next-token tests. They do not measure multi-step reasoning.
+See the May reports for [1337](../results/long-mix/may-1337.json)
+and [1338](../results/long-mix/may-1338.json).
+
+## Decision
+
+Keep the half mix for the next pilot and keep dense inference as
+the default. The 192 updates favor this mix on web text. This short
+continuation cannot establish the best recipe for pretraining from
+scratch or predict leaderboard placement. Keep these May rows out
+of future training and use a new sample for the final evaluation.

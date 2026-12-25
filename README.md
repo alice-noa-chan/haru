@@ -24,6 +24,9 @@ with three validation sources, including the
 The [follow-up data mix tests](docs/fresh_results.md) compare two
 training draws and repeat the scoring after removing validation
 windows that shared phrases with the original pilot training data.
+In the [192-update comparison](docs/long_mix_results.md) the half
+mix reduced loss on two web samples. The original peer showed no
+consistent loss gain across seeds.
 The [Sora decision](docs/pilot_decision.md) summarizes 84 short runs
 and [two longer pilots](docs/long_rate.md). Keep the original AdamW
 rate of 0.0008 after testing both seeds on 15,428 public questions.
