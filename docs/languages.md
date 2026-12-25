@@ -29,3 +29,34 @@ Korean plus two English windows, then replace the last English window
 with Japanese. The fixed validation sample has 24 windows per language.
 This isolates early learning on the chosen slices. The experimental
 ratios are not a recommendation for the full corpus.
+
+## What changed
+
+The [parallel probe](../results/language_probe.json) required 61 Korean,
+342 English and 463 Japanese tokens with the Korean vocabulary. The
+[joint vocabulary](../results/joint_vocabulary.json) used 71, 98 and
+105 respectively. All 24 sentences decoded exactly. On the larger
+held-out slices, Korean increased from 52,087 to 55,424 tokens, English
+fell from 182,117 to 51,021 and Japanese from 597,758 to 93,982.
+These are token costs for fixed texts. English had only 18 held-out
+documents, with a very different style from the stories.
+
+The [two-seed CPU trial](../results/joint_trial.json) gave these mean
+final validation losses in nats per target. Compare rows within each
+column. All rows use the same joint vocabulary.
+
+| Korean / English / Japanese target shares | Korean | English | Japanese |
+| --- | ---: | ---: | ---: |
+| 100 / 0 / 0 | 7.529 | 11.022 | 11.481 |
+| 75 / 25 / 0 | 7.841 | 8.313 | 11.103 |
+| 75 / 12.5 / 12.5 | 7.794 | 9.105 | 8.115 |
+
+The original Japanese training file had 1,926 nonempty lines, with
+1,257 distinct stripped strings. After reserving validation and applying
+the filters, 775 training stories remained. They contain 146,798
+targets. A 12.5 percent share of a 202M run would need roughly 25M
+Japanese targets, or over 170 passes over this sample. Repetition at
+that level is a poor test of generalization. Keep the first full run
+Korean. A separate multilingual run needs more reviewed English and
+Japanese text and a new joint vocabulary fitted on that distribution.
+These short trials provide no evidence of conversational fluency.
