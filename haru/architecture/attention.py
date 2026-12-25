@@ -27,6 +27,7 @@ class Block(nn.Module):
         self.kv = self.dim * c.kv_heads
         self.pre = nn.RMSNorm(c.width, eps=1e-6)
         self.qkv_gate = nn.Linear(c.width, c.width + 2 * self.kv + c.heads, bias=False)
+        self.gate_update = None
         self.q_norm = nn.RMSNorm(self.dim, eps=1e-6)
         self.k_norm = nn.RMSNorm(self.dim, eps=1e-6)
         self.out = nn.Linear(c.width, c.width, bias=False)
@@ -37,7 +38,8 @@ class Block(nn.Module):
     def forward(self, x, rope, *, memory=None, return_memory=False, first_value=None, cache=None):
         c = self.c
         batch, length, _ = x.shape
-        q, k, v, g = self.qkv_gate(self.pre(x)).split([c.width, self.kv, self.kv, c.heads], -1)
+        normalized = self.pre(x)
+        q, k, v, g = self.qkv_gate(normalized).split([c.width, self.kv, self.kv, c.heads], -1)
 
         def heads(t):
             return t.view(batch, length, -1, self.dim).transpose(1, 2)
@@ -75,7 +77,8 @@ class Block(nn.Module):
         y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal, enable_gqa=q.size(1) != k.size(1))
         y = y.transpose(1, 2)
         if c.head_gate:
-            y = y * g.sigmoid().unsqueeze(-1)
+            logits = g.unsqueeze(-1) if self.gate_update is None else self.gate_update(normalized, g)
+            y = y * logits.sigmoid()
         x = x + self.out(y.flatten(2))
         gate, up = self.gate_up(self.post(x)).chunk(2, -1)
         x = x + self.down(F.silu(gate) * up)
