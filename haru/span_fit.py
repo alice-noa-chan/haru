@@ -15,6 +15,7 @@ from haru.reasoning_io import load_base
 ITEMS = ("장난감", "도장", "보석", "수박", "반지", "비누", "나비", "기차", "은빛 방패", "금빛 지팡이")
 PEOPLE = ("보미", "혜리", "영수", "준서", "예나", "도윤", "은별")
 PLACES = ("왼쪽 선반", "오른쪽 선반", "아래 칸", "위 칸", "옆방", "뒷마당", "교실")
+ACTIONS = (("접었어요", "접은"), ("그렸어요", "그린"), ("읽었어요", "읽은"), ("찾았어요", "찾은"))
 
 
 def marked(noun, pair):
@@ -24,7 +25,24 @@ def marked(noun, pair):
 def practice(seed, count):
     rng = random.Random(seed)
     for i in range(count):
-        mode = i % 10
+        mode = i % 15
+        if mode >= 10:
+            x, y = rng.sample(ITEMS, 2)
+            if mode == 10:
+                a, b = rng.sample(PLACES, 2)
+                yield f"{marked(x, '은는')} {a}에 있었어요. {marked(y, '은는')} {b}에 있었어요. {a}에 있던 것은", x
+                continue
+            name = rng.choice(PEOPLE)
+            (first, q1), (second, q2), (_, missing_action) = rng.sample(ACTIONS, 3)
+            selected = rng.randrange(2) if mode < 14 else 2
+            question = [q1, q2, missing_action][selected]
+            yield (
+                f"{marked(name, '은는')} {marked(x, '을를')} {first}. "
+                f"{marked(name, '은는')} {marked(y, '을를')} {second}. "
+                f"{marked(name, '이가')} {question} 것은",
+                [x, y, None][selected],
+            )
+            continue
         place = rng.choice([True, False])
         pool = PLACES if place else PEOPLE
         size = rng.randint(2, 4)
@@ -98,7 +116,7 @@ def train_memory(examples, steps, seed):
 
 def load_memory(path, binding):
     saved = torch.load(path, map_location="cpu", weights_only=True)
-    if saved["binding"] != binding or saved["format"] != "span-memory-v1":
+    if saved["binding"] != binding or saved["format"] != "span-memory-v2":
         raise ValueError("Use the matching Haru checkpoint, tokenizer and span memory format")
     reader = SpanMemory()
     reader.load_state_dict(saved["reader"])
@@ -126,7 +144,7 @@ def main():
     training = dict(seed=args.seed, examples=args.examples, steps=args.steps)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("xb") as file:
-        torch.save(dict(format="span-memory-v1", reader=memory.state_dict(), binding=binding, training=training), file)
+        torch.save(dict(format="span-memory-v2", reader=memory.state_dict(), binding=binding, training=training), file)
     print(f"Saved {sum(p.numel() for p in memory.parameters())} trained parameters to {args.output}")
 
 

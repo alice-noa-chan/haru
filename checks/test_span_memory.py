@@ -50,12 +50,19 @@ class SpanTests(unittest.TestCase):
             with self.subTest(prompt=prompt):
                 self.assertIsNone(self.read(prompt))
 
+    def test_select_action_and_reversed_location(self):
+        p = "선우는 색연필을 깎았어요. 선우는 코트를 벗었어요. "
+        self.assertEqual(self.read(p + "선우가 깎은 물건은"), "색연필")
+        self.assertEqual(self.read(p + "선우가 벗은 물건은"), "코트")
+        self.assertIsNone(self.read(p + "선우가 받은 물건은"))
+        self.assertEqual(self.read("물통은 마루에 있어요. 볼펜은 다락에 있어요. 마루에 있는 것은"), "물통")
+
     def test_training_and_load_validation(self):
         with self.assertRaises(ValueError):
             train_memory([("짧은 글", "가방")], 1, 1)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "span.pt"
-            state = dict(binding={"id": 1}, format="span-memory-v1", reader=self.reader.state_dict())
+            state = dict(binding={"id": 1}, format="span-memory-v2", reader=self.reader.state_dict())
             torch.save(state, path)
             loaded = load_memory(path, {"id": 1})
             self.assertFalse(loaded.training)
