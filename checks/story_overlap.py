@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -62,24 +63,39 @@ def documents(rows, tokenizer):
         raise ValueError("The last story has no EOS")
 
 
+class PromptIndex:
+    """Skip impossible starts in native code and keep overlapping matches."""
+
+    def __init__(self, prompts):
+        self.lookup = defaultdict(list)
+        for prompt in prompts:
+            if not prompt:
+                raise ValueError("Empty evaluation prompt")
+            self.lookup[prompt[:8]].append(prompt)
+        self.lengths = {len(prefix) for prefix in self.lookup}
+        starts = "".join(sorted({prefix[0] for prefix in self.lookup}))
+        self.pattern = re.compile("[" + re.escape(starts) + "]") if starts else None
+
+    def matches(self, doc):
+        """Accept a document normalized in the same way as the indexed prompts."""
+        found = set()
+        if self.pattern is None:
+            return found
+        for match in self.pattern.finditer(doc):
+            i = match.start()
+            for n in self.lengths:
+                for prompt in self.lookup.get(doc[i : i + n], ()):
+                    if doc.startswith(prompt, i):
+                        found.add(prompt)
+        return found
+
+
 def scan(texts, prompts):
-    # Bound the index by the number of evaluation prompts, regardless of corpus size.
-    lookup = defaultdict(list)
-    for prompt in prompts:
-        if not prompt:
-            raise ValueError("Empty evaluation prompt")
-        lookup[prompt[:8]].append(prompt)
-    lengths = {len(prefix) for prefix in lookup}
+    index = PromptIndex(prompts)
     hits = Counter()
     count = affected = 0
     for text in texts:
-        doc = normalized(text)
-        found = set()
-        for n in lengths:
-            for i in range(len(doc) - n + 1):
-                for prompt in lookup.get(doc[i : i + n], ()):
-                    if doc.startswith(prompt, i):
-                        found.add(prompt)
+        found = index.matches(normalized(text))
         count += 1
         affected += bool(found)
         hits.update(found)

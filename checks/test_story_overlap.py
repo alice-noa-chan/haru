@@ -4,12 +4,21 @@ import unittest
 import numpy as np
 
 from checks.purpose_cases import held_out
-from checks.story_overlap import documents, evaluation_prompts, normalized, scan
+from checks.story_overlap import PromptIndex, documents, evaluation_prompts, normalized, scan
 from checks.writing_transfer import open_requests
 from haru.v4_data import fit, padded_rows
 
 
 class StoryOverlapTests(unittest.TestCase):
+    def test_filter_keeps_exact_overlaps_short_prompts_and_special_characters(self):
+        prompts = {"[", "]-", "^", "a", "aba", "ba", "가나다라마바사아", "가나다라마바사아자", "가나다라마바사아차"}
+        index = PromptIndex(prompts)
+        for doc in ("", "ababa", "[]-^ab", "가나다라마바사아자", "가나다라마바사아차abc", "가나다라마바사아"):
+            self.assertEqual(index.matches(doc), {p for p in prompts if p in doc})
+        self.assertFalse(PromptIndex(set()).matches("anything"))
+        with self.assertRaisesRegex(ValueError, "Empty"):
+            PromptIndex([""])
+
     def test_audit_includes_open_and_paired_requests(self):
         prompts = set(evaluation_prompts())
         requests = open_requests() + [case.request for _, pair in held_out() for case in pair]

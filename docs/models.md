@@ -65,6 +65,9 @@ whitespace. In validation, `repeated_validation` counts later copies of
 an earlier validation story. In training it counts records that match
 any validation story. Only validation fingerprints stay in memory.
 This check does not count duplicates within training or verify licenses.
+The prompt index skips characters that cannot start a prompt. It still
+checks complete strings at each possible start, including overlapping
+matches and prompts that share the same first eight characters.
 
 The [local source audit](../results/story_source.json) covered 1,983,123
 training records and 10,103 validation records. None contained a full
