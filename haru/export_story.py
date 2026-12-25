@@ -55,7 +55,11 @@ def selected_targets(data, meta, report):
     else:
         order = np.random.default_rng(report["seed"]).permutation(len(rows))
     selected_rows = order[: steps * report["batch"]]
-    return sum(int(np.count_nonzero(rows[selected_rows[i : i + 4096], 1:])) for i in range(0, len(selected_rows), 4096))
+    # Scan the mapped corpus in file order. Only the small count array needs random access.
+    counts = np.empty(len(rows), dtype=np.int32)
+    for i in range(0, len(rows), 4096):
+        counts[i : i + 4096] = np.count_nonzero(rows[i : i + 4096, 1:], axis=1)
+    return int(counts[selected_rows].sum(dtype=np.int64))
 
 
 def validation_metrics(folder, report):

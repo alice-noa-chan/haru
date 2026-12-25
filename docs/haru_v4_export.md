@@ -64,6 +64,8 @@ Use `python -m haru.export_story haru_large_epoch3 --dataset OWNER/NAME`
 to write the selected continuation under `runs/huggingface/haru_4_large_epoch3`.
 Keep the original Large report and weights available. The exporter verifies
 the parent, replays both shuffles and counts targets only up to the selected
-step. The model card distinguishes additional targets from the cumulative
+step. It reads the training file sequentially and indexes the per-row
+counts in shuffle order to avoid random disk reads. The model card
+distinguishes additional targets from the cumulative
 count. If the parent retained the lowest validation loss, keep its existing
 export. The final training checkpoint remains in the experiment folder.
