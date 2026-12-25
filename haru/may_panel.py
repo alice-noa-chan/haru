@@ -39,12 +39,16 @@ def records(path):
             yield json.loads(line)
 
 
-def candidates(source, tokenizer):
+def candidates(source, tokenizer, start_document=0):
+    if start_document < 0:
+        raise ValueError("Use a nonnegative document offset")
     if digest(source) != MAY or digest(tokenizer) != SORA_PILOT["tokenizer.json"]:
         raise ValueError("Use the pinned May sample and original tokenizer")
     tok = Tokenizer.from_file(str(tokenizer))
     ids, windows = [], []
     for i, row in enumerate(records(source)):
+        if i < start_document:
+            continue
         tokens = tok.encode(row["text"].strip()).ids
         if len(tokens) < LENGTH or tok.token_to_id("<pad>") in tokens or tok.token_to_id("<eos>") in tokens:
             continue
@@ -64,7 +68,7 @@ def make(args):
     if digest(args.june_docs) != SNAPSHOT:
         raise ValueError("Use the June source to verify host separation")
     june = {host_split(row["url"])[0] for row in records(args.june_docs)}
-    ids, windows = candidates(args.may, args.data / "tokenizer.json")
+    ids, windows = candidates(args.may, args.data / "tokenizer.json", args.start_document)
     validate(records(args.may), june)
     _, tables, sources = datasets(args)
     kept = remove_matches(tables, {"may": windows})["may"]
@@ -80,6 +84,8 @@ def make(args):
         ids=ids[chosen].tolist(),
         windows=checksum(windows[chosen]),
     )
+    if args.start_document:
+        result["start_document"] = args.start_document
     atomic_json(args.output, result)
     print("May windows", len(chosen), "removed", result["removed"], flush=True)
 
@@ -88,7 +94,7 @@ def load_panel(path, source, tokenizer, sources):
     plan = json.loads(path.read_bytes())
     if plan["source"] != MAY or plan["sources"] != sources:
         raise ValueError("The source hashes changed")
-    ids, windows = candidates(source, tokenizer)
+    ids, windows = candidates(source, tokenizer, plan.get("start_document", 0))
     selected = windows[np.isin(ids, plan["ids"])]
     if len(selected) != 128 or checksum(selected) != plan["windows"]:
         raise ValueError("Unexpected May panel")
@@ -97,6 +103,7 @@ def load_panel(path, source, tokenizer, sources):
 
 if __name__ == "__main__":
     p = parser(__doc__)
+    p.add_argument("--start-document", type=int, default=0)
     p.add_argument("--may", type=Path, required=True)
     p.add_argument("--june-docs", type=Path, required=True)
     make(p.parse_args())

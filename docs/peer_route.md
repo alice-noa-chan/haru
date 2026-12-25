@@ -44,3 +44,9 @@ target on average. Check real execution time separately. Reuse
 the [three development panels](fresh_long.md) and reserve different
 May hosts for an additional check. Keep the default unchanged
 unless the result transfers.
+
+For the separate web panel use the [May preparation command](fresh_long.md#independent-may-web-check)
+with `--start-document 256` and a new output file. This offset
+counts documents in file order before checking token length.
+The previous panel ends at document index 153. Check both lists
+of host IDs for disjointness before scoring.

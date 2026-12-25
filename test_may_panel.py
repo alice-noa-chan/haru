@@ -1,9 +1,13 @@
 import unittest
 
-from haru.may_panel import validate
+from haru.may_panel import candidates, validate
 
 
 class MayTests(unittest.TestCase):
+    def test_negative_document_offset(self):
+        with self.assertRaisesRegex(ValueError, "offset"):
+            candidates(None, None, -1)
+
     def test_only_unseen_evaluation_hosts(self):
         a = dict(
             url="https://www.a.example/page",
