@@ -347,6 +347,14 @@ use `cache = model.eval().new_cache()` and `cache.step(ids)` with only new,
 unpadded tokens in each call. Keep the batch order, weights, device and
 precision fixed. Each call returns the final next-token logits.
 
+For a short request, use `model.eval().new_cache(capacity=n)` to
+reserve just the positions you will feed to the decoder. Without a
+capacity, the cache still reserves the full context. Plain generation
+and both story generators now reserve the prompt length plus the
+output budget minus one, capped at the context length. The last
+generated token needs no further input position. A direct append past
+the reservation fails before any existing key or value can change.
+
 ## Small Korean pilot and synthetic scale check
 
 The CPU pilot below used 20,132 real training targets in one seed. The

@@ -45,11 +45,8 @@ def load_heads(path, inputs, binding, *, task_prefixes=False, focus=None):
     return writer.eval().to(inputs.device), judge.eval().to(inputs.device)
 
 
-def opening(inputs, request, cache, budget):
+def opening(inputs, request, cache, budget, prefix):
     """Write an actor greedily from all story words. Give up if no complete word wins."""
-    prefix = inputs.ids(request.prompt)
-    if budget < 1 or len(prefix) + budget - 1 > inputs.model.cfg.context:
-        raise ValueError("Keep the full story and output budget inside the context")
     source, scores, _ = inputs.memory(request)
     ids = torch.tensor([prefix] * 2, device=inputs.device)
     history = ids[:1, :0]
@@ -73,8 +70,12 @@ def opening(inputs, request, cache, budget):
 def compose(inputs, writer, judge, request, transitions, *, budget=40, plans=(0, 1)):
     if len(plans) != 2 or any(p not in (0, 1) for p in plans):
         raise ValueError("Use two plan IDs in the range 0 to 1")
-    cache = inputs.model.new_cache()
-    actor, prefix = opening(inputs, request, cache, budget)
+    prompt = inputs.ids(request.prompt)
+    capacity = len(prompt) + budget - 1
+    if budget < 1 or capacity > inputs.model.cfg.context:
+        raise ValueError("Keep the full story and output budget inside the context")
+    cache = inputs.model.new_cache(capacity=capacity)
+    actor, prefix = opening(inputs, request, cache, budget, prompt)
     result = dict(actor=actor, endings=[], pick=None)
     if inputs.goal_memory:
         result["matched_goal"] = inputs.goal_memory.match(request.goal)

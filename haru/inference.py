@@ -46,7 +46,8 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, po
     cache = None
     if use_cache and not options and isinstance(model, Decoder) and model.cacheable and not model.training:
         if len(ids) < model.cfg.context and max_new_tokens > 1:
-            cache = model.new_cache()
+            # The last sampled token is returned without being fed back to the decoder.
+            cache = model.new_cache(capacity=min(model.cfg.context, start + max_new_tokens - 1))
     with generation_precision(device):
         for step in range(max_new_tokens):
             # Cropping removes history from every layer. Recompute the exact rolling window.

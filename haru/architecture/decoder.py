@@ -109,10 +109,10 @@ class Decoder(nn.Module):
     def cacheable(self):
         return self.cfg.mode == "dense" and not self.cfg.value_residual and not self.cfg.smear
 
-    def new_cache(self):
+    def new_cache(self, *, capacity=None):
         from .cache import DenseCache
 
-        return DenseCache(self)
+        return DenseCache(self, capacity=capacity)
 
     def dense_states(self, ids, *, bypass=False, cache=None):
         """Run the standard dense stack, optionally omitting the historical critic block."""

@@ -61,6 +61,20 @@ class DenseScaling(unittest.TestCase):
         with self.assertRaises(ValueError):
             Decoder(replace(self.cfg, mode="hunsu")).eval().new_cache()
 
+    def test_bounded_cache_rejects_overflow_before_touching_existing_states(self):
+        for size in (0, 13, 2.5, True):
+            with self.assertRaisesRegex(ValueError, "capacity"):
+                self.model.new_cache(capacity=size)
+        cache = self.model.new_cache(capacity=5)
+        cache.step(self.ids[:, :3])
+        self.assertEqual(cache.storage.shape[-2], 5)
+        before = cache.storage[..., :3, :].clone()
+        with self.assertRaisesRegex(ValueError, "capacity"):
+            cache.step(self.ids[:, 3:6])
+        self.assertTrue(torch.equal(before, cache.storage[..., :3, :]))
+        self.assertEqual(cache.length, 3)
+        torch.testing.assert_close(cache.step(self.ids[:, 3:5]), self.model(self.ids[:, :5])[:, -1])
+
     def test_original_block_order_and_precision_guard(self):
         model = self.model
         for bypass in (False, True):

@@ -31,7 +31,7 @@ def propose(model, prefix, pad, eos, *, attempts, steps, seed, temperature=0.85,
         raise ValueError("Use positive budgets that fit the complete prompt and answer")
     device = next(model.parameters()).device
     rng = torch.Generator(device=device).manual_seed(seed)
-    cache = model.new_cache()
+    cache = model.new_cache(capacity=len(prefix) + steps - 1)
     ids = torch.tensor([prefix] * attempts, device=device)
     ended = torch.zeros(attempts, dtype=torch.bool, device=device)
     if transitions is not None:
