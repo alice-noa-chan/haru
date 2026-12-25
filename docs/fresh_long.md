@@ -105,3 +105,16 @@ The [May panel](../results/long-mix/may-panel.json) excludes 28 of
 Verify the original weights and gate hashes against the earlier
 peer report. The reviewer stays attached to its own frozen pilot.
 The two final continuations use plain dense inference.
+
+## Uncertainty on the fixed validation sources
+
+```sh
+python -m haru.long_summary runs/long-mix-1337/evaluation.json runs/long-mix-1338/evaluation.json
+```
+
+Average the two loss changes for each window first. Draw windows
+with replacement within each source, giving each source equal
+weight. The interval uses the 2.5th and 97.5th percentiles of
+10,000 resamples. This measures sensitivity to the sampled windows
+conditional on two specific training seeds. It cannot quantify
+uncertainty over other training seeds, domains or training budgets.
