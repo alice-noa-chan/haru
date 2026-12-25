@@ -1,5 +1,38 @@
 # Korean base model comparison
 
+## Results on shared passages
+
+Lower BPC means better prediction. A fact pair counts only if both
+answers are correct. The last column counts pairs where the answer
+stayed the same even though the correct answer changed.
+
+| Base model | Parameters | Story BPC | Textbook BPC | Correct pairs / 48 | Unchanged / 48 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v1.0 | 6,793,363 | 1.1707 | 6.9914 | 0 | 48 |
+| v1.1 | 11,634,459 | 1.0939 | 6.4614 | 0 | 48 |
+| v2.0 | 16,983,213 | 1.2706 | 1.5040 | 0 | 48 |
+| v3 Student | 13,688,705 | 1.0606 | 1.4299 | 1 | 46 |
+| v3 PairShare | 13,688,705 | 1.0616 | 1.4277 | 1 | 45 |
+| v3 Teacher | 30,997,377 | 0.9640 | **1.2817** | 2 | 43 |
+| Haru v4 | 19,358,528 | 0.9289 | 5.9528 | 0 | 47 |
+| Haru Large v4 | 98,752,000 | **0.8922** | 5.7462 | 2 | 46 |
+
+Haru v4 predicted the continuation better on 500 of 512 stories against
+v3 Student and 383 against v3 Teacher. Its mean story BPC fell by 12.4%
+and 3.6% respectively. The paired difference against Teacher was -0.0350
+BPC with a 95% interval from -0.0397 to -0.0303. Large reduced story BPC
+by another 4.0% relative to Haru v4. On textbooks Haru v4 used 4.16 times
+as many bits per character as v3 Student. Both v4 runs used stories alone.
+
+The [full results](../results/haru_family.json) include model and passage
+hashes. The 512 normalized story excerpts had no exact prefix matches in
+1,983,123 training or 10,103 validation records from the v4 source.
+This check does not exclude paraphrases. Replaying the original 64 full
+stories with BOS and EOS reproduced 0.87184 for v3 Teacher and 1.14675
+for v2. The table above uses a different set of excerpts and excludes EOS.
+
+## Reproduce the comparison
+
 Use the local FP32 releases with Transformers 4.57.1 and four CPU
 threads. The command reads the v3 test files. It never submits scores or
 loads a model from the network. IT checkpoints use chat prompts and are

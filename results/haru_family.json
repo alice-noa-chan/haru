@@ -1,0 +1,314 @@
+{
+  "haru": {
+    "name": "haru",
+    "parameters": 19358528,
+    "weights_sha256": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+    "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+    "questions": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 47
+    },
+    "story": {
+      "bpc": 0.9289238082441491,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71"
+    },
+    "textbooks": {
+      "bpc": 5.95282811822621,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27"
+    }
+  },
+  "v3_student": {
+    "name": "v3_student",
+    "parameters": 13688705,
+    "weights_sha256": "07d6eb60fb49d76a8540ca25029ff23ab2e21a787b83845a068c8648e65ccfc7",
+    "tokenizer_sha256": "98941c483d34dd1a770ef84fb20dc5fdb147e4e7d7e08707e355db350ff98ff7",
+    "questions": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 1,
+      "ties": 0,
+      "unchanged": 46
+    },
+    "story": {
+      "bpc": 1.0606086492333577,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.1316848409892086,
+        "interval_95": [
+          -0.13773281089947234,
+          -0.12550052144869375
+        ],
+        "lower_loss": 500
+      }
+    },
+    "textbooks": {
+      "bpc": 1.42994093001311,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 4.522887188213101,
+        "interval_95": [
+          4.39100378762715,
+          4.663670893221077
+        ],
+        "lower_loss": 0
+      }
+    }
+  },
+  "v2": {
+    "name": "v2",
+    "parameters": 16983213,
+    "weights_sha256": "d49ad462b9d4621e7b14ffa4900edfe2b98f6eed0638fd10e000e58fb09d0be6",
+    "tokenizer_sha256": "860692d398031964a8c30609c4cf530fe18e6a33c716e1b47b3cb2ab56e6678c",
+    "questions": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "story": {
+      "bpc": 1.2706363811704458,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.34171257292629664,
+        "interval_95": [
+          -0.3495131697957568,
+          -0.33386123166552156
+        ],
+        "lower_loss": 512
+      }
+    },
+    "textbooks": {
+      "bpc": 1.504013663078401,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 4.448814455147809,
+        "interval_95": [
+          4.317362167967293,
+          4.585667651357505
+        ],
+        "lower_loss": 0
+      }
+    }
+  },
+  "v3_teacher": {
+    "name": "v3_teacher",
+    "parameters": 30997377,
+    "weights_sha256": "981b30ef878f003966206e38903950e8a12e420babc7df60464145211a3f317b",
+    "tokenizer_sha256": "98941c483d34dd1a770ef84fb20dc5fdb147e4e7d7e08707e355db350ff98ff7",
+    "questions": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 2,
+      "ties": 0,
+      "unchanged": 43
+    },
+    "story": {
+      "bpc": 0.96395276344442,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.035028955200270856,
+        "interval_95": [
+          -0.03972963058210823,
+          -0.03034736359238561
+        ],
+        "lower_loss": 383
+      }
+    },
+    "textbooks": {
+      "bpc": 1.2817180274231317,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 4.6711100908030785,
+        "interval_95": [
+          4.5391928226107625,
+          4.813417997031632
+        ],
+        "lower_loss": 0
+      }
+    }
+  },
+  "v3_pairshare": {
+    "name": "v3_pairshare",
+    "parameters": 13688705,
+    "weights_sha256": "69af98942030cf09aa80c1ce1dbd9473ddc83f93ad834d204b7c9e4064ef7134",
+    "tokenizer_sha256": "98941c483d34dd1a770ef84fb20dc5fdb147e4e7d7e08707e355db350ff98ff7",
+    "questions": {
+      "pairs": 48,
+      "correct": 47,
+      "strict": 1,
+      "ties": 0,
+      "unchanged": 45
+    },
+    "story": {
+      "bpc": 1.0615649466665822,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.1326411384224331,
+        "interval_95": [
+          -0.13882260021340648,
+          -0.1262636624269383
+        ],
+        "lower_loss": 501
+      }
+    },
+    "textbooks": {
+      "bpc": 1.427726252037061,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 4.52510186618915,
+        "interval_95": [
+          4.392463538085844,
+          4.665256795495367
+        ],
+        "lower_loss": 0
+      }
+    }
+  },
+  "v1_1": {
+    "name": "v1_1",
+    "parameters": 11634459,
+    "weights_sha256": "6ab1998c9487af6eace90724de7af76678e1da2d9a217e655d2c0c5267d8239d",
+    "tokenizer_sha256": "ab6376fdda9629aa94df2228efa026a534fe17f418d97f6d1c5daed91f805d39",
+    "questions": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "story": {
+      "bpc": 1.093862225966333,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.16493841772218373,
+        "interval_95": [
+          -0.17050383293235033,
+          -0.15936131246810914
+        ],
+        "lower_loss": 506
+      }
+    },
+    "textbooks": {
+      "bpc": 6.461429544262246,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.5086014260360362,
+        "interval_95": [
+          -0.5997353622877463,
+          -0.4162043210480304
+        ],
+        "lower_loss": 107
+      }
+    }
+  },
+  "v1": {
+    "name": "v1",
+    "parameters": 6793363,
+    "weights_sha256": "cf7ebb261e754bd313109ec919f7de0585a5958d41a851a97e9a3e57c719233a",
+    "tokenizer_sha256": "ca5ef86da8fd74da8e59163ef61ea0fd12ab052d072cb28eb4f59579982a72e6",
+    "questions": {
+      "pairs": 48,
+      "correct": 48,
+      "strict": 0,
+      "ties": 0,
+      "unchanged": 48
+    },
+    "story": {
+      "bpc": 1.1707497133793328,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": -0.24182590513518368,
+        "interval_95": [
+          -0.24799833674403374,
+          -0.23568538088190777
+        ],
+        "lower_loss": 512
+      }
+    },
+    "textbooks": {
+      "bpc": 6.9913777093144995,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": -1.0385495910882896,
+        "interval_95": [
+          -1.1693354773530802,
+          -0.9123614441009352
+        ],
+        "lower_loss": 121
+      }
+    }
+  },
+  "haru_large": {
+    "name": "haru_large",
+    "parameters": 98752000,
+    "weights_sha256": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+    "tokenizer_sha256": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "questions": {
+      "pairs": 48,
+      "correct": 50,
+      "strict": 2,
+      "ties": 0,
+      "unchanged": 46
+    },
+    "story": {
+      "bpc": 0.8921799297808762,
+      "documents": 512,
+      "characters": 121020,
+      "digest": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+      "haru_minus_this_model": {
+        "delta_bpc": 0.03674387846327295,
+        "interval_95": [
+          0.03249881070501009,
+          0.0411011902118982
+        ],
+        "lower_loss": 104
+      }
+    },
+    "textbooks": {
+      "bpc": 5.746236817841489,
+      "documents": 128,
+      "characters": 30141,
+      "digest": "a48e45ef293d69dda39d2b4f919938f7b3630ca6df6a7c1904578eee15611c27",
+      "haru_minus_this_model": {
+        "delta_bpc": 0.20659130038472126,
+        "interval_95": [
+          0.17116431287042316,
+          0.24301002335914035
+        ],
+        "lower_loss": 19
+      }
+    }
+  }
+}
