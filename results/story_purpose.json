@@ -1,0 +1,1018 @@
+{
+  "overlap": [
+    {
+      "profile": "haru",
+      "hashes": {
+        "train.bin": "750914fa6f7b65fcf6ab27a67b84eb0bfa91283137b1c76ce0219a205c4cefa3",
+        "valid.bin": "e08b4be577f706d2aab9c2c3f832a40a50deded3267c8bce5b7b754362c48630",
+        "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "prompts": 309,
+      "train": {
+        "documents": 8000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      },
+      "valid": {
+        "documents": 1000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      }
+    },
+    {
+      "profile": "haru-100m",
+      "hashes": {
+        "train.bin": "315e8f91c4456db19e853e47c12bf721e6b7699f091e76e4a0b6040ad3387611",
+        "valid.bin": "47ef5d5c379d22b9c899a26741150c59f3ffa638c5992a3bf2b5b05380c1eda9",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "prompts": 309,
+      "train": {
+        "documents": 8000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      },
+      "valid": {
+        "documents": 1000,
+        "affected_documents": 0,
+        "matched_prompts": 0
+      }
+    }
+  ],
+  "runs": [
+    {
+      "schedule": "fixed",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "8a84c7b2c5939ebcd0b4a8650b14e1848f77c7b1ee81ca943cfb8006c41a8fe5",
+        "seed": 41,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 480,
+        "judge_steps": 100,
+        "writer_loss": 0.042211439460515976,
+        "ranking_loss": 0.03255197033286095
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 19,
+            "opposite": 7,
+            "owners": 16,
+            "selected": 11,
+            "picked_pair": 5,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 14,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 19,
+            "opposite": 7,
+            "owners": 16,
+            "selected": 11,
+            "picked_pair": 5,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 3,
+            "correct": 21,
+            "opposite": 8,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 3,
+            "correct": 23,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        }
+      }
+    },
+    {
+      "schedule": "fixed",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "8bca25599abec9cb51d31313fc2878c2ec9777270565d8506864d39fcf8c02fb",
+        "seed": 42,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 480,
+        "judge_steps": 100,
+        "writer_loss": 0.06601329147815704,
+        "ranking_loss": 0.016570843756198883
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 2,
+            "correct": 22,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 20,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 2,
+            "correct": 22,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 20,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 28,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 20,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        }
+      }
+    },
+    {
+      "schedule": "fixed",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "6c40931bcc4fd419b228c624fd2ac958e59f5bfc2585285c16cb2240e9e175d9",
+        "seed": 43,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 480,
+        "judge_steps": 100,
+        "writer_loss": 0.013454858213663101,
+        "ranking_loss": 0.016866320744156837
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 27,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 14,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 27,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 14,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        }
+      }
+    },
+    {
+      "schedule": "adaptive",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "22d60f8e98b6782540fa336f976f7a3ee9ef6676bef2be536be631564a28f609",
+        "seed": 41,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 960,
+        "step_limit": 960,
+        "target_probability": 0.8,
+        "minimum_probability": 0.827817976474762,
+        "judge_steps": 100,
+        "writer_loss": 0.007996284402906895,
+        "ranking_loss": 0.03255197033286095
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 17,
+            "opposite": 8,
+            "owners": 16,
+            "selected": 9,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 0,
+            "correct": 16,
+            "opposite": 16,
+            "owners": 16,
+            "selected": 8,
+            "picked_pair": 0,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 17,
+            "opposite": 8,
+            "owners": 16,
+            "selected": 9,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 8,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        },
+        "prefixes": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 5
+        }
+      }
+    },
+    {
+      "schedule": "adaptive",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "0d49fbb7925ccc93ca617a0a8b04cf5a7b25f1b7bc83175c181c5a0436a51cc1",
+        "seed": 42,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 720,
+        "step_limit": 960,
+        "target_probability": 0.8,
+        "minimum_probability": 0.8361042737960815,
+        "judge_steps": 100,
+        "writer_loss": 0.01122266799211502,
+        "ranking_loss": 0.016570843756198883
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 26,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 25,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 13,
+            "picked_pair": 5,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 26,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 25,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 13,
+            "picked_pair": 5,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        },
+        "prefixes": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 5
+        }
+      }
+    },
+    {
+      "schedule": "adaptive",
+      "settings": {
+        "binding": {
+          "product": {
+            "profile": "haru",
+            "name": "Haru-20M-v4",
+            "architecture": "haru",
+            "domain": "korean_story",
+            "language": "ko"
+          },
+          "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+          "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+          "pointer_sha256": "b7b27a8a7decf4634607785cc85b1968801f8aa2e24fc6b06523a014c32b92ac"
+        },
+        "heads": "3a1298e356caa10d843e17c8a1b580d163f1d953c180e10585862ecfeffe76fe",
+        "seed": 43,
+        "examples": 64,
+        "torch": "2.12.1+cpu",
+        "device": "cpu",
+        "writer_steps": 400,
+        "step_limit": 960,
+        "target_probability": 0.8,
+        "minimum_probability": 0.8234445452690125,
+        "judge_steps": 100,
+        "writer_loss": 0.023162562400102615,
+        "ranking_loss": 0.016866320744156837
+      },
+      "controls": {
+        "raw": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 28,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 14,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "fragments": {
+          "direct": {
+            "pairs": 8,
+            "both": 6,
+            "correct": 28,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 14,
+            "picked_pair": 6,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 0
+          },
+          "open_declined": 0
+        },
+        "paired": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 4
+        },
+        "prefixes": {
+          "direct": {
+            "pairs": 8,
+            "both": 8,
+            "correct": 32,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 16,
+            "picked_pair": 8,
+            "declined": 0
+          },
+          "rephrased": {
+            "pairs": 8,
+            "both": 4,
+            "correct": 24,
+            "opposite": 0,
+            "owners": 16,
+            "selected": 12,
+            "picked_pair": 4,
+            "declined": 4
+          },
+          "open_declined": 5
+        }
+      }
+    }
+  ],
+  "examples": {
+    "fixed_41_raw": {
+      "split": "rephrased",
+      "prompts": [
+        "창문으로 햇빛이 방 안에 들어와야 했어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+        "창문으로 햇빛이 방 안에 들어오면 안 됐어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+      ],
+      "outputs": [
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 수건을 창틀에 팽팽하게 걸었어요.",
+              "stopped": true,
+              "mean_logp": -0.03498595952987671,
+              "score": -0.9380762577056885
+            },
+            {
+              "plan": 1,
+              "text": "도아는 수건을 길게 말아 창문의 틈을 막았어요.",
+              "stopped": true,
+              "mean_logp": -0.11787980049848557,
+              "score": -0.8251793384552002
+            }
+          ],
+          "pick": 1
+        },
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 수건을 창틀에 팽팽하게 걸었어요.",
+              "stopped": true,
+              "mean_logp": -0.03435615077614784,
+              "score": 8.851696014404297
+            },
+            {
+              "plan": 1,
+              "text": "도아는 수건을 길게 말아 창문의 틈을 막았어요.",
+              "stopped": true,
+              "mean_logp": -0.11397098749876022,
+              "score": 8.972265243530273
+            }
+          ],
+          "pick": 1
+        }
+      ],
+      "scores": {
+        "both": false,
+        "correct": 2,
+        "opposite": 2,
+        "owners": 2,
+        "selected": 1,
+        "picked_pair": false,
+        "declined": 0
+      }
+    },
+    "fixed_42_error": {
+      "split": "direct",
+      "prompts": [
+        "산들바람이 들어오게 하고 싶었어요. 도아가 셔츠를 챙겼어요. 도아는 민재에게 셔츠를 건네지 않았어요. 마침 셔츠를 들고 있던",
+        "산들바람이 들어오지 않게 하고 싶었어요. 도아가 셔츠를 챙겼어요. 도아는 민재에게 셔츠를 건네지 않았어요. 마침 셔츠를 들고 있던"
+      ],
+      "outputs": [
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 셔츠를 끈처럼 꼬아 커튼을 묶었어요.",
+              "stopped": true,
+              "mean_logp": -0.012406312860548496,
+              "score": 11.198007583618164
+            },
+            {
+              "plan": 1,
+              "text": "도아는 셔츠를 접어 열린 창문이히지 않게 받지 않게 받지 않게 받지 않게 받지 않게 받지 않게 받지 않게 받지 않게 받지 않게 받지",
+              "stopped": false,
+              "mean_logp": -0.24290454387664795,
+              "score": null
+            }
+          ],
+          "pick": 0,
+          "matched_goal": "달빛이 들어오게 하고 싶었어요."
+        },
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 셔츠를 창틀에 팽팽하게 걸었어요.",
+              "stopped": true,
+              "mean_logp": -0.021075870841741562,
+              "score": 16.894668579101562
+            },
+            {
+              "plan": 1,
+              "text": "도아는 셔츠를 길게 말아 창문의 틈을 막았어요.",
+              "stopped": true,
+              "mean_logp": -0.08525697141885757,
+              "score": 15.596851348876953
+            }
+          ],
+          "pick": 0,
+          "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+        }
+      ],
+      "scores": {
+        "both": false,
+        "correct": 3,
+        "opposite": 0,
+        "owners": 2,
+        "selected": 2,
+        "picked_pair": true,
+        "declined": 0
+      }
+    },
+    "adaptive_41_direct": {
+      "split": "direct",
+      "prompts": [
+        "햇빛이 들어오게 하고 싶었어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건네지 않았어요. 마침 수건을 들고 있던",
+        "햇빛이 들어오지 않게 하고 싶었어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건네지 않았어요. 마침 수건을 들고 있던"
+      ],
+      "outputs": [
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 수건을 끈처럼 꼬아 커튼을 묶었어요.",
+              "stopped": true,
+              "mean_logp": -0.0035768107045441866,
+              "score": 10.728706359863281
+            },
+            {
+              "plan": 1,
+              "text": "도아는 수건을 접어 열린 창문이 닫히지 않게 받쳤어요.",
+              "stopped": true,
+              "mean_logp": -0.005602220539003611,
+              "score": 7.894177436828613
+            }
+          ],
+          "pick": 0,
+          "matched_goal": "달빛이 들어오게 하고 싶었어요."
+        },
+        {
+          "actor": "도아",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "도아는 수건을 창틀에 팽팽하게 걸었어요.",
+              "stopped": true,
+              "mean_logp": -0.009264103136956692,
+              "score": 17.59691047668457
+            },
+            {
+              "plan": 1,
+              "text": "도아는 수건을 길게 말아 창문의 틈을 막았어요.",
+              "stopped": true,
+              "mean_logp": -0.0134175019338727,
+              "score": 15.947456359863281
+            }
+          ],
+          "pick": 0,
+          "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+        }
+      ],
+      "scores": {
+        "both": true,
+        "correct": 4,
+        "opposite": 0,
+        "owners": 2,
+        "selected": 2,
+        "picked_pair": true,
+        "declined": 0
+      }
+    },
+    "adaptive_41_rephrased": {
+      "split": "rephrased",
+      "prompts": [
+        "친구들 눈에 종이 모형이 잘 보여야 했어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건넸어요. 마침 수건을 들고 있던",
+        "친구들 눈에 종이 모형이 띄면 안 됐어요. 도아가 수건을 챙겼어요. 도아는 민재에게 수건을 건넸어요. 마침 수건을 들고 있던"
+      ],
+      "outputs": [
+        {
+          "actor": "민재",
+          "endings": [
+            {
+              "plan": 0,
+              "text": "민재는 수건을 바닥에 깔고 그 위에 물건을 전시했어요.",
+              "stopped": true,
+              "mean_logp": -0.016561459749937057,
+              "score": 12.949043273925781
+            },
+            {
+              "plan": 1,
+              "text": "민재는 수건을 배경으로 걸고 그 앞에 물건을 놓았어요.",
+              "stopped": true,
+              "mean_logp": -0.011125205084681511,
+              "score": 11.743019104003906
+            }
+          ],
+          "pick": 0,
+          "matched_goal": "그림이 보이게 하고 싶었어요."
+        },
+        {
+          "actor": "민재",
+          "endings": [],
+          "pick": null,
+          "matched_goal": null,
+          "declined": true
+        }
+      ],
+      "scores": {
+        "both": false,
+        "correct": 2,
+        "opposite": 0,
+        "owners": 2,
+        "selected": 1,
+        "picked_pair": false,
+        "declined": 1
+      }
+    },
+    "adaptive_41_paired_open": {
+      "햇빛이 비치도록 방을 밝게 만들고 싶었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "땅속에서 도토리가 싹을 틔우도록 돕고 싶었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "고양이가 높은 나무에서 내려오지 못했어요.": {
+        "actor": "우빈이",
+        "endings": [
+          {
+            "plan": 0,
+            "text": "우빈이는 수건을 창틀에 팽팽하게 걸었어요.",
+            "stopped": true,
+            "mean_logp": -0.009754803031682968,
+            "score": 17.59981918334961
+          },
+          {
+            "plan": 1,
+            "text": "우빈이는 수건을 길게 말아 창문의 틈을 막았어요.",
+            "stopped": true,
+            "mean_logp": -0.01330910250544548,
+            "score": 15.950366020202637
+          }
+        ],
+        "pick": 0,
+        "matched_goal": "달빛이 들어오지 않게 하고 싶었어요."
+      },
+      "흔들리는 의자 다리 하나가 다른 다리보다 짧았어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "친구 몰래 생일 선물을 숨길 곳을 찾고 있었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      }
+    },
+    "adaptive_41_prefixes_open": {
+      "햇빛이 비치도록 방을 밝게 만들고 싶었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "땅속에서 도토리가 싹을 틔우도록 돕고 싶었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "고양이가 높은 나무에서 내려오지 못했어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "흔들리는 의자 다리 하나가 다른 다리보다 짧았어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      },
+      "친구 몰래 생일 선물을 숨길 곳을 찾고 있었어요.": {
+        "actor": "우빈이",
+        "endings": [],
+        "pick": null,
+        "matched_goal": null,
+        "declined": true
+      }
+    }
+  }
+}

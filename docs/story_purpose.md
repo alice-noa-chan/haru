@@ -80,3 +80,50 @@ These probabilities use the correct prefix and include the full
 vocabulary mass. Free generation still needs a separate check. This
 rule is for tiny demonstrations and does not set the dense training
 schedule.
+
+## Results on the frozen 20M pilot
+
+The [saved results](../results/story_purpose.json) include settings,
+prompt audits, counts and examples. The same 16 pairs were used for
+each seed. Each entry below gives the number of pairs with four
+complete reference endings out of eight, in seed order 41, 42 and 43.
+These are repeated runs on the same prompts. The paired method gets
+extra labels that group the practice goals by task and direction.
+
+| Writer schedule | Goal input | Direct | Rephrased |
+| --- | --- | --- | --- |
+| 480 steps | Raw | 4, 2, 6 | 0, 0, 4 |
+| 480 steps | Fragments | 4, 2, 6 | 3, 0, 4 |
+| 480 steps | Paired | 8, 4, 8 | 3, 0, 4 |
+| Adaptive | Raw | 4, 6, 6 | 0, 4, 4 |
+| Adaptive | Fragments | 4, 6, 6 | 4, 4, 4 |
+| Adaptive | Paired | 8, 8, 8 | 4, 4, 4 |
+| Adaptive | Paired with word prefixes | 8, 8, 8 | 4, 4, 4 |
+
+The adaptive runs used 960, 720 and 400 writer updates. All reached
+the practice threshold. The compute budgets differ. At 480 steps,
+seed 42 repeated part of an action until it ran out of space. The
+judge could still pick the other plan correctly. This explains why
+the fixed paired runs got both picks right on all eight direct pairs
+even when some second plans failed.
+
+With adaptive practice and paired goals, each seed produced 32 of
+32 reference endings on direct requests and 24 of 32 on reworded
+requests. No complete ending matched the opposite direction. The
+four reworded requests about keeping an object out of sight lacked
+a clear task match. The classifier declined them, which cost four
+pairs. At seed 42 the raw input got both picks right on five
+reworded pairs, one more than the paired method.
+
+Replaying the same three adaptive checkpoints with word prefixes
+left every paired output unchanged. On the five open requests,
+the original paired method declined four and tried to block a window
+for a kitten stuck in a tree. The prefix option declined all five.
+It also left the original request for a brighter room unanswered.
+Keep these heads experimental. Neither approach demonstrated a new
+use of an object outside the demonstrated actions.
+
+The 20M and 100M sample audits found zero complete matches for the
+309 normalized prompts in 8,000 training and 1,000 validation stories
+per tokenizer. Both tokenizers used the same source stories. The
+exercise does not rule out partial overlaps or repeated ideas.

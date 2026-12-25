@@ -294,9 +294,13 @@ The judge always chooses among completed attempts, even when both
 are poor. Keep retrieval experimental. Neither a new combination
 nor a different wording establishes original problem solving.
 
+The [paired purpose trial](story_purpose.md) tests both directions
+for each topic with separate practice heads. It also checks which
+requests receive no answer and which produce the opposite action.
+
 ### Scale and data checks
 
-Neither sample contained any of the 272 normalized evaluation prompts
+Neither sample contained any of the original 272 normalized evaluation prompts
 among its 8,000 training and 1,000 validation documents. These samples
 use different tokenizers on the same source material.
 

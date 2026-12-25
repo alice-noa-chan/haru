@@ -183,6 +183,12 @@ purpose itself exposed a more serious failure. Both systems reused
 actions that no longer solved the problem. Treat the results as
 evidence about controlled recombination only.
 
+The later [paired goal check](story_purpose.md#results-on-the-frozen-20m-pilot)
+holds the topic fixed and reverses the requested outcome. Across three
+seeds the adaptive writer with paired labels passed eight of eight
+direct pairs and four of eight reworded pairs. The prefix control
+declined all five open requests. The default decoder is unchanged.
+
 ## Before committing a large compute budget
 
 1. Check the actual corpus, its source permissions, split boundaries,
