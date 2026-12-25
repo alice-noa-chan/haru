@@ -1,0 +1,129 @@
+{
+  "vocab": 16384,
+  "sha256": "24555d29ac2c521d3cc555e1cdf77bf13ba4d4e282e7c342c1912b438703964f",
+  "languages": {
+    "ko": {
+      "parallel": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 71,
+        "lengths": [
+          8,
+          9,
+          10,
+          8,
+          10,
+          9,
+          10,
+          7
+        ]
+      },
+      "heldout": {
+        "haru": {
+          "sentences": 512,
+          "exact": 512,
+          "tokens": 52087
+        },
+        "joint": {
+          "sentences": 512,
+          "exact": 512,
+          "tokens": 55424
+        }
+      },
+      "train": {
+        "documents": 8192,
+        "windows": 8192,
+        "targets": 875618,
+        "sha256": "eeefd224b0f7c5233ac912d0681cf67fdd693d1356f865a8d44d319f931c350f"
+      },
+      "valid": {
+        "documents": 512,
+        "windows": 512,
+        "targets": 55424,
+        "sha256": "cf98a40683d484b1565f90b290d3850fd6176a5cc348494af87ef7ba3e347111"
+      }
+    },
+    "en": {
+      "parallel": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 98,
+        "lengths": [
+          10,
+          12,
+          15,
+          16,
+          16,
+          8,
+          13,
+          8
+        ]
+      },
+      "heldout": {
+        "haru": {
+          "sentences": 18,
+          "exact": 18,
+          "tokens": 182117
+        },
+        "joint": {
+          "sentences": 18,
+          "exact": 18,
+          "tokens": 51021
+        }
+      },
+      "train": {
+        "documents": 500,
+        "windows": 2086,
+        "targets": 473326,
+        "sha256": "7537cbed6302cfcdbc7e228a96eb393d9993dd5b0f3d957ee032fdd10e7e34dd"
+      },
+      "valid": {
+        "documents": 18,
+        "windows": 209,
+        "targets": 51021,
+        "sha256": "831d8ff364fe64b8ed784ab82cf3c58c4eb55db679751461465b80edecd04286"
+      }
+    },
+    "ja": {
+      "parallel": {
+        "sentences": 8,
+        "exact": 8,
+        "tokens": 105,
+        "lengths": [
+          8,
+          14,
+          15,
+          18,
+          12,
+          16,
+          14,
+          8
+        ]
+      },
+      "heldout": {
+        "haru": {
+          "sentences": 482,
+          "exact": 482,
+          "tokens": 597758
+        },
+        "joint": {
+          "sentences": 482,
+          "exact": 482,
+          "tokens": 93982
+        }
+      },
+      "train": {
+        "documents": 775,
+        "windows": 802,
+        "targets": 146798,
+        "sha256": "7f14332ddfe04fab3d171af30f7970a7da0d2cdc3dfb1e8f531caf029405d88c"
+      },
+      "valid": {
+        "documents": 482,
+        "windows": 507,
+        "targets": 93982,
+        "sha256": "a5c67ecfcba37a83dc47dce734dcef321f349bf1e7786cf1961ec25e525ff85d"
+      }
+    }
+  }
+}
