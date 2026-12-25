@@ -111,6 +111,9 @@ def run(args, config=None):
     pad = meta.get("pad_id", -100)
     micro = args.story_microbatch
     chunk = getattr(args, "loss_chunk", 0)
+    checkpoint_blocks = getattr(args, "checkpoint_blocks", False)
+    if checkpoint_blocks and (cfg.mode != "dense" or cfg.value_residual):
+        raise ValueError("Block checkpointing needs the standard dense decoder")
     if chunk < 0 or (chunk and (cfg.mode != "dense" or cfg.value_residual)):
         raise ValueError("Use a nonnegative loss chunk with the standard dense decoder")
     if micro and (args.profile != "haru" or pad != 0 or not 1 <= micro <= args.batch):
@@ -143,7 +146,7 @@ def run(args, config=None):
         raise FileExistsError("This run is already complete")
     args.output.mkdir(parents=True, exist_ok=args.resume)
     torch.manual_seed(args.seed)
-    model = Decoder(cfg)
+    model = Decoder(cfg, checkpoint_blocks=checkpoint_blocks)
     # The extra edit projection must not change the initial weights of the common blocks.
     if cfg.mode == "hunsu":
         torch.manual_seed(args.seed)
@@ -200,6 +203,8 @@ def run(args, config=None):
         from haru.story_batches import backward as story_backward
     if chunk:
         identity["loss_chunk"] = chunk
+    if checkpoint_blocks:
+        identity["checkpoint_blocks"] = True
     identity.update(change)
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
@@ -387,6 +392,8 @@ def run(args, config=None):
         report["story_microbatch"] = micro
     if chunk:
         report["loss_chunk"] = chunk
+    if checkpoint_blocks:
+        report["checkpoint_blocks"] = True
     save_atomic(
         args.output / "model.pt",
         dict(
@@ -416,6 +423,7 @@ def parser():
     p.add_argument("--steps", type=int, default=1)
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--loss-chunk", type=int, default=0, help="Recompute dense vocabulary logits in chunks of N tokens")
+    p.add_argument("--checkpoint-blocks", action="store_true", help="Recompute each dense block during backward")
     p.add_argument(
         "--story-microbatch", type=int, default=0, help="Group padded Haru rows by length inside each update"
     )

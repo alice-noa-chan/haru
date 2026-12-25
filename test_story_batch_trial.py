@@ -60,6 +60,7 @@ class StoryBatchTests(unittest.TestCase):
                 ]
             )
             profile = replace(load_profile("haru"), config=small_config())
+            args.checkpoint_blocks = bool(chunk)
             with patch("haru.profiles.load_profile", return_value=profile):
                 whole = run(args)
                 self.assertEqual(whole["tokens"], 50)
@@ -76,6 +77,10 @@ class StoryBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "changed"):
                     run(args)
                 args.loss_chunk = chunk
+                args.checkpoint_blocks = not args.checkpoint_blocks
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    run(args)
+                args.checkpoint_blocks = bool(chunk)
                 self.assertEqual(run(args)["final_nll"], whole["final_nll"])
                 weights = [
                     torch.load(root / name / "model.pt", weights_only=True)["model"] for name in ("first", "split")

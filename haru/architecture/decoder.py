@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 from .attention import Block
 
@@ -52,8 +53,11 @@ class Config:
 
 
 class Decoder(nn.Module):
-    def __init__(self, c, *, parameter_limit=20_000_000):
+    def __init__(self, c, *, parameter_limit=20_000_000, checkpoint_blocks=False):
         super().__init__()
+        if checkpoint_blocks and (c.mode != "dense" or c.value_residual):
+            raise ValueError("Block checkpointing needs the standard dense decoder")
+        self.checkpoint_blocks = checkpoint_blocks
         self.cfg = c
         self.embedding = nn.Embedding(c.vocab, c.width)
         self.blocks = nn.ModuleList(
@@ -115,17 +119,20 @@ class Decoder(nn.Module):
         if self.cfg.mode != "dense" or self.cfg.value_residual:
             raise ValueError("Use the standard dense path")
         x, rope = self.embed(ids, offset=0 if cache is None else cache.length)
+        recompute = self.checkpoint_blocks and self.training and torch.is_grad_enabled() and cache is None
         for i, block in enumerate(self.blocks):
             if bypass and i == self.cfg.layers - 3:
                 continue
-            kv = None if cache is None else cache.layer(i, ids, rope[0].dtype)
-            x = block(x, rope, cache=kv)
+            if recompute:
+                # Save the block input and rebuild the attention and FFN activations during backward.
+                x = checkpoint(block, x, rope, use_reentrant=False)
+            else:
+                kv = None if cache is None else cache.layer(i, ids, rope[0].dtype)
+                x = block(x, rope, cache=kv)
         return x
 
     def token_losses(self, ids, targets, *, pad=-100, chunk, bypass=False):
         """Bound the output projection and recompute each chunk during backward."""
-        from torch.utils.checkpoint import checkpoint
-
         if chunk < 1 or ids.shape != targets.shape:
             raise ValueError("Use a positive token chunk and matching inputs and targets")
         hidden = self.norm(self.dense_states(ids, bypass=bypass)).flatten(0, 1)

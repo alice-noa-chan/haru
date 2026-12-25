@@ -106,6 +106,16 @@ not cap the memory of attention, optimizer state or gradients. The default
 of zero keeps the original loss path. Keep the setting fixed on resume.
 It works with sorted story microbatches.
 
+Use `--checkpoint-blocks` if the attention and feed-forward activations
+still take too much memory. The trainer saves the input to each dense
+block and runs that block again during backward. This costs extra time.
+The option is independent of `--loss-chunk` and does not change inference
+or the weight format. Use the same options after a restart. The resume
+check rejects a change in either setting.
+
+Activation checkpointing controls memory use inside one training step.
+Use `--checkpoint-every` separately to write recovery files to disk.
+
 ## Compare validation losses
 
 For padded stories, `haru.v4_compare` now excludes pad targets and weights

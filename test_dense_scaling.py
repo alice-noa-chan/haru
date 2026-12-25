@@ -140,6 +140,36 @@ class DenseScaling(unittest.TestCase):
         for param, grad in zip(model.parameters(), grads, strict=True):
             torch.testing.assert_close(param.grad, grad)
 
+    def test_block_recomputation_saves_fewer_activations_and_preserves_gradients(self):
+        reference = self.model.train()
+        smaller = Decoder(self.cfg, checkpoint_blocks=True)
+        smaller.load_state_dict(reference.state_dict())
+
+        def measure_saved(model):
+            saved = []
+            weights = {p.untyped_storage().data_ptr() for p in model.parameters()}
+
+            def capture(tensor):
+                if tensor.untyped_storage().data_ptr() not in weights:
+                    saved.append(tensor.numel())
+                return tensor
+
+            with torch.autograd.graph.saved_tensors_hooks(capture, lambda t: t):
+                loss = model.token_losses(self.ids[:, :-1], self.ids[:, 1:], chunk=5).mean()
+            loss.backward()
+            return sum(saved), loss.detach()
+
+        before, reference_loss = measure_saved(reference)
+        after, actual_loss = measure_saved(smaller)
+        self.assertLess(after, before)
+        torch.testing.assert_close(actual_loss, reference_loss, rtol=0, atol=0)
+        for a, b in zip(reference.parameters(), smaller.parameters(), strict=True):
+            torch.testing.assert_close(a.grad, b.grad, rtol=0, atol=0)
+        logits = smaller.eval().new_cache().step(self.ids)
+        torch.testing.assert_close(logits, reference(self.ids)[:, -1])
+        with self.assertRaisesRegex(ValueError, "standard dense"):
+            Decoder(replace(self.cfg, mode="loop"), checkpoint_blocks=True)
+
     def test_unpadded_chunk_keeps_zero_and_recomputes_logits(self):
         model = Decoder(replace(self.cfg, vocab=53))
         labels = self.ids.clone()
