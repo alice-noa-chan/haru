@@ -145,7 +145,7 @@ def rate_factor(update, warmup, updates, cosine_end=None):
     return cosine_end + (1 - cosine_end) * (1 + math.cos(math.pi * progress)) / 2
 
 
-def run(args, config=None, *, study=None, on_checkpoint=None):
+def run(args, config=None, *, study=None, on_checkpoint=None, distillation=None):
     change = rate_change(args)
     check_only = getattr(args, "check_only", False)
     longest = getattr(args, "check_longest", False)
@@ -194,6 +194,10 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
         raise ValueError("Story microbatches need padded Haru data and a size between one and the batch size")
     micro = args.story_microbatch or micro
     chunk = getattr(args, "loss_chunk", 0)
+    if distillation is not None and (
+        args.profile != "haru" or pad != 0 or micro != args.batch or chunk or study is not None
+    ):
+        raise ValueError("Distillation uses one complete padded Haru batch")
     checkpoint_blocks = getattr(args, "checkpoint_blocks", False)
     if checkpoint_blocks and (cfg.mode != "dense" or cfg.value_residual):
         raise ValueError("Block checkpointing needs the standard dense decoder")
@@ -304,6 +308,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
     if checkpoint_blocks:
         identity["checkpoint_blocks"] = True
     identity.update(change)
+    if distillation is not None:
+        identity["distillation"] = distillation.identity
     if longest:
         identity["check_longest"] = True
     resume_file = args.output / "resume.pt"
@@ -408,7 +414,9 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
                 optimizer.zero_grad(set_to_none=True)
             supervise = args.review_every and (step + 1) % args.review_every == 0
             rows = train[order[pos : pos + args.batch]]
-            if micro and pad == 0:
+            if distillation is not None:
+                value = distillation.backward(model, rows, order[pos : pos + args.batch], scaler, dtype)
+            elif micro and pad == 0:
                 value = story_backward(model, rows, micro, "sorted", scaler=scaler, dtype=dtype, loss_chunk=chunk)
             elif micro:
                 value = backward_fixed(rows, micro, loss, scaler)
@@ -518,6 +526,8 @@ def run(args, config=None, *, study=None, on_checkpoint=None):
         bypass_nll=bypass,
     )
     report.update(change)
+    if distillation is not None:
+        report["distillation"] = distillation.identity
     if trim_validation:
         report["trim_validation"] = True
     if monitor:

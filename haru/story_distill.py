@@ -37,7 +37,9 @@ def expansion(student, teacher):
 
 def complete_rows(rows):
     """Index one-window documents by document number. Mark split stories as unavailable."""
-    ends = np.any(rows == 1, axis=1)
+    ends = np.empty(len(rows), dtype=bool)
+    for i in range(0, len(rows), 4096):
+        ends[i : i + 4096] = np.any(rows[i : i + 4096] == 1, axis=1)
     if not ends[-1]:
         raise ValueError("Incomplete final story")
     last = np.flatnonzero(ends)

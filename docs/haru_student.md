@@ -27,3 +27,13 @@ The full alignment check matched 1,983,015 training windows. Another
 10,102 validation stories matched. Checkpoint selection and evaluation
 use ordinary token loss without teacher scores. Test token matching,
 the loss and gradient isolation with `python -m unittest test_story_distill`.
+
+Use `python -m checks.student_story --device cpu` for a local gradient
+check with two long windows and no updates. The alignment scan reads
+4,096 rows at a time. On a BF16 GPU, run
+`python -m checks.student_story --execute`. It checks the 64 longest
+windows, runs the matched schedule and
+evaluates the selected student. The output is runs/haru-student. This
+keeps the original Haru run intact. A recovery run adds `--resume` and
+checks the teacher hash, projection, temperature and mix in the saved
+identity. The student needs no teacher for evaluation or inference.
