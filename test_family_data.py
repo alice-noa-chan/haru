@@ -49,3 +49,8 @@ class FamilyData(unittest.TestCase):
                 verify_profile_data(load_profile("haru"), other, hashes)
         with self.assertRaises(ValueError):
             verify_profile_data(load_profile("sora"), meta, hashes)
+        padded = dict(meta, profile="sora", pad_id=0, keep_endings=True, balance_tails=True)
+        verify_profile_data(load_profile("sora"), padded, hashes)
+        for invalid in (dict(padded, pad_id=1), dict(padded, keep_endings=False), dict(padded, balance_tails=False)):
+            with self.assertRaisesRegex(ValueError, "keep-endings"):
+                verify_profile_data(load_profile("sora"), invalid, hashes)

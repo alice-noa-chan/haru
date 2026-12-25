@@ -49,7 +49,8 @@ def measure(paths, data, exclude):
             size = len(row.ids)
             for length in lengths:
                 record(counts[length], size, length)
-    actual = {key: rows[meta["length"]]["used_targets"] for key, rows in stats.items()}
+    field = "possible_targets" if meta.get("keep_endings") else "used_targets"
+    actual = {key: rows[meta["length"]][field] for key, rows in stats.items()}
     if actual != meta["source_tokens"] or guard.stats["accepted"] != total:
         raise ValueError("The replay did not reproduce the pilot token counts")
     return dict(sample=meta["sha256"], sources=dict(stats))

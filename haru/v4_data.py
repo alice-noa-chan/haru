@@ -65,10 +65,31 @@ def fit(texts, vocab):
     return tok
 
 
-def windows(tok, texts, length):
+def padded_rows(tokens, length, eos, pad, *, balance_tails=False):
+    """Predict every transition in one document once, including the final EOS."""
+    if length < 1 or pad == eos or pad in tokens or eos in tokens:
+        raise ValueError("Use a positive length and reserve the pad and EOS tokens")
+    ids = [*tokens, eos]
+    start = 0
+    while start < len(tokens):
+        remaining = len(tokens) - start
+        size = min(remaining, length)
+        # A 129-token document can use 65 and 64 targets instead of 128 and one.
+        if balance_tails and length < remaining < 2 * length:
+            size = (remaining + 1) // 2
+        row = ids[start : start + size + 1]
+        yield row + [pad] * (length + 1 - len(row))
+        start += size
+
+
+def windows(tok, texts, length, *, keep_endings=False):
+    eos = tok.token_to_id("<eos>")
     for i in range(0, len(texts), 256):
         for encoded in tok.encode_batch(texts[i : i + 256]):
-            ids = encoded.ids + [tok.token_to_id("<eos>")]
+            if keep_endings:
+                yield from padded_rows(encoded.ids, length, eos, tok.token_to_id("<pad>"), balance_tails=True)
+                continue
+            ids = encoded.ids + [eos]
             for start in range(0, len(ids) - length, length):
                 yield ids[start : start + length + 1]
 

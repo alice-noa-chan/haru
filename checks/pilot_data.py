@@ -82,7 +82,7 @@ def check(profile, root):
         raise ValueError("Check the vocabulary size and the context length")
     pad = meta.get("pad_id", -100)
     eos = tokenizer.token_to_id("<eos>")
-    if (profile.key == "haru" and pad != 0) or (profile.key == "sora" and pad != -100):
+    if profile.key == "haru" and pad != 0:
         raise ValueError("The padding rule does not match the profile")
     if tokenizer.token_to_id("<pad>") != 0 or eos is None or eos == 0:
         raise ValueError("The tokenizer needs <pad> at zero and a separate <eos> token")
@@ -102,7 +102,7 @@ def check(profile, root):
         if stats["targets"] != meta[split]["tokens"]:
             raise ValueError(f"Wrong target count in the {split} manifest")
         if pad != -100 and stats["eos"] != meta[split]["documents"]:
-            raise ValueError(f"Expected one EOS per story in {split}")
+            raise ValueError(f"Expected one EOS per document in {split}")
         report[split] = stats
     return report
 

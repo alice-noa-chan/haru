@@ -39,6 +39,25 @@ per row, keep a final EOS target and pad short rows on the right. Training
 and validation ignore padding. Token counts include only real targets.
 The original English comparison still uses complete 256-token windows.
 
+For a fresh English pilot, add `--keep-endings` to `haru.v4_corpus`.
+This keeps short documents, balances the final two rows and includes
+one EOS target per document. The tokenizer reserves zero for padding.
+The data builder counts real targets toward the budget, finishing the
+current batch of documents before stopping. It records the actual counts
+by source and split. Leave this option off to reproduce the older files.
+The utilization report still shows how much a full-window policy
+would discard, even when the stored data keeps every ending.
+
+```sh
+python -m haru.v4_corpus fineweb.parquet --exclude runs/exclude --output runs/sora-endings --keep-endings --limit 1024 --tokens 1000000
+python -m checks.pilot_data --profile sora --data runs/sora-endings
+```
+
+Use `--profile sora --microbatch 2` with the new files. The trainer trims
+padding within each group and uses the same real-target count across
+the update. Do not use older fixed-window experiments that assume all
+positions have targets with these padded files.
+
 For a new story sample, use `--balance-tails` to share the final two
 rows evenly. At length 128 a story with 129 text tokens then has 65 and
 64 targets. The original split has 128 and one, leaving EOS with one

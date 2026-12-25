@@ -11,6 +11,7 @@ import numpy as np
 from haru.profiles import load_profile
 from haru.runtime import atomic_json
 from haru.v4_data import fit
+from haru.v4_data import padded_rows as story_rows
 
 
 def stories(path, limit, seen):
@@ -21,24 +22,6 @@ def stories(path, limit, seen):
             if text and key not in seen:
                 seen.add(key)
                 yield text
-
-
-def story_rows(tokens, length, eos, pad, *, balance_tails=False):
-    """Use the last input token of each row as context for its next prediction."""
-    if length < 1 or pad == eos or pad in tokens or eos in tokens:
-        raise ValueError("Use a positive length and reserve the pad and EOS tokens")
-    ids = [*tokens, eos]
-    start = 0
-    while start < len(tokens):
-        remaining = len(tokens) - start
-        size = min(remaining, length)
-        # Split only the final two rows. A story of 129 tokens gets 65 and 64
-        # targets instead of a full row followed by an isolated EOS prediction.
-        if balance_tails and length < remaining < 2 * length:
-            size = (remaining + 1) // 2
-        row = ids[start : start + size + 1]
-        yield row + [pad] * (length + 1 - len(row))
-        start += size
 
 
 def prepare(source, output, train_docs=8000, valid_docs=1000, length=128, balance_tails=False):

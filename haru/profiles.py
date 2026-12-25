@@ -28,6 +28,10 @@ def verify_profile_data(profile, meta, hashes):
         key = "sora"
     if key != profile.key or meta.get("sha256") != hashes or set(hashes) != set(SORA_PILOT):
         raise ValueError("Use the verified training data and tokenizer for this model profile")
+    if key == "sora":
+        padded = meta.get("keep_endings") is True
+        if meta.get("pad_id", -100) != (0 if padded else -100) or (padded and not meta.get("balance_tails")):
+            raise ValueError("Use pad ID zero only with Sora data prepared with --keep-endings")
 
 
 @dataclass(frozen=True)

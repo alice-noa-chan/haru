@@ -154,8 +154,8 @@ def run(args, config=None):
         raise ValueError("Block checkpointing needs the standard dense decoder")
     if chunk < 0 or (chunk and (cfg.mode != "dense" or cfg.value_residual)):
         raise ValueError("Use a nonnegative loss chunk with the standard dense decoder")
-    if "pad_id" in meta and (args.profile != "haru" or pad != 0):
-        raise ValueError("Padded story samples require --profile haru and pad ID 0")
+    if "pad_id" in meta and (not product or pad != 0):
+        raise ValueError("Padded samples require a matching named profile and pad ID zero")
     if args.review_every < 0 or (args.review_every and cfg.mode != "hunsu"):
         raise ValueError("Review supervision requires Hunsu and a positive interval")
     train = read_rows(args.data, meta, "train")

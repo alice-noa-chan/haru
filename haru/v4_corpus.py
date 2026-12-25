@@ -107,7 +107,19 @@ def accepted_documents(paths, guard, limit):
                 yield source, split, text.strip()
 
 
-def prepare(paths, exclude, out, limit, goal, length, vocab):
+def write_windows(writer, tok, texts, length, keep_endings):
+    """Bound temporary memory even when a batch contains many long documents."""
+    stream = windows(tok, texts, length, keep_endings=keep_endings)
+    count = targets = 0
+    while rows := list(islice(stream, 1024)):
+        block = np.asarray(rows, dtype="<u2")
+        block.tofile(writer)
+        count += len(rows)
+        targets += int(np.count_nonzero(block[:, 1:])) if keep_endings else len(rows) * length
+    return count, targets
+
+
+def prepare(paths, exclude, out, limit, goal, length, vocab, *, keep_endings=False):
     if min(limit, goal, length) < 1 or not 258 <= vocab <= 65536:
         raise ValueError("Invalid sample or vocabulary size")
     out.mkdir(parents=True, exist_ok=False)
@@ -128,27 +140,33 @@ def prepare(paths, exclude, out, limit, goal, length, vocab):
         "sources": [p.name for p in paths],
         "reference_rows": dict(index.counts),
     }
+    if keep_endings:
+        meta.update(keep_endings=True, balance_tails=True, pad_id=tok.token_to_id("<pad>"))
     with (out / "train.bin").open("wb") as train, (out / "valid.bin").open("wb") as valid:
-        while counts["train"] * length < goal:
+        while counts["train_tokens"] < goal:
             batch = list(islice(stream, 512))
             if not batch:
                 break
             for source, path in enumerate(paths):
                 for split, writer in (("train", train), ("valid", valid)):
                     texts = [s for i, k, s in batch if i == source and k == split]
-                    rows = list(windows(tok, texts, length))
-                    np.asarray(rows, dtype="<u2").tofile(writer)
-                    stats[f"{path.name}/{split}"] += len(rows) * length
-                    counts[split] += len(rows)
+                    size, targets = write_windows(writer, tok, texts, length, keep_endings)
+                    stats[f"{path.name}/{split}"] += targets
+                    counts[split] += size
+                    counts[split + "_tokens"] += targets
                     counts[split + "_docs"] += len(texts)
             if counts["train"] // 10000 != meta.get("progress"):
                 meta["progress"] = counts["train"] // 10000
-                print(counts["train"] * length, dict(guard.stats), flush=True)
+                print(counts["train_tokens"], dict(guard.stats), flush=True)
     meta.pop("progress", None)
     for split in ("train", "valid"):
         if not counts[split]:
             raise ValueError("Both splits need complete windows")
-        meta[split] = {"windows": counts[split], "tokens": counts[split] * length, "documents": counts[split + "_docs"]}
+        meta[split] = {
+            "windows": counts[split],
+            "tokens": counts[split + "_tokens"],
+            "documents": counts[split + "_docs"],
+        }
     meta.update(filter_counts=dict(guard.stats), source_tokens=dict(stats), target=goal, limit_per_source=limit)
     meta["sha256"] = {}
     for name in ["train.bin", "valid.bin", "tokenizer.json"]:
@@ -167,5 +185,18 @@ if __name__ == "__main__":
     p.add_argument("--tokens", type=int, default=105000000)
     p.add_argument("--length", type=int, default=256)
     p.add_argument("--vocab", type=int, default=8192)
+    p.add_argument(
+        "--keep-endings", action="store_true", help="Keep short documents and the final EOS of every document"
+    )
     args = p.parse_args()
-    print(json.dumps(prepare(args.paths, args.exclude, args.output, args.limit, args.tokens, args.length, args.vocab)))
+    report = prepare(
+        args.paths,
+        args.exclude,
+        args.output,
+        args.limit,
+        args.tokens,
+        args.length,
+        args.vocab,
+        keep_endings=args.keep_endings,
+    )
+    print(json.dumps(report))
