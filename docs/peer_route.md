@@ -50,3 +50,12 @@ with `--start-document 256` and a new output file. This offset
 counts documents in file order before checking token length.
 The previous panel ends at document index 153. Check both lists
 of host IDs for disjointness before scoring.
+
+## Fit and bind the router
+
+Run `python -m haru.route_fit --output runs/route-1337` and repeat
+for seed 1338. Fit all four gains on each training token. Only
+the ten inputs and the five losses are needed for the regression.
+The intercept has no penalty. The layer adds 44 parameters. Store
+the hashes of the original pilot, tokenizer, recurrent peer, gate
+and training examples with its weights.
