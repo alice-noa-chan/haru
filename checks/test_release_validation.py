@@ -12,6 +12,19 @@ from haru.architecture import Config, Decoder
 
 
 class ValidationTests(unittest.TestCase):
+    @patch("checks.release_validation.selected")
+    def test_continuation_has_its_own_folder_but_uses_large_data(self, selected):
+        selected.return_value = (None, {}, {})
+        with self.assertRaisesRegex(ValueError, "interchange"):
+            load_run("haru_large_epoch3")
+        selected.return_value = (None, {}, {"continuation": {}})
+        with self.assertRaisesRegex(ValueError, "interchange"):
+            load_run("haru_large")
+        _, _, _, root, folder = load_run("haru_large_epoch3")
+        self.assertEqual(selected.call_args.args, ("haru_large", root, folder))
+        self.assertEqual(root.name, "haru-screened")
+        self.assertEqual(folder.name, "haru_large-epoch3")
+
     def test_continuation_is_bound_to_the_original_single_pass(self):
         parent = dict(parent_sha256=PARENT, previous_updates=3, extra_passes=2, gate="channel")
         record = dict(continuation=parent)

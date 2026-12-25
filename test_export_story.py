@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -5,10 +6,47 @@ from pathlib import Path
 
 import numpy as np
 
-from haru.export_story import FILES, card, check_contents, matched_metric, selected_targets
+from haru.export_story import FILES, card, check_contents, matched_metric, selected_targets, validation_metrics
 
 
 class StoryReleaseTests(unittest.TestCase):
+    def test_continued_selection_replays_each_shuffle_and_drops_its_tail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = np.array([[2, 3, 1, 0], [2, 1, 0, 0], [3, 4, 5, 1]], dtype="<u2")
+            rows.tofile(root / "train.bin")
+            order = np.concatenate([np.random.default_rng(seed).permutation(3)[:2] for seed in [42, 43]])
+            digest = hashlib.sha256(order.astype("<i8").tobytes()).hexdigest()
+            report = dict(seed=42, batch=2, updates=2, monitor={}, continuation={}, order_sha256=digest)
+            meta = dict(length=3, train=dict(windows=3))
+            for step in (1, 2):
+                report["monitor"]["best_update"] = step
+                self.assertEqual(selected_targets(root, meta, report), np.count_nonzero(rows[order[: 2 * step], 1:]))
+            with self.assertRaisesRegex(ValueError, "order"):
+                selected_targets(root, meta, {**report, "order_sha256": "wrong"})
+
+    def test_continued_export_reads_only_the_selected_question_scores(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "best.pt").touch()
+            results = dict(
+                checkpoint_sha256=hashlib.sha256(b"").hexdigest(),
+                selected_update=2,
+                profile="haru_large",
+                selection=dict(rows=1024, nll=1.8),
+                reserved=dict(rows=9078),
+            )
+            (root / "validation.json").write_text(json.dumps(results))
+            questions = {"1": {}, "2": dict(vocab="abc", means=[1.0, 0.0, 0.0, 1.0] * 48)}
+            (root / "questions.json").write_text(json.dumps(questions))
+            report = dict(
+                monitor=dict(best_update=2, best_nll=1.8),
+                continuation={},
+                product=dict(profile="haru_large"),
+                sample_sha256={"tokenizer.json": "abc"},
+            )
+            self.assertEqual(validation_metrics(root, report)["fact_reversals"]["strict"], 48)
+
     def test_comparison_must_use_the_same_weights_and_stories(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "comparison.json"

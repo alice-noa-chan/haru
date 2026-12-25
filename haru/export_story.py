@@ -1,6 +1,7 @@
 """Build a checked Hugging Face folder locally for one completed Haru v4 run."""
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -14,10 +15,16 @@ from huggingface_hub import ModelCard
 from checks.release_validation import load_run, sha256
 from checks.story_quality import summarize
 from haru.runtime import atomic_json
+from haru.story_continuation import continuation_order
 from haru.story_hub import verify_files, write_files
 from haru.v4_pilot import read_rows
 
-FOLDERS = {"haru": "haru_4", "haru_large": "haru_4_large", "haru_student": "haru_4_student"}
+FOLDERS = {
+    "haru": "haru_4",
+    "haru_large": "haru_4_large",
+    "haru_student": "haru_4_student",
+    "haru_large_epoch3": "haru_4_large_epoch3",
+}
 FILES = {
     "config.json",
     "configuration_haru_v4.py",
@@ -38,7 +45,15 @@ def selected_targets(data, meta, report):
     if not 0 < steps <= report["updates"]:
         raise ValueError("Invalid selected update")
     rows = read_rows(data, meta, "train")
-    order = np.random.default_rng(report["seed"]).permutation(len(rows))
+    if "continuation" in report:
+        order = continuation_order(len(rows), report["batch"], report["seed"])
+        if (
+            len(order) != report["updates"] * report["batch"]
+            or hashlib.sha256(order.astype("<i8").tobytes()).hexdigest() != report["order_sha256"]
+        ):
+            raise ValueError("Continuation order changed")
+    else:
+        order = np.random.default_rng(report["seed"]).permutation(len(rows))
     selected_rows = order[: steps * report["batch"]]
     return sum(int(np.count_nonzero(rows[selected_rows[i : i + 4096], 1:])) for i in range(0, len(selected_rows), 4096))
 
@@ -55,7 +70,10 @@ def validation_metrics(folder, report):
         or not math.isclose(metrics["selection"]["nll"], report["monitor"]["best_nll"], abs_tol=0.002, rel_tol=0.002)
     ):
         raise ValueError("Wrong validation report for the selected weights")
-    entry = json.loads((folder / f"questions-{step}.json").read_bytes())[str(step)]
+    path = folder / f"questions-{step}.json"
+    if not path.exists() and "continuation" in report:
+        path = folder / "questions.json"
+    entry = json.loads(path.read_bytes())[str(step)]
     if entry["vocab"] != report["sample_sha256"]["tokenizer.json"] or len(entry["means"]) != 192:
         raise ValueError("Question report does not use the selected vocabulary or all pairs")
     metrics["fact_reversals"] = summarize(torch.tensor(entry["means"], dtype=torch.float64).reshape(-1, 2, 2))
@@ -83,6 +101,17 @@ def card(name, source, report, metrics):
     evaluation = metrics["reserved"]
     title = "Haru v4" if name == "haru" else "Haru Large v4"
     training = ""
+    if name == "haru_large_epoch3":
+        title = "Haru Large v4 (continued)"
+        training = f"""
+
+The parent completed one pass over the same Korean stories. We added a
+rank-six channel gate to the last attention layer, restarted the optimizers
+and trained all weights for two further passes. The table counts updates
+and targets since the restart. The selected checkpoint includes
+{metrics["cumulative_targets"]:,} prediction targets across both runs,
+including repeated stories. Selection can precede the end of epoch three.
+"""
     if name == "haru_student":
         title = "Haru Student v4"
         kd = report["distillation"]
@@ -214,6 +243,8 @@ def export(name, source, destination, comparison=None):
     if target.exists():
         raise FileExistsError(target)
     model, meta, report, data, folder = load_run(name)
+    if name == "haru_large_epoch3" and report["monitor"]["best_update"] == 0:
+        raise ValueError("The parent won selection. Keep the original Large export.")
     metrics = validation_metrics(folder, report)
     if name == "haru_student":
         metrics["distillation"] = report["distillation"]
@@ -224,6 +255,19 @@ def export(name, source, destination, comparison=None):
     metrics["selected_targets"] = selected_targets(data, meta, report)
     if metrics["selected_update"] == report["updates"] and metrics["selected_targets"] != report["tokens"]:
         raise ValueError("Final target count changed")
+    if name == "haru_large_epoch3":
+        from checks.continue_large import WEIGHTS
+
+        origin = report["continuation"]
+        parent = json.loads((WEIGHTS.parent / "report.json").read_bytes())
+        if (
+            sha256(WEIGHTS) != origin["parent_sha256"]
+            or parent["monitor"]["best_update"] != origin["previous_updates"]
+            or parent["tokens"] != selected_targets(data, meta, parent)
+        ):
+            raise ValueError("The parent checkpoint or target count changed")
+        metrics["continuation"] = origin
+        metrics["cumulative_targets"] = parent["tokens"] + metrics["selected_targets"]
     destination.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination) as stage:
         bundle = Path(stage) / FOLDERS[name]

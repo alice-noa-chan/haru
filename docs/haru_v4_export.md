@@ -59,3 +59,11 @@ validation reports and creates runs/huggingface/haru_4 and haru_4_large.
 The JSON checksum records stay beside the folders. Do not include
 training logs, optimizer states, credentials or raw stories in either
 model directory. A new export refuses to overwrite an existing folder.
+
+Use `python -m haru.export_story haru_large_epoch3 --dataset OWNER/NAME`
+to write the selected continuation under `runs/huggingface/haru_4_large_epoch3`.
+Keep the original Large report and weights available. The exporter verifies
+the parent, replays both shuffles and counts targets only up to the selected
+step. The model card distinguishes additional targets from the cumulative
+count. If the parent retained the lowest validation loss, keep its existing
+export. The final training checkpoint remains in the experiment folder.

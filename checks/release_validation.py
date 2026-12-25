@@ -81,14 +81,19 @@ def selected(profile, root, folder):
 
 
 def load_run(name):
-    """The student uses the small model profile but has separate weights and provenance."""
+    """Keep experiments separate even when they share a base profile."""
     student = name == "haru_student"
-    profile = "haru" if student else name
-    folder = Path("runs/haru-student") if student else Path("runs") / (name + "-main")
+    continued = name == "haru_large_epoch3"
+    profile = {"haru_student": "haru", "haru_large_epoch3": "haru_large"}.get(name, name)
+    folder = Path("runs") / {"haru_student": "haru-student", "haru_large_epoch3": "haru_large-epoch3"}.get(
+        name, name + "-main"
+    )
     data = Path("runs/haru-v4-screened" if profile == "haru" else "runs/haru-screened")
     model, meta, report = selected(profile, data, folder)
     if student != ("distillation" in report):
         raise ValueError("Do not interchange the ordinary Haru and the distilled student")
+    if continued != ("continuation" in report):
+        raise ValueError("Do not interchange the original and continued Large runs")
     if student:
         from checks.student_story import TEACHER_SHA
 
