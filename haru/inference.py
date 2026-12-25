@@ -173,6 +173,7 @@ def main():
     parser.add_argument("--story-pointer", type=Path, help="Use a trained first-word pointer with dense Haru")
     parser.add_argument("--span-memory", type=Path, help="Use a trained phrase reader with Korean Haru")
     parser.add_argument("--domain-adapter", type=Path, help="Apply the mixed Korean output adapter to plain Haru Large")
+    parser.add_argument("--gate-update", type=Path, help="Use an experimental final attention gate on Korean Haru")
     parser.add_argument(
         "--short-answer", action="store_true", help="End after a confident span, otherwise generate normally"
     )
@@ -193,8 +194,16 @@ def main():
         parser.error("--short-answer requires --span-memory")
     if args.domain_adapter and (args.profile != "haru_large" or options or args.story_pointer):
         parser.error("Use the domain adapter with plain Haru Large and no review or story pointer")
+    if args.gate_update and (
+        args.profile not in STORY_PROFILES or options or args.domain_adapter or args.story_pointer
+    ):
+        parser.error("Use the attention gate with a plain Korean decoder and no output adapter")
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
+    if args.gate_update:
+        from haru.architecture.gate_update import load_gate_update
+
+        base = load_gate_update(base, binding, args.gate_update)
     if args.domain_adapter:
         from haru.domain_adapter import attach_adapter
 
