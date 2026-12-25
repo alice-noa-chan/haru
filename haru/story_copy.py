@@ -8,13 +8,13 @@ from haru.architecture.story_memory import vocabulary
 from haru.architecture.story_pointer import StoryPointer
 
 
-def train_pointer(tokenizer, examples, steps, *, reduced=False):
+def train_pointer(tokenizer, examples, steps, *, reduced=False, latest=False):
     """Each label is a source word or None when the decoder should write freely."""
     if not examples or steps < 1:
         raise ValueError("Use labeled stories and at least one optimizer step")
     # Keep negation cues while hiding letters that can identify a practice template.
     symbols = ["않", "못"] if reduced else vocabulary(prompt for prompt, _ in examples)
-    pointer = StoryPointer(symbols)
+    pointer = StoryPointer(symbols, latest=latest)
     rows, labels, counts = [], [], []
     for prompt, label in examples:
         source = pointer.sources(prompt, tokenizer)
@@ -42,6 +42,6 @@ def load_pointer(path, binding):
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if saved["binding"] != binding:
         raise ValueError("Use the original Korean decoder and tokenizer for this pointer")
-    pointer = StoryPointer(saved["symbols"])
+    pointer = StoryPointer(saved["symbols"], latest=saved.get("latest", False))
     pointer.load_state_dict(saved["pointer"])
     return pointer.eval()

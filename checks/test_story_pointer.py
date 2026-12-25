@@ -15,6 +15,19 @@ from haru.v4_data import fit
 
 
 class StoryPointerTests(unittest.TestCase):
+    def test_last_occurrence_respects_real_lengths_and_ignores_earlier_letters(self):
+        reader = StoryPointer(["a"], latest=True)
+        events = torch.zeros(2, 4, 8)
+        events[:, [0, 2], 2] = 1
+        events[1, 0, 7] = 1
+        events[1, 3, 2] = 1
+        scores = reader(events, torch.tensor([3, 3]))
+        torch.testing.assert_close(scores[0], scores[1])
+        older = reader(events[:1])
+        self.assertLess(older.item(), scores[0].item())
+        older.backward()
+        self.assertLess(reader.decay.grad.item(), 0)
+
     def test_chained_handoffs_track_actual_sender_and_hold_back_longer_stories(self):
         tok = fit(["abc"], 258)
         train = list(handoffs())

@@ -33,10 +33,16 @@ class Sources(NamedTuple):
 class StoryPointer(nn.Module):
     """Update a recurrent state per distinct word using only completed story sentences."""
 
-    def __init__(self, symbols, width=32):
+    def __init__(self, symbols, width=32, *, latest=False):
         super().__init__()
         self.symbols = list(symbols)
-        self.cell = nn.GRUCell(7 + len(self.symbols), width)
+        self.latest = latest
+        self.input_size = 7 + len(self.symbols)
+        if latest:
+            self.event = nn.Sequential(nn.Linear(self.input_size + 1, width), nn.SiLU())
+            self.decay = nn.Parameter(torch.tensor(0.0))
+        else:
+            self.cell = nn.GRUCell(self.input_size, width)
         self.read = nn.Linear(width, 1)
 
     def sources(self, prompt, tokenizer):
@@ -49,7 +55,7 @@ class StoryPointer(nn.Module):
         device = self.read.weight.device
         rows = [torch.tensor(tokenizer.encode(" " + w).ids) for w in names]
         tokens = pad_sequence(rows, batch_first=True, padding_value=-1).to(device)
-        events = torch.zeros(len(names), len(sentences), self.cell.input_size)
+        events = torch.zeros(len(names), len(sentences), self.input_size)
         for j, (sentence, clause) in enumerate(zip(sentences, clauses, strict=True)):
             shared = query.intersection(w for w, _ in clause)
             events[:, j, 7:] = torch.tensor([c in sentence for c in self.symbols])
@@ -69,11 +75,28 @@ class StoryPointer(nn.Module):
         return Sources(names, tokens, events.to(device))
 
     def forward(self, events, lengths=None):
+        if self.latest:
+            return self.latest_scores(events, lengths)
         state = events.new_zeros(len(events), self.cell.hidden_size)
         for index, event in enumerate(events.unbind(1)):
             updated = self.cell(event, state)
             state = updated if lengths is None else torch.where((lengths > index)[:, None], updated, state)
         return self.read(state).squeeze(-1)
+
+    def latest_scores(self, events, lengths):
+        """Read the last occurrence and discount older mentions by a learned amount."""
+        positions = torch.arange(events.size(1), device=events.device)
+        end = positions[-1] if lengths is None else lengths[:, None] - 1
+        present = (events[:, :, 2] > 0) & (positions <= end)
+        last = torch.where(present, positions, -1).amax(1)
+        row = torch.arange(len(events), device=events.device)
+        local = events[row, last.clamp_min(0)]
+        # Distinguish an earlier occurrence from a first mention, independently of story length.
+        previous = (present.sum(1) > 1).to(local.dtype)
+        state = self.event(torch.cat((local, previous[:, None]), 1))
+        age = end.flatten() - last
+        scores = self.read(state).squeeze(-1) - torch.nn.functional.softplus(self.decay) * age
+        return scores.masked_fill(last < 0, -torch.inf)
 
 
 def copy_distribution(logits, tokens, history, source_scores):

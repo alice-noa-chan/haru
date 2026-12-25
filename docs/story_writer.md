@@ -51,3 +51,10 @@ combinations of giving and keeping appear in practice. The separate
 `longer` test changes a third event after a distraction. It has eight
 pairs with new names and a new object. The first two handoffs in this
 test always succeed.
+
+`--latest` replaces the GRU with a shared network over the last
+mention of each word. It also sees whether the word occurred before.
+A learned penalty lowers the score for each intervening sentence.
+The number of model updates stays the same. This comparison tests
+whether access to a recent role helps as the number of events grows.
+The method can fail if a later mention is unrelated to ownership.

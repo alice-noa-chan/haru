@@ -69,10 +69,10 @@ def run(args):
     sets = dict(transfer=list(examples(True)), fixed=fixed, challenge=list(challenge()), longer=list(longer_chains()))
     check_splits(tok, dict(train=[("", [p], []) for p, _ in train], **sets))
     torch.manual_seed(args.seed)
-    pointer = train_pointer(tok, train, 120, reduced=args.reduced)
+    pointer = train_pointer(tok, train, 120, reduced=args.reduced, latest=args.latest)
     args.output.mkdir(parents=True)
     path = args.output / "pointer.pt"
-    save_atomic(path, dict(binding=binding, symbols=pointer.symbols, pointer=pointer.state_dict()))
+    save_atomic(path, dict(binding=binding, symbols=pointer.symbols, pointer=pointer.state_dict(), latest=args.latest))
     loaded = load_pointer(path, binding)
     info = dict(
         binding=binding,
@@ -81,6 +81,7 @@ def run(args):
         varied=args.varied,
         handoffs=args.handoffs,
         reduced=args.reduced,
+        latest=args.latest,
         examples=len(train),
         parameters=sum(p.numel() for p in loaded.parameters()),
     )
@@ -102,6 +103,7 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=41)
     parser.add_argument("--varied", action="store_true", help="Add practice with other word orders and distractors")
     parser.add_argument("--handoffs", action="store_true", help="Practice two consecutive handoffs")
+    parser.add_argument("--latest", action="store_true", help="Score the last occurrence instead of using a GRU")
     parser.add_argument(
         "--reduced", action="store_true", help="Use only two negation characters with the role features"
     )
