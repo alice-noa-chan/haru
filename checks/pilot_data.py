@@ -12,7 +12,28 @@ from haru.profiles import PILOTS, load_profile, verify_profile_data
 from haru.v4_pilot import read_rows, target_counts, verify_sample
 
 
-def scan(rows, vocab, pad, eos, *, validation, index):
+def check_story_rows(rows, start, counts, eos, balance_tails):
+    """A row without EOS must continue with the same boundary token in the next row."""
+    width = rows.shape[1] - 1
+    for offset, count in enumerate(counts):
+        pos = start + offset
+        row = rows[pos]
+        if eos in row[:count]:
+            raise ValueError(f"Unexpected EOS inside story row {pos}")
+        if row[count] == eos:
+            continue
+        if pos + 1 == len(rows) or rows[pos + 1, 0] != row[count]:
+            raise ValueError(f"Missing story continuation after row {pos}")
+        if count < width:
+            if not balance_tails:
+                raise ValueError("A padded story must end with EOS")
+            following = rows[pos + 1]
+            size = np.count_nonzero(following[1:])
+            if count + size <= width or count - size not in (0, 1) or following[size] != eos:
+                raise ValueError(f"Invalid balanced ending at row {pos}")
+
+
+def scan(rows, vocab, pad, eos, *, validation, index, balance_tails=False):
     """Keep only validation rows in memory. Each key includes the first input token."""
     tokens = endings = repeated = matches = matched_targets = 0
     longest_match = 0
@@ -26,8 +47,7 @@ def scan(rows, vocab, pad, eos, *, validation, index):
             expected = np.arange(block.shape[1]) <= counts[:, None]
             if not np.array_equal(block != pad, expected):
                 raise ValueError(f"Invalid right padding in the block starting at row {start}")
-            if np.any((counts < block.shape[1] - 1) & (block[np.arange(len(block)), counts] != eos)):
-                raise ValueError("A padded story must end with EOS")
+            check_story_rows(rows, start, counts, eos, balance_tails)
         tokens += int(counts.sum())
         shortest = min(shortest, int(counts.min()))
         endings += int((block[:, 1:] == eos).sum())
@@ -70,7 +90,15 @@ def check(profile, root):
     index = Counter()
     for split in ("valid", "train"):
         rows = read_rows(root, meta, split)
-        stats = scan(rows, vocab, pad, eos, validation=split == "valid", index=index)
+        stats = scan(
+            rows,
+            vocab,
+            pad,
+            eos,
+            validation=split == "valid",
+            index=index,
+            balance_tails=meta.get("balance_tails", False),
+        )
         if stats["targets"] != meta[split]["tokens"]:
             raise ValueError(f"Wrong target count in the {split} manifest")
         if pad != -100 and stats["eos"] != meta[split]["documents"]:

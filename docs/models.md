@@ -39,6 +39,22 @@ per row, keep a final EOS target and pad short rows on the right. Training
 and validation ignore padding. Token counts include only real targets.
 The original English comparison still uses complete 256-token windows.
 
+For a new story sample, use `--balance-tails` to share the final two
+rows evenly. At length 128 a story with 129 text tokens then has 65 and
+64 targets. The original split has 128 and one, leaving EOS with one
+token of context. Both choices predict each transition exactly once.
+Earlier rows stay unchanged. The new boundary changes the available
+context, so use the same prepared files for every model in a comparison.
+Keep the original files when reproducing a previous run.
+The data check follows each unfinished story across the row boundary.
+It accepts a shorter intermediate row only for a balanced ending with
+the same boundary token and an EOS in the final row.
+
+```sh
+python -m haru.prepare_stories --balance-tails --output runs/haru-v4-balanced
+python -m checks.pilot_data --profile haru --data runs/haru-v4-balanced
+```
+
 ```sh
 python -m haru.prepare_stories --output runs/haru-v4-data
 python -m haru.v4_pilot --profile haru --data runs/haru-v4-data --output runs/haru-story-pilot --muon-lr 0.01

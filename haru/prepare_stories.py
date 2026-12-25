@@ -23,16 +23,25 @@ def stories(path, limit, seen):
                 yield text
 
 
-def story_rows(tokens, length, eos, pad):
-    if length < 1 or pad == eos or pad in tokens:
-        raise ValueError("Use a positive length and reserve the pad token for padding")
+def story_rows(tokens, length, eos, pad, *, balance_tails=False):
+    """Use the last input token of each row as context for its next prediction."""
+    if length < 1 or pad == eos or pad in tokens or eos in tokens:
+        raise ValueError("Use a positive length and reserve the pad and EOS tokens")
     ids = [*tokens, eos]
-    for start in range(0, len(tokens), length):
-        row = ids[start : start + length + 1]
+    start = 0
+    while start < len(tokens):
+        remaining = len(tokens) - start
+        size = min(remaining, length)
+        # Split only the final two rows. A story of 129 tokens gets 65 and 64
+        # targets instead of a full row followed by an isolated EOS prediction.
+        if balance_tails and length < remaining < 2 * length:
+            size = (remaining + 1) // 2
+        row = ids[start : start + size + 1]
         yield row + [pad] * (length + 1 - len(row))
+        start += size
 
 
-def prepare(source, output, train_docs=8000, valid_docs=1000, length=128):
+def prepare(source, output, train_docs=8000, valid_docs=1000, length=128, balance_tails=False):
     profile = load_profile("haru")
     if min(train_docs, valid_docs, length) < 1 or length > profile.config.context:
         raise ValueError("Check sample size and context length")
@@ -47,6 +56,8 @@ def prepare(source, output, train_docs=8000, valid_docs=1000, length=128):
     pad = tokenizer.token_to_id("<pad>")
     eos = tokenizer.token_to_id("<eos>")
     meta = dict(profile=profile.key, length=length, vocab=profile.config.vocab, pad_id=pad, sha256={})
+    if balance_tails:
+        meta["balance_tails"] = True
     for split, documents in (("train", train), ("valid", valid)):
         count = targets = 0
         with (output / f"{split}.bin").open("wb") as stream:
@@ -54,7 +65,7 @@ def prepare(source, output, train_docs=8000, valid_docs=1000, length=128):
                 for item in tokenizer.encode_batch(documents[start : start + 256]):
                     tokens = item.ids
                     targets += len(tokens)
-                    for row in story_rows(tokens, length, eos, pad):
+                    for row in story_rows(tokens, length, eos, pad, balance_tails=balance_tails):
                         stream.write(np.asarray(row, dtype="<u2").tobytes())
                         count += 1
         if not count:
@@ -74,6 +85,7 @@ def main():
     p.add_argument("--train-docs", type=int, default=8000)
     p.add_argument("--valid-docs", type=int, default=1000)
     p.add_argument("--length", type=int, default=128)
+    p.add_argument("--balance-tails", action="store_true", help="Share the last two rows of a story evenly")
     print(prepare(**vars(p.parse_args())))
 
 
