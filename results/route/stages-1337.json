@@ -1,0 +1,30 @@
+{
+  "confirmation": "23a87207227e2f3dee05fdec1bf9be0523c8927c75131f3a8b018135f08097a1",
+  "fixed": {
+    "raw": {
+      "1": {"fixes": 691, "lost": 1070},
+      "2": {"fixes": 697, "lost": 1063},
+      "4": {"fixes": 706, "lost": 1132},
+      "8": {"fixes": 721, "lost": 1178}
+    },
+    "blended": {
+      "1": {"fixes": 243, "lost": 255},
+      "2": {"fixes": 246, "lost": 236},
+      "4": {"fixes": 255, "lost": 247},
+      "8": {"fixes": 262, "lost": 256}
+    },
+    "gated": {
+      "1": {"fixes": 29, "lost": 29},
+      "2": {"fixes": 34, "lost": 28},
+      "4": {"fixes": 42, "lost": 34},
+      "8": {"fixes": 47, "lost": 40}
+    }
+  },
+  "available": {
+    "raw": {"recoverable": 964, "at_risk": 1471},
+    "blended": {"recoverable": 319, "at_risk": 334},
+    "gated": {"recoverable": 51, "at_risk": 43}
+  },
+  "raw_only": 665,
+  "blend_only": 20
+}

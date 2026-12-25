@@ -99,10 +99,39 @@ choice could have replaced a correct draft. These counts describe
 the current gated proposals on this sample. They do not constrain
 other peer weights, gates or models.
 
-Keep plain dense as the default. In the next peer comparison,
-measure how often the raw peer offers the correct token and how
-often the gate rejects a useful change before investing in more
-depth. Neither word prediction nor CPU latency establishes a
-reasoning or leaderboard improvement. See the confirmation reports
+Neither word prediction nor CPU latency establishes a reasoning
+or leaderboard improvement. See the confirmation reports
 for [1337](../results/route/confirmation-1337.json) and
 [1338](../results/route/confirmation-1338.json).
+
+## What happens before the depth choice?
+
+We rescored the same confirmation rows to separate the peer's
+raw proposal from the 25% blend and the final gate. Each count
+below includes a position once if any of the four depths could
+change it in the indicated direction. No inference rule knows
+which positions these are.
+
+| Prediction | Possible fixes | Correct drafts at risk |
+| --- | ---: | ---: |
+| Peer alone | 964 / 1,175 | 1,471 / 1,754 |
+| Always blend 25% | 319 / 389 | 334 / 375 |
+| Accept or keep the blend | 51 / 99 | 43 / 98 |
+
+There were 665 / 811 positions where a correct peer proposal
+never won after blending. The blend also corrected 20 / 25 errors
+that the raw peer could not fix at any depth. The gate removed
+268 / 290 possible blend fixes and protected 291 / 277 correct
+drafts from every harmful blend across the four depths.
+
+For a practical comparison, hold depth at two passes. Always using
+the raw peer lost 366 / 440 net correct tokens. The 25% blend
+gained 10 / 13 and the gate gained 6 / 0. The apparent gain from
+always blending on this sample is small compared with the hundreds
+of changed predictions. See the [first audit](../results/route/stages-1337.json)
+and [second audit](../results/route/stages-1338.json).
+
+Keep plain dense as the default. The next useful experiment is to
+learn the strength of a specific edit at a fixed depth and measure
+how many correct drafts it damages. Increasing the maximum depth
+alone does not address the proposals lost during blending.
