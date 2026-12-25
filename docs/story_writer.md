@@ -1,5 +1,20 @@
 # Korean story writing experiments
 
+## Check the pilot documents
+
+```sh
+python -m checks.story_overlap --profile haru-100m --data runs/haru-100m-sample --output runs/haru-100m-overlap.json
+```
+
+The scan validates the sample and reconstructs each document before
+decoding. It removes the one shared token between consecutive windows
+and never joins separate stories. It normalizes Unicode to NFC and
+ignores whitespace when looking for complete prompts. It checks the
+fixed, transfer and longer relation tests and the fabric prompts with
+reference answers. A match saves a count and stops the command with
+a nonzero status. Shorter fragments, paraphrases and other benchmarks
+need separate checks. A clean sample says nothing about a future corpus.
+
 ## Copy an opening word from a story
 
 The earlier reader scored two answers supplied by the caller.
