@@ -1,0 +1,393 @@
+{
+  "data": {
+    "haru-v4-data": {
+      "profile": "haru",
+      "hashes": {
+        "train.bin": "750914fa6f7b65fcf6ab27a67b84eb0bfa91283137b1c76ce0219a205c4cefa3",
+        "valid.bin": "e08b4be577f706d2aab9c2c3f832a40a50deded3267c8bce5b7b754362c48630",
+        "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "length": 128,
+      "vocab": 8192,
+      "valid": {
+        "windows": 1056,
+        "targets": 108831,
+        "shortest": 1,
+        "eos": 1000,
+        "repeated_rows": 10
+      },
+      "train": {
+        "windows": 8317,
+        "targets": 859901,
+        "shortest": 1,
+        "eos": 8000,
+        "matched_validation_rows": 15,
+        "matched_validation_targets": 23,
+        "longest_match": 5
+      }
+    },
+    "haru-v4-balanced": {
+      "profile": "haru",
+      "hashes": {
+        "train.bin": "a549d4403d6422c6fc2f670122f391761d2e38aa27127450cffbd6ac8d34b8c2",
+        "valid.bin": "ef2dd5316bebd29736571118d812c9ecb5cdbc9ebf9c4bad172215392d945fcf",
+        "tokenizer.json": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+      },
+      "length": 128,
+      "vocab": 8192,
+      "valid": {
+        "windows": 1056,
+        "targets": 108831,
+        "shortest": 64,
+        "eos": 1000,
+        "repeated_rows": 0
+      },
+      "train": {
+        "windows": 8317,
+        "targets": 859901,
+        "shortest": 64,
+        "eos": 8000,
+        "matched_validation_rows": 0,
+        "matched_validation_targets": 0,
+        "longest_match": 0
+      }
+    },
+    "sora-endings-1024": {
+      "profile": "sora",
+      "hashes": {
+        "train.bin": "798a3bfde2a3304df3d9596725321d46aab48cb5a0740dea4ec76dbb03878fbe",
+        "valid.bin": "269e36b61fc73fa0c89f7496999deda409842dd2fe716a866f1a0f0e0cf66ef8",
+        "tokenizer.json": "c97e914a8d50fda8a5da54e8776d81668f4d6f0bfdb3c520919f2a1d80d4bb4d"
+      },
+      "length": 256,
+      "vocab": 8192,
+      "valid": {
+        "windows": 233,
+        "targets": 57151,
+        "shortest": 138,
+        "eos": 21,
+        "repeated_rows": 0
+      },
+      "train": {
+        "windows": 4984,
+        "targets": 1158691,
+        "shortest": 99,
+        "eos": 991,
+        "matched_validation_rows": 0,
+        "matched_validation_targets": 0,
+        "longest_match": 0
+      }
+    },
+    "haru-100m-sample": {
+      "profile": "haru-100m",
+      "hashes": {
+        "train.bin": "315e8f91c4456db19e853e47c12bf721e6b7699f091e76e4a0b6040ad3387611",
+        "valid.bin": "47ef5d5c379d22b9c899a26741150c59f3ffa638c5992a3bf2b5b05380c1eda9",
+        "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+      },
+      "length": 256,
+      "vocab": 16384,
+      "valid": {
+        "windows": 1000,
+        "targets": 101767,
+        "shortest": 65,
+        "eos": 1000,
+        "repeated_rows": 0
+      },
+      "train": {
+        "windows": 8000,
+        "targets": 800913,
+        "shortest": 64,
+        "eos": 8000,
+        "matched_validation_rows": 0,
+        "matched_validation_targets": 0,
+        "longest_match": 0
+      }
+    },
+    "sora-100m-sample": {
+      "profile": "sora-100m",
+      "hashes": {
+        "train.bin": "c3b09d1f2a356bcd06df040f98c1500b2469d5bb08a1ab7238b3be50f4f6e4d8",
+        "valid.bin": "8d04f1d95118776484169ab7ec80a3cc4a0281d30969ea5f8115d3d669dc4b9e",
+        "tokenizer.json": "de28311bf15461e3606815dec3c9cf795291d91ed85f971f79a42b8a2cfc5692"
+      },
+      "length": 512,
+      "vocab": 16384,
+      "valid": {
+        "windows": 113,
+        "targets": 52355,
+        "shortest": 232,
+        "eos": 21,
+        "repeated_rows": 0
+      },
+      "train": {
+        "windows": 2540,
+        "targets": 1049012,
+        "shortest": 93,
+        "eos": 991,
+        "matched_validation_rows": 0,
+        "matched_validation_targets": 0,
+        "longest_match": 0
+      }
+    }
+  },
+  "checks": {
+    "haru-100m": {
+      "status": "checked",
+      "identity": {
+        "config": {
+          "vocab": 16384,
+          "width": 768,
+          "layers": 14,
+          "heads": 12,
+          "kv_heads": 4,
+          "ffn": 1984,
+          "context": 2048,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "hashes": {
+          "train.bin": "315e8f91c4456db19e853e47c12bf721e6b7699f091e76e4a0b6040ad3387611",
+          "valid.bin": "47ef5d5c379d22b9c899a26741150c59f3ffa638c5992a3bf2b5b05380c1eda9",
+          "tokenizer.json": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72"
+        },
+        "order": "2fbac6bad058e87171e932893dd2ad38502b029215605e91e5c3b5697b6dd358",
+        "batch": 2,
+        "updates": 256,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "review_every": 0,
+        "warmup": 20,
+        "seed": 1337,
+        "backend": "math",
+        "eval_rows": 128,
+        "precision": "float32",
+        "torch": "2.12.1+cpu",
+        "product": {
+          "profile": "haru-100m",
+          "name": "Haru-100M-study",
+          "architecture": "haru",
+          "domain": "korean_story",
+          "language": "ko"
+        },
+        "pad_id": 0,
+        "story_microbatch": 1,
+        "loss_chunk": 64,
+        "checkpoint_blocks": true
+      },
+      "parameters": 98752000,
+      "optimizer_steps": 0,
+      "available_rows": 8000,
+      "planned_rows": 512,
+      "checked_targets": 198,
+      "validation_rows": 2,
+      "validation_nll": 9.879717936074682,
+      "train_nll": 9.89310359954834,
+      "gradient_norm": 40.73747253417969,
+      "peak_allocated_bytes": null
+    },
+    "sora-100m": {
+      "status": "checked",
+      "identity": {
+        "config": {
+          "vocab": 16384,
+          "width": 768,
+          "layers": 14,
+          "heads": 12,
+          "kv_heads": 4,
+          "ffn": 1984,
+          "context": 2048,
+          "mode": "dense",
+          "steps": 1,
+          "rank": 64,
+          "full_rope": false,
+          "head_gate": true,
+          "smear": false,
+          "taper": 0,
+          "value_residual": false,
+          "fixed_memory": false,
+          "shared_review": false,
+          "depth_mix": false
+        },
+        "hashes": {
+          "train.bin": "c3b09d1f2a356bcd06df040f98c1500b2469d5bb08a1ab7238b3be50f4f6e4d8",
+          "valid.bin": "8d04f1d95118776484169ab7ec80a3cc4a0281d30969ea5f8115d3d669dc4b9e",
+          "tokenizer.json": "de28311bf15461e3606815dec3c9cf795291d91ed85f971f79a42b8a2cfc5692"
+        },
+        "order": "7d0b63829435c926a573e7d8ab9376cb979e5acaa801a4591f2b384db0cebd23",
+        "batch": 2,
+        "updates": 256,
+        "lr": 0.0008,
+        "muon_lr": 0.01,
+        "review_every": 0,
+        "warmup": 20,
+        "seed": 1337,
+        "backend": "math",
+        "eval_rows": 128,
+        "precision": "float32",
+        "torch": "2.12.1+cpu",
+        "product": {
+          "profile": "sora-100m",
+          "name": "Sora-100M-study",
+          "architecture": "haru",
+          "domain": "general_english",
+          "language": "en"
+        },
+        "pad_id": 0,
+        "story_microbatch": 1,
+        "loss_chunk": 64,
+        "checkpoint_blocks": true
+      },
+      "parameters": 98752000,
+      "optimizer_steps": 0,
+      "available_rows": 2540,
+      "planned_rows": 512,
+      "checked_targets": 826,
+      "validation_rows": 2,
+      "validation_nll": 9.880735397338867,
+      "train_nll": 9.854231834411621,
+      "gradient_norm": 21.914794921875,
+      "peak_allocated_bytes": null
+    }
+  },
+  "story_quality": {
+    "binding": {
+      "product": {
+        "profile": "haru",
+        "name": "Haru-20M-v4",
+        "architecture": "haru",
+        "domain": "korean_story",
+        "language": "ko"
+      },
+      "base_sha256": "6e053114767b23c98a2bef4a14afe075ef8a27293195d931fede0e90719c9772",
+      "tokenizer_sha256": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0"
+    },
+    "results": {
+      "all": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 47
+      },
+      "near": {
+        "pairs": 24,
+        "correct": 23,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 23
+      },
+      "direct": {
+        "pairs": 24,
+        "correct": 23,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 23
+      },
+      "color": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 16
+      },
+      "holder": {
+        "pairs": 16,
+        "correct": 15,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 15
+      },
+      "state": {
+        "pairs": 16,
+        "correct": 16,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 16
+      },
+      "reworded": {
+        "pairs": 24,
+        "correct": 24,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 24
+      },
+      "delayed": {
+        "pairs": 24,
+        "correct": 24,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 24
+      }
+    },
+    "samples": [
+      {
+        "prompt": "지우는 공을 상자에 넣고 뚜껑을 닫았어요. 잠시 뒤 보라가 상자를 열어 보니",
+        "continuation": " 마음이 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 조금 나누어 주었어요. 콩이는 이제 함께 웃으며. 콩이는 이제 함께 웃으며. 콩이는",
+        "tokens": 32,
+        "repeated": 16,
+        "four_grams": 29
+      },
+      {
+        "prompt": "아라는 가방을 상자에 넣고 뚜껑을 닫았어요. 잠시 뒤 민호가 상자를 열어 보니",
+        "continuation": " 마음이 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주. 이제 함께 웃으며.",
+        "tokens": 32,
+        "repeated": 22,
+        "four_grams": 29
+      },
+      {
+        "prompt": "유나는 인형을 상자에 넣고 뚜껑을 닫았어요. 잠시 뒤 소라가 상자를 열어 보니",
+        "continuation": " 마음이 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주",
+        "tokens": 32,
+        "repeated": 27,
+        "four_grams": 29
+      },
+      {
+        "prompt": "하루는 연필을 상자에 넣고 뚜껑을 닫았어요. 잠시 뒤 수지가 상자를 열어 보니",
+        "continuation": " 마음이 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주 아주. 콩이는 이제 함께 함께 함께 함께 함께 함께 함께",
+        "tokens": 32,
+        "repeated": 20,
+        "four_grams": 29
+      }
+    ]
+  },
+  "english_full_windows": {
+    "documents": 991,
+    "possible_targets": 1158691,
+    "used_targets": 1024768,
+    "documents_used": 874,
+    "final_eos_targets": 10,
+    "bucket_positions": 1189184,
+    "bucket_overlap": 27354,
+    "bucket_padding": 3139
+  },
+  "english_resume": {
+    "sample_sha256": {
+      "train.bin": "798a3bfde2a3304df3d9596725321d46aab48cb5a0740dea4ec76dbb03878fbe",
+      "valid.bin": "269e36b61fc73fa0c89f7496999deda409842dd2fe716a866f1a0f0e0cf66ef8",
+      "tokenizer.json": "c97e914a8d50fda8a5da54e8776d81668f4d6f0bfdb3c520919f2a1d80d4bb4d"
+    },
+    "tokens": 1382,
+    "updates": 2,
+    "history": [
+      {
+        "updates": 1,
+        "seconds": 2.8762558000162244,
+        "nll": 8.940918877545524
+      }
+    ],
+    "final_nll": 8.915673345677993,
+    "checkpoint_blocks": true,
+    "loss_chunk": 128,
+    "cosine_end": 0.1
+  }
+}

@@ -1,6 +1,8 @@
 # One architecture and separate model families
 
 The Haru decoder is shared by two independent projects in this repository.
+See [the latest local checks](dense_checks.md) for measured results and
+the checks that still need the intended training hardware.
 
 | Profile | Model | Data | Planned release folder |
 | --- | --- | --- | --- |
