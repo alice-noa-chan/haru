@@ -4,13 +4,13 @@ import argparse
 import hashlib
 import json
 import random
-import re
 from itertools import islice
 from pathlib import Path
 
 import torch
 from tokenizers import Tokenizer
 
+from checks.screen_stories import CONTACT
 from haru.runtime import atomic_json
 
 TOKENIZER = Path("runs/haru-100m-stories/tokenizer.json")
@@ -23,8 +23,6 @@ PROMPTS = (
     "눈으로 만든 작은 집이 햇빛에 녹기 시작했어요. 전기를 쓰지 않고 집을 지키려고",
     "둘이서 그림책 한 권을 서로 다른 방에서 동시에 보고 싶었어요. 책을 찢지 않으려고",
 )
-# Reject obvious contact details and identifiers before any sample leaves the machine.
-CONTACT = re.compile(r"@|https?://|www\.|(?:\d[\s().+-]*){7}|주소지|주민등록|계좌번호|전화번호", re.I)
 
 
 def digest(path):
