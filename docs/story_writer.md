@@ -20,3 +20,18 @@ The decoder can also start with a word outside the story.
 This is an optional first-word mechanism. It does not track an arbitrary
 number of later references. One-syllable words and ambiguous endings
 need special attention when checking coverage.
+
+## Test generation without choices
+
+```sh
+python -m checks.story_copy --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/story-copy
+python -m haru.inference --profile haru --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --story-pointer runs/story-copy/pointer.pt --prompt "가희가 상자를 들고 있었어요. 가희는 준호에게 상자를 줬어요. 이제 상자를 가진 친구는" --max-new-tokens 8
+```
+
+Training uses the first word from each practice color and handoff
+answer. Window questions teach the pointer to defer to the decoder.
+Only the pointer changes. The saved weights require the matching base
+checkpoint and tokenizer. The generation command accepts no answer list.
+The check generates eight tokens and then compares the opening tokens
+with the expected word. A pair passes only if both openings match.
+This test does not measure sentence completion or door states.

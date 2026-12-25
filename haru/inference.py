@@ -10,7 +10,8 @@ from tokenizers import Tokenizer
 from haru.architecture import Decoder
 from haru.architecture.reasoning import EFFORTS, PATHS
 from haru.architecture.recurrence import ContextDecoder
-from haru.profiles import DENSE_PROFILES, PILOTS, load_profile
+from haru.architecture.story_pointer import copy_distribution
+from haru.profiles import DENSE_PROFILES, PILOTS, STORY_PROFILES, load_profile
 from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_reader, load_review
 
 
@@ -28,7 +29,7 @@ def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **opti
 
 
 @torch.inference_mode()
-def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **options):
+def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, pointer=None, **options):
     """Return prompt and generated IDs before decoding can merge token boundaries."""
     ids = tokenizer.encode(prompt).ids
     pad = tokenizer.token_to_id("<pad>")
@@ -36,6 +37,12 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **
     if not ids or max_new_tokens < 1 or None in (pad, eos) or pad in ids:
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
+    start = len(ids)
+    if pointer is not None:
+        if options or not isinstance(model, Decoder) or start + max_new_tokens - 1 > model.cfg.context:
+            raise ValueError("Use a complete prompt and output budget with a plain decoder")
+        sources = pointer.sources(prompt, tokenizer)
+        scores = pointer(sources.events)
     cache = None
     if use_cache and not options and isinstance(model, Decoder) and model.cacheable and not model.training:
         if len(ids) < model.cfg.context and max_new_tokens > 1:
@@ -51,6 +58,9 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **
                 options["generated"] = step
             logits = cache.step(window) if cache is not None else model(window, positions=(slice(None), -1), **options)
             logits[0, pad] = -torch.inf
+            if pointer is not None and step < sources.tokens.size(1):
+                history = torch.tensor([ids[start:]], device=device, dtype=torch.long)
+                logits = copy_distribution(logits, sources.tokens, history, scores)
             token = int(logits[0].argmax())
             if token == eos:
                 break
@@ -111,6 +121,7 @@ def main():
     parser.add_argument("--peer", type=Path, help="Folder containing the recurrent peer and its decision weights")
     parser.add_argument("--peer-router", type=Path, help="Choose zero or more passes up to the peer effort limit")
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
+    parser.add_argument("--story-pointer", type=Path, help="Use a trained first-word pointer with dense Haru")
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
@@ -120,6 +131,8 @@ def main():
     if args.profile not in PILOTS and args.review:
         parser.error("The review experiments require the original 20M profiles")
     options = review_options(parser, args)
+    if args.story_pointer and (args.profile not in STORY_PROFILES or options):
+        parser.error("Use the story pointer with a plain Korean decoder")
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
     model = base
@@ -140,6 +153,10 @@ def main():
     if tokenizer.get_vocab_size() != profile.config.vocab:
         parser.error("Tokenizer vocabulary size differs from the profile")
     model.to(args.device).eval()
+    if args.story_pointer:
+        from haru.story_copy import load_pointer
+
+        options["pointer"] = load_pointer(args.story_pointer, binding).to(args.device)
     print(generate(model, tokenizer, args.prompt, args.max_new_tokens, use_cache=not args.no_cache, **options))
 
 

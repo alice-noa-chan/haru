@@ -1,12 +1,39 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import torch
 
+from checks.story_copy import practice
+from haru.architecture import Config, Decoder
 from haru.architecture.story_pointer import StoryPointer, copy_distribution
+from haru.inference import generate_ids
+from haru.story_copy import load_pointer, train_pointer
 from haru.v4_data import fit
 
 
 class StoryPointerTests(unittest.TestCase):
+    def test_learn_save_and_generate_without_choices(self):
+        torch.manual_seed(7)
+        tok = fit(["abc"], 258)
+        model = Decoder(Config(vocab=258, width=16, heads=2, kv_heads=1, layers=4, ffn=32, context=512)).eval()
+        rows = list(practice())[:4]
+        pointer = train_pointer(tok, rows, 50)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "pointer.pt"
+            torch.save(dict(binding={"id": 1}, symbols=pointer.symbols, pointer=pointer.state_dict()), path)
+            head = load_pointer(path, {"id": 1})
+            with self.assertRaisesRegex(ValueError, "original"):
+                load_pointer(path, {"id": 2})
+        prompt, target = rows[0]
+        ids = generate_ids(model, tok, prompt, 18, pointer=head)
+        self.assertTrue(tok.decode(ids).startswith(prompt + " " + target))
+        self.assertEqual(ids, generate_ids(model, tok, prompt, 18, use_cache=False, pointer=head))
+        with self.assertRaisesRegex(ValueError, "complete prompt"):
+            generate_ids(model, tok, prompt, 512, pointer=head)
+        with self.assertRaisesRegex(ValueError, "Missing source"):
+            train_pointer(tok, [(prompt, "missing")], 1)
+
     def test_no_question_words_and_distinct_names_with_a_common_prefix(self):
         reader = StoryPointer(["요"])
         tok = fit(["abc"], 258)
