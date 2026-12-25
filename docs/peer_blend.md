@@ -1,0 +1,37 @@
+# How much advice should Sora take?
+
+Freeze the original two dense pilots and their peers. Run the same peer twice
+for each token. Mix its logits into the draft at 0%, 12.5%, 25%, 50%, 75% or
+100%. This isolates edit strength from the [depth experiment](peer_route_results.md).
+The existing medium gate can only pick 0% or 25%.
+
+## Plan before scoring
+
+Fit on the same 32,768 training targets per seed as the depth experiment.
+Keep training outcomes in a separate file. Only predictions are available to
+the decision rule. Compare all fixed strengths, the existing gate and four
+ways to select the strength with the best predicted loss reduction.
+
+- Free allows any change.
+- Balanced allows a new winner if its predicted chance of fixing an error
+  exceeds its chance of losing a correct answer.
+- Protected is the primary test. Require the first chance to exceed 1.25
+  times the second. This gives extra weight to preserving correct drafts.
+- Locked always preserves the original winner.
+
+Keep dense as the default. To qualify for further tests, protected must fit
+under 20 million parameters, lower mean negative log likelihood (NLL) versus
+dense, fix more errors than it causes and lose no more correct answers than
+the existing gate. Require all conditions on each seed, separately on the
+pooled development rows and the new May rows. Other policies are diagnostic.
+
+## Data
+
+Run `python -m haru.blend_data` with the same paths as the depth evaluation
+and a fresh output folder per seed. The three development sources each
+provide 32 windows of 256 targets. They have been used for earlier decisions.
+The [new May panel](../results/blend/panel.json) starts at document 768 in
+the evaluation-only file. The 13-token overlap screen removed 33 of 192
+candidates. Take the first 128 survivors. Their hosts are distinct and
+absent from the three earlier May panels. This is another slice of the same
+crawl. It cannot establish generalization to another time period.
