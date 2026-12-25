@@ -5,6 +5,8 @@ from pathlib import Path
 import torch
 
 from checks.story_copy import practice
+from checks.story_events import challenge, varied_practice
+from checks.story_memory import check_splits
 from haru.architecture import Config, Decoder
 from haru.architecture.story_pointer import StoryPointer, copy_distribution
 from haru.inference import generate_ids
@@ -13,6 +15,18 @@ from haru.v4_data import fit
 
 
 class StoryPointerTests(unittest.TestCase):
+    def test_new_scenes_and_smaller_alphabet(self):
+        tok = fit(["abc"], 258)
+        train = list(varied_practice())
+        cases = list(challenge())
+        check_splits(tok, {"practice": [("", [p], []) for p, _ in train], "challenge": cases})
+        self.assertEqual(len(cases), 24)
+        pointer = train_pointer(tok, train[:8], 1, reduced=True)
+        self.assertEqual(len(pointer.symbols), 2)
+        for _, pair, choices in cases:
+            for prompt, choice in zip(pair, choices, strict=True):
+                self.assertIn(choice, pointer.sources(prompt, tok).names)
+
     def test_learn_save_and_generate_without_choices(self):
         torch.manual_seed(7)
         tok = fit(["abc"], 258)

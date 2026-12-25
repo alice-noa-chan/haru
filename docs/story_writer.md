@@ -35,3 +35,12 @@ checkpoint and tokenizer. The generation command accepts no answer list.
 The check generates eight tokens and then compares the opening tokens
 with the expected word. A pair passes only if both openings match.
 This test does not measure sentence completion or door states.
+
+Use separate output folders for two controls. `--varied` adds 120
+practice prompts with different word orders, delays and verbs.
+`--reduced` hides sentence letters except for two Korean negation
+cues. Word identity, query matches and particle features remain
+available. Both flags can be combined. The challenge split introduces
+three people. Half the pairs ask about two different people in the
+same story. The other half change a second handoff. These cases are
+separate from the familiar templates and the original fixed questions.

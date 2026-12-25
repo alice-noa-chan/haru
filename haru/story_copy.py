@@ -8,11 +8,13 @@ from haru.architecture.story_memory import vocabulary
 from haru.architecture.story_pointer import StoryPointer
 
 
-def train_pointer(tokenizer, examples, steps):
+def train_pointer(tokenizer, examples, steps, *, reduced=False):
     """Each label is a source word or None when the decoder should write freely."""
     if not examples or steps < 1:
         raise ValueError("Use labeled stories and at least one optimizer step")
-    pointer = StoryPointer(vocabulary(prompt for prompt, _ in examples))
+    # Keep negation cues while hiding letters that can identify a practice template.
+    symbols = ["않", "못"] if reduced else vocabulary(prompt for prompt, _ in examples)
+    pointer = StoryPointer(symbols)
     rows, labels, counts = [], [], []
     for prompt, label in examples:
         source = pointer.sources(prompt, tokenizer)
