@@ -1,0 +1,113 @@
+"""Measure the selected Korean checkpoint on validation rows withheld from selection."""
+
+import argparse
+import hashlib
+import json
+import math
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from checks.main_story import HARU_HASHES, LARGE_HASHES
+from haru.profiles import load_profile, verify_profile_data
+from haru.runtime import atomic_json
+from haru.story_batches import trim_right
+from haru.v4_pilot import read_rows, target_counts, verify_sample
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def selected(profile, root, folder):
+    product = load_profile(profile)
+    meta = json.loads((root / "manifest.json").read_bytes())
+    report = json.loads((folder / "report.json").read_bytes())
+    expected = HARU_HASHES if profile == "haru" else LARGE_HASHES
+    verify_profile_data(product, meta, verify_sample(root, meta))
+    if meta["sha256"] != expected or report["sample_sha256"] != expected or report["source"] != meta:
+        raise ValueError("Training and validation must use the screened files")
+    state = torch.load(folder / "best.pt", weights_only=True, map_location="cpu", mmap=True)
+    identity = state["identity"]
+    if (
+        identity["product"] != product.identity()
+        or report["product"] != product.identity()
+        or state["config"] != asdict(product.config)
+        or identity["config"] != state["config"]
+        or report["config"] != state["config"]
+        or identity["hashes"] != expected
+        or state["tokenizer_sha256"] != expected["tokenizer.json"]
+    ):
+        raise ValueError("Wrong product, architecture or tokenizer")
+    if (
+        state["completed"] != report["monitor"]["best_update"]
+        or state["validation_nll"] != report["monitor"]["best_nll"]
+        or identity["updates"] != report["updates"]
+        or report["updates"] != meta["train"]["windows"] // 64
+        or identity["order"] != report["order_sha256"]
+        or report["validation_rows"] != 1024
+    ):
+        raise ValueError("Run and selected checkpoint do not agree")
+    model = product.build()
+    model.load_state_dict(state["model"], strict=True)
+    if sum(p.numel() for p in model.parameters()) != report["parameters"]:
+        raise ValueError("The parameter count changed")
+    return model.eval(), meta, report
+
+
+@torch.inference_mode()
+def metric(model, rows, batch_size=64):
+    device = model.embedding.weight.device
+    nll = 0.0
+    tokens = 0
+    for start in range(0, len(rows), batch_size):
+        chunk = rows[start : start + batch_size]
+        counts = target_counts(chunk, 0)
+        ids = torch.tensor(trim_right(chunk, counts), device=device, dtype=torch.long)
+        labels = ids[:, 1:].reshape(-1)
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
+            scores = model(ids[:, :-1]).flatten(0, 1)
+            loss = F.cross_entropy(scores, labels, ignore_index=0)
+        weight = int(counts.sum())
+        nll += float(loss) * weight
+        tokens += weight
+    if not tokens or not math.isfinite(nll):
+        raise ValueError("Empty or nonfinite validation result")
+    return dict(rows=len(rows), targets=tokens, nll=nll / tokens, perplexity=math.exp(nll / tokens))
+
+
+def evaluate(profile, folder, root, device):
+    model, meta, report = selected(profile, root, folder)
+    rows = read_rows(root, meta, "valid")
+    if len(rows) != meta["valid"]["documents"] or np.count_nonzero(rows[:, 1:]) != meta["valid"]["tokens"]:
+        raise ValueError("Use one complete window per validation story")
+    model.to(device)
+    split = report["validation_rows"]
+    selection = metric(model, rows[:split])
+    reserved = metric(model, rows[split:])
+    if not math.isclose(selection["nll"], report["monitor"]["best_nll"], rel_tol=0.002, abs_tol=0.002):
+        raise ValueError("Could not reproduce the selected validation score")
+    return dict(
+        profile=profile,
+        checkpoint_sha256=sha256(folder / "best.pt"),
+        selected_update=report["monitor"]["best_update"],
+        selection=selection,
+        reserved=reserved,
+        precision="bf16" if device == "cuda" else "float32",
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("profile", choices=["haru", "haru_large"])
+    p.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
+    args = p.parse_args()
+    folder = Path("runs") / (args.profile + "-main")
+    root = Path("runs/haru-v4-screened" if args.profile == "haru" else "runs/haru-screened")
+    result = evaluate(args.profile, folder, root, args.device)
+    atomic_json(folder / "validation.json", result)
+    print(result)

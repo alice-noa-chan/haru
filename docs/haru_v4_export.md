@@ -14,3 +14,13 @@ with `python -m unittest test_haru_v4_hf`. Tests compare native logits,
 incremental decoding, padding, labels and an offline AutoModel reload.
 The model folders need their own Python files. Review them before setting
 `trust_remote_code=True`. The export process has no upload step.
+
+After each run, use `python -m checks.release_validation haru` or
+`python -m checks.release_validation haru_large` with the original
+screened pack and best.pt. The check verifies the run identity, tensor
+shapes, order hash, parameter count and tokenizer. Reproduce the loss
+on the first 1,024 validation stories before scoring the other 9,078.
+The latter stories were held out from checkpoint selection in this run.
+Both scores use real prediction targets including EOS, with padding
+ignored. The two vocabularies differ, so their per-token losses cannot
+be compared directly. These are internal validation results.
