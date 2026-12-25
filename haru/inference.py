@@ -16,13 +16,19 @@ from haru.reasoning_io import load_base, load_head, load_peer_decoder, load_read
 from haru.review_cache import ReviewCache
 
 
-def copy_plan(pointer, tokenizer, prompt):
+def copy_plan(pointer, tokenizer, prompt, *, short_answer=False):
     if pointer is None:
         return None
     sources = pointer.sources(prompt, tokenizer)
     if sources is None:
         return None
-    return sources.tokens, pointer(sources.events)
+    tokens = sources.tokens
+    if short_answer:
+        # Include the end token at each phrase's own boundary, before right padding.
+        ends = (tokens >= 0).sum(1, keepdim=True)
+        tokens = torch.nn.functional.pad(tokens, (0, 1), value=-1)
+        tokens.scatter_(1, ends, tokenizer.token_to_id("<eos>"))
+    return tokens, pointer(sources.events)
 
 
 def copy_scores(logits, plan, generated):
@@ -47,7 +53,18 @@ def generate(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, **opti
 
 
 @torch.inference_mode()
-def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, pointer=None, memory=None, **options):
+def generate_ids(
+    model,
+    tokenizer,
+    prompt,
+    max_new_tokens,
+    *,
+    use_cache=True,
+    pointer=None,
+    memory=None,
+    short_answer=False,
+    **options,
+):
     """Return prompt and generated IDs before decoding can merge token boundaries."""
     ids = tokenizer.encode(prompt).ids
     pad = tokenizer.token_to_id("<pad>")
@@ -56,13 +73,15 @@ def generate_ids(model, tokenizer, prompt, max_new_tokens, *, use_cache=True, po
         raise ValueError("Use a nonempty prompt without padding and a positive generation length")
     device = next(model.parameters()).device
     start = len(ids)
+    if short_answer and memory is None:
+        raise ValueError("Short answers require span memory")
     if pointer is not None and (memory is not None or options or not isinstance(model, Decoder)):
         raise ValueError("Use only one pointer with a plain decoder")
     if memory is not None and not isinstance(model, (Decoder, ReasoningDecoder)):
         raise ValueError("Use span memory with a dense decoder or its reviewer")
     if (pointer is not None or memory is not None) and start + max_new_tokens - 1 > model.cfg.context:
         raise ValueError("Use a complete prompt and output budget within the decoder context")
-    plan = copy_plan(memory if memory is not None else pointer, tokenizer, prompt)
+    plan = copy_plan(memory if memory is not None else pointer, tokenizer, prompt, short_answer=short_answer)
     cache = None
     if (
         use_cache
@@ -153,6 +172,9 @@ def main():
     parser.add_argument("--links", type=Path, help="Use an experimental Sora route reader")
     parser.add_argument("--story-pointer", type=Path, help="Use a trained first-word pointer with dense Haru")
     parser.add_argument("--span-memory", type=Path, help="Use a trained phrase reader with Korean Haru")
+    parser.add_argument(
+        "--short-answer", action="store_true", help="End after a confident span, otherwise generate normally"
+    )
     parser.add_argument("--context-head", type=Path, help="Use a trained Sora context reviewer")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=32)
@@ -166,6 +188,8 @@ def main():
         parser.error("Use the story pointer with a plain Korean decoder")
     if args.span_memory and (args.profile not in STORY_PROFILES or args.story_pointer):
         parser.error("Use span memory with Korean Haru and no other pointer")
+    if args.short_answer and not args.span_memory:
+        parser.error("--short-answer requires --span-memory")
     profile = load_profile(args.profile)
     base, _, binding = load_base(profile, args.base, args.tokenizer)
     model = base
@@ -190,6 +214,7 @@ def main():
         from haru.span_fit import load_memory
 
         options["memory"] = load_memory(args.span_memory, binding).to(args.device)
+        options["short_answer"] = args.short_answer
     if args.story_pointer:
         from haru.story_copy import load_pointer
 

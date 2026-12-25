@@ -45,6 +45,23 @@ class SpanGenerationTests(unittest.TestCase):
             generate_ids(self.base, self.tok, "시작", 8, memory=self.memory, pointer=self.memory)
         with self.assertRaisesRegex(ValueError, "context"):
             generate_ids(self.base, self.tok, "시작", 512, memory=self.memory)
+        with self.assertRaisesRegex(ValueError, "require span memory"):
+            generate_ids(self.base, self.tok, "시작", 8, short_answer=True)
+
+    def test_short_answers_end_at_the_selected_span_only(self):
+        codec = SimpleNamespace(tok=self.tok, encode=lambda text: self.tok.encode(text).ids)
+        inputs = [
+            "봄비는 달력을 샀어요. 여울은 유리병을 샀어요. " + q
+            for q in ("봄비가 산 것은", "여울이 산 것은", "두 친구는")
+        ]
+        models = self.base, None, codec, {}
+        rows = complete("haru", models, inputs, "none", 16, memory=self.memory, short_answer=True)
+        self.assertEqual([r["text"] for r in rows[:2]], [" 달력", " 유리병"])
+        self.assertTrue(all(r["stop"] == "eos" for r in rows[:2]))
+        self.assertEqual(rows[-1], complete("haru", models, inputs[-1:], "none", 16)[0])
+        for prompt, row in zip(inputs, rows, strict=True):
+            ids = generate_ids(self.base, self.tok, prompt, 16, memory=self.memory, short_answer=True)
+            self.assertEqual(self.tok.decode(ids), prompt + row["text"])
 
     def test_stress_uses_both_orders_and_rejects_foils(self):
         rows = list(stress())

@@ -40,6 +40,15 @@ the same profile, base and tokenizer. This works with or without the matching
 Omit the memory flag to reproduce the original decoder. The reader mixes source
 tokens into the next-token distribution while the generated prefix still matches.
 
+Add `--short-answer` for extractive questions. This includes the end token in each
+candidate after its final token. A confident match can then stop before the story
+decoder adds unrelated text or contradicts the copied word. If the reader defers,
+normal generation continues. The token limit still applies.
+
+```powershell
+python -m haru.inference --profile haru_large --base runs/haru_large-main/best.pt --tokenizer runs/haru-screened/tokenizer.json --span-memory runs/span-memory/large-v2.pt --short-answer --prompt "영미는 수건을 샀어요. 영미는 비옷을 팔았어요. 영미가 산 것은"
+```
+
 ```powershell
 python -m checks.span_trial --memory runs/span-memory/large-v2.pt --review runs/prompt-review/haru_large/review.pt --output runs/span-memory/eval-v2
 ```
@@ -48,3 +57,6 @@ The comparison saves raw local outputs and aggregate scores. Each prompt gets 12
 tokens or stops at the end token. A mention hit requires the expected noun and excludes
 the other noun in the first 16 stripped characters. A strict pair requires two hits.
 A hit can still deny the answer. Read the text before interpreting a change in this score.
+The separate exact score requires the full stripped answer to match the label and
+generation to stop on the end token. The fresh set contains twelve questions written
+after training this version. All these examples are local development checks.

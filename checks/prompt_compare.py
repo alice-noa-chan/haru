@@ -73,7 +73,7 @@ def prepare(name, reviewed):
 
 
 @torch.inference_mode()
-def complete(name, models, prompts, effort, limit, *, memory=None):
+def complete(name, models, prompts, effort, limit, *, memory=None, short_answer=False):
     """Prefill the shared length and feed remaining prompt tokens before starting each answer."""
     model, review, codec, _ = models
     if not prompts or limit < 1 or effort not in EFFORTS:
@@ -84,6 +84,8 @@ def complete(name, models, prompts, effort, limit, *, memory=None):
     legacy = name in LEGACY
     if memory is not None and legacy:
         raise ValueError("Span memory requires a current Haru decoder")
+    if short_answer and memory is None:
+        raise ValueError("Short answers require span memory")
     eos = codec.tok.eos_id if legacy else 1
     if any(not p.strip() or not seq or 0 in seq or eos in seq for p, seq in zip(prompts, prefixes, strict=True)):
         raise ValueError("Use a nonempty prompt without pad or end tokens")
@@ -92,7 +94,7 @@ def complete(name, models, prompts, effort, limit, *, memory=None):
     context = model.config.max_position_embeddings if legacy else model.cfg.context
     if capacity > context:
         raise ValueError("Shorten the prompt or output to fit the smallest context")
-    plans = [copy_plan(memory, codec.tok, p) for p in prompts]
+    plans = [copy_plan(memory, codec.tok, p, short_answer=short_answer) for p in prompts]
     cache = None
     if not legacy:
         cache = model.new_cache(capacity=capacity) if effort == "none" else ReviewCache(review, effort, capacity)
