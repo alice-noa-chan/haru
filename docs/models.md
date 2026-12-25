@@ -374,6 +374,24 @@ zero. It also returns zero if either answer has no matching word in the
 story. The reader handles answer selection only. Free generation and
 the original decoder weights stay unchanged.
 
+Run the reader trial in a new folder. It trains three readers for
+120 steps each on the same 48 color and handoff pairs, plus a copy of
+each pair with a delay. The alphabet comes only from practice stories.
+Each reader learns to adjust the frozen decoder's mean answer scores.
+The trial saves all three readers and reloads each before testing.
+The following command uses the first seed without selecting a winner.
+
+```sh
+python -m checks.story_memory --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --output runs/story-memory
+python -m haru.story_reader --base runs/haru-dense-scale-check-48/model.pt --tokenizer runs/haru-v4-data/tokenizer.json --reader runs/story-memory/reader-41.pt --prompt "가희는 빨간 가방을 샀어요. 준호는 파란 가방을 샀어요. 가희가 산 것은" --choices "빨간 가방이에요." "파란 가방이에요."
+```
+
+The larger score wins. Scores are ranking values, not probabilities.
+`transfer` changes names and objects. `fixed` also changes the wording
+and includes a door task outside the training set. The `no_query`
+control removes the question match from the reader while leaving the
+decoder input intact. Compare each task with its own frozen baseline.
+
 ## Optional reasoning
 
 Both 20M profiles keep all 11 dense blocks. The optional module adds

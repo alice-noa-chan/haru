@@ -1,8 +1,14 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import torch
 
+from checks.story_memory import check_splits, examples, fit, questions
+from haru.architecture import Config, Decoder
 from haru.architecture.story_memory import StoryMemory, observations, parts, vocabulary
+from haru.story_reader import load_reader, rank
+from haru.v4_data import fit as fit_tokenizer
 
 
 class MemoryTests(unittest.TestCase):
@@ -43,3 +49,27 @@ class MemoryTests(unittest.TestCase):
         torch.testing.assert_close(scores[0], scores[2].flip(0))
         self.assertEqual(scores[3].abs().sum().item(), 0)
         self.assertEqual(self.memory(*batch, links=False).abs().sum().item(), 0)
+
+    def test_reader_round_trip_and_binding(self):
+        tok = fit_tokenizer(["abc"], 258)
+        model = Decoder(Config(vocab=258, width=16, ffn=32, heads=2, kv_heads=1, layers=4, context=512)).eval()
+        items = questions(list(examples(False))[:2])
+        reader = StoryMemory(vocabulary(p for p, _ in items))
+        fit(reader, reader.prepare(items), torch.zeros(4, 2))
+        scores = rank(model, tok, reader, items)
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "reader.pt"
+            torch.save(dict(binding={"id": 1}, symbols=list(reader.alphabet), reader=reader.state_dict()), path)
+            loaded = load_reader(path, {"id": 1})
+            torch.testing.assert_close(scores, rank(model, tok, loaded, items))
+            with self.assertRaisesRegex(ValueError, "original"):
+                load_reader(path, {"id": 2})
+        with self.assertRaisesRegex(ValueError, "whole story"):
+            rank(model, tok, reader, [("abc " * 200 + self.prompt, self.choices)])
+
+    def test_practice_and_transfer_never_share_prompts(self):
+        tok = fit_tokenizer(["abc"], 258)
+        practice = list(examples(False))
+        check_splits(tok, dict(practice=practice, transfer=list(examples(True))))
+        with self.assertRaisesRegex(ValueError, "separate"):
+            check_splits(tok, dict(practice=practice, transfer=practice))
