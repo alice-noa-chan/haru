@@ -51,6 +51,11 @@ python -m checks.pilot_data --profile sora-100m --data runs/sora-100m-sample
 
 ## Prepare independent pilot samples
 
+See the [Korean source comparison](korean_results.md) for the separate
+five-source audit, corrected rule candidates and vocabulary tradeoffs.
+The [reproduction commands](korean_sources.md) leave the original
+story-only files and tokenizer unchanged.
+
 Before selecting a sample, inspect all local story training and validation
 records. This command reads the JSONL sources and leaves the test set
 closed. It does not fit a tokenizer or start a training run.
@@ -310,6 +315,8 @@ the cut. Temporary inputs are discarded. Only record hashes, line
 numbers and model checks are saved. No optimizer step is taken.
 This checks the computation at full width and does not measure whether
 the model can remember a fact from a long passage.
+
+### Check padded pilot batches
 
 For padded data, also run a second check with `--check-longest`.
 Sorting microbatches by length can make a random check much cheaper

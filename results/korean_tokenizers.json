@@ -1,0 +1,153 @@
+{
+  "vocab": 16384,
+  "character_budget": 2400000,
+  "validation": {
+    "story": {
+      "documents": 256,
+      "characters": 89755,
+      "sha256": "cbb89ed0aca969cb313f222dc7f7fbbe4d6860f2edd2882538a76e17d0cb114e"
+    },
+    "textbooks": {
+      "documents": 256,
+      "characters": 446371,
+      "sha256": "f0600a4a9736d552b9c2c9e725fd13df3ab32cc2639c8e4d59aa3c606a6eaf6c"
+    },
+    "wiki": {
+      "documents": 256,
+      "characters": 675050,
+      "sha256": "a59fb0ea521418a7b476ce307edea538ef0b58456d460166c0e35f96412ce52a"
+    },
+    "web": {
+      "documents": 256,
+      "characters": 1584499,
+      "sha256": "40da59dd91ca6e0e282ed06bbadb46865f23dc2afcdace00683df700056ff7f9"
+    },
+    "rules": {
+      "documents": 256,
+      "characters": 44105,
+      "sha256": "b3584192a99cd56371b240376df7cf5b9241507c7594ac841dd908dbb974c350"
+    }
+  },
+  "arms": {
+    "pilot": {
+      "tokenizer_sha256": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+      "fit": {},
+      "metrics": {
+        "story": {
+          "tokens": 25745,
+          "tokens_per_character": 0.2868363879449613,
+          "rows_256": 256
+        },
+        "textbooks": {
+          "tokens": 303431,
+          "tokens_per_character": 0.6797731035394324,
+          "rows_256": 1315
+        },
+        "wiki": {
+          "tokens": 589904,
+          "tokens_per_character": 0.8738671209540034,
+          "rows_256": 2432
+        },
+        "web": {
+          "tokens": 1119601,
+          "tokens_per_character": 0.7065962174794683,
+          "rows_256": 4501
+        },
+        "rules": {
+          "tokens": 29840,
+          "tokens_per_character": 0.6765672826210181,
+          "rows_256": 256
+        }
+      }
+    },
+    "story": {
+      "tokenizer_sha256": "d08521da0dd7a7cd70304645d43fcac91a5bd2803d15d03867f8bdd9a2723516",
+      "fit": {
+        "story": {
+          "documents": 6791,
+          "characters": 2388045,
+          "sha256": "5237e0b24fbef325f2f4096ae4928783ae9dc81137a1936743b0da6bc8231231"
+        }
+      },
+      "metrics": {
+        "story": {
+          "tokens": 25772,
+          "tokens_per_character": 0.28713720684084454,
+          "rows_256": 256
+        },
+        "textbooks": {
+          "tokens": 304672,
+          "tokens_per_character": 0.6825533020738355,
+          "rows_256": 1319
+        },
+        "wiki": {
+          "tokens": 593654,
+          "tokens_per_character": 0.8794222650174062,
+          "rows_256": 2446
+        },
+        "web": {
+          "tokens": 1127331,
+          "tokens_per_character": 0.7114747311295242,
+          "rows_256": 4533
+        },
+        "rules": {
+          "tokens": 29774,
+          "tokens_per_character": 0.6750708536447115,
+          "rows_256": 256
+        }
+      }
+    },
+    "mixed": {
+      "tokenizer_sha256": "bb99329522cfd68c208c443b2c372c1db857fb0fc976b59adf0f20629cc73221",
+      "fit": {
+        "story": {
+          "documents": 3397,
+          "characters": 1194325,
+          "sha256": "4d69589f11d34a748525f9b60d75463306e53f748f3d9a12207be1adf2d11ece"
+        },
+        "textbooks": {
+          "documents": 267,
+          "characters": 478971,
+          "sha256": "005f1634fdbe2bcf9a02e14df013bb4ed64f3655739a87f52621180d8f9618d3"
+        },
+        "wiki": {
+          "documents": 60,
+          "characters": 359980,
+          "sha256": "7f10926ac7711538830a13f41f77f0fca76d885036c8d54458abb24829cd972b"
+        },
+        "web": {
+          "documents": 50,
+          "characters": 358909,
+          "sha256": "103fd8ad5e1efd500511ded270679a09167776be20c6208df762a906e32c20eb"
+        }
+      },
+      "metrics": {
+        "story": {
+          "tokens": 27463,
+          "tokens_per_character": 0.30597738287560583,
+          "rows_256": 256
+        },
+        "textbooks": {
+          "tokens": 175121,
+          "tokens_per_character": 0.3923216337978946,
+          "rows_256": 804
+        },
+        "wiki": {
+          "tokens": 418005,
+          "tokens_per_character": 0.6192207984593734,
+          "rows_256": 1750
+        },
+        "web": {
+          "tokens": 839017,
+          "tokens_per_character": 0.5295156386971529,
+          "rows_256": 3403
+        },
+        "rules": {
+          "tokens": 23942,
+          "tokens_per_character": 0.5428409477383517,
+          "rows_256": 256
+        }
+      }
+    }
+  }
+}

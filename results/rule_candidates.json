@@ -1,0 +1,36 @@
+{
+  "val": {
+    "source_sha256": "d2f9ee989a8479fa116ac9976eb74a867676ce2b5803734d5947deb431ce1812",
+    "sha256": "81d4186115b2a7c3f0fdf5f4dd2ddc5beb689ca46689e48e78a38ddf3a457ce8",
+    "input": 4000,
+    "changed_prompts": 2106,
+    "duplicates": 110,
+    "kept": 3890,
+    "tasks": {
+      "location": 567,
+      "state": 560,
+      "ownership": 563,
+      "transfer": 565,
+      "speaker": 548,
+      "negation": 516,
+      "arithmetic": 571
+    }
+  },
+  "train": {
+    "source_sha256": "429d9a05cc4b11a08cef702bd2b75b3a4cff31003c659ba958d5dcfb751030ad",
+    "sha256": "dba42e7b18d6b7d6b8649573c4e8a7e93447c25d414e5e191e9d9992ee158a14",
+    "input": 100000,
+    "changed_prompts": 32563,
+    "duplicates": 3162,
+    "kept": 96838,
+    "tasks": {
+      "location": 14144,
+      "state": 11889,
+      "ownership": 14134,
+      "transfer": 14204,
+      "speaker": 14198,
+      "negation": 13985,
+      "arithmetic": 14284
+    }
+  }
+}

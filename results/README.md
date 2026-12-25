@@ -10,6 +10,9 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 
 | File | Produced by | Reported in |
 |---|---|---|
+| `korean_original.json` and `korean_candidates.json` | `checks.korean_sources` | [Original and corrected sources](../docs/korean_results.md) |
+| `rule_candidates.json` | `haru.rule_candidates` | [Korean particle and duplicate checks](../docs/korean_results.md) |
+| `korean_tokenizers.json` | `checks.korean_tokenizers` | [Same-size vocabulary comparison](../docs/korean_results.md#does-a-broader-vocabulary-help) |
 | `cache_branches.json` | `checks.cache_branches` and a replay of `checks.focus_trial` | [Shared prompt check](../docs/dense_checks.md#several-endings-from-one-prefix) |
 | `korean_context.json` | `checks.korean_context` | [Full context check](../docs/dense_checks.md#full-context-on-real-text) |
 | `haru_story_corpus.json` | `haru.pack_stories`, `checks.pilot_data`, `checks.story_positions` and `haru.v4_pilot --check-only` | [Full local story data](../docs/dense_checks.md#full-local-korean-story-data) |

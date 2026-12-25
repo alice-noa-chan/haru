@@ -1,0 +1,146 @@
+{
+  "prompts": 357,
+  "prompt_sha256": "c69be6e1b893bd07c0f7ccaa1dac04f644fca5be732345dd071630e92350453d",
+  "sources": [
+    "story",
+    "textbooks",
+    "wiki",
+    "web",
+    "rules"
+  ],
+  "val": {
+    "story": {
+      "documents": 10103,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 3478195,
+      "utf8_bytes": 8519105,
+      "sha256": "8581f0037b5772584b59bd1e99513f3dc48b427859d2c5411f3b47f4277f9b5d",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "textbooks": {
+      "documents": 1193,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 2091846,
+      "utf8_bytes": 4885817,
+      "sha256": "80272f8d7fd962571f186bac9eecc9e9cc3e2a4c2420a39081309faa4a2af0f8",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "wiki": {
+      "documents": 2565,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 3696331,
+      "utf8_bytes": 7833148,
+      "sha256": "1b243ee17943caab9f9d8c38eb2fd10d32ecc0953e8cb23bbed194842c4a1906",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "web": {
+      "documents": 6355,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 17766216,
+      "utf8_bytes": 42286128,
+      "sha256": "06fdea24a4fca1b57101eb204fa0ece24fba61492d41b06074a2c8891c4e366b",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "rules": {
+      "documents": 3890,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 673866,
+      "utf8_bytes": 1628730,
+      "sha256": "81d4186115b2a7c3f0fdf5f4dd2ddc5beb689ca46689e48e78a38ddf3a457ce8",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    }
+  },
+  "train": {
+    "story": {
+      "documents": 1983123,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 681910459,
+      "utf8_bytes": 1670200334,
+      "sha256": "f16cffc07e1af58a39716721537c917941de44846f3362bbb0e1087c8f326cd3",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "textbooks": {
+      "documents": 236473,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 418999291,
+      "utf8_bytes": 977831266,
+      "sha256": "69143243ddf308849b4bac02b3cb8fba80a40597fbd634c423198f8a2e077118",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "wiki": {
+      "documents": 508487,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 718132192,
+      "utf8_bytes": 1506751921,
+      "sha256": "3219766838458af748c34591e55931e3e8382d5aad54b6972ce0d836f028243b",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "web": {
+      "documents": 1271458,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 3533141082,
+      "utf8_bytes": 8413245995,
+      "sha256": "8deba2a8e47b4756b395b13e54896a799a203d33ef53574293abe5e7e74eec91",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    },
+    "rules": {
+      "documents": 96838,
+      "empty": 0,
+      "reserved": 0,
+      "affected_documents": 0,
+      "characters": 11039266,
+      "utf8_bytes": 26186726,
+      "sha256": "dba42e7b18d6b7d6b8649573c4e8a7e93447c25d414e5e191e9d9992ee158a14",
+      "matched_prompts": 0,
+      "copies_of": {},
+      "repeated_validation": 0,
+      "duplicates": 0
+    }
+  },
+  "clean": true
+}
