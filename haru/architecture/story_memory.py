@@ -24,10 +24,9 @@ def stems(text):
     return {word[:2] for word in re.findall(r"[가-힣]+", text) if len(word) >= 2}
 
 
-def observations(prompt, choice, alphabet):
+def observations(prompt, answer, alphabet):
     sentences, question = parts(prompt)
     query = stems(question)
-    answer = stems(choice)
     features = torch.zeros(len(sentences), 4 + len(alphabet))
     for i, sentence in enumerate(sentences):
         words = re.findall(r"[가-힣]+", sentence)
@@ -57,7 +56,10 @@ class StoryMemory(nn.Module):
         for prompt, choices in questions:
             if len(choices) != 2 or choices[0] == choices[1]:
                 raise ValueError("Give two distinct candidate answers")
-            rows.extend(observations(prompt, choice, self.alphabet) for choice in choices)
+            first, second = map(stems, choices)
+            # A noun shared by both answers cannot distinguish their colors.
+            for answer in (first - second, second - first):
+                rows.append(observations(prompt, answer, self.alphabet))
         if not rows:
             raise ValueError("Provide at least one question")
         device = self.read.weight.device

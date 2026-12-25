@@ -13,7 +13,7 @@ class MemoryTests(unittest.TestCase):
         self.memory = StoryMemory(vocabulary([self.prompt]))
 
     def test_query_is_not_evidence_and_new_characters_do_not_grow_the_model(self):
-        row = observations(self.prompt, self.choices[1], {})
+        row = observations(self.prompt, {"준호"}, {})
         self.assertEqual(row.tolist(), [[1, 0, 0, 0], [1, 1, 1, 0]])
         self.assertNotIn("주", self.memory.alphabet)
         with self.assertRaises(ValueError):
@@ -27,6 +27,11 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(delta.abs().sum().item(), 0)
         (-delta[0, 1]).backward()
         self.assertGreater(self.memory.read.weight.grad.norm().item(), 0)
+
+    def test_shared_object_does_not_count_as_a_color_match(self):
+        prompt = "가희는 빨간 가방을 샀어요. 준호는 파란 가방을 샀어요. 가희의 가방은"
+        features, _ = self.memory.prepare([(prompt, ["빨간 가방이에요.", "파란 가방이에요."])])
+        torch.testing.assert_close(features[:, :, 1], torch.eye(2))
 
     def test_order_padding_abstention_and_no_links(self):
         torch.nn.init.normal_(self.memory.read.weight)

@@ -363,7 +363,9 @@ question. Each sentence supplies character features and four signals.
 They record word overlap with the question and the candidate, plus
 possible recipient and subject endings on matching words. Two leading
 Korean syllables often survive a change of particle. They can also
-match unrelated words or miss a short name. This is a rough text
+match unrelated words or miss a short name. Shared answer words are
+removed so a common noun cannot count as evidence for both colors.
+This is a rough text
 feature, and the reader has no list of names or correct answers.
 
 A shared GRU updates one state per candidate. Its output adds a centered
