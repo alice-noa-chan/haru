@@ -1,0 +1,136 @@
+{
+  "hardware": "1 x GeForce RTX 5090",
+  "matched_text": {
+    "stories": 9078,
+    "continuation_bytes": 7548036,
+    "device": "cuda",
+    "haru": {
+      "checkpoint_sha256": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+      "bits_per_byte": 0.35322215742752633
+    },
+    "haru_large": {
+      "checkpoint_sha256": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+      "bits_per_byte": 0.3364911495626447
+    },
+    "lower_loss_stories": {
+      "haru": 1195,
+      "haru_large": 7883
+    }
+  },
+  "haru": {
+    "parameters": 19358528,
+    "vocab": 8192,
+    "updates": 30985,
+    "prediction_targets": 217614029,
+    "wall_seconds": 945,
+    "loop_seconds": 915.5312554556876,
+    "targets_per_second": 237691.5345087666,
+    "peak_allocated_bytes": 4079591936,
+    "seed": 1337,
+    "batch": 64,
+    "validation": {
+      "profile": "haru",
+      "checkpoint_sha256": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+      "selected_update": 30985,
+      "selection": {
+        "rows": 1024,
+        "targets": 111424,
+        "nll": 1.6835047109742605,
+        "perplexity": 5.384393685106476
+      },
+      "reserved": {
+        "rows": 9078,
+        "targets": 999204,
+        "nll": 1.8549151600032827,
+        "perplexity": 6.391156001964811
+      },
+      "precision": "bf16",
+      "fact_reversals": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 47
+      },
+      "continuations": {
+        "stories": 9078,
+        "continuation_bytes": 7548036,
+        "checkpoint_sha256": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+        "bits_per_byte": 0.35322215742752633
+      },
+      "selected_targets": 217614029,
+      "export_checks": {
+        "tensors": 90,
+        "prompts": 4,
+        "max_logit_error": 0.0,
+        "greedy_tokens_checked": 12,
+        "cached": true,
+        "uncached": true,
+        "left_padding": true
+      }
+    },
+    "transformers_offline_versions": [
+      "5.12.1",
+      "4.57.1"
+    ],
+    "safetensors_sha256": "b13241d9f0973251da8d9521367de08768b47a2ad506641962b489ac1e4f339e"
+  },
+  "haru_large": {
+    "parameters": 98752000,
+    "vocab": 16384,
+    "updates": 30984,
+    "prediction_targets": 202230304,
+    "wall_seconds": 2313,
+    "loop_seconds": 2261.950698624365,
+    "targets_per_second": 89405.26604889709,
+    "peak_allocated_bytes": 10292977664,
+    "seed": 1337,
+    "batch": 64,
+    "validation": {
+      "profile": "haru_large",
+      "checkpoint_sha256": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+      "selected_update": 30984,
+      "selection": {
+        "rows": 1024,
+        "targets": 104187,
+        "nll": 1.7204120182147304,
+        "perplexity": 5.586829865801133
+      },
+      "reserved": {
+        "rows": 9078,
+        "targets": 927485,
+        "nll": 1.9024279521072107,
+        "perplexity": 6.702147196249015
+      },
+      "precision": "bf16",
+      "fact_reversals": {
+        "pairs": 48,
+        "correct": 50,
+        "strict": 2,
+        "ties": 0,
+        "unchanged": 46
+      },
+      "continuations": {
+        "stories": 9078,
+        "continuation_bytes": 7548036,
+        "checkpoint_sha256": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+        "bits_per_byte": 0.3364911495626447
+      },
+      "selected_targets": 202230304,
+      "export_checks": {
+        "tensors": 114,
+        "prompts": 4,
+        "max_logit_error": 0.0,
+        "greedy_tokens_checked": 12,
+        "cached": true,
+        "uncached": true,
+        "left_padding": true
+      }
+    },
+    "transformers_offline_versions": [
+      "5.12.1",
+      "4.57.1"
+    ],
+    "safetensors_sha256": "c8d85f4068eeb7658d77f78184d1a38ff53532c05c47a73b4f3fd7380f675350"
+  }
+}

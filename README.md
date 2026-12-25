@@ -6,7 +6,10 @@ English. **Haru** stays below 20 million parameters. The separate
 **haru_large** model has 98,752,000 parameters. The [training command](docs/main_story.md)
 defaults to Haru. The models have independent tokenizers,
 training runs and release weights. The [Sora research log](V4.md) covers
-the English experiments previously called v4. Neither new model is released.
+the English experiments previously called v4. Both Korean base models
+finished their [first full runs](docs/main_story.md#completed-runs).
+Their [Transformers exports](docs/haru_v4_export.md) are local. See the
+[comparison with earlier Haru models](docs/haru_family.md).
 See [model profiles and training data](docs/models.md) for the shared
 architecture, independent release names and the larger sizing study.
 The [checks before a large run](docs/dense_checks.md) cover the two
