@@ -1,0 +1,29 @@
+# Haru v4 student comparison
+
+The teacher is the selected Large checkpoint. The student starts from
+the same seed as the ordinary 19,358,528-parameter Haru run. It has the
+same model, 8,192-token vocabulary, schedule, training order and true
+labels. Large has a 16,384-token vocabulary. The first 8,192 entries and
+the complete student merge list are identical in the two BPE models.
+
+The data check expands each extra teacher token into student IDs. It
+requires exact equality with the student story. Match predictions only
+after both decoders have read the same prefix. For example, if Large
+reads one token where Haru reads three, the prediction after that token
+supervises the prediction after the third Haru token. The first two
+student predictions still learn from their original labels.
+
+At a shared boundary, apply temperature 2 to the teacher logits. Sum
+the probabilities of all tokens whose first student token is the same.
+Use the v3 mixture of 50% cross entropy and 50% KL divergence multiplied
+by the squared temperature. Other positions use full cross entropy.
+Average over non-padding student targets. Include the EOS target. Keep
+the teacher frozen. This projection preserves the first-token marginal
+of the softened teacher. It does not predict the internal continuation
+of a token or make the two tokenizers equivalent.
+
+The full alignment check matched 1,983,015 training windows. Another
+26 windows belong to split stories and use only original labels. All
+10,102 validation stories matched. Checkpoint selection and evaluation
+use ordinary token loss without teacher scores. Test token matching,
+the loss and gradient isolation with `python -m unittest test_story_distill`.
