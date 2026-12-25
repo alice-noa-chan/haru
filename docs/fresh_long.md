@@ -55,3 +55,19 @@ The English pilot reader in `haru.v4_data.documents` skips any
 JSONL or Parquet record marked `split="eval_only"`. This also keeps
 these records out of pilot tokenizer fitting. Keep evaluation files
 in their own directory. Other tools may ignore this marker.
+
+## Compare checkpoints
+
+Use the training command with `haru.long_eval` as the module.
+The [fixed panels](../results/long-mix/panels.json) contain 32 windows
+per source. We removed eight of 64 pilot candidates, 13 of 64
+education candidates and four of 44 June candidates before taking
+the first 32 survivors per group.
+
+Score the starting pilot, the original-source model and the half
+mix on the same targets. Record loss changes per window so that
+uncertainty calculations can preserve the pairings across seeds.
+Also score the same shared training row from the first 24 and
+last 24 updates. The last group is unseen until update 169.
+A recent training example can improve much more than a held-out
+one. Neither training group contributes to selection.
