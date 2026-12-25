@@ -48,3 +48,10 @@ The last check disables the final channel correction in the trained model.
 It measures sensitivity to that correction at inference. A separate run
 trained without the correction would be needed to isolate its effect
 during training.
+
+Use `python -m checks.haru_family haru_large_epoch3` for the same 512
+story and 128 textbook passages as the earlier family comparison.
+Run `python -m checks.prompt_compare --models haru_large haru_large_epoch3 --efforts none --probe`
+to compare greedy outputs and the 24 object prompts. These two commands
+use the validation winner. The original reviewer belongs to different
+weights and cannot be used with the continuation.

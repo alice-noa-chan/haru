@@ -1,9 +1,10 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 
-from checks.prompt_compare import complete, display, probes, score_probes
+from checks.prompt_compare import complete, display, prepare, probes, score_probes
 from checks.prompt_report import metrics, repeats
 from haru.architecture import Decoder
 from haru.architecture.reasoning import ReasoningDecoder
@@ -11,6 +12,16 @@ from test_reasoning import small_config
 
 
 class PromptTests(unittest.TestCase):
+    @patch("checks.prompt_compare.digest", return_value="hash")
+    @patch("checks.prompt_compare.load", return_value=("model", "best.pt"))
+    @patch("checks.prompt_compare.Codec")
+    def test_continued_large_never_uses_the_original_reviewer(self, codec, load, digest):
+        with self.assertRaisesRegex(ValueError, "matching reviewer"):
+            prepare("haru_large_epoch3", True)
+        self.assertEqual(prepare("haru_large_epoch3", False), ("model", None, codec.return_value, dict(weights="hash")))
+        load.assert_called_once_with("haru_large_epoch3")
+        digest.assert_called_once_with("best.pt")
+
     def test_literal_repetition_and_changed_outputs(self):
         self.assertEqual(repeats("abcdefghij abcdefghij"), (1, 11))
         answers = [dict(text=a) for _, a, _ in probes()]

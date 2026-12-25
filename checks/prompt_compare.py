@@ -56,8 +56,10 @@ def display(name, effort, prompts, entry):
 
 
 def prepare(name, reviewed):
+    if name == "haru_large_epoch3" and reviewed:
+        raise ValueError("The continued Large model has no matching reviewer. Use --efforts none.")
     codec = Codec(name)
-    if name in LEGACY:
+    if name in LEGACY or name == "haru_large_epoch3":
         model, weights = load(name)
         return model, None, codec, dict(weights=digest(weights))
     folder = "haru-student" if name == "haru_student" else name + "-main"

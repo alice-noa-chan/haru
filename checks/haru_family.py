@@ -26,7 +26,12 @@ LEGACY = {
     "v3_pairshare": "runs/haru-v3-students/final-releases/pairshare8-r48",
     "v3_teacher": "runs/haru-v3/releases/teacher-base",
 }
-CURRENT = {"haru": "runs/haru-v4-screened", "haru_large": "runs/haru-screened", "haru_student": "runs/haru-v4-screened"}
+CURRENT = {
+    "haru": "runs/haru-v4-screened",
+    "haru_large": "runs/haru-screened",
+    "haru_student": "runs/haru-v4-screened",
+    "haru_large_epoch3": "runs/haru-screened",
+}
 NAMES = [*LEGACY, *CURRENT]
 COUNTS = {"story": 512, "textbooks": 128}
 DATA = Path("packed/haru-v3")
@@ -63,7 +68,8 @@ def panel(domain):
     with (DATA / f"{domain}.test.jsonl").open(encoding="utf-8") as stream:
         texts = [json.loads(line)["text"] for line in stream]
     random.Random(1337).shuffle(texts)
-    codecs = [Codec(name) for name in NAMES]
+    codecs = [Codec(name) for name in LEGACY]
+    codecs.extend(Codec(name) for name in {v: k for k, v in CURRENT.items()}.values())
     result = []
     seen = set()
     for text in texts:
