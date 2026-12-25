@@ -8,6 +8,7 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
+from checks.goal_order import pairs as order_pairs
 from checks.pilot_data import check
 from checks.purpose_cases import held_out
 from checks.story_events import challenge, longer_chains
@@ -25,6 +26,9 @@ def normalized(text):
 
 
 def evaluation_prompts():
+    for _, pair in order_pairs():
+        for case in pair:
+            yield case.request.prompt
     for request in open_requests():
         yield request.prompt
     for _, pair in held_out():
