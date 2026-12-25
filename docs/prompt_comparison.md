@@ -2,6 +2,35 @@
 
 ## Compare five depths with all earlier releases
 
+The [matched scores](../results/haru_review_depths.json) cover six earlier
+checkpoints and four v4 checkpoints. Lower story bits per character (BPC)
+means the model assigned more probability to the continuation. Correct
+pairs require both answers. Mentions count literal hits in free generation.
+
+| Checkpoint | BPC off | BPC at 8 | Correct / 96 | Pairs / 48 | Mentions / 24 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v1 | 1.17768 | — | 48 | 0 | 0 |
+| v1.1 | 1.10848 | — | 48 | 0 | 3 |
+| v2 | 1.29425 | — | 48 | 0 | 3 |
+| v3 Student | 1.07842 | — | 48 | 1 | 1 |
+| v3 PairShare | 1.07667 | — | 47 | 1 | 0 |
+| v3 Teacher | 0.98383 | — | 47 | 2 | 2 |
+| v4 Haru | 0.94598 | 0.94605 | 47 | 0 | 0 |
+| v4 Student | 0.96920 | 0.96886 | 48 | 0 | 0 |
+| v4 Large, one epoch | 0.90884 | 0.90884 | 50 | 2 | 3 |
+| v4 Large, three epochs | 0.87851 | 0.87893 | 50 | 2 | 1 |
+
+All three count columns stayed constant across all five depths for each
+v4 model. The 95% paired intervals for the difference in BPC between
+eight passes and zero included zero for all four models. The three-epoch
+Large checkpoint reduced BPC by 10.7% against v3 Teacher with review off.
+Eight passes changed one of four story continuations and five of 24
+object answers. In both settings the word “씨앗” appeared in the first
+16 characters of 22 of 24 raw object continuations. None of the prompts
+specified seeds. This recurring completion can hide changes in the input.
+The full panel contains 728 greedy continuations. These diagnostic
+examples do not establish a gain in creative writing or general reasoning.
+
 The extended comparison adds v1, v1.1, v3 PairShare and the continued
 Large model to the original six. Keep the older reports for the original
 six as separate inputs. Use the [matched continuation reviewer](large_continuation.md)

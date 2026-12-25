@@ -1,0 +1,787 @@
+{
+  "panel_sha256": "0dd7a047bed309a988f1bbb1402308c088c15e172d7a5cce8cba0c9f91ff0b71",
+  "sample_sha256": "3489ccda3b67ea066f0f5f34cb03032658d43f2e11d82e8554132285123580f4",
+  "stories": 64,
+  "seed": 2026,
+  "legacy": {
+    "v1": {
+      "weights": "cf7ebb261e754bd313109ec919f7de0585a5958d41a851a97e9a3e57c719233a",
+      "questions": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "bpc": 1.1776759697185821,
+      "generation": {
+        "none": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 8,
+          "total_spans": 252,
+          "reached_eos": 0
+        }
+      }
+    },
+    "v1_1": {
+      "weights": "6ab1998c9487af6eace90724de7af76678e1da2d9a217e655d2c0c5267d8239d",
+      "questions": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "bpc": 1.1084848272387022,
+      "generation": {
+        "none": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 2,
+          "total_spans": 268,
+          "reached_eos": 0
+        }
+      }
+    },
+    "v2": {
+      "weights": "d49ad462b9d4621e7b14ffa4900edfe2b98f6eed0638fd10e000e58fb09d0be6",
+      "questions": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 0,
+        "ties": 0,
+        "unchanged": 48
+      },
+      "bpc": 1.2942475560290227,
+      "generation": {
+        "none": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 43,
+          "total_spans": 277,
+          "reached_eos": 0
+        }
+      }
+    },
+    "v3_student": {
+      "weights": "07d6eb60fb49d76a8540ca25029ff23ab2e21a787b83845a068c8648e65ccfc7",
+      "questions": {
+        "pairs": 48,
+        "correct": 48,
+        "strict": 1,
+        "ties": 0,
+        "unchanged": 46
+      },
+      "bpc": 1.0784210139655557,
+      "generation": {
+        "none": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 14,
+          "total_spans": 235,
+          "reached_eos": 1
+        }
+      }
+    },
+    "v3_pairshare": {
+      "weights": "69af98942030cf09aa80c1ce1dbd9473ddc83f93ad834d204b7c9e4064ef7134",
+      "questions": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 1,
+        "ties": 0,
+        "unchanged": 45
+      },
+      "bpc": 1.0766693383219383,
+      "generation": {
+        "none": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 3,
+          "total_spans": 273,
+          "reached_eos": 3
+        }
+      }
+    },
+    "v3_teacher": {
+      "weights": "981b30ef878f003966206e38903950e8a12e420babc7df60464145211a3f317b",
+      "questions": {
+        "pairs": 48,
+        "correct": 47,
+        "strict": 2,
+        "ties": 0,
+        "unchanged": 43
+      },
+      "bpc": 0.9838346835514409,
+      "generation": {
+        "none": {
+          "correct": 2,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 1,
+          "total_spans": 279,
+          "reached_eos": 1
+        }
+      }
+    }
+  },
+  "current": {
+    "haru_large_epoch3": {
+      "weights": "597bdceca09d66e6370653fbdb67bbefc9bb6b5929f19e92ea4719f04a04e836",
+      "reviewer": "0616cfbdaf24435368c0d4c0bfc61f86fd7b7cf92bf93f638370a3550447083e",
+      "training": {
+        "seed": 42,
+        "updates": 120,
+        "batch": 4,
+        "lr": 0.0005,
+        "tokens": 48998,
+        "source": "replayed_train",
+        "parent_order": "1d3e83043b2c1c4e121d81e83c91ed3eff79a9d739ec84127577329758160db4",
+        "indices_sha256": "39b4dab147764cafe588cf08fdc18e5b881c95ed9a72beb3c91ec106e9c6e7ef"
+      },
+      "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+      "metrics": {
+        "none": {
+          "passes": 0,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.8785114186268724,
+          "delta_bpc": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "lower_loss": 0
+        },
+        "low": {
+          "passes": 1,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.8785131502175904,
+          "delta_bpc": 1.7315907180563917e-06,
+          "interval_95": [
+            -5.090072341566015e-05,
+            5.291164804956523e-05
+          ],
+          "lower_loss": 27
+        },
+        "medium": {
+          "passes": 2,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.8785334988581056,
+          "delta_bpc": 2.2080231233154544e-05,
+          "interval_95": [
+            -8.958003370489068e-05,
+            0.00012957001255404322
+          ],
+          "lower_loss": 27
+        },
+        "high": {
+          "passes": 4,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.8786164917122605,
+          "delta_bpc": 0.00010507308538812878,
+          "interval_95": [
+            -0.00013057486750260943,
+            0.0003341514377080458
+          ],
+          "lower_loss": 26
+        },
+        "xhigh": {
+          "passes": 8,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.8789272153071127,
+          "delta_bpc": 0.0004157966802402719,
+          "interval_95": [
+            -7.815221165175933e-05,
+            0.000899979888960244
+          ],
+          "lower_loss": 24
+        }
+      },
+      "generation": {
+        "none": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 260,
+          "reached_eos": 0
+        },
+        "low": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 260,
+          "reached_eos": 0
+        },
+        "medium": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 260,
+          "reached_eos": 0
+        },
+        "high": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 2,
+          "repeated_spans": 0,
+          "total_spans": 260,
+          "reached_eos": 0
+        },
+        "xhigh": {
+          "correct": 1,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 1,
+          "changed_probes": 5,
+          "repeated_spans": 0,
+          "total_spans": 260,
+          "reached_eos": 0
+        }
+      }
+    },
+    "haru_large": {
+      "weights": "131b7c2dffe7bb116b755b17c1bd4eb2b574da97504de60a680ef8e5d84f6962",
+      "reviewer": "6e43ca66aae4ca8fe799929528d7c2345e0511ff5d91749224805f14e3225cc1",
+      "training": {
+        "seed": 42,
+        "updates": 120,
+        "batch": 4,
+        "lr": 0.0005,
+        "tokens": 48998,
+        "source": "replayed_train",
+        "indices_sha256": "39b4dab147764cafe588cf08fdc18e5b881c95ed9a72beb3c91ec106e9c6e7ef"
+      },
+      "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+      "metrics": {
+        "none": {
+          "passes": 0,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.9088381906070195,
+          "delta_bpc": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "lower_loss": 0
+        },
+        "low": {
+          "passes": 1,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.9088151570577172,
+          "delta_bpc": -2.3033549302215097e-05,
+          "interval_95": [
+            -6.624353211052153e-05,
+            1.905692975573916e-05
+          ],
+          "lower_loss": 33
+        },
+        "medium": {
+          "passes": 2,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.9087971465525306,
+          "delta_bpc": -4.104405448881769e-05,
+          "interval_95": [
+            -0.00013180099958001496,
+            4.688487416556157e-05
+          ],
+          "lower_loss": 33
+        },
+        "high": {
+          "passes": 4,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.9087812344329136,
+          "delta_bpc": -5.695617410591218e-05,
+          "interval_95": [
+            -0.0002485948740531052,
+            0.00012716634938700802
+          ],
+          "lower_loss": 33
+        },
+        "xhigh": {
+          "passes": 8,
+          "questions": {
+            "pairs": 48,
+            "correct": 50,
+            "strict": 2,
+            "ties": 0,
+            "unchanged": 46
+          },
+          "bpc": 0.9088391069686517,
+          "delta_bpc": 9.16361632047682e-07,
+          "interval_95": [
+            -0.00039506017436056866,
+            0.00038683571099481145
+          ],
+          "lower_loss": 32
+        }
+      },
+      "generation": {
+        "none": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 277,
+          "reached_eos": 0
+        },
+        "low": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 1,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 277,
+          "reached_eos": 0
+        },
+        "medium": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 2,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 277,
+          "reached_eos": 0
+        },
+        "high": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 3,
+          "changed_probes": 3,
+          "repeated_spans": 0,
+          "total_spans": 277,
+          "reached_eos": 0
+        },
+        "xhigh": {
+          "correct": 3,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 3,
+          "changed_probes": 4,
+          "repeated_spans": 0,
+          "total_spans": 277,
+          "reached_eos": 0
+        }
+      }
+    },
+    "haru": {
+      "weights": "0fba0625f66fa6824def9d14185a1e15b1967e584cfd3d609bf2b0590596b0ee",
+      "reviewer": "efd55da56f5619f2a494754e54ddf6b1b473eb2b761db8e49c37c7474d4072e5",
+      "training": {
+        "seed": 42,
+        "updates": 120,
+        "batch": 4,
+        "lr": 0.0005,
+        "tokens": 53303,
+        "source": "replayed_train",
+        "indices_sha256": "a9f6b11596208380998b9d28177fd757f6f4753577db23b7f7369aa1a96e23c6"
+      },
+      "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+      "metrics": {
+        "none": {
+          "passes": 0,
+          "questions": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "bpc": 0.9459774434960857,
+          "delta_bpc": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "lower_loss": 0
+        },
+        "low": {
+          "passes": 1,
+          "questions": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "bpc": 0.9459739649127636,
+          "delta_bpc": -3.478583322017484e-06,
+          "interval_95": [
+            -3.788621380647379e-05,
+            3.088464184844611e-05
+          ],
+          "lower_loss": 28
+        },
+        "medium": {
+          "passes": 2,
+          "questions": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "bpc": 0.9459739635386529,
+          "delta_bpc": -3.479957432655228e-06,
+          "interval_95": [
+            -7.421240243042622e-05,
+            6.708577202131753e-05
+          ],
+          "lower_loss": 28
+        },
+        "high": {
+          "passes": 4,
+          "questions": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "bpc": 0.9459845575853633,
+          "delta_bpc": 7.114089277536842e-06,
+          "interval_95": [
+            -0.00013907116413301403,
+            0.00015362612890672587
+          ],
+          "lower_loss": 26
+        },
+        "xhigh": {
+          "passes": 8,
+          "questions": {
+            "pairs": 48,
+            "correct": 47,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 47
+          },
+          "bpc": 0.9460482658363056,
+          "delta_bpc": 7.082234021990651e-05,
+          "interval_95": [
+            -0.00022854846882730428,
+            0.00037305518327138284
+          ],
+          "lower_loss": 25
+        }
+      },
+      "generation": {
+        "none": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "low": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "medium": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 0,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "high": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 1,
+          "repeated_spans": 0,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "xhigh": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 2,
+          "repeated_spans": 0,
+          "total_spans": 263,
+          "reached_eos": 0
+        }
+      }
+    },
+    "haru_student": {
+      "weights": "31c9cd1cd77dc67d8cc2d5320e6a11b1872ac1b1921f437bc765e18f653193bf",
+      "reviewer": "a4c1df3ccc01c2f0d213139aa262689532bbd80f08c3984f3a873ed84cfbe9ad",
+      "training": {
+        "seed": 42,
+        "updates": 120,
+        "batch": 4,
+        "lr": 0.0005,
+        "tokens": 53303,
+        "source": "replayed_train",
+        "indices_sha256": "a9f6b11596208380998b9d28177fd757f6f4753577db23b7f7369aa1a96e23c6"
+      },
+      "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+      "metrics": {
+        "none": {
+          "passes": 0,
+          "questions": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "bpc": 0.9692019006331906,
+          "delta_bpc": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "lower_loss": 0
+        },
+        "low": {
+          "passes": 1,
+          "questions": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "bpc": 0.9690044225473702,
+          "delta_bpc": -0.0001974780858205111,
+          "interval_95": [
+            -0.0003393103701718658,
+            -6.390847995664425e-05
+          ],
+          "lower_loss": 43
+        },
+        "medium": {
+          "passes": 2,
+          "questions": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "bpc": 0.968785418794724,
+          "delta_bpc": -0.0004164818384666419,
+          "interval_95": [
+            -0.0007463883772235218,
+            -0.00010792611338264497
+          ],
+          "lower_loss": 43
+        },
+        "high": {
+          "passes": 4,
+          "questions": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "bpc": 0.9684982644960071,
+          "delta_bpc": -0.0007036361371833448,
+          "interval_95": [
+            -0.0014471697923803914,
+            2.833396787109728e-06
+          ],
+          "lower_loss": 40
+        },
+        "xhigh": {
+          "passes": 8,
+          "questions": {
+            "pairs": 48,
+            "correct": 48,
+            "strict": 0,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "bpc": 0.9688625496033603,
+          "delta_bpc": -0.00033935102983029486,
+          "interval_95": [
+            -0.001959192168010151,
+            0.0012120685651242807
+          ],
+          "lower_loss": 35
+        }
+      },
+      "generation": {
+        "none": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 0,
+          "repeated_spans": 5,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "low": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 0,
+          "changed_probes": 2,
+          "repeated_spans": 5,
+          "total_spans": 263,
+          "reached_eos": 0
+        },
+        "medium": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 2,
+          "changed_probes": 9,
+          "repeated_spans": 5,
+          "total_spans": 253,
+          "reached_eos": 0
+        },
+        "high": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 4,
+          "changed_probes": 12,
+          "repeated_spans": 5,
+          "total_spans": 250,
+          "reached_eos": 0
+        },
+        "xhigh": {
+          "correct": 0,
+          "total": 24,
+          "strict": 0,
+          "pairs": 12,
+          "changed_stories": 4,
+          "changed_probes": 17,
+          "repeated_spans": 4,
+          "total_spans": 259,
+          "reached_eos": 0
+        }
+      }
+    }
+  }
+}
