@@ -47,6 +47,10 @@ current batch of documents before stopping. It records the actual counts
 by source and split. Leave this option off to reproduce the older files.
 The utilization report still shows how much a full-window policy
 would discard, even when the stored data keeps every ending.
+For a small token budget, the tokenizer sample may include more accepted
+documents than the writer needs. The replay uses the number of documents
+actually written to both splits. Check `train.tokens` against `target`
+because the input can also run out before reaching the requested budget.
 
 ```sh
 python -m haru.v4_corpus fineweb.parquet --exclude runs/exclude --output runs/sora-endings --keep-endings --limit 1024 --tokens 1000000

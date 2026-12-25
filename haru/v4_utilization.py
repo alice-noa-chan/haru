@@ -38,7 +38,8 @@ def measure(paths, data, exclude):
         raise ValueError("Use the original tokenizer")
     tokenizer = Tokenizer.from_file(str(token_file))
     guard = Filter(PromptIndex.load(exclude))
-    total = meta["filter_counts"]["accepted"]
+    # Tokenizer fitting can read ahead of the last saved batch in a small pilot.
+    total = meta["train"]["documents"] + meta["valid"]["documents"]
     stream = islice(accepted_documents(paths, guard, meta["limit_per_source"]), total)
     lengths = sorted({128, 256, 512, 1024, meta["length"]})
     stats = defaultdict(lambda: {length: Counter() for length in lengths})
@@ -50,7 +51,8 @@ def measure(paths, data, exclude):
             for length in lengths:
                 record(counts[length], size, length)
     field = "possible_targets" if meta.get("keep_endings") else "used_targets"
-    actual = {key: rows[meta["length"]][field] for key, rows in stats.items()}
+    actual = {f"{path.name}/{split}": 0 for path in paths for split in ("train", "valid")}
+    actual.update({key: rows[meta["length"]][field] for key, rows in stats.items()})
     if actual != meta["source_tokens"] or guard.stats["accepted"] != total:
         raise ValueError("The replay did not reproduce the pilot token counts")
     return dict(sample=meta["sha256"], sources=dict(stats))
