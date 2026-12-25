@@ -29,7 +29,7 @@ FILES = {
     "config.json",
     "configuration_haru_v4.py",
     "generation_config.json",
-    "LICENSE-CODE",
+    "LICENSE",
     "model.safetensors",
     "modeling_haru_v4.py",
     "tokenizer.json",
@@ -137,6 +137,7 @@ UTF-8 byte** on the remaining {score["continuation_bytes"]:,} bytes,
 including the first space and excluding EOS and padding. Lower is better.
 """
     return f"""---
+license: mit
 language:
 - ko
 library_name: transformers
@@ -224,9 +225,8 @@ The model can repeat text, invent details, contradict earlier facts and
 produce inappropriate material. Review outputs before sharing them with
 children. The data screen cannot guarantee safety or privacy.
 
-The included implementation is covered by LICENSE-CODE. The dataset
-license above applies to the source data. A separate license for the
-model weights has not been specified.
+The model weights and included code are released under the MIT License.
+See LICENSE. The source dataset retains its separate CC BY 4.0 license.
 """
 
 

@@ -1,4 +1,18 @@
-# Local Hugging Face files for the Korean story models
+# Haru v4 releases and local exports
+
+The [Haru collection](https://huggingface.co/collections/alice-noa-chan/haru-6abb683d0a8b9677162d7704)
+includes the standard model, the three-epoch Large model, the experimental
+student and the [optional reviewers](https://huggingface.co/alice-noa-chan/haru_4_reasoning).
+See [the quick start](../README.md#try-haru-v4) for online and offline use.
+The published `haru_4_large` corresponds to the local `haru_4_large_epoch3`
+export. The original one-epoch teacher remains a local training artifact.
+
+The GitHub CLI verifies each file against [the v4 checksums](../haru/v4_checksums.json).
+The review files contain only the learned phases and Hunsu tensors. Each
+stores the SHA-256 of the matching exported base in Safetensors metadata.
+The dense Transformers path does not need the review files.
+
+## Build locally
 
 Haru v4 and haru_large use independent vocabularies and weights. The
 Transformers implementation preserves the shared input and output table,
@@ -47,8 +61,8 @@ does not test factual accuracy or creative writing.
 float32 safetensors file. The verifier checks every tensor, token IDs,
 full logits, left-padded batches and cached and uncached greedy generation.
 Test the round trip with `python -m unittest test_story_hub`. The
-included LICENSE-CODE covers the implementation. No weight license
-is selected on the user's behalf.
+included MIT LICENSE covers the implementation and model weights.
+The original dataset retains its CC BY 4.0 license.
 
 Run `python -m haru.export_story haru --dataset OWNER/NAME` with
 the actual dataset credit from the local data record. Repeat for

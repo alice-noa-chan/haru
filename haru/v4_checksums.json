@@ -1,0 +1,17 @@
+{
+  "haru_4": {
+    "review": "2f18d562ab83dc2ee977cf9161805b19b6c83142cfba8e4153536c78f05bdcf8",
+    "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+    "weights": "b13241d9f0973251da8d9521367de08768b47a2ad506641962b489ac1e4f339e"
+  },
+  "haru_4_large": {
+    "review": "115b4c895c913fd47b966fc1a03bce7f47ef4bc56ec6dd69932cd335634aca32",
+    "tokenizer": "2b2decf4f18f6338ad7cbe6206857de52666c852d8f0727a7a2a8ff6556c4d72",
+    "weights": "2b663da68b05d76dda7c4db4ddf6be713f3405ad13795d997e4488970f2b6f89"
+  },
+  "haru_4_student": {
+    "review": "5b1f89065cdc44a54f3984c72657bbdf9897140e6216d8667744b791e52d88f5",
+    "tokenizer": "d16c339b29e99e9707bba3bedee06a17f860f554189d9ebfcd4f5791bf88fea0",
+    "weights": "bc8223e5fa8bc877627553945ee37d77ef25bc3a9a3e0a945e79cb6d7f3933fc"
+  }
+}

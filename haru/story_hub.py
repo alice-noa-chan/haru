@@ -57,7 +57,7 @@ def write_files(model, tokenizer_file, output):
     shutil.copyfile(tokenizer_file, output / "tokenizer.json")
     for name in ("modeling_haru_v4.py", "configuration_haru_v4.py"):
         shutil.copyfile(ROOT / name, output / name)
-    shutil.copyfile(ROOT / "LICENSE", output / "LICENSE-CODE")
+    shutil.copyfile(ROOT / "LICENSE", output / "LICENSE")
     settings = json.loads((output / "tokenizer_config.json").read_bytes())
     settings.update(
         tokenizer_class="PreTrainedTokenizerFast",
