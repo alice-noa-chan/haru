@@ -271,6 +271,15 @@ target, including token ID zero.
 
 ## Check a batch without updating the model
 
+For padded data, also run a second check with `--check-longest`.
+Sorting microbatches by length can make a random check much cheaper
+than a batch of long stories. The second check picks the longest real
+training rows and breaks ties by source order. It records the row
+indices and target lengths. Validation still uses the same prefix.
+The option requires `--check-only` and cannot change a training run.
+It measures the longest rows present in the data, which can be shorter
+than the decoder context. It does not allocate optimizer moments.
+
 Use `--check-only` with the same data and memory settings you plan to
 use in a pilot. It checks that the planned rows fit in one shuffled
 pass. It runs validation on at most one batch, computes gradients on

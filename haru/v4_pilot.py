@@ -49,6 +49,23 @@ def target_counts(rows, pad):
     return counts
 
 
+def longest_rows(rows, batch, pad):
+    """Keep the longest real rows across blocks. Break ties by original row number."""
+    if not 1 <= batch <= len(rows) or pad == -100:
+        raise ValueError("Choose a valid batch of padded rows")
+    selected = np.empty(0, dtype=np.int64)
+    lengths = np.empty(0, dtype=np.int64)
+    for start in range(0, len(rows), 4096):
+        counts = target_counts(rows[start : start + 4096], pad)
+        selected = np.concatenate((selected, start + np.arange(len(counts))))
+        lengths = np.concatenate((lengths, counts))
+        order = np.argsort(-lengths, kind="stable")[:batch]
+        selected, lengths = selected[order], lengths[order]
+        if len(lengths) == batch and lengths[-1] == rows.shape[1] - 1:
+            break
+    return selected
+
+
 def backward_fixed(rows, size, loss, scaler):
     """Accumulate gradients for equal-width rows before a single optimizer step."""
     total = 0.0
@@ -127,6 +144,9 @@ def rate_factor(update, warmup, updates, cosine_end=None):
 def run(args, config=None):
     change = rate_change(args)
     check_only = getattr(args, "check_only", False)
+    longest = getattr(args, "check_longest", False)
+    if longest and not check_only:
+        raise ValueError("Use --check-longest only with --check-only")
     if check_only and (args.resume or args.stop_after or args.mode != "dense"):
         raise ValueError("Use --check-only with a fresh dense run and no early stop")
     if not math.isfinite(args.lr) or args.lr <= 0 or not math.isfinite(args.muon_lr) or args.muon_lr < 0:
@@ -224,7 +244,10 @@ def run(args, config=None):
         optimizers.append((torch.optim.Muon(matrices, lr=args.muon_lr, weight_decay=0.01), args.muon_lr))
     optimizers.append((torch.optim.AdamW(adam, lr=args.lr, betas=(0.9, 0.95), fused=cuda), args.lr))
     scaler = torch.amp.GradScaler("cuda", enabled=cuda and dtype == torch.float16, init_scale=1024)
-    order = np.random.default_rng(args.seed).permutation(len(train))
+    if longest:
+        order = longest_rows(train, args.batch, pad)
+    else:
+        order = np.random.default_rng(args.seed).permutation(len(train))
     order_hash = hashlib.sha256(order[: args.batch * args.updates].astype("<i8").tobytes()).hexdigest()
     identity = dict(
         config=asdict(cfg),
@@ -257,6 +280,8 @@ def run(args, config=None):
     if checkpoint_blocks:
         identity["checkpoint_blocks"] = True
     identity.update(change)
+    if longest:
+        identity["check_longest"] = True
     resume_file = args.output / "resume.pt"
     completed, elapsed, history = 0, 0.0, []
     best_snapshot = None
@@ -378,6 +403,8 @@ def run(args, config=None):
                     available_rows=len(train),
                     planned_rows=args.batch * args.updates,
                     checked_targets=int(target_counts(rows, pad).sum()),
+                    checked_indices=order[: args.batch].tolist(),
+                    checked_lengths=target_counts(rows, pad).tolist(),
                     validation_rows=min(len(valid), args.batch, args.eval_rows),
                     validation_nll=initial,
                     train_nll=float(value.detach()),
@@ -501,6 +528,7 @@ def parser():
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--check-only", action="store_true", help="Check one dense batch without saving or updating weights")
+    p.add_argument("--check-longest", action="store_true", help="Use the longest padded training rows for the check")
     p.add_argument("--profile", choices=DENSE_PROFILES, help="Select the dense model and its matching data")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--backend", choices=["auto", "flash", "efficient", "math"], default="auto")

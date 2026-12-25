@@ -9,10 +9,28 @@ import torch
 from torch.nn import functional as F
 
 from haru.architecture import Config, Decoder
-from haru.v4_pilot import backward_fixed, parser, rate_change, rate_factor, run
+from haru.v4_pilot import backward_fixed, longest_rows, parser, rate_change, rate_factor, run
 
 
 class DenseUpdates(unittest.TestCase):
+    def test_longest_check_crosses_blocks_and_breaks_ties_by_source_order(self):
+        rows = np.zeros((5000, 9), dtype="<u2")
+        rows[:, :2] = 1
+        rows[[50, 4000, 4097], :7] = 1
+        rows[4999] = 1
+        self.assertEqual(longest_rows(rows, 3, 0).tolist(), [4999, 50, 4000])
+        self.assertEqual(longest_rows(rows, 1, 0).tolist(), [4999])
+        with self.assertRaisesRegex(ValueError, "padded"):
+            longest_rows(rows, 2, -100)
+
+    def test_longest_check_cannot_change_the_training_schedule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.make_args(Path(directory))
+            args.check_longest = True
+            with self.assertRaisesRegex(ValueError, "check-only"):
+                run(args, self.cfg)
+            self.assertFalse(args.output.exists())
+
     def setUp(self):
         torch.manual_seed(17)
         self.cfg = Config(vocab=32, width=16, layers=4, heads=2, kv_heads=1, ffn=24)
