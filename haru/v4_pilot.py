@@ -107,6 +107,10 @@ def rate_change(args):
 
 def run(args, config=None):
     change = rate_change(args)
+    if not math.isfinite(args.lr) or args.lr <= 0 or not math.isfinite(args.muon_lr) or args.muon_lr < 0:
+        raise ValueError("Use a finite positive AdamW rate and a finite nonnegative Muon rate")
+    if args.muon_lr and not hasattr(torch.optim, "Muon"):
+        raise ValueError("This PyTorch build does not include Muon")
     device = torch.device(args.device)
     meta = json.loads((args.data / "manifest.json").read_text(encoding="utf-8"))
     hashes = verify_sample(args.data, meta)
@@ -184,8 +188,6 @@ def run(args, config=None):
     adam = list(model.parameters())
     optimizers = []
     if args.muon_lr:
-        if args.muon_lr < 0 or not hasattr(torch.optim, "Muon"):
-            raise ValueError("Use a positive Muon learning rate and a PyTorch build with Muon")
         adam = [p for p in adam if p.ndim != 2 or p is model.embedding.weight]
         optimizers.append((torch.optim.Muon(matrices, lr=args.muon_lr, weight_decay=0.01), args.muon_lr))
     optimizers.append((torch.optim.AdamW(adam, lr=args.lr, betas=(0.9, 0.95), fused=cuda), args.lr))
@@ -298,6 +300,8 @@ def run(args, config=None):
     with sdpa_kernel(kernel):
         if not args.resume:
             initial = evaluate()
+        if not math.isfinite(initial):
+            raise RuntimeError("Non-finite initial validation loss")
         start = clock()
         for step in range(completed, args.updates):
             pos = step * args.batch
@@ -318,7 +322,8 @@ def run(args, config=None):
                 scaler.scale(value).backward()
             for optimizer, _ in optimizers:
                 scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            # Both optimizers share this check. A bad gradient must stop the whole update.
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             old_scale = scaler.get_scale()
             for optimizer, _ in optimizers:
                 scaler.step(optimizer)

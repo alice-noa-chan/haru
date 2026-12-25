@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -93,3 +94,24 @@ class DenseUpdates(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "microbatch"):
                     run(args, self.cfg)
             self.assertFalse(args.output.exists())
+
+    def test_invalid_rates_do_not_create_a_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.make_args(Path(directory))
+            for args.lr, args.muon_lr in [(float("nan"), 0), (0, 0.01), (0.01, float("inf")), (0.01, -0.01)]:
+                with self.assertRaisesRegex(ValueError, "rate"):
+                    run(args, self.cfg)
+            self.assertFalse(args.output.exists())
+
+    def test_bad_gradient_stops_both_optimizers_before_either_step(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.make_args(Path(directory))
+            model = Decoder(self.cfg, checkpoint_blocks=True)
+            model.embedding.weight.register_hook(lambda gradient: torch.full_like(gradient, float("nan")))
+            initial = {name: weight.detach().clone() for name, weight in model.named_parameters()}
+            with patch("haru.v4_pilot.Decoder", return_value=model):
+                with self.assertRaisesRegex(RuntimeError, "non-finite"):
+                    run(args, self.cfg)
+            torch.testing.assert_close(model.state_dict(), initial, rtol=0, atol=0)
+            self.assertFalse((args.output / "model.pt").exists())
+            self.assertFalse((args.output / "report.json").exists())

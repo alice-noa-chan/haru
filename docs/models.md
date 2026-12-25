@@ -124,6 +124,13 @@ check rejects a change in either setting.
 Activation checkpointing controls memory use inside one training step.
 Use `--checkpoint-every` separately to write recovery files to disk.
 
+The trainer checks both learning rates before creating the output folder.
+It stops if the initial validation loss or the combined gradient norm is
+not finite. The gradient check runs after unscaling and before either
+optimizer changes any weight. If a step fails, inspect the input and
+precision settings before restarting from the last good recovery file.
+Use a new output folder when changing the learning rates.
+
 ## Compare validation losses
 
 For padded stories, `haru.v4_compare` now excludes pad targets and weights
