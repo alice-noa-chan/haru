@@ -90,3 +90,18 @@ block exactly that many times. A selected pass still reads the
 full prefix. The original acceptance gate can keep the draft.
 Omit `--peer-router` for fixed-depth peer generation. Effort
 `none` skips both the router and the peer.
+
+## Check real generation cost
+
+Run the training data command with `haru.route_bench` as the module
+on an otherwise idle CPU. Take 16 prefixes per development source,
+each 128 tokens long. Count actual calls to the peer block with a
+temporary hook, then remove the hook. Compare the routed logits
+with the fixed effort that calls the peer the same number of times.
+
+Time one prediction at a time with no KV cache, rotating method
+order across prefixes and four rounds. Report the median of the
+four round means. Times include the dense prefix and peer decisions.
+They exclude file loading, tokenization, model checks and sampling.
+This test measures this machine's decoding path. It does not
+measure batched throughput or GPU latency.
