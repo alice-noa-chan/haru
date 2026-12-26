@@ -1,6 +1,6 @@
 # Results
 
-Machine-readable results for every measurement RESEARCH.md and the project
+Machine-readable results for every measurement docs/RESEARCH.md and the project
 README quote. `runs/` is excluded from Git because it holds checkpoints and
 packed data, which left the documented figures with no checked-in source.
 
@@ -21,11 +21,11 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 | `story_source.json` | `checks.story_source` | [Full local source scan](../docs/models.md#prepare-independent-pilot-samples) |
 | `story_purpose.json` | `checks.purpose_trial` and `checks.story_overlap` | [Opposite goals and reworded requests](../docs/story_purpose.md) |
 | `haru_100m_recovery.json` | `haru.pilot_restart --profile haru-100m --small` | [CPU recovery check](../docs/dense_checks.md#does-a-100m-checkpoint-restore-both-optimizers) |
-| `architecture_comparison_3seed.json` | `compare_architectures.py --scale small --steps 400 --seeds 3` | RESEARCH.md, "Direction test" |
-| `architecture_ablation_3seed.json` | `compare_architectures.py --scale small --steps 300 --seeds 3 --ablate` | RESEARCH.md, "The result: row two fired"; README, "Result at compact scale" |
-| `architecture_comparison_release.json` | `compare_architectures.py --scale release` (6,000 steps, 3 seeds) | RESEARCH.md, "Release-scale result"; README, "Result at release scale" |
-| `architecture_release_ablate_deepsup_6000steps_3seeds.json` | `compare_architectures.py --scale release --ablate --deep-supervision-arms` (6,000 steps, 3 seeds) | RESEARCH.md, "Eight-arm release table" |
-| `architecture_release_ablate_combine_6000steps_3seeds.json` | `compare_architectures.py --scale release --ablate --combine` (6,000 steps, 3 seeds) | RESEARCH.md, "Does the combination compose" |
+| `architecture_comparison_3seed.json` | `compare_architectures.py --scale small --steps 400 --seeds 3` | docs/RESEARCH.md, "Direction test" |
+| `architecture_ablation_3seed.json` | `compare_architectures.py --scale small --steps 300 --seeds 3 --ablate` | docs/RESEARCH.md, "The result: row two fired"; README, "Result at compact scale" |
+| `architecture_comparison_release.json` | `compare_architectures.py --scale release` (6,000 steps, 3 seeds) | docs/RESEARCH.md, "Release-scale result"; README, "Result at release scale" |
+| `architecture_release_ablate_deepsup_6000steps_3seeds.json` | `compare_architectures.py --scale release --ablate --deep-supervision-arms` (6,000 steps, 3 seeds) | docs/RESEARCH.md, "Eight-arm release table" |
+| `architecture_release_ablate_combine_6000steps_3seeds.json` | `compare_architectures.py --scale release --ablate --combine` (6,000 steps, 3 seeds) | docs/RESEARCH.md, "Does the combination compose" |
 | `korean_benchmarks_v1.1.json` | `evaluate_korean.py runs/haru-v2-binding/transformers` | README, "Korean benchmarks" |
 | `korean_benchmarks_v2.0_midtraining.json` | `evaluate_korean.py runs/haru-v2-unfolded/transformers` at 39.6% of the v2.0 budget | README, "Korean benchmarks"; a mid-training probe, not a release score |
 | `korean_benchmarks_v2.0.json` | `evaluate_korean.py runs/haru-v2-unfolded/transformers` at the released step 32,500 checkpoint | README, "Korean benchmarks" |
@@ -33,8 +33,8 @@ paired deltas, strict pair accuracies, parameter counts, and measured FLOPs.
 | `korean_benchmarks_minpeter_tiny-ko-20m-base.json` | same harness and task list, run locally on that model | README, "Against other sub-20M Korean models" |
 | `korean_benchmarks_minpeter_tiny-ko-20m-sft.json` | same harness and task list, run locally on that model | README, "Against other sub-20M Korean models" |
 | `korean_benchmarks_gaon12_haru_1.1.json` | v1.1 re-scored locally through the same harness as the comparison models; reproduces the published v1.1 figures to within 0.0002 per task | README, "Against other sub-20M Korean models" |
-| `model_family_comparison.json` | `compare_models.py` over v1.0, v1.1, v2.0 and Tiny-Ko-Stories-35M | README, "Version comparison"; RESEARCH.md, "On narrative text specifically" |
-| `decontamination_textbooks.json` | `decontaminate.py data/textbooks.txt` | data/datasets.md, decontamination log |
+| `model_family_comparison.json` | `compare_models.py` over v1.0, v1.1, v2.0 and Tiny-Ko-Stories-35M | README, "Version comparison"; docs/RESEARCH.md, "On narrative text specifically" |
+| `decontamination_textbooks.json` | `python -m tools.decontaminate data/textbooks.txt` | data/datasets.md, decontamination log |
 
 The first two ran on CPU with the 8,192-entry tokenizer at reduced model scale
 and are direction tests. The two release files ran on GPUs at the full

@@ -80,7 +80,7 @@ Use these data for diagnosis only. The samples have been evaluated before.
 
 Repeat the continuation English command with `haru.joint_pairs` and a
 fresh `pairs.json` output. This diagnostic uses the same 80 pairs as the
-[earlier reasoning check](../V4.md#optional-review-on-a-frozen-dense-model).
+[earlier reasoning check](V4.md#optional-review-on-a-frozen-dense-model).
 Each prompt has two options. The second prompt changes which one is correct.
 Normalize log likelihood by the number of answer tokens as in the original
 test. A strict success requires both answers to be right. As a secondary

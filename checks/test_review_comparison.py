@@ -8,7 +8,7 @@ from checks.review_comparison import depth_losses, select_stories
 from haru.architecture import Decoder
 from haru.architecture.reasoning import EFFORTS, ReasoningDecoder
 from haru.story_continuation import restore_gate
-from test_reasoning import small_config
+from tests.test_reasoning import small_config
 
 
 class DepthTests(unittest.TestCase):

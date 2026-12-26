@@ -30,7 +30,7 @@ outputs with and without caching.
 The custom model supports a dynamic key and value cache and left-padded
 generation. Attention masks cover the full sequence including any cache.
 The training loss shifts labels by one and ignores -100. Test the wrapper
-with `python -m unittest test_haru_v4_hf`. Tests compare native logits,
+with `python -m unittest tests.test_haru_v4_hf`. Tests compare native logits,
 incremental decoding, padding, labels and an offline AutoModel reload.
 The model folders need their own Python files. Review them before setting
 `trust_remote_code=True`. Load the model first and pass `config=model.config`
@@ -60,7 +60,7 @@ does not test factual accuracy or creative writing.
 `haru.story_hub` keeps the original tokenizer bytes and saves one
 float32 safetensors file. The verifier checks every tensor, token IDs,
 full logits, left-padded batches and cached and uncached greedy generation.
-Test the round trip with `python -m unittest test_story_hub`. The
+Test the round trip with `python -m unittest tests.test_story_hub`. The
 included MIT LICENSE covers the implementation and model weights.
 The original dataset retains its CC BY 4.0 license.
 

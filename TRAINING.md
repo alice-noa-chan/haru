@@ -10,6 +10,28 @@ The research goal is a small model with a tested experimental architecture.
 Gated8 is the current full-attention baseline. Sharing and recurrence are
 research directions to compare against it, rather than assumptions of improvement.
 
+## Repository layout
+
+Run commands from the repository root. For the released Haru v4 models,
+see the [story training guide](docs/main_story.md). The earlier
+[architecture notes](docs/RESEARCH.md) and [Sora experiments](docs/V4.md)
+document separate research runs.
+
+| Task | Command |
+| --- | --- |
+| Inspect corpus downloads | `python -m tools.download_data --help` |
+| Filter benchmark overlap | `python -m tools.decontaminate --help` |
+| Compress or unpack corpora | `python -m tools.compress_data --help` |
+| Compare tokenizers | `python -m tools.tokenizer_compare --help` |
+| Inspect checkpoint selection | `python -m tools.select_checkpoint --help` |
+| Run the original smoke tests | `python -m tests.smoke_test` |
+| Check story distillation | `python -m unittest tests.test_story_distill` |
+
+Model and training tests live in `tests/`. Experiment scripts and their
+tests live in `checks/`. Run the two evaluation harness modules
+`tests.test_cached_eval` and `tests.test_v4_eval` in the
+[evaluation environment](docs/haru_family.md).
+
 ## Install
 
 Use Python 3.10 or newer. Install a PyTorch build compatible with your GPU and
@@ -138,7 +160,7 @@ with padding, teacher immutability, exact interrupted distillation resumption,
 and independent Hugging Face loading. Run them with:
 
 ```bash
-python -m unittest test_dense test_experimental
+python -m unittest tests.test_dense tests.test_experimental
 ```
 
 These candidates have not undergone story-quality training or comparison.

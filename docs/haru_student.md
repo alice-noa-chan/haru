@@ -72,7 +72,7 @@ The full alignment check matched 1,983,015 training windows. Another
 26 windows belong to split stories and use only original labels. All
 10,102 validation stories matched. Checkpoint selection and evaluation
 use ordinary token loss without teacher scores. Test token matching,
-the loss and gradient isolation with `python -m unittest test_story_distill`.
+the loss and gradient isolation with `python -m unittest tests.test_story_distill`.
 
 Use `python -m checks.student_story --device cpu` for a local gradient
 check with two long windows and no updates. The alignment scan reads

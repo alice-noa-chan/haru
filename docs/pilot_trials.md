@@ -1,7 +1,7 @@
 # Pretraining experiments for Sora and Haru
 
 These local trials use the two existing eleven-muon checkpoints. No trial
-starts a full training run. The earlier [pilot results](../V4.md) give the
+starts a full training run. The earlier [pilot results](V4.md) give the
 reference scores. The evaluation questions stay outside training.
 See the [results and decisions](pilot_results.md) for the measured effects.
 

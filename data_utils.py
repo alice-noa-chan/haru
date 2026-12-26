@@ -45,7 +45,7 @@ def restore_text_from_tokenizer(text: str) -> str:
     return text.replace(config.NEWLINE_ESCAPE_TOKEN, config.NEWLINE_TOKEN)
 
 
-# Suffix decontaminate.py gives a cleaned corpus. The original is kept on disk
+# Suffix tools/decontaminate.py gives a cleaned corpus. The original is kept on disk
 # but must never be trained on once a cleaned copy exists.
 CLEAN_SUFFIX = ".clean.txt"
 

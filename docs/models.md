@@ -182,7 +182,7 @@ python -m haru.v4_pilot --profile haru --data runs/haru-v4-data --output runs/ha
 python -m haru.v4_pilot --profile sora --data runs/haru4-data/clean --output runs/sora-pilot --muon-lr 0.01
 ```
 
-For new English data use the [filtered sample instructions](../V4.md#filter-the-larger-research-sample).
+For new English data use the [filtered sample instructions](V4.md#filter-the-larger-research-sample).
 Each named training run checks the data profile and all three file hashes.
 Only the original filtered Sora pilot is recognized by hashes without a
 profile label. New weights store the model identity in the checkpoint.
@@ -733,7 +733,7 @@ do not measure leaderboard rank.
 
 ## Check Sora with the evaluation harness
 
-The [English evaluation harness](../V4.md) accepts the same review
+The [English evaluation harness](V4.md) accepts the same review
 options as generation. For a small integration check, run the command
 below in the evaluation environment. Use a separate output file for
 each variant. Remove the sample limit for a full task evaluation.

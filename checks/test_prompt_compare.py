@@ -12,7 +12,7 @@ from checks.prompt_compare import PROMPTS, complete, display, prepare, probes, s
 from checks.prompt_report import combine, markdown, metrics, repeats
 from haru.architecture import Decoder
 from haru.architecture.reasoning import EFFORTS, ReasoningDecoder
-from test_reasoning import small_config
+from tests.test_reasoning import small_config
 
 
 class PromptTests(unittest.TestCase):
